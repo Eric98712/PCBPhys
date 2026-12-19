@@ -1,0 +1,183 @@
+{
+  "cases": {
+    "buried-6": {
+      "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
+      "levels": [
+        {
+          "height_difference_v": 9.497587272200292e-09,
+          "max_abs_difference_v": 0.0001145514421795335,
+          "native_samples": 92677,
+          "netlist_sha256": "7ea42ad797f90845b6d45b510cfc28fd60c62c7d5490d93b859acc21b1557b23",
+          "ngspice": {
+            "height_v": 0.8565829319572638,
+            "width_ui": 0.9964720292998114
+          },
+          "pwl_samples_per_ui": 64,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 1.0076141310211284e-13,
+          "rms_difference_v": 4.54915272786628e-05,
+          "width_difference_ui": 2.172416470602734e-06
+        },
+        {
+          "height_difference_v": 1.0141815054431902e-08,
+          "max_abs_difference_v": 2.8714809584662326e-05,
+          "native_samples": 183585,
+          "netlist_sha256": "9bff7909c1f4bc5aea0c94b5b464be95323d92afe30dc816e4d4cc51bf62bf68",
+          "ngspice": {
+            "height_v": 0.856582931313036,
+            "width_ui": 0.9964737116387652
+          },
+          "pwl_samples_per_ui": 128,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 1.1790568521519162e-13,
+          "rms_difference_v": 1.120107285212653e-05,
+          "width_difference_ui": 4.900775167904214e-07
+        },
+        {
+          "height_difference_v": 1.018874928870872e-08,
+          "max_abs_difference_v": 6.893690167986133e-06,
+          "native_samples": 366086,
+          "netlist_sha256": "e617f8377852ee43083790156a78622c25bfb4b1044633ebbbb1c3131d28f2d8",
+          "ngspice": {
+            "height_v": 0.8565829312661017,
+            "width_ui": 0.9964741488395239
+          },
+          "pwl_samples_per_ui": 256,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 1.0782347237281442e-13,
+          "rms_difference_v": 1.5215889418503628e-06,
+          "width_difference_ui": 5.2876758083186814e-08
+        }
+      ],
+      "mode": "differential",
+      "pcbphys": {
+        "height_v": 0.856582941454851,
+        "width_ui": 0.996474201716282
+      },
+      "task_sha256": "c2663e4564d7ca569554bbdbdcb09e8418b76ad11868e1f48d453735c5064d8c"
+    },
+    "control": {
+      "board_sha256": "2b2af52a7aa4cf3e0b25340e493f97942a9c975dba9ff0bfcb5fb10f2a5962a8",
+      "levels": [
+        {
+          "height_difference_v": 1.70468668070356e-08,
+          "max_abs_difference_v": 0.00039546433573878215,
+          "native_samples": 93509,
+          "netlist_sha256": "9038df7c8af5efb911fec5fa30e4d03b249145d8187aa5a0b57f7b06254b1ead",
+          "ngspice": {
+            "height_v": 0.9982299491066324,
+            "width_ui": 0.9997821314829363
+          },
+          "pwl_samples_per_ui": 64,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 1.5037970868547745e-13,
+          "rms_difference_v": 0.00011743158564061401,
+          "width_difference_ui": 4.4400854171122717e-07
+        },
+        {
+          "height_difference_v": 1.7047419031968047e-08,
+          "max_abs_difference_v": 9.898895496102122e-05,
+          "native_samples": 184351,
+          "netlist_sha256": "19f1cb1c14760606c3c694ad28e86228b606153de0b449283b7ff3dbbdd47356",
+          "ngspice": {
+            "height_v": 0.9982299491071847,
+            "width_ui": 0.9997824873696406
+          },
+          "pwl_samples_per_ui": 128,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 1.4864498520950065e-13,
+          "rms_difference_v": 2.85372888473304e-05,
+          "width_difference_ui": 8.812183738271528e-08
+        },
+        {
+          "height_difference_v": 1.7047714351292598e-08,
+          "max_abs_difference_v": 2.4233960986830283e-06,
+          "native_samples": 365793,
+          "netlist_sha256": "a9dfed6703feed4242f52feff630865068e929c53fb23858001bc11bcb1044d3",
+          "ngspice": {
+            "height_v": 0.99822994910748,
+            "width_ui": 0.9997825741550714
+          },
+          "pwl_samples_per_ui": 256,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 1.501299085049368e-13,
+          "rms_difference_v": 9.802627491671876e-07,
+          "width_difference_ui": 1.3364065409859904e-09
+        }
+      ],
+      "mode": "single_ended",
+      "pcbphys": {
+        "height_v": 0.9982299320597656,
+        "width_ui": 0.999782575491478
+      },
+      "task_sha256": "779f31f1ed5fb8c5874af984c4b0481f9e438173f14a9ffc1b9a9593e2d4edd0"
+    },
+    "step": {
+      "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+      "levels": [
+        {
+          "height_difference_v": 2.5604115597710475e-06,
+          "max_abs_difference_v": 0.0003812603147259064,
+          "native_samples": 101016,
+          "netlist_sha256": "7e8e22853fc97e9504ccb1afce65592e2d58ae2f98c3250bcabb0bd44d517627",
+          "ngspice": {
+            "height_v": 0.9237938300586265,
+            "width_ui": 0.9907064244427013
+          },
+          "pwl_samples_per_ui": 64,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 4.8983483935671757e-11,
+          "rms_difference_v": 0.00011313175940483064,
+          "width_difference_ui": 1.5003824590742454e-05
+        },
+        {
+          "height_difference_v": 7.373756167883272e-07,
+          "max_abs_difference_v": 9.633844711159911e-05,
+          "native_samples": 194082,
+          "netlist_sha256": "3ee099993d13776e057c010647cb224e9bdd1dd9aa152529203a56c3812844d7",
+          "ngspice": {
+            "height_v": 0.9237905322714499,
+            "width_ui": 0.9907200162639042
+          },
+          "pwl_samples_per_ui": 128,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 3.1397107136399427e-13,
+          "rms_difference_v": 2.7020353284352875e-05,
+          "width_difference_ui": 1.4120033878795013e-06
+        },
+        {
+          "height_difference_v": 2.0423178903605788e-07,
+          "max_abs_difference_v": 1.9047160470242464e-05,
+          "native_samples": 372781,
+          "netlist_sha256": "043ec5d9cc8bec87fb36fd374f5d1fbe51a2233ec756f0e31fb2f5562e26a194",
+          "ngspice": {
+            "height_v": 0.9237910654152777,
+            "width_ui": 0.9907210126194108
+          },
+          "pwl_samples_per_ui": 256,
+          "receive_samples_per_period": 32512,
+          "repeat_max_abs_v": 1.6699142069143136e-12,
+          "rms_difference_v": 6.2162264054048655e-06,
+          "width_difference_ui": 4.1564788122450125e-07
+        }
+      ],
+      "mode": "single_ended",
+      "pcbphys": {
+        "height_v": 0.9237912696470667,
+        "width_ui": 0.990721428267292
+      },
+      "task_sha256": "e09ffe6e4c35a40e226bc156c8c95ed1c76a80596be30cb4e304bab0f9f35ab1"
+    }
+  },
+  "driver_sha256": "67f59490d5a2a655faa46ce9b322758dfd2d3ad7ed41ed824719fd08b9e6ee83",
+  "engine_sha256": "dede16eb675224d4ff8d68fd3ceebe3c74e3f87a401c6f503bd3582568e1b650",
+  "format": "pcbphys.eye.ngspice/1",
+  "library_sha256": "44fc701b514080a3f9bf37afe3dd333ddb0b5f2e5e508ec8a2896a802e90ca91",
+  "ngspice": "46",
+  "periods_after_warmup": 2,
+  "result_sha256": "7845843b0dc9941459bff22e88ca246f967fb1745a189242452eb1d502a7a4e9",
+  "scope": "Independent PRBS7 pulse integral and ngspice T-line transient with shared nominal impedances and delays. The pair uses a single odd-mode equivalent. No independent field extraction, lossy-line check, device model or board measurement.",
+  "solver_code_sha256": "62ec362ebf184e04d65e07f866d6926868093e9955ddaefa9b68b9559875f4dd",
+  "spinit_missing_warning": true,
+  "warmup_ui": 24
+}
