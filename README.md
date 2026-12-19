@@ -100,8 +100,8 @@ python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examp
 
 同时检查裸铜和假设阻焊、将截面分辨率加倍并比较 RC 时，中位数为 957.26 ms。[几何计时](artifacts/coupling/candidates-timing.json) · [负载计时](artifacts/coupling/loads-timing.json)
 
-- **C++17 可选内核**　[六组 PDN 测试](docs/native.md)的常驻摘要评测中位加速为 1.20–1.53 倍。五端口、587 个自适应频点的共享供电示例从 6.85 ms 降到 5.57 ms。两套实现均保留数值检查，计时不含启动、文件读写和首次几何构建。
-- **独立 C++ 求解**　[`pcbphys::PlanePair`](native/pdn/plane_pair.hpp) 可以在没有 Python 的进程中从平面几何、材料与器件参数计算指定频点。两例共 [91,029 个复阻抗值](artifacts/pdn/standalone.json)与 NumPy 的最大绝对差为 1.78 × 10⁻¹⁴ Ω。[包含读板与 JSON 的实测耗时](docs/review.md)另行记录。
+- **C++17 自适应扫频**　[六组 PDN 测试](docs/native.md)在复用几何时，相对 NumPy 的中位加速为 2.04–7.20 倍。五端口 587 点的摘要评测从 7.01 ms 降到 2.21 ms，每次重建几何为 9.72 → 4.27 ms。另一块嘉立创试板的[读板、求解和 JSON 往返](docs/review.md)为 9.92 → 5.07 ms。
+- **独立 C++ 求解**　[`pcbphys::sweep`](native/pdn/adaptive.hpp) 无需 Python 即可从几何、材料和支路参数得到峰值、超标频段和观测坐标。[100 个合成任务](artifacts/pdn/adaptive.json)的判定与 NumPy 一致，共核对 106,258 次逐点判限和 125 个标记。[独立程序](artifacts/pdn/standalone.json)还比较了九组电容和安装电感假设。上述对照尚未覆盖实板测量。
 - **适用范围**　已覆盖两层、四层和六层试样。直流模型假设等温欧姆导电。眼图采用连续参考面上的直线准 TEM 通道和匹配端接，未包含真实收发器、随机抖动或协议合规判定。PDN 限于完整重合的相邻矩形平面对和显式端接。嘉立创适配器目前面向受控试样，不能直接求解带复杂封装、过孔和任意铺铜的整板。
 - **新模型复核**　[眼图与 ngspice 对照](docs/eye.md)共用提取出的传输线参数，最细档三例波形逐点最大差 19.05 µV。[PDN 与独立有限体积网格对照](docs/pdn-reference.md)包含 490 个复阻抗值，最大相对差约 0.0635%。两项均未做对应实板测量。
 - **独立数值对照**　在[固定的 192 项改版比较](docs/coupling-validation.md)中，默认设置给出 146 项方向，均与共享准 TEM 假设的独立数值解同向。46 项弃权中，加密后新增 3 项同向。另有 ngspice 及 24 次 openEMS 端口激励对照。

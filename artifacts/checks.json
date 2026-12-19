@@ -1502,11 +1502,11 @@
     }
   },
   "eye_code_sha256": "62ec362ebf184e04d65e07f866d6926868093e9955ddaefa9b68b9559875f4dd",
-  "pdn_code_sha256": "ee197106a6d65af783e1b3bc9711a39cb0eb19ab097d10f4c85f3288171a4d7c",
+  "pdn_code_sha256": "9e4073ed3aa9a7027576deea2159e875048dbb4b25428a425b105bdf984b41df",
   "jlceda_code_sha256": "844060c0749e3aed427247d3cb7f98730e4b8d20f909744bf976623a70d00f04",
   "review_code_sha256": "9c341e4a2656aac1301c57ac8f568a1c350a8e804f81c7e32da7337c2de9a1ec",
   "review": {
-    "demo_sha256": "e263075305a408debbdcfd8cd19f030e4bbed241f21d44675d1c8222f36a1bba",
+    "demo_sha256": "ffc337ba44820630390c6752886d432927d7c39c1624925c328539bf483c4dc6",
     "mixed_reviews": {
       "total": 7,
       "ok": 6,
@@ -1522,10 +1522,16 @@
     "pdn_grid_elements": 490,
     "pdn_grid_max_relative_complex_difference": 0.0006350362389056467,
     "pdn_ngspice_decks": 31,
-    "native_benchmark_sha256": "928a37e7979e1bf78a89070cf3edf1ec9c54a806d0258286f5333c89801c9ef1",
-    "standalone_sha256": "425765e833bd72597df99d78ff1ada182827de4c7de25af94f044f813ce4c8d1",
+    "native_benchmark_sha256": "8404cdb521f8035d831bf66439db88827d6bc6542119d2df5b7f2e5dae717719",
+    "standalone_sha256": "9968ee5d39d1aff7468a84e48f67f8d3f90cd6d16d7b926f5ba673526d398c98",
     "standalone_matrix_entries": 91029,
-    "latency_sha256": "5714c89d4819155999f618443f786278ccda12d05d58d2110df93bfd2648b94f",
+    "standalone_adaptive_entries": 1342,
+    "adaptive_sha256": "359977c210e59628af65273ef8d9bf887d97a0507a3ec899a53666632d245ad7",
+    "adaptive_cases": 100,
+    "adaptive_limits": 106258,
+    "adaptive_observations": 125,
+    "adaptive_analytic_max_relative_difference": 3.383008256010153e-06,
+    "latency_sha256": "58fa9983a9730fa58d371557272876bba268476e49cfa392f6709397cb93b804",
     "native_max_difference_ohm": 1.0174974457029638e-13,
     "hardware_validation": "not_established"
   },
@@ -1969,7 +1975,7 @@
       ]
     }
   },
-  "local_markdown_links": 1169,
+  "local_markdown_links": 1181,
   "hardware_validation": "not_established",
   "scope": "Saved numerical evidence and file consistency. No fabrication or measurement."
 }
