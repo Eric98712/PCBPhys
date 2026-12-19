@@ -49,7 +49,7 @@ def _bands(f, ratio, definite):
     return out
 
 
-def _probe(job, samples, index, change, curves):
+def _probe(job, samples, index, change, curves, native_decision=None):
     probe = job.probes[index]
     f, z = samples.f, samples.z[:, index]
     goal, delta = samples.goals[:, index], samples.delta[:, index]
@@ -68,6 +68,20 @@ def _probe(job, samples, index, change, curves):
         verdict = "fail"
     elif stable and not np.any(ambiguous):
         verdict = "pass"
+    if native_decision is not None:
+        # Validate the native verdict from the returned samples before publishing any
+        # observations. Ties in the strongest confirmed ratio can differ by an ulp.
+        expected, count, witness = native_decision
+        if (
+            expected != verdict
+            or count != int(ambiguous.sum())
+            or (witness >= 0) != (verdict == "fail")
+            or (
+                witness >= 0
+                and (not definite[witness] or abs(ratio[witness] / ratio[definite].max() - 1) > 1e-12)
+            )
+        ):
+            raise Unsupported("native_limit_mismatch", "Native and sampled limit checks disagree")
     out = {
         "id": probe.id,
         "drive": probe.drive,
@@ -139,12 +153,19 @@ def solve(task: PdnTask | dict, *, include_curves: bool = True, solver=_terminat
         "probes": [],
     }
     try:
-        samples, quality, changes = sweep(job, prepare(job), solver)
-        for i, change in enumerate(changes):
-            probe, mark = _probe(job, samples, i, change, include_curves)
-            report["probes"].append(probe)
+        scanner = getattr(solver, "sweep", None)
+        if scanner is None:
+            samples, quality, changes = sweep(job, prepare(job), solver)
+            decisions = [None] * len(job.probes)
+        else:
+            samples, quality, changes, decisions = scanner(job)
+        probes, markers = [], []
+        for i, (change, decision) in enumerate(zip(changes, decisions, strict=True)):
+            probe, mark = _probe(job, samples, i, change, include_curves, decision)
+            probes.append(probe)
             if mark:
-                report["markers"].append(mark)
+                markers.append(mark)
+        report.update(probes=probes, markers=markers)
         if include_curves:
             report["frequency_hz"] = samples.f.tolist()
         report["quality"] = quality

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Two reproducible, fixed-grid examples. No file access, JSON parser or Python.
+// Two reproducible, fixed-grid and adaptive examples. No file access or Python.
 // Inputs mirror examples/pdn/{shared,cavity}.pdn. All markers are observations.
-#include "plane_pair.hpp"
+#include "adaptive.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -54,9 +54,97 @@ const char* label(Limit value) {
     return "inconclusive";
 }
 
+const char* decision(Decision value) {
+    if (value == Decision::pass) return "pass";
+    if (value == Decision::fail) return "fail";
+    return "inconclusive";
+}
+
+std::vector<Probe> monitors(bool bare) {
+    if (bare) {
+        return {{1, 0, Target({{1e8, 2200}, {6e8, 4000}, {1.1e9, 6000}})}};
+    }
+    return {{1, 1, Target::budget(40, 0.8)}, {2, 1, Target(25)}};
+}
+
+// Vary the declared component assumptions on an immutable plane. A fixed
+// 13 MHz check and the independently refined band can give different answers.
+int variants(const Case& c, const PlanePair& model) {
+    const auto probes = monitors(false);
+    std::cout << std::setprecision(17)
+              << "c2_esl_nh,c2_nf,z13_mohm,point_limit,peak_hz,peak_mohm,band_verdict,points\n";
+    for (double esl : {0.2, 0.48, 1.2}) {
+        for (double nf : {60, 100, 140}) {
+            auto loads = c.shunts;
+            loads.at(2).inductance_nh = esl;
+            loads.at(2).capacitance_nf = nf;
+            const auto at13 = model.evaluate({13e6}, loads).at(0, c.observe, c.drive);
+            const auto report = sweep(model, loads, probes, {c.start_hz});
+            const auto& sense = report.probes.at(1);
+            std::cout << esl << ',' << nf << ',' << std::abs(at13.ohm) * 1e3 << ','
+                      << label(at13.compare_mohm(25)) << ',' << report.hz[sense.peak] << ','
+                      << report.at(sense.peak, 1).magnitude_mohm << ',' << decision(sense.decision)
+                      << ',' << report.hz.size() << '\n';
+        }
+    }
+    return std::cout.good() ? 0 : 1;
+}
+
+int adaptive_example(bool bare, const Case& c, const PlanePair& model, bool csv) {
+    const auto probes = monitors(bare);
+    const auto report = sweep(model, c.shunts, probes, {c.start_hz, bare ? 48u : 64u});
+    std::cout << std::setprecision(17);
+    if (csv) {
+        std::cout << "frequency_hz,observe,drive,real_mohm,imag_mohm,bound_mohm,target_mohm,point_limit\n";
+        for (std::size_t i = 0; i < report.hz.size(); ++i) {
+            for (std::size_t j = 0; j < probes.size(); ++j) {
+                const auto& point = report.at(i, j);
+                std::cout << report.hz[i] << ',' << probes[j].observe << ',' << probes[j].drive
+                          << ',' << point.real_mohm << ',' << point.imag_mohm << ','
+                          << point.spatial_bound_mohm << ',' << point.target_mohm << ','
+                          << label(point.limit()) << '\n';
+            }
+        }
+    } else {
+        std::cout << std::setprecision(10) << "adaptive " << (bare ? "cavity" : "shared")
+                  << " base=" << report.quality.base_points << " points=" << report.hz.size()
+                  << " verdict=" << decision(report.decision) << " continuous_band_proof=false\n";
+        for (std::size_t j = 0; j < probes.size(); ++j) {
+            const auto& p = report.probes[j];
+            std::cout << "observe=" << probes[j].observe << " drive=" << probes[j].drive
+                      << " verdict=" << decision(p.decision)
+                      << " peak_mohm=" << report.at(p.peak, j).magnitude_mohm
+                      << " peak_hz=" << report.hz[p.peak]
+                      << " max_ratio=" << report.at(p.worst, j).ratio()
+                      << " worst_hz=" << report.hz[p.worst]
+                      << " bands=" << p.bands.size() << " ambiguous=" << p.ambiguous;
+            if (p.marker) {
+                const auto& m = *p.marker;
+                const auto& v = report.at(m.index, j);
+                std::cout << " drive_mm=(" << m.injection.x_mm << ',' << m.injection.y_mm
+                          << ") observation_mm=(" << m.location.x_mm << ',' << m.location.y_mm
+                          << ") witness_hz=" << report.hz[m.index]
+                          << " witness_mohm=" << v.magnitude_mohm
+                          << " target_mohm=" << v.target_mohm;
+            }
+            std::cout << '\n';
+            for (const auto& band : p.bands) {
+                std::cout << "  first_sample_hz=" << report.hz[band.first]
+                          << " last_sample_hz=" << report.hz[band.last]
+                          << " confirmed=" << band.confirmed << '\n';
+            }
+        }
+    }
+    if (!std::cout.good()) return 1;
+    return report.decision == Decision::inconclusive ? 3 : 0;
+}
+
 int example(bool bare, const std::string& mode) {
     const Case c = bare ? cavity() : shared();
     const PlanePair model(c.plane, c.ports, c.stop_hz);
+    if (mode == "--variants") return variants(c, model);
+    if (mode == "--adaptive" || mode == "--adaptive-csv")
+        return adaptive_example(bare, c, model, mode == "--adaptive-csv");
     std::vector<double> f(c.count);
     for (unsigned i = 0; i < c.count; ++i)
         f[i] = c.start_hz + (c.stop_hz - c.start_hz) * i / (c.count - 1);
@@ -118,8 +206,11 @@ int main(int argc, char** argv) {
     const std::string name = argc >= 2 ? argv[1] : "shared";
     const std::string mode = argc >= 3 ? argv[2] : "";
     if (argc > 3 || (name != "shared" && name != "cavity") ||
-        (!mode.empty() && mode != "--csv" && mode != "--matrix")) {
-        std::cerr << "Usage: pdn_example [shared|cavity] [--csv|--matrix]\n";
+        (!mode.empty() && mode != "--csv" && mode != "--matrix" &&
+         mode != "--adaptive" && mode != "--adaptive-csv" &&
+         !(mode == "--variants" && name == "shared"))) {
+        std::cerr << "Usage: pdn_example [shared|cavity] [--csv|--matrix|--adaptive|--adaptive-csv]"
+                     " or pdn_example shared --variants\n";
         return 2;
     }
     try {

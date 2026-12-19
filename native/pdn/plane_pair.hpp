@@ -6,6 +6,7 @@
 #include <complex>
 #include <cstddef>
 #include <optional>
+#include <stdexcept>
 #include <vector>
 
 namespace pcbphys {
@@ -28,6 +29,18 @@ struct Shunt {
 
 enum class Limit { below, above, inconclusive };
 
+// An unsupported physical regime must not be confused with a wiring defect.
+enum class Exclusion : unsigned {
+    thin_gap = 10, modal_budget, frequency_budget, peak_budget,
+    frequency_seeds, network_failure, passivity_or_residual
+};
+
+class ModelError : public std::runtime_error {
+public:
+    ModelError(Exclusion code, const char* message) : std::runtime_error(message), reason(code) {}
+    const Exclusion reason;
+};
+
 struct PortValue {
     std::complex<double> ohm;
     double spatial_bound_ohm;
@@ -38,11 +51,12 @@ class Response {
 public:
     PortValue at(std::size_t frequency, std::size_t observe, std::size_t drive) const;
     double residual() const noexcept { return residual_; }
+    double reciprocity_error_ohm() const noexcept { return reciprocity_error_; }
 
 private:
     friend class PlanePair;
     std::size_t ports_ = 0;
-    double residual_ = 0.0;
+    double residual_ = 0.0, reciprocity_error_ = 0.0;
     std::vector<std::complex<double>> z_;
     std::vector<double> bounds_;
 };
@@ -57,10 +71,19 @@ public:
               unsigned max_mode = 384);
     Response evaluate(const std::vector<double>& frequencies_hz,
                       const std::vector<Shunt>& shunts = {}) const;
+    void validate_shunts(const std::vector<Shunt>& shunts) const;
+    const Plane& plane() const noexcept { return plane_; }
+    const std::vector<Port>& ports() const noexcept { return locations_; }
+    double stop_hz() const noexcept { return stop_hz_; }
+    unsigned nx() const noexcept { return nx_; }
+    unsigned ny() const noexcept { return ny_; }
+    const std::vector<double>& low_k2() const noexcept { return low_k2_; }
 
 private:
     Plane plane_;
     std::size_t ports_;
+    std::vector<Port> locations_;
+    unsigned nx_, ny_;
     double stop_hz_, area_, cutoff_, first_omitted_;
     std::vector<double> low_k2_, weights_, moments_, diagonal_, omitted_;
 };

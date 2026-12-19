@@ -1,4 +1,4 @@
-"""Build the optional C++17 shared library or standalone fixed-grid example."""
+"""Build the optional C++17 shared library or independent PDN sweep example."""
 
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ def build(compiler: str | None = None, *, directory: Path | None = None, example
         ("pdn_example.exe" if ext == ".dll" else "pdn_example") if example else "pcbphys_pdn" + ext
     )
     folder = ROOT / "native" / "pdn"
-    sources = [str(folder / "pcbphys_pdn.cpp")]
-    if example:
-        sources.extend(str(folder / name) for name in ("plane_pair.cpp", "example_plane.cpp"))
+    files = ["pcbphys_pdn.cpp", "plane_pair.cpp", "adaptive.cpp"]
+    files.append("example_plane.cpp" if example else "scan_api.cpp")
+    sources = [str(folder / name) for name in files]
     if Path(cc).stem.lower() in ("cl", "clang-cl"):
         args = [
             "/nologo",
@@ -65,8 +65,9 @@ def build(compiler: str | None = None, *, directory: Path | None = None, example
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--compiler", help="C++ compiler, e.g. g++, clang++, cl")
+    parser.add_argument("--directory", type=Path, help="Output directory, defaults to build/pdn")
     parser.add_argument(
         "--example", action="store_true", help="Build pdn_example instead of the shared library"
     )
     opts = parser.parse_args()
-    print(build(opts.compiler, example=opts.example))
+    print(build(opts.compiler, directory=opts.directory, example=opts.example))

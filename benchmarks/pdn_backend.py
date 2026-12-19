@@ -1,4 +1,4 @@
-"""Compare optional C++17 and NumPy frequency blocks without changing any input board."""
+"""Time NumPy, C++ blocks and the full native adaptive sweep on the same tasks."""
 
 from __future__ import annotations
 
@@ -16,12 +16,34 @@ import numpy as np
 
 from pcbphys.contract import digest
 from pcbphys.pdn import PdnTask, impedance, load_task, solve
-from pcbphys.pdn.cavity import prepare, sheet, terminations
+from pcbphys.pdn.analysis import _code_hash
+from pcbphys.pdn.cavity import _expand, prepare, sheet, terminations
 from pcbphys.pdn.native import NativeTermination
 from pcbphys.pdn.network import _terminate
 
 ROOT = Path(__file__).resolve().parents[1]
 JOBS = ROOT / "examples/pdn"
+
+
+def sources():
+    paths = [
+        Path(__file__),
+        ROOT / "tools/build_pdn.py",
+        *[
+            ROOT / "native/pdn" / name
+            for name in (
+                "pcbphys_pdn.cpp",
+                "pcbphys_pdn.h",
+                "plane_pair.cpp",
+                "plane_pair.hpp",
+                "adaptive.cpp",
+                "adaptive.hpp",
+                "scan_api.cpp",
+                "pcbphys_scan.h",
+            )
+        ],
+    ]
+    return {p.name: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in paths}
 
 
 def synthetic(ports):
@@ -102,24 +124,51 @@ def _time_pair(first, second, trials):
     }
 
 
-def benchmark(native, job, name, trials):
+def _time_summary(backends, job, trials, *, rebuild=False):
+    """Rotate all six permutations. When cold, invalidate geometry before each call."""
+    measurements = {k: [] for k in backends}
+    names = list(backends)
+    for i in range(-3, trials):
+        order = names[i % 3 :] + names[: i % 3]
+        for k in order[:: -1 if i % 2 else 1]:
+            solver = backends[k]
+            if rebuild:
+                _expand.cache_clear()
+                if solver is not _terminate:
+                    solver.clear_cache()
+            start = time.perf_counter_ns()
+            result = solve(job, include_curves=False, solver=solver)
+            ms = (time.perf_counter_ns() - start) * 1e-6
+            if result["status"] != "ok":
+                raise ArithmeticError("Unresolved timed result")
+            if i >= 0:
+                measurements[k].append(ms)
+    out = {"trials": trials}
+    for k, values in measurements.items():
+        out[k + "_median_ms"] = statistics.median(values)
+        out[k + "_p95_ms"] = float(np.percentile(values, 95))
+    out["median_speedup"] = out["numpy_median_ms"] / out["cpp_median_ms"]
+    out["speedup_over_block"] = out["block_median_ms"] / out["cpp_median_ms"]
+    return out
+
+
+def benchmark(native, block, job, name, trials):
     f = np.geomspace(job.sweep.start_hz, job.sweep.stop_hz, 620)
     comparison = _compare(impedance(job, f), impedance(job, f, solver=native))
-    a, b = solve(job, include_curves=False), solve(job, include_curves=False, solver=native)
-    if a["status"] != "ok" or b["verdict"] != a["verdict"]:
+    backends = {"numpy": _terminate, "block": block, "cpp": native}
+    a, legacy, b = [solve(job, include_curves=False, solver=s) for s in backends.values()]
+    if a["status"] != "ok" or not a["verdict"] == b["verdict"] == legacy["verdict"]:
         raise ArithmeticError("Backend verdict mismatch")
-    for p, q in zip(a["probes"], b["probes"], strict=True):
-        np.testing.assert_allclose(
-            [p["peak_mohm"], p["worst_ratio"]], [q["peak_mohm"], q["worst_ratio"]], rtol=2e-8
-        )
-    for p, q in zip(a["markers"], b["markers"], strict=True):
-        if (p["at_mm"], p["drive_mm"]) != (q["at_mm"], q["drive_mm"]):
-            raise ArithmeticError("Backend marker mismatch")
-    full = _time_pair(
-        lambda: solve(job, include_curves=False, solver=_terminate),
-        lambda: solve(job, include_curves=False, solver=native),
-        trials,
-    )
+    for actual in (b, legacy):
+        for p, q in zip(a["probes"], actual["probes"], strict=True):
+            np.testing.assert_allclose(
+                [p["peak_mohm"], p["worst_ratio"]], [q["peak_mohm"], q["worst_ratio"]], rtol=2e-8
+            )
+        for p, q in zip(a["markers"], actual["markers"], strict=True):
+            if (p["at_mm"], p["drive_mm"]) != (q["at_mm"], q["drive_mm"]):
+                raise ArithmeticError("Backend marker mismatch")
+    full = _time_summary(backends, job, trials)
+    rebuild = _time_summary(backends, job, trials, rebuild=True)
     fixed = _time_pair(lambda: impedance(job, f), lambda: impedance(job, f, solver=native), trials)
     return {
         "name": name,
@@ -127,8 +176,10 @@ def benchmark(native, job, name, trials):
         "task_sha256": a["task_sha256"],
         "verdict": a["verdict"],
         "adaptive_points": [a["quality"]["points"], b["quality"]["points"]],
+        "frequency_backend": b["quality"]["frequency_backend"],
         "fixed_620": fixed,
         "adaptive_summary": full,
+        "rebuild_summary": rebuild,
         **comparison,
     }
 
@@ -137,6 +188,11 @@ def run(library: Path, trials: int, compiler: str):
     if not 5 <= trials <= 1000:
         raise ValueError("Choose 5 to 1000 trials")
     native = NativeTermination(library)
+    if native.sweep is None:
+        raise ValueError("Compile a library with the adaptive scan extension")
+    block = NativeTermination(library, adaptive=False)
+    if native.backend != block.backend:
+        raise ValueError("Expected one binary for both native paths")
     cases = [(p.stem, load_task(p)) for p in sorted(JOBS.glob("*.pdn"))]
     cases.extend((f"synthetic-{n}", synthetic(n)) for n in (1, 8, 16))
     result = {
@@ -151,17 +207,11 @@ def run(library: Path, trials: int, compiler: str):
         "threads": {
             k: os.getenv(k) for k in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS")
         },
-        "method": "Alternating order with both backends warm. Excludes file I/O, process startup and initial geometry build.",
-        "source_sha256": {
-            file.name: hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-            for file in (
-                ROOT / "native/pdn/pcbphys_pdn.cpp",
-                ROOT / "native/pdn/pcbphys_pdn.h",
-                Path(__file__),
-            )
-        },
+        "method": "Three warmups. Rotated order for NumPy, native blocks under Python and full native sweeps. Rebuild includes a fresh geometry per call. Fixed grids alternate two warm backends. No process startup, loading, I/O or rendering.",
+        "source_sha256": sources(),
+        "code_sha256": _code_hash(),
         "stress": stress(native),
-        "timing": [benchmark(native, job, name, trials) for name, job in cases],
+        "timing": [benchmark(native, block, job, name, trials) for name, job in cases],
     }
     result["result_sha256"] = digest(result)
     return result

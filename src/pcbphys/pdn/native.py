@@ -56,7 +56,7 @@ def _basis(expansion):
 class NativeTermination:
     """Native backend accepted as solver= by solve/impedance. No auto-discovery."""
 
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, *, adaptive: bool = True):
         file = Path(path).resolve(strict=True)
         if not file.is_file() or file.suffix.lower() not in {".so", ".dll", ".dylib"}:
             raise ValueError("Provide the path to a trusted PCBPhys PDN shared library")
@@ -78,6 +78,17 @@ class NativeTermination:
             ct.POINTER(ct.c_double),
         ]
         self._block.restype = ct.c_int
+        self.sweep = None
+        if adaptive and hasattr(self.lib, "pcbphys_pdn_scan_abi"):
+            from .adaptive import NativeSweep
+
+            self.sweep = NativeSweep(self.lib)
+
+    def clear_cache(self):
+        """Drop cached geometry and buffers. Finish all calls before unloading a DLL."""
+        self._cached = (None, None, ())
+        if self.sweep is not None:
+            self.sweep.model.cache_clear()
 
     def block(self, expansion, sheet_z, area_y, shunt):
         basis = self._cached

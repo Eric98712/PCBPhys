@@ -1,0 +1,1534 @@
+{
+  "format": "pcbphys.pdn.adaptive/1",
+  "native": "cpp17/2:9e31925dfae997d6286b27fd4cd64909e0e5b83492902620334ea469cb9d652f",
+  "scope": "Synthetic passive plane pairs. NumPy is an implementation check. Stripe and uniform structures have independent analytic limits. No band-wide proof or hardware measurements.",
+  "source_sha256": {
+    "pdn_backend.py": "ffb57d19179a8e3e4c265995249f8cb0d10a01ccda509e398ff9f41c81821cc9",
+    "build_pdn.py": "e9d530010c250bd32a194b865efca2889b160e10c2142191e9fcc92fc5793287",
+    "pcbphys_pdn.cpp": "56cb0f06e43d1263a3620204158f1caa46e25949b539c4946357a4ef386ccc9a",
+    "pcbphys_pdn.h": "52739e594b3c54023fd29edf57c74df806adccd50d452bdd6a37919a821f9afd",
+    "plane_pair.cpp": "aaecd03e80227c1bc3e6dcbbfaa072dd618881c6b63e0dce0f104ea6901b368e",
+    "plane_pair.hpp": "0eec73d3948bdfc6dc2ad2e55ad784b637ffcc91d54334e166685a826b1b8ecc",
+    "adaptive.cpp": "8d1e2f13baf7a2be7c33460d9797341cae70d686318ca058ccd7bc957befd5b9",
+    "adaptive.hpp": "e775c3b198caf36357a6bff170bbc4d57d813737217d6d39776fbd1d5497cef4",
+    "scan_api.cpp": "657606feb18eb9e5ca1e2637c4130f57176700a5e76bcc8fe261e5c7f215a0cb",
+    "pcbphys_scan.h": "c486c3f1d11711a1c60c38345c971b36afb8af1c92116ece550ccbcc52bebd76",
+    "pdn_adaptive.py": "6a83503211c4667d9761a2f6099228c1326de790d3109f7c152e8ae6b28c0392",
+    "pdn_reference.py": "9ae9a1fd4a1ed06ce808ada9dc06caa6d5a2abc851898ee6f5df799be2443d63"
+  },
+  "code_sha256": "9e4073ed3aa9a7027576deea2159e875048dbb4b25428a425b105bdf984b41df",
+  "verdicts": {
+    "pass": 36,
+    "fail": 58,
+    "inconclusive": 6
+  },
+  "probes": 243,
+  "matched_limits": 106258,
+  "matched_observations": 125,
+  "cases": [
+    {
+      "id": "budget",
+      "task_sha256": "fcd493cfc2c81a7fa75408a6607dbd4e270a0ca3df42ee7447286c0845de4cb7",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 2,
+      "points": [
+        421,
+        421
+      ],
+      "matched_limits": 842,
+      "max_complex_difference_ohm": 1.1374233532693355e-17,
+      "max_relative_complex_difference": 7.723262931429428e-16,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "shared",
+      "task_sha256": "bd2432ab548fa0675fdf302fd3727e30822eb9953ef7df196502160679b56431",
+      "verdict": "fail",
+      "markers": 2,
+      "probes": 2,
+      "points": [
+        587,
+        587
+      ],
+      "matched_limits": 1174,
+      "max_complex_difference_ohm": 9.680085421408878e-16,
+      "max_relative_complex_difference": 3.2182945043939206e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "cavity",
+      "task_sha256": "6f6ff42a4e6532b728c4edfb2b95da2e277016337b989156d199a3ef011386f2",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        168,
+        168
+      ],
+      "matched_limits": 168,
+      "max_complex_difference_ohm": 1.0925920250639148e-14,
+      "max_relative_complex_difference": 2.3368880890754376e-15,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "ports-1",
+      "task_sha256": "65b285910dc85fb4575cd4ed86a3e5d19998a9ef6413e1aeb69206fc1a7eb64c",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        706,
+        706
+      ],
+      "matched_limits": 706,
+      "max_complex_difference_ohm": 1.3577328074104196e-12,
+      "max_relative_complex_difference": 1.9059637887658626e-14,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "ports-2",
+      "task_sha256": "5c5c82c4bcde3fa241b77ecbf9fd1699c0193adedd689982c8154c789d5dacb1",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        734,
+        734
+      ],
+      "matched_limits": 734,
+      "max_complex_difference_ohm": 4.851382897488942e-13,
+      "max_relative_complex_difference": 1.5150923316515177e-14,
+      "peak_or_ratio_relative_difference": 5.551115123125783e-16
+    },
+    {
+      "id": "ports-3",
+      "task_sha256": "81d513d40ed45a784e8a6a378cd4fd8d47d023155da9548c00667e62cda6c89e",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        762,
+        762
+      ],
+      "matched_limits": 762,
+      "max_complex_difference_ohm": 4.4613557292905173e-13,
+      "max_relative_complex_difference": 1.859802935696523e-14,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "ports-4",
+      "task_sha256": "9ebd820783588f13b369f4fbeb574ab0b66fd4f0de61af8b198aa62a5dadfb1d",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        762,
+        762
+      ],
+      "matched_limits": 762,
+      "max_complex_difference_ohm": 2.7794588128614284e-13,
+      "max_relative_complex_difference": 1.0568612551492028e-14,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "ports-5",
+      "task_sha256": "46616cdf9b6d1fe5e384a12fa9fa88cfaf6fa109acfcc5fd5c505376512dcc5a",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        771,
+        770
+      ],
+      "matched_limits": 770,
+      "max_complex_difference_ohm": 5.732025419417872e-13,
+      "max_relative_complex_difference": 2.5796371124590957e-14,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "ports-6",
+      "task_sha256": "a0dacd054e99327cb7b21099587d32b209b0aeff111b1d0deb1ba2798b10f0f3",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        795,
+        794
+      ],
+      "matched_limits": 794,
+      "max_complex_difference_ohm": 2.110461645844434e-13,
+      "max_relative_complex_difference": 1.3395428818791305e-14,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "ports-7",
+      "task_sha256": "ee97d767932401b6837a98b2648d1c118bf64993d39307a25da41eb685ec60cb",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        763,
+        762
+      ],
+      "matched_limits": 762,
+      "max_complex_difference_ohm": 3.3889331364928696e-13,
+      "max_relative_complex_difference": 1.88627841325595e-14,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "ports-8",
+      "task_sha256": "f0397fe3b80754a2cd10cd9f98acbe518cac0a7a9481a84ec48a62656d87b743",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        764,
+        762
+      ],
+      "matched_limits": 762,
+      "max_complex_difference_ohm": 3.1869262784312016e-13,
+      "max_relative_complex_difference": 1.7471822336738587e-14,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "ports-9",
+      "task_sha256": "7d094e5a2b0bff6782dda90caac35a47ed2e1d0b94417c7a5ed70ac2715d9050",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        804,
+        801
+      ],
+      "matched_limits": 801,
+      "max_complex_difference_ohm": 2.5577145899127454e-13,
+      "max_relative_complex_difference": 1.995474372909565e-14,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "ports-10",
+      "task_sha256": "2b379947b20688b30b1a475458d665d32328a79017516c2e3ac7584f7fecf85e",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        765,
+        762
+      ],
+      "matched_limits": 762,
+      "max_complex_difference_ohm": 2.0079863490144743e-13,
+      "max_relative_complex_difference": 1.468958210825176e-14,
+      "peak_or_ratio_relative_difference": 3.3306690738754696e-16
+    },
+    {
+      "id": "ports-11",
+      "task_sha256": "141a095f374be29567fe63778e7a42c3d62885b1bb773a70f2a18ed8aeec274b",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        766,
+        762
+      ],
+      "matched_limits": 762,
+      "max_complex_difference_ohm": 2.824224079060896e-13,
+      "max_relative_complex_difference": 1.7995258776873865e-14,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "ports-12",
+      "task_sha256": "4b2b01b70424bfaf669bce49eb1a6707360f714c6204cad5c79a3c8d007dfc53",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        791,
+        786
+      ],
+      "matched_limits": 786,
+      "max_complex_difference_ohm": 4.458910859366169e-13,
+      "max_relative_complex_difference": 2.994103378397023e-14,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "ports-13",
+      "task_sha256": "5faf2cc115e501b7b1fbbfc0d9122dfbf77fef302d534f7e53eff5e81b6cffeb",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        793,
+        788
+      ],
+      "matched_limits": 788,
+      "max_complex_difference_ohm": 3.3289493992092196e-13,
+      "max_relative_complex_difference": 2.1636022699281682e-14,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-16
+    },
+    {
+      "id": "ports-14",
+      "task_sha256": "ae75c883e544b8092f15cf7a42ff08c625a33f32865a0b3b6dd15d56f170086b",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        793,
+        788
+      ],
+      "matched_limits": 788,
+      "max_complex_difference_ohm": 3.8411093207452014e-13,
+      "max_relative_complex_difference": 2.5425771087083873e-14,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "ports-15",
+      "task_sha256": "ae1ab937d6cd33e4f24efbc5deae22d19c93ea59c06942f68b79c1cf1d6971d3",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        767,
+        762
+      ],
+      "matched_limits": 762,
+      "max_complex_difference_ohm": 2.093912805452348e-13,
+      "max_relative_complex_difference": 1.6713344488952924e-14,
+      "peak_or_ratio_relative_difference": 5.551115123125783e-16
+    },
+    {
+      "id": "ports-16",
+      "task_sha256": "2903da5202d7e0f43e732c658aa104f6a135bc343434040944adde1e2cad0938",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        793,
+        776
+      ],
+      "matched_limits": 776,
+      "max_complex_difference_ohm": 3.2407762668833284e-13,
+      "max_relative_complex_difference": 4.5263186133874475e-14,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "corners-0-0",
+      "task_sha256": "c30114545f114ce6aade126a2b8e376f498dfa2a2c0f41adfc11a50dce550faf",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 3,
+      "points": [
+        249,
+        249
+      ],
+      "matched_limits": 747,
+      "max_complex_difference_ohm": 4.278033777464534e-17,
+      "max_relative_complex_difference": 5.253591387047042e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-0-1",
+      "task_sha256": "7cfb5bb90b93fd8fa8d87852e82a50d67ac1db8d874a5a61688f40abab7a924c",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        304,
+        304
+      ],
+      "matched_limits": 912,
+      "max_complex_difference_ohm": 3.972054645195637e-17,
+      "max_relative_complex_difference": 3.148230990621228e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-0-2",
+      "task_sha256": "20b771a3c10c875c5a76f1bfcb8e868379a8a9dd6d04e7977ffb0e10569cffaa",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 3,
+      "points": [
+        415,
+        415
+      ],
+      "matched_limits": 1245,
+      "max_complex_difference_ohm": 4.296434007659337e-17,
+      "max_relative_complex_difference": 1.9522831920175146e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-0-3",
+      "task_sha256": "fa4ac9c01c30bbd3f370bf5005b7f1edd03c4c4d9db712ece00d31a3ad954aaa",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        615,
+        615
+      ],
+      "matched_limits": 1845,
+      "max_complex_difference_ohm": 3.972054645195637e-17,
+      "max_relative_complex_difference": 1.8725946725780754e-15,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "corners-0-4",
+      "task_sha256": "26e61e06eae63f15c7870671df2f80c7765d56aaab6df188c44ae4b6de5012f5",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 3,
+      "points": [
+        251,
+        251
+      ],
+      "matched_limits": 753,
+      "max_complex_difference_ohm": 4.296434007659337e-17,
+      "max_relative_complex_difference": 1.6980447114273754e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-0-5",
+      "task_sha256": "aa959486ccd27e21071676983edc0fa406b77047600f156f20ce91f19a464422",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        297,
+        297
+      ],
+      "matched_limits": 891,
+      "max_complex_difference_ohm": 3.19867565419136e-17,
+      "max_relative_complex_difference": 1.7286748310794383e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-0-6",
+      "task_sha256": "f848bf04e3ff46bfa32c5d4739bc78edb4b02a19d9fe2c2fd65a9249ed832efc",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 3,
+      "points": [
+        451,
+        451
+      ],
+      "matched_limits": 1353,
+      "max_complex_difference_ohm": 3.570433058939987e-17,
+      "max_relative_complex_difference": 1.8309441667674363e-15,
+      "peak_or_ratio_relative_difference": 1.3322676295501878e-15
+    },
+    {
+      "id": "corners-0-7",
+      "task_sha256": "cc292d0c8194130f493beb8e4ae780565fc060a8e108b8a70ff3bf7230c6cefa",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        635,
+        635
+      ],
+      "matched_limits": 1905,
+      "max_complex_difference_ohm": 2.8642893384395583e-17,
+      "max_relative_complex_difference": 2.1354112359220107e-15,
+      "peak_or_ratio_relative_difference": 7.771561172376096e-16
+    },
+    {
+      "id": "corners-1-0",
+      "task_sha256": "78f3bb7f5a0e6a5fe4218c864cf0e4a6818cd327f61599c7d45a2c2cf265fa60",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 3,
+      "points": [
+        262,
+        259
+      ],
+      "matched_limits": 777,
+      "max_complex_difference_ohm": 7.107647456813936e-17,
+      "max_relative_complex_difference": 5.792811349137206e-15,
+      "peak_or_ratio_relative_difference": 5.551115123125783e-16
+    },
+    {
+      "id": "corners-1-1",
+      "task_sha256": "f4e34aa2d45b963113fb27e95a61d6175a1d6a44fea2e85efba56736c4f7d10e",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        294,
+        294
+      ],
+      "matched_limits": 882,
+      "max_complex_difference_ohm": 3.2405734631855065e-16,
+      "max_relative_complex_difference": 4.25809811440324e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-1-2",
+      "task_sha256": "f7aba04bd8835f4594e2a7e717398a59932b7e5b5e088c21925b695ad499b3a2",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        393,
+        393
+      ],
+      "matched_limits": 1179,
+      "max_complex_difference_ohm": 5.123796534383003e-16,
+      "max_relative_complex_difference": 2.904038805220862e-15,
+      "peak_or_ratio_relative_difference": 5.551115123125783e-16
+    },
+    {
+      "id": "corners-1-3",
+      "task_sha256": "b1dab75cd7f3dbfc115acde678d9043a4232fe5b232937ba7258bca0631904c3",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        585,
+        585
+      ],
+      "matched_limits": 1755,
+      "max_complex_difference_ohm": 3.527757026889278e-16,
+      "max_relative_complex_difference": 2.1632561664294214e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-1-4",
+      "task_sha256": "08e3b840034cb5fed8b60dd53f022b4bbcfba9f8d1cac447596551b5f14de8fa",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 3,
+      "points": [
+        253,
+        253
+      ],
+      "matched_limits": 759,
+      "max_complex_difference_ohm": 5.687116766346677e-17,
+      "max_relative_complex_difference": 1.5196215911382621e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-1-5",
+      "task_sha256": "02ce411e7eb7fecdc4e4ff34e2dd418e6327e5e22e6c25da40316a01199db63d",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        291,
+        291
+      ],
+      "matched_limits": 873,
+      "max_complex_difference_ohm": 8.651423159652382e-17,
+      "max_relative_complex_difference": 1.7012205542975183e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-1-6",
+      "task_sha256": "768b7ab89cc360125c3f59fb458f4163def9d9832b2509e1e6ab53ebec57cfd3",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        405,
+        405
+      ],
+      "matched_limits": 1215,
+      "max_complex_difference_ohm": 1.577660904045396e-16,
+      "max_relative_complex_difference": 1.7445070669872325e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-1-7",
+      "task_sha256": "b08267dbe9650a68c91357697e178cda9fc651237b9839eac12694d4c4a798cb",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        593,
+        593
+      ],
+      "matched_limits": 1779,
+      "max_complex_difference_ohm": 2.1504925414350219e-16,
+      "max_relative_complex_difference": 2.0563518053166776e-15,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "corners-2-0",
+      "task_sha256": "b054266cabc79b5eb58c915340543839572ac372426bf0cb69a7a2a7551cd977",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        248,
+        251
+      ],
+      "matched_limits": 753,
+      "max_complex_difference_ohm": 8.533911106286719e-17,
+      "max_relative_complex_difference": 4.018694658582652e-15,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "corners-2-1",
+      "task_sha256": "02c4b0c7cb7c19cad6de5f246afc22bb864b8730766abdab9ad2551e4eaf4e3f",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        281,
+        281
+      ],
+      "matched_limits": 843,
+      "max_complex_difference_ohm": 6.156761578050256e-16,
+      "max_relative_complex_difference": 3.4352568911751904e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-2-2",
+      "task_sha256": "2caa8219fe06dbe478297bdafeba6ae34e5a3f53e81dafe4f4256b17fa7a3fe8",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        437,
+        437
+      ],
+      "matched_limits": 1311,
+      "max_complex_difference_ohm": 1.139374718510405e-15,
+      "max_relative_complex_difference": 3.431759231885922e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-2-3",
+      "task_sha256": "1f119f672ed24192d35271cc8646a12f83e200007f48ccd1d2ff6210d7ab7715",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        625,
+        625
+      ],
+      "matched_limits": 1875,
+      "max_complex_difference_ohm": 1.9854552643406553e-15,
+      "max_relative_complex_difference": 4.3272562480986945e-15,
+      "peak_or_ratio_relative_difference": 5.551115123125783e-16
+    },
+    {
+      "id": "corners-2-4",
+      "task_sha256": "2605fa4735ef28e9b9f7fcd6e995753a96cf2ef962bffce938aa7d9175d85635",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 3,
+      "points": [
+        233,
+        233
+      ],
+      "matched_limits": 699,
+      "max_complex_difference_ohm": 8.533911106286719e-17,
+      "max_relative_complex_difference": 1.4422441407296153e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-2-5",
+      "task_sha256": "0f27879d56e88715ff8559586f183912446c703cbf61f47d607df0034f232e87",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        271,
+        271
+      ],
+      "matched_limits": 813,
+      "max_complex_difference_ohm": 2.0204448550598187e-16,
+      "max_relative_complex_difference": 1.7939281952912994e-15,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "corners-2-6",
+      "task_sha256": "4033cb40521abfaaa4f0b70077a77bdaadf4a067f69887e324708fac5814b52f",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        461,
+        461
+      ],
+      "matched_limits": 1383,
+      "max_complex_difference_ohm": 3.0685246886277447e-16,
+      "max_relative_complex_difference": 2.0494390533651234e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-2-7",
+      "task_sha256": "a14893ae06d2e334fb1b8e5088b54c977e12c1d7622b3810b57841001c8ffcd0",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        641,
+        641
+      ],
+      "matched_limits": 1923,
+      "max_complex_difference_ohm": 7.057302750487172e-16,
+      "max_relative_complex_difference": 2.591413742843532e-15,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "corners-3-0",
+      "task_sha256": "aee42d04e619f8a90d7c9d416db370bb28684aa204bc4811d24bf5d902925bfb",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        291,
+        288
+      ],
+      "matched_limits": 864,
+      "max_complex_difference_ohm": 1.3565889597774627e-16,
+      "max_relative_complex_difference": 7.228319628345379e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-3-1",
+      "task_sha256": "31f759bc65a86cee0dfff6ec837222dedc058d16434d5313e34ef12151d595b0",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        317,
+        328
+      ],
+      "matched_limits": 984,
+      "max_complex_difference_ohm": 6.77847301850967e-16,
+      "max_relative_complex_difference": 5.6636404522595254e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-3-2",
+      "task_sha256": "d590822025f6f42337b3ad8039dfceee2e91a472a85fa42aed0e7300d245540f",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        429,
+        429
+      ],
+      "matched_limits": 1287,
+      "max_complex_difference_ohm": 1.0969143721097928e-15,
+      "max_relative_complex_difference": 4.104802025850526e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-3-3",
+      "task_sha256": "d2ee05686853b4d20f89370b56707cabdfd636b5d448b42c7d9fe77e47671379",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        605,
+        605
+      ],
+      "matched_limits": 1815,
+      "max_complex_difference_ohm": 3.0361466987459325e-15,
+      "max_relative_complex_difference": 4.834133616654709e-15,
+      "peak_or_ratio_relative_difference": 1.5543122344752192e-15
+    },
+    {
+      "id": "corners-3-4",
+      "task_sha256": "d1fb0e4a3405989e012e5091d38086c7bedeedc8654a6eef24da9c67643f1cd6",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        269,
+        269
+      ],
+      "matched_limits": 807,
+      "max_complex_difference_ohm": 7.140866117879974e-17,
+      "max_relative_complex_difference": 1.9071131684780236e-15,
+      "peak_or_ratio_relative_difference": 7.771561172376096e-16
+    },
+    {
+      "id": "corners-3-5",
+      "task_sha256": "d27309555c24e17db23943f5bbc85ebe5564e2ace5d4c5a48261f895efffc8a9",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        323,
+        323
+      ],
+      "matched_limits": 969,
+      "max_complex_difference_ohm": 2.0605739337042906e-16,
+      "max_relative_complex_difference": 1.8069864540514958e-15,
+      "peak_or_ratio_relative_difference": 5.551115123125783e-16
+    },
+    {
+      "id": "corners-3-6",
+      "task_sha256": "41b6ed00302e6be9d1dd93e247a321d1297932e80488c7b42048f39f3abb15ae",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        437,
+        437
+      ],
+      "matched_limits": 1311,
+      "max_complex_difference_ohm": 4.4771240833043505e-16,
+      "max_relative_complex_difference": 2.1076010290246354e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-3-7",
+      "task_sha256": "b5c86bec4f8a7f4dbcdea08f0ef87b463bc2247c47e61e271cfc6797cf60f539",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        621,
+        621
+      ],
+      "matched_limits": 1863,
+      "max_complex_difference_ohm": 1.091209514610647e-15,
+      "max_relative_complex_difference": 3.111872491878117e-15,
+      "peak_or_ratio_relative_difference": 1.3322676295501878e-15
+    },
+    {
+      "id": "corners-4-0",
+      "task_sha256": "40f6f055e27426726d30bdba600fac932bb6d53d777b720f7fda2fb2326a6064",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        271,
+        271
+      ],
+      "matched_limits": 813,
+      "max_complex_difference_ohm": 4.1431405114489196e-16,
+      "max_relative_complex_difference": 8.718536778545307e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-4-1",
+      "task_sha256": "dfaf60539b3cd2ee64eedfdce89b22dc9d522e6f33e7c5375c296932847d741e",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        323,
+        323
+      ],
+      "matched_limits": 969,
+      "max_complex_difference_ohm": 2.733512482915237e-16,
+      "max_relative_complex_difference": 5.8842770309185764e-15,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "corners-4-2",
+      "task_sha256": "7d52c5d20a08f695cf33620dada6ef1f8c8d6a144c9264c67c606e21f9ce786c",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        401,
+        401
+      ],
+      "matched_limits": 1203,
+      "max_complex_difference_ohm": 1.7185736030637349e-16,
+      "max_relative_complex_difference": 3.3960295429324005e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-4-3",
+      "task_sha256": "0c8e98c9a1d7cd66dd626e8b3a42ea539f19c0f7ff9e9431a3c955699d9ed0fe",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        591,
+        591
+      ],
+      "matched_limits": 1773,
+      "max_complex_difference_ohm": 1.271057486462604e-16,
+      "max_relative_complex_difference": 3.4433824175263207e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-4-4",
+      "task_sha256": "c314405b1533fc69ee20a748c34f125db083b1e9f938addedda0a78d48d6009e",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        263,
+        263
+      ],
+      "matched_limits": 789,
+      "max_complex_difference_ohm": 8.533911106286719e-17,
+      "max_relative_complex_difference": 2.2330321747795733e-15,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "corners-4-5",
+      "task_sha256": "e1427ebd135eceb0dc1e1aa5d3ea4e3db64d1840f16d15ce2ec2ba71636a1226",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        301,
+        301
+      ],
+      "matched_limits": 903,
+      "max_complex_difference_ohm": 9.664426065637204e-17,
+      "max_relative_complex_difference": 2.20831219004678e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-4-6",
+      "task_sha256": "e20c6a6ee3c7a5064e5175edb567bf45e2dc9e240b6b93ff5de3c4508d1259f6",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        404,
+        404
+      ],
+      "matched_limits": 1212,
+      "max_complex_difference_ohm": 8.82475770564939e-17,
+      "max_relative_complex_difference": 2.3062551809899386e-15,
+      "peak_or_ratio_relative_difference": 7.771561172376096e-16
+    },
+    {
+      "id": "corners-4-7",
+      "task_sha256": "433e0441a704a3686d44d5aac248a69567966501b44add8b7053a9bbea14cd54",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        587,
+        587
+      ],
+      "matched_limits": 1761,
+      "max_complex_difference_ohm": 8.101433657963766e-17,
+      "max_relative_complex_difference": 2.354914324944568e-15,
+      "peak_or_ratio_relative_difference": 7.771561172376096e-16
+    },
+    {
+      "id": "corners-5-0",
+      "task_sha256": "0ce957b2a56f0888d96ebc162a91d2c5a54ecdbe750c1adf10ac0bcbbbc63899",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        221,
+        221
+      ],
+      "matched_limits": 663,
+      "max_complex_difference_ohm": 2.957087310546287e-16,
+      "max_relative_complex_difference": 8.0176658067352e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-5-1",
+      "task_sha256": "a0eb26a9dd48ea9d42213207bf5542fbca535f91e7f64d5c4382ca1e5f877da0",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        291,
+        291
+      ],
+      "matched_limits": 873,
+      "max_complex_difference_ohm": 8.92459778930719e-16,
+      "max_relative_complex_difference": 6.050859788041789e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-5-2",
+      "task_sha256": "1e55238f3a822b16d5a61b3663bf78cce09b3dbb1df0c86a146fbfaf6772a1e6",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        397,
+        397
+      ],
+      "matched_limits": 1191,
+      "max_complex_difference_ohm": 8.344869931914209e-16,
+      "max_relative_complex_difference": 3.279897589797052e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-5-3",
+      "task_sha256": "6624ccaa35975b6e8ed250ec89b34b665d6ddb8e467a196b4f6c29a35ec7185a",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        581,
+        581
+      ],
+      "matched_limits": 1743,
+      "max_complex_difference_ohm": 8.029132914089132e-16,
+      "max_relative_complex_difference": 3.1057097702710335e-15,
+      "peak_or_ratio_relative_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "corners-5-4",
+      "task_sha256": "8fbe15d64cd667ea71fdbf75a3f121e2d2d73bae24c6ebf8400ae78ebb9c7c16",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        224,
+        224
+      ],
+      "matched_limits": 672,
+      "max_complex_difference_ohm": 8.743490926654223e-17,
+      "max_relative_complex_difference": 2.8828089090911528e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-5-5",
+      "task_sha256": "eb2dff23c56a38a01b831f965d7b8778d201320888ba3c42988c67cc1fe1aa8f",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        271,
+        271
+      ],
+      "matched_limits": 813,
+      "max_complex_difference_ohm": 2.2061179118196641e-16,
+      "max_relative_complex_difference": 2.4907823862506745e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-16
+    },
+    {
+      "id": "corners-5-6",
+      "task_sha256": "3fe4a7eb35b1b66c2b619344b9b727672eb9e7f836a8e3ad5c38ebe9a382dc11",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        405,
+        405
+      ],
+      "matched_limits": 1215,
+      "max_complex_difference_ohm": 2.8984570199058824e-16,
+      "max_relative_complex_difference": 2.195911534582628e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-5-7",
+      "task_sha256": "4cf9452f732748821a5f15f780e433085716b4f69543f6c9d0738f8d907646c5",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        585,
+        585
+      ],
+      "matched_limits": 1755,
+      "max_complex_difference_ohm": 3.107761547287998e-16,
+      "max_relative_complex_difference": 3.1293133153928813e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-6-0",
+      "task_sha256": "8834573e4e4f48eb083d2734d265978f5bee0b6bb1c9a1ba6398261794eec644",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        255,
+        258
+      ],
+      "matched_limits": 774,
+      "max_complex_difference_ohm": 2.880602383155089e-16,
+      "max_relative_complex_difference": 9.22412255533434e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-6-1",
+      "task_sha256": "c7c10a3766ef6e44222a1cac689528affc30995127e97726195b37541fdba432",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        277,
+        277
+      ],
+      "matched_limits": 831,
+      "max_complex_difference_ohm": 8.069275692753748e-16,
+      "max_relative_complex_difference": 6.1980742344772276e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-6-2",
+      "task_sha256": "ba66c4505a1f03a2656d5e2858b213fad02fd877d24452197efc33b621c6d21b",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        397,
+        397
+      ],
+      "matched_limits": 1191,
+      "max_complex_difference_ohm": 1.6767002002042335e-15,
+      "max_relative_complex_difference": 3.907222071975421e-15,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "corners-6-3",
+      "task_sha256": "d2b06d4481a795b3aa099ba6241e78facfcae2f34cc2927181f94a27b4c4a17f",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        617,
+        617
+      ],
+      "matched_limits": 1851,
+      "max_complex_difference_ohm": 1.8535226031054173e-15,
+      "max_relative_complex_difference": 3.596680863999642e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-6-4",
+      "task_sha256": "2d895edd98b6bd84beef63906bdceb81ad7f151dffac5c9db2ea35e13e4e35e9",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        248,
+        248
+      ],
+      "matched_limits": 744,
+      "max_complex_difference_ohm": 1.1370071466249427e-16,
+      "max_relative_complex_difference": 2.665901658786269e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-6-5",
+      "task_sha256": "e20a357e60074f44019138bc4741dbc3f5b516493f19de007237878b524bf4c1",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        287,
+        287
+      ],
+      "matched_limits": 861,
+      "max_complex_difference_ohm": 2.9977830862618736e-16,
+      "max_relative_complex_difference": 2.1737899554021015e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-6-6",
+      "task_sha256": "aba26279f87d43d3a32208f8366a48a619e07397c9b730131a0ebc2c8970c6e8",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        401,
+        401
+      ],
+      "matched_limits": 1203,
+      "max_complex_difference_ohm": 4.582862941503293e-16,
+      "max_relative_complex_difference": 2.5375944156922446e-15,
+      "peak_or_ratio_relative_difference": 4.440892098500626e-16
+    },
+    {
+      "id": "corners-6-7",
+      "task_sha256": "947fc5d82d07a3ad261c725262bf238964965bab0629ac5ccfc5e90a8506aa31",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        633,
+        633
+      ],
+      "matched_limits": 1899,
+      "max_complex_difference_ohm": 7.91737208895945e-16,
+      "max_relative_complex_difference": 3.1966812059216087e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-7-0",
+      "task_sha256": "86712bf1930112383116c658d12da2d62e424ff91ea8be5aaa7bcd4dd707d4d5",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        299,
+        296
+      ],
+      "matched_limits": 888,
+      "max_complex_difference_ohm": 3.600279182502103e-16,
+      "max_relative_complex_difference": 9.686274153368705e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-7-1",
+      "task_sha256": "f477ac6fd8ef33be36df5e0b8a00b2d6ae0f356b1da62e55eafc38575af5c9ae",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        329,
+        329
+      ],
+      "matched_limits": 987,
+      "max_complex_difference_ohm": 9.947598300641404e-16,
+      "max_relative_complex_difference": 6.981152295862235e-15,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "corners-7-2",
+      "task_sha256": "5a056b2fc20d321bcdbe4c7f4e23a8761c9985985fd05091f09b1d1e93a433c7",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        425,
+        425
+      ],
+      "matched_limits": 1275,
+      "max_complex_difference_ohm": 1.2762107111897744e-15,
+      "max_relative_complex_difference": 4.81413256265458e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-7-3",
+      "task_sha256": "7c1299647dbec86f5f556395123212b90a11758be6f5ffccb5a68fcaae300079",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        613,
+        613
+      ],
+      "matched_limits": 1839,
+      "max_complex_difference_ohm": 2.717993145666538e-15,
+      "max_relative_complex_difference": 3.793409629585926e-15,
+      "peak_or_ratio_relative_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "corners-7-4",
+      "task_sha256": "15d1f5f119f39a7300b7a111f3eca02d32a4a0068a963921b279f59fb55df62d",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        284,
+        284
+      ],
+      "matched_limits": 852,
+      "max_complex_difference_ohm": 1.1374233532693354e-16,
+      "max_relative_complex_difference": 2.925620284605809e-15,
+      "peak_or_ratio_relative_difference": 1.1102230246251565e-15
+    },
+    {
+      "id": "corners-7-5",
+      "task_sha256": "d726d3702cf3a7756bcf042e09a2e7cdb31da862141ad8c0c144416c7f6a14c6",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        327,
+        327
+      ],
+      "matched_limits": 981,
+      "max_complex_difference_ohm": 3.1549717751635635e-16,
+      "max_relative_complex_difference": 3.054953670686357e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "corners-7-6",
+      "task_sha256": "7875ee1146dd01dc3e6ecff65f8478c6d69e23f493af184015d07e4c28ca1717",
+      "verdict": "fail",
+      "markers": 3,
+      "probes": 3,
+      "points": [
+        429,
+        429
+      ],
+      "matched_limits": 1287,
+      "max_complex_difference_ohm": 7.307198832326344e-16,
+      "max_relative_complex_difference": 3.0500635213527113e-15,
+      "peak_or_ratio_relative_difference": 1.3322676295501878e-15
+    },
+    {
+      "id": "corners-7-7",
+      "task_sha256": "19cbde0b8456a3d58927d1604fe77ecab085270d65e7788f93e74f9873bccf29",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 3,
+      "points": [
+        625,
+        625
+      ],
+      "matched_limits": 1875,
+      "max_complex_difference_ohm": 9.306753742085301e-16,
+      "max_relative_complex_difference": 3.627538223097332e-15,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16
+    },
+    {
+      "id": "stripe-open",
+      "task_sha256": "7a5d463429491c05587ef843c18be9ad30bdaf0190c1331f3de5aa2ba003891e",
+      "verdict": "fail",
+      "markers": 9,
+      "probes": 9,
+      "points": [
+        652,
+        652
+      ],
+      "matched_limits": 5868,
+      "max_complex_difference_ohm": 9.31436254515153e-13,
+      "max_relative_complex_difference": 1.5228944872182915e-14,
+      "peak_or_ratio_relative_difference": 0.0,
+      "analytic": {
+        "samples": 5868,
+        "min_reference_abs_ohm": 0.0266879810260444,
+        "max_complex_difference_ohm": 9.004910380056746e-08,
+        "max_relative_complex_difference": 3.169357719217696e-06,
+        "max_wrapped_phase_difference_deg": 0.00018077273215058123,
+        "max_excess_over_spatial_bound_ohm": -2.1975965431718953e-11
+      }
+    },
+    {
+      "id": "stripe-loaded",
+      "task_sha256": "16d6b9f1052d219b46bee0b1961a06cf410bffd1fab45d09a740e515bdee29d0",
+      "verdict": "fail",
+      "markers": 9,
+      "probes": 9,
+      "points": [
+        829,
+        829
+      ],
+      "matched_limits": 7461,
+      "max_complex_difference_ohm": 4.094001778142297e-13,
+      "max_relative_complex_difference": 1.7164179291438484e-14,
+      "peak_or_ratio_relative_difference": 6.661338147750939e-16,
+      "analytic": {
+        "samples": 7461,
+        "min_reference_abs_ohm": 0.01068202242674728,
+        "max_complex_difference_ohm": 3.032266128131996e-05,
+        "max_relative_complex_difference": 3.383008256010153e-06,
+        "max_wrapped_phase_difference_deg": 0.00019213746082572756,
+        "max_excess_over_spatial_bound_ohm": 1.47376562913434e-12
+      }
+    },
+    {
+      "id": "narrow-16",
+      "task_sha256": "5ae6e633da349a9f2b51275da5427bdd5087c365cca43f951cdc15651823fd14",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        131,
+        131
+      ],
+      "matched_limits": 131,
+      "max_complex_difference_ohm": 5.864459057355622e-06,
+      "max_relative_complex_difference": 3.9977936749302186e-16,
+      "peak_or_ratio_relative_difference": 0.0,
+      "peak_hz": 6096535.997673266,
+      "peak_mohm": 14673240021406.527
+    },
+    {
+      "id": "narrow-17",
+      "task_sha256": "d287bcd5f8f4aab4d108f90512f30f018ac0352487aca2109a2a0b4aca412e69",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        135,
+        135
+      ],
+      "matched_limits": 135,
+      "max_complex_difference_ohm": 5.864459057355622e-06,
+      "max_relative_complex_difference": 3.9977936749302186e-16,
+      "peak_or_ratio_relative_difference": 0.0,
+      "peak_hz": 6096535.997673266,
+      "peak_mohm": 14673240021406.527
+    },
+    {
+      "id": "narrow-21",
+      "task_sha256": "07a39d7d293f8a40b3abd19221424c2d8cb83ab23d870a2793a60f495cad88e2",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        141,
+        141
+      ],
+      "matched_limits": 141,
+      "max_complex_difference_ohm": 3.923378583981493e-06,
+      "max_relative_complex_difference": 3.1381005313914803e-16,
+      "peak_or_ratio_relative_difference": 0.0,
+      "peak_hz": 6096535.997673266,
+      "peak_mohm": 14673240021406.527
+    },
+    {
+      "id": "narrow-64",
+      "task_sha256": "fe76042e7387e3c14affaea751683e099723ea4075dcfc3b94fd6b2057c7a35c",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        273,
+        273
+      ],
+      "matched_limits": 273,
+      "max_complex_difference_ohm": 3.913871958467139e-06,
+      "max_relative_complex_difference": 2.988897631373086e-16,
+      "peak_or_ratio_relative_difference": 0.0,
+      "peak_hz": 6096535.997673266,
+      "peak_mohm": 14673240021406.527
+    },
+    {
+      "id": "edge-0",
+      "task_sha256": "3429332aa29bd5b3aa1b7eaae61cc07963d3cfc45180ab12fe9e3a40c11d6384",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        219,
+        219
+      ],
+      "matched_limits": 219,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "edge-1",
+      "task_sha256": "c3a4894186a2d45591d55c270775fccf84d061d63635e55b9fe562a6aac1aba9",
+      "verdict": "fail",
+      "markers": 1,
+      "probes": 1,
+      "points": [
+        219,
+        219
+      ],
+      "matched_limits": 219,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "edge-2",
+      "task_sha256": "6e3be8742786cdd3e16175bc8efeea8d06679ff541ce8d7e47af098ea66d00e8",
+      "verdict": "inconclusive",
+      "markers": 0,
+      "probes": 1,
+      "points": [
+        219,
+        219
+      ],
+      "matched_limits": 219,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "edge-3",
+      "task_sha256": "2a1214d05ab3886fafe1575f62b0bda55e5b5d6afa82ebdeaf37ce62cf231d61",
+      "verdict": "inconclusive",
+      "markers": 0,
+      "probes": 1,
+      "points": [
+        215,
+        215
+      ],
+      "matched_limits": 215,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "edge-4",
+      "task_sha256": "82be79fc1b2726f58404c83f4691f6dd95338d466c2afe9b0236aa855e0d3fa4",
+      "verdict": "inconclusive",
+      "markers": 0,
+      "probes": 1,
+      "points": [
+        215,
+        215
+      ],
+      "matched_limits": 215,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "edge-5",
+      "task_sha256": "f8cfeb50806de07031615f3638ab6f7bfaf5e1b06d0d233fa98dbc3040034af6",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 1,
+      "points": [
+        215,
+        215
+      ],
+      "matched_limits": 215,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "edge-6",
+      "task_sha256": "6292560d5da5b3a3913ea843d7af1e5d2b32e397bcfa5485638bb8bf7f0c1f3e",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 1,
+      "points": [
+        215,
+        215
+      ],
+      "matched_limits": 215,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "edge-7",
+      "task_sha256": "6cf786a46b8427ccf9abb645743b5520a66f2b713c9b4c8ab6cce7b54639876e",
+      "verdict": "pass",
+      "markers": 0,
+      "probes": 1,
+      "points": [
+        215,
+        215
+      ],
+      "matched_limits": 215,
+      "max_complex_difference_ohm": 4.445076012298378e-38,
+      "max_relative_complex_difference": 5.71023909832266e-39,
+      "peak_or_ratio_relative_difference": 0.0
+    },
+    {
+      "id": "exclude-thin",
+      "task_sha256": "6565604607a1fe6498caf352bb515c33199f10869f4644ee30ee4e867b68d798",
+      "verdict": "inconclusive",
+      "markers": 0,
+      "probes": 0,
+      "reason": "thin_gap"
+    },
+    {
+      "id": "exclude-port",
+      "task_sha256": "70e253c4941857f0c4328db2589baa2722be69973482c05e261c915c972e72f7",
+      "verdict": "inconclusive",
+      "markers": 0,
+      "probes": 0,
+      "reason": "thin_gap"
+    },
+    {
+      "id": "exclude-modes",
+      "task_sha256": "b9d9984dc300f7eba8425bfc66b8b87a920c551bf00a2843109774ce863dd416",
+      "verdict": "inconclusive",
+      "markers": 0,
+      "probes": 0,
+      "reason": "modal_budget"
+    }
+  ],
+  "result_sha256": "359977c210e59628af65273ef8d9bf887d97a0507a3ec899a53666632d245ad7"
+}

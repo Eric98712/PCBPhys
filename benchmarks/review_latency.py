@@ -161,6 +161,9 @@ def _case(name, processes):
     if "native" in times:
         item["native"] = _timing(times["native"])
         item["backend"] = responses["native"]["source"]["backend"]
+        item["frequency_backend"] = responses["native"]["quality"].get(
+            "frequency_backend", "python_with_native_blocks"
+        )
         item["speedup"] = item["numpy"]["median_ms"] / item["native"]["median_ms"]
         item["max_peak_delta_mohm"] = max_delta
     return item

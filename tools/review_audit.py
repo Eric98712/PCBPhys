@@ -6,7 +6,7 @@ from hashlib import sha256
 from math import isclose
 from pathlib import Path
 
-from benchmarks import pdn_standalone, review_latency
+from benchmarks import pdn_adaptive, pdn_backend, pdn_standalone, review_latency
 
 from pcbphys.contract import decode, digest
 from pcbphys.eye.analysis import eye_code_hash
@@ -130,10 +130,55 @@ def _latency(doc, stats, timing):
             _require(all(isclose(t[k], fresh[k]) for k in ("median_ms", "p95_ms")), "timing summary")
     plane = doc["cases"]["plane"]
     _require(plane["backend"] == timing["native"], "same PDN library")
+    _require(plane["frequency_backend"] == "cpp17_adaptive_v1", "review adaptive solver")
     _require(plane["max_peak_delta_mohm"] < 1e-7, "AI feedback peak difference")
     _require(
         isclose(plane["speedup"], plane["numpy"]["median_ms"] / plane["native"]["median_ms"]),
         "AI speedup",
+    )
+
+
+def _adaptive(doc, timing):
+    _require(doc["native"] == timing["native"], "same adaptive library")
+    _require(doc["code_sha256"] == pdn_code_hash(), "adaptive comparison")
+    _require(doc["source_sha256"] == pdn_adaptive.sources(), "adaptive native sources")
+    rows = doc["cases"]
+    for (name, job), row in zip(pdn_adaptive.fixtures(), rows, strict=True):
+        _require(row["id"] == name and row["task_sha256"] == digest(job.model_dump(mode="json")), name)
+        if name.startswith("exclude-"):
+            _require(
+                row["verdict"] == "inconclusive"
+                and not row["markers"]
+                and row["reason"] in ("thin_gap", "modal_budget"),
+                name,
+            )
+            continue
+        _require(row["matched_limits"] == row["points"][1] * len(job.probes), name + " grid")
+        _require(row["probes"] == len(job.probes), name + " probes")
+        _require(
+            row["peak_or_ratio_relative_difference"] < (2e-5 if name.startswith("narrow-") else 2e-7),
+            name + " peaks",
+        )
+        if name.startswith("stripe-"):
+            exact = row["analytic"]
+            _require(
+                exact["samples"] == row["matched_limits"]
+                and exact["max_relative_complex_difference"] < 1e-5,
+                name + " analytic",
+            )
+        if name.startswith("narrow-"):
+            _require(
+                row["verdict"] == "fail" and isclose(row["peak_hz"], 6096536, rel_tol=1e-6), name + " LC"
+            )
+    _require(
+        doc["matched_limits"] == sum(row.get("matched_limits", 0) for row in rows), "adaptive decisions"
+    )
+    _require(doc["matched_observations"] == sum(row["markers"] for row in rows), "adaptive markers")
+    _require(doc["probes"] == sum(row["probes"] for row in rows), "adaptive probes")
+    _require(
+        doc["verdicts"]
+        == {v: sum(row["verdict"] == v for row in rows) for v in ("pass", "fail", "inconclusive")},
+        "adaptive verdicts",
     )
 
 
@@ -146,12 +191,28 @@ def audit_review():
     eye = record("eye/reference.json")
     pdn = record("pdn/reference.json")
     timing = record("pdn/backend.json")
+    adaptive = record("pdn/adaptive.json")
+    _adaptive(adaptive, timing)
     standalone = record("pdn/standalone.json")
     _require(standalone["source_sha256"] == pdn_standalone.sources(), "standalone plane API")
     _require(standalone["code_sha256"] == pdn_code_hash(), "standalone comparison")
     for entry in standalone["cases"].values():
         _require(entry["max_complex_difference_ohm"] < 1e-10, "C++ matrix comparison")
         _require(sum(entry["matched_limits"].values()) == entry["samples"], "C++ limits")
+        grid = entry["adaptive"]
+        _require(grid["entries"] == grid["frequencies"] * len(grid["probes"]), "adaptive CSV")
+        for p in grid["probes"]:
+            _require(
+                sum(p["matched_limits"].values()) == grid["frequencies"]
+                and p["max_complex_difference_ohm"] < 1e-10,
+                "adaptive CSV decisions",
+            )
+    variants = standalone["cases"]["shared"]["variants"]["sense"]
+    _require(len(variants) == 9 and all(v["verdict"] == "fail" for v in variants), "standalone variants")
+    _require(
+        [(v["c_nf"], v["l_nh"]) for v in variants if v["point_limit"] == "below"] == [(140, 1.2)],
+        "standalone 13 MHz",
+    )
     latency = record("review/latency.json")
     _latency(latency, stats, timing)
     src = ROOT / "benchmarks/external"
@@ -163,8 +224,18 @@ def audit_review():
     for case in pdn["finite_volume"]:
         _require(case["solver_code_sha256"] == pdn_code_hash(), "PDN sources")
         finest.append(case["levels"][-1]["solver_vs_mesh"])
-    for file in ("native/pdn/pcbphys_pdn.h", "native/pdn/pcbphys_pdn.cpp", "benchmarks/pdn_backend.py"):
-        _require(timing["source_sha256"][Path(file).name] == _source(ROOT / file), file)
+    _require(timing["source_sha256"] == pdn_backend.sources(), "native PDN benchmark sources")
+    _require(timing["code_sha256"] == pdn_code_hash(), "native PDN timing")
+    for row in timing["timing"]:
+        _require(row["frequency_backend"] == "cpp17_adaptive_v1", "adaptive solver")
+        for kind in ("adaptive_summary", "rebuild_summary"):
+            t = row[kind]
+            _require(
+                t["trials"] == timing["trials"]
+                and isclose(t["median_speedup"], t["numpy_median_ms"] / t["cpp_median_ms"])
+                and isclose(t["speedup_over_block"], t["block_median_ms"] / t["cpp_median_ms"]),
+                kind,
+            )
     return {
         "eye_code_sha256": eye_code_hash(),
         "pdn_code_sha256": pdn_code_hash(),
@@ -188,6 +259,18 @@ def audit_review():
             "native_benchmark_sha256": timing["result_sha256"],
             "standalone_sha256": standalone["result_sha256"],
             "standalone_matrix_entries": sum(v["entries"] for v in standalone["cases"].values()),
+            "standalone_adaptive_entries": sum(
+                v["adaptive"]["entries"] for v in standalone["cases"].values()
+            ),
+            "adaptive_sha256": adaptive["result_sha256"],
+            "adaptive_cases": len(adaptive["cases"]),
+            "adaptive_limits": adaptive["matched_limits"],
+            "adaptive_observations": adaptive["matched_observations"],
+            "adaptive_analytic_max_relative_difference": max(
+                r["analytic"]["max_relative_complex_difference"]
+                for r in adaptive["cases"]
+                if "analytic" in r
+            ),
             "latency_sha256": latency["result_sha256"],
             "native_max_difference_ohm": max(row["max_delta_ohm"] for row in timing["timing"]),
             "hardware_validation": "not_established",

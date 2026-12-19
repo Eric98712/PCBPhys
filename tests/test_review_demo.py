@@ -26,6 +26,10 @@ def test_offline_report_matches_local_replay_without_native_tools(monkeypatch):
     assert review["pdn_grid_elements"] == 490 and review["pdn_ngspice_decks"] == 31
     assert review["pdn_grid_max_relative_complex_difference"] < 0.001
     assert review["native_max_difference_ohm"] < 1.1e-13
+    assert review["standalone_adaptive_entries"] > 1000
+    assert review["adaptive_cases"] == 100 and review["adaptive_limits"] > 100000
+    assert review["adaptive_observations"] == 125
+    assert review["adaptive_analytic_max_relative_difference"] < 1e-5
 
 
 def test_only_one_single_frequency_sense_pass_and_all_sampled_bands_fail():

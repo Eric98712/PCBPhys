@@ -1,32 +1,34 @@
 {
   "format": "pcbphys.pdn.standalone/1",
-  "scope": "C++17 geometry, materials, impedance and pointwise limits. Both implementations share a passive plane model. No continuous-band claim or hardware measurements.",
+  "scope": "Independent C++17 fixed and adaptive grids, geometry, materials, impedance and sampled limits. Both implementations share a passive plane model. No continuous-band claim or hardware measurements.",
   "system": "Windows",
   "machine": "AMD64",
   "numpy": "2.3.5",
   "python": "3.13.9",
-  "code_sha256": "ee197106a6d65af783e1b3bc9711a39cb0eb19ab097d10f4c85f3288171a4d7c",
+  "code_sha256": "9e4073ed3aa9a7027576deea2159e875048dbb4b25428a425b105bdf984b41df",
   "source_sha256": {
-    "pdn_standalone.py": "c5e0cf2b38f3aecb808baab4474bad39792bb0b804a14c4bf1ea56a283c31b5a",
-    "build_pdn.py": "c7a3d4f62145dac8becacaf455291b394e50397b2a7bee64b6cde26409e85f1f",
+    "pdn_standalone.py": "f76202797c6c875bda893580264bfe2e334bc5b5e8a5f8ab8b0d08df1473db36",
+    "build_pdn.py": "e9d530010c250bd32a194b865efca2889b160e10c2142191e9fcc92fc5793287",
     "pcbphys_pdn.cpp": "56cb0f06e43d1263a3620204158f1caa46e25949b539c4946357a4ef386ccc9a",
     "pcbphys_pdn.h": "52739e594b3c54023fd29edf57c74df806adccd50d452bdd6a37919a821f9afd",
-    "plane_pair.cpp": "e299d037ef9a6b7ff20f7a68d153cbcb5842b547f8ff5b86bd2a7f14b75fe8bc",
-    "plane_pair.hpp": "ff9be65e232784fc7a836792ed8210bfb80e4428d9148b2acc05d6170bb98730",
-    "example_plane.cpp": "dd7b95ab3f519c212fd1110d794f23881e39aab2e0f2e89707c7e1616ca164cf"
+    "plane_pair.cpp": "aaecd03e80227c1bc3e6dcbbfaa072dd618881c6b63e0dce0f104ea6901b368e",
+    "plane_pair.hpp": "0eec73d3948bdfc6dc2ad2e55ad784b637ffcc91d54334e166685a826b1b8ecc",
+    "adaptive.cpp": "8d1e2f13baf7a2be7c33460d9797341cae70d686318ca058ccd7bc957befd5b9",
+    "adaptive.hpp": "e775c3b198caf36357a6bff170bbc4d57d813737217d6d39776fbd1d5497cef4",
+    "example_plane.cpp": "a563e7b4f1d0e036f74cbda63ab249664449920d3769ee003cfbb04c7a3ae418"
   },
-  "binary_sha256": "765b69a19bde7b93642340226beb07d3e1833e8e01a83f7d68f4b8b4899cd10e",
+  "binary_sha256": "aa4266f003c1925598b8c3ab3a01031b7320d3e84c7ba4bf1fe04180aa543f17",
   "cases": {
     "shared": {
       "task_sha256": "bd2432ab548fa0675fdf302fd3727e30822eb9953ef7df196502160679b56431",
-      "matrix_csv_sha256": "6ea48c1716abbf63b9308c6cbb874b6df99afd6c3ee747482d73e2778fa945a3",
-      "transfer_csv_sha256": "76f6f4554146470f84abc3482ac4f6c4c46daae3e34c9f5b3f6767705e03f60e",
+      "matrix_csv_sha256": "9072ace9a69562818a61b29489fa6bd75716d0d47cf6d282200207488889887c",
+      "transfer_csv_sha256": "37b8a0a77f639c10ce20eeb6bbce47c172e49be530b97981472a89576bb8b15a",
       "ports": 5,
       "samples": 3001,
       "entries": 75025,
-      "max_complex_difference_ohm": 1.855320616390414e-15,
-      "max_wrapped_phase_difference_deg": 1.4710509448035714e-12,
-      "max_bound_difference_ohm": 3.8624702394796095e-19,
+      "max_complex_difference_ohm": 1.4488835837920474e-15,
+      "max_wrapped_phase_difference_deg": 1.2444159875348462e-12,
+      "max_bound_difference_ohm": 4.0657581468206416e-19,
       "drive": "LOAD",
       "observe": "SENSE",
       "peak_hz": 13085640.0,
@@ -37,30 +39,193 @@
         "below": 1205,
         "above": 1795,
         "inconclusive": 1
+      },
+      "adaptive": {
+        "csv_sha256": "7a6d7c74c336e604bb41e98e5224802fdf22e69541e2999aa40e76fd29d2de10",
+        "frequencies": 587,
+        "entries": 1174,
+        "probes": [
+          {
+            "id": "load",
+            "drive": "LOAD",
+            "observe": "LOAD",
+            "peak_mohm": 301.1823358670571,
+            "peak_hz": 13063572.90206497,
+            "worst_hz": 13063572.90206497,
+            "worst_ratio": 6.023646717341141,
+            "max_complex_difference_ohm": 9.680085421408878e-16,
+            "matched_limits": {
+              "above": 107,
+              "below": 479,
+              "inconclusive": 1
+            }
+          },
+          {
+            "id": "sense",
+            "drive": "LOAD",
+            "observe": "SENSE",
+            "peak_mohm": 281.0894275707488,
+            "peak_hz": 13084226.151522197,
+            "worst_hz": 13084226.151522197,
+            "worst_ratio": 11.243577102829953,
+            "max_complex_difference_ohm": 9.044011685259363e-16,
+            "matched_limits": {
+              "above": 160,
+              "below": 427,
+              "inconclusive": 0
+            }
+          }
+        ]
+      },
+      "variants": {
+        "csv_sha256": "79f1acab35eb93e77987ce87a5888c7840013811484584b17cbb9b16f7f3c27e",
+        "sense": [
+          {
+            "c_nf": 60,
+            "l_nh": 0.2,
+            "task_sha256": "a9b03c506db96088e7d74e8ccb10766d5da1a7b1491b2eec5b7f0594365091b4",
+            "at_13mhz_mohm": 118.397304024016,
+            "point_limit": "above",
+            "peak_hz": 18878973.02772691,
+            "peak_mohm": 556.1333286707375,
+            "verdict": "fail",
+            "samples": 565
+          },
+          {
+            "c_nf": 100,
+            "l_nh": 0.2,
+            "task_sha256": "145708cce62947a2375b6a9ee68b40f07701f6e4832058f0a3f9da61ed728f89",
+            "at_13mhz_mohm": 219.74634516634384,
+            "point_limit": "above",
+            "peak_hz": 14599442.316859938,
+            "peak_mohm": 343.0689326921091,
+            "verdict": "fail",
+            "samples": 573
+          },
+          {
+            "c_nf": 140,
+            "l_nh": 0.2,
+            "task_sha256": "b65c21b2c53acf18ecb08519c968f766a15bf688e20e7e0b181781a18f3ce089",
+            "at_13mhz_mohm": 221.7047371360376,
+            "point_limit": "above",
+            "peak_hz": 12318354.241686141,
+            "peak_mohm": 249.46954902802105,
+            "verdict": "fail",
+            "samples": 577
+          },
+          {
+            "c_nf": 60,
+            "l_nh": 0.48,
+            "task_sha256": "d14203943a73655981914df801cca7657e05426f4bf3f9779293df6edf493c52",
+            "at_13mhz_mohm": 130.2844206770134,
+            "point_limit": "above",
+            "peak_hz": 16939051.974242978,
+            "peak_mohm": 455.3275237776333,
+            "verdict": "fail",
+            "samples": 571
+          },
+          {
+            "c_nf": 100,
+            "l_nh": 0.48,
+            "task_sha256": "bd2432ab548fa0675fdf302fd3727e30822eb9953ef7df196502160679b56431",
+            "at_13mhz_mohm": 280.2323857372973,
+            "point_limit": "above",
+            "peak_hz": 13084226.151522197,
+            "peak_mohm": 281.0894275707488,
+            "verdict": "fail",
+            "samples": 587
+          },
+          {
+            "c_nf": 140,
+            "l_nh": 0.48,
+            "task_sha256": "093455a5297ff50136a663e8978db6b3230212ea5ddd5d8afee0be9b692679ed",
+            "at_13mhz_mohm": 86.1547120061006,
+            "point_limit": "above",
+            "peak_hz": 11030374.181399113,
+            "peak_mohm": 204.52219092283252,
+            "verdict": "fail",
+            "samples": 583
+          },
+          {
+            "c_nf": 60,
+            "l_nh": 1.2,
+            "task_sha256": "bcde4656cf61e04a1b2e4a537141b067b2bea9f0cd3ac640a6db3f334129ceaa",
+            "at_13mhz_mohm": 219.94923963084736,
+            "point_limit": "above",
+            "peak_hz": 13826048.594655821,
+            "peak_mohm": 313.36165481984546,
+            "verdict": "fail",
+            "samples": 579
+          },
+          {
+            "c_nf": 100,
+            "l_nh": 1.2,
+            "task_sha256": "794ddcab021a8e9cd4342f8a9adcd260ef3305278b2db32fe511dd3ea63032a4",
+            "at_13mhz_mohm": 27.471896882433484,
+            "point_limit": "above",
+            "peak_hz": 10665855.396626728,
+            "peak_mohm": 193.9490273149116,
+            "verdict": "fail",
+            "samples": 583
+          },
+          {
+            "c_nf": 140,
+            "l_nh": 1.2,
+            "task_sha256": "e9792e585ddfac32249899ab0e12bfb986d858022a59dd0ff81b20dcaf2a419f",
+            "at_13mhz_mohm": 13.731292388448809,
+            "point_limit": "below",
+            "peak_hz": 8981294.462520132,
+            "peak_mohm": 141.48125886533916,
+            "verdict": "fail",
+            "samples": 583
+          }
+        ]
       }
     },
     "cavity": {
       "task_sha256": "6f6ff42a4e6532b728c4edfb2b95da2e277016337b989156d199a3ef011386f2",
-      "matrix_csv_sha256": "0a4caceb17344d3d89c0899795d89eff10ef143ed7d525460c66598108266c5c",
-      "transfer_csv_sha256": "9a319f6b1a4f59f78efcfc05bbdcd7b095a9da784ab55f93ea0086eaaa609d96",
+      "matrix_csv_sha256": "31cd8d4349bee09908ab28f3b54dfbc5f658e045bd8c01a1363e0025327c2c04",
+      "transfer_csv_sha256": "cfc5b9376fd14cde10bc18df394fdd6476124471872c458a901ee16b20ff831f",
       "ports": 2,
       "samples": 4001,
       "entries": 16004,
-      "max_complex_difference_ohm": 1.778056055693871e-14,
-      "max_wrapped_phase_difference_deg": 5.468864959690765e-12,
+      "max_complex_difference_ohm": 1.7813458370713757e-14,
+      "max_wrapped_phase_difference_deg": 1.5372771071547642e-12,
       "max_bound_difference_ohm": 1.7889335846010823e-18,
       "drive": "IN",
       "observe": "OUT",
       "peak_hz": 745000000.0,
       "peak_mohm": 17767.23281818909,
       "worst_hz": 744750000.0,
-      "worst_ratio": 3.843114749836592,
+      "worst_ratio": 3.843114749836596,
       "matched_limits": {
         "below": 3801,
         "above": 200,
         "inconclusive": 0
+      },
+      "adaptive": {
+        "csv_sha256": "4b69a8ecb3f65a46936f906fdbd29af7246f876d335af8b7eb6093ba4022ec1d",
+        "frequencies": 168,
+        "entries": 168,
+        "probes": [
+          {
+            "id": "far",
+            "drive": "IN",
+            "observe": "OUT",
+            "peak_mohm": 17768.737035541068,
+            "peak_hz": 744913056.3847698,
+            "worst_hz": 744869888.8821306,
+            "worst_ratio": 3.8437513831252708,
+            "max_complex_difference_ohm": 1.4552359310800645e-14,
+            "matched_limits": {
+              "above": 40,
+              "below": 128,
+              "inconclusive": 0
+            }
+          }
+        ]
       }
     }
   },
-  "result_sha256": "425765e833bd72597df99d78ff1ada182827de4c7de25af94f044f813ce4c8d1"
+  "result_sha256": "9968ee5d39d1aff7468a84e48f67f8d3f90cd6d16d7b926f5ba673526d398c98"
 }

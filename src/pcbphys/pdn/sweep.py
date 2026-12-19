@@ -22,7 +22,16 @@ def target(probe: Probe, f: np.ndarray) -> np.ndarray:
         return np.full_like(f, probe.budget_mv / probe.step_a, dtype=float)
     if isinstance(curve, float):
         return np.full_like(f, curve, dtype=float)
-    return np.exp(np.interp(np.log(f), np.log([p.hz for p in curve]), np.log([p.mohm for p in curve])))
+    # Subtracting two absolute log frequencies loses digits for closely
+    # spaced knots. Work in the relative frequency of the current interval.
+    hz = np.array([p.hz for p in curve])
+    values = np.array([p.mohm for p in curve])
+    x = np.clip(f, hz[0], hz[-1])
+    j = np.searchsorted(hz, x).clip(1, len(hz) - 1)
+    lo, hi = hz[j - 1], hz[j]
+    t = np.log1p((x - lo) / lo) / np.log1p((hi - lo) / lo)
+    a, b = values[j - 1], values[j]
+    return np.where(x == hi, b, a * np.exp(t * np.log(b / a)))
 
 
 def _uniform_resonances(job, area):
