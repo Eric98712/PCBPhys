@@ -1,0 +1,950 @@
+{
+  "format": "pcbphys.pdn.reference/1",
+  "status": "ok",
+  "scope": "same_material_and_magnetic_edge_model; numerical_checks_only",
+  "hardware_validation": "not_established",
+  "convention": "exp(+jwt), [observation, drive], complex ohms",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "reference_source_sha256": "9ae9a1fd4a1ed06ce808ada9dc06caa6d5a2abc851898ee6f5df799be2443d63",
+  "finite_volume": [
+    {
+      "case": "budget",
+      "task_sha256": "fcd493cfc2c81a7fa75408a6607dbd4e270a0ca3df42ee7447286c0845de4cb7",
+      "solver_code_sha256": "ee197106a6d65af783e1b3bc9711a39cb0eb19ab097d10f4c85f3288171a4d7c",
+      "ports": [
+        "REG",
+        "LOAD",
+        "SENSE",
+        "BULK",
+        "HF"
+      ],
+      "frequency_hz": [
+        10000.0,
+        100000.0,
+        500000.0,
+        1000000.0,
+        2000000.0,
+        3000000.0
+      ],
+      "levels": [
+        {
+          "pitch_mm": 0.4,
+          "cells_xy": [
+            160,
+            110
+          ],
+          "solver_vs_mesh": {
+            "samples": 150,
+            "min_reference_abs_ohm": 0.008000851283420199,
+            "max_complex_difference_ohm": 3.9475503805765156e-05,
+            "max_relative_complex_difference": 0.00193669266690198,
+            "max_wrapped_phase_difference_deg": 0.042317539232497835
+          },
+          "coarser_vs_mesh": null
+        },
+        {
+          "pitch_mm": 0.2,
+          "cells_xy": [
+            320,
+            220
+          ],
+          "solver_vs_mesh": {
+            "samples": 150,
+            "min_reference_abs_ohm": 0.008000851265246968,
+            "max_complex_difference_ohm": 1.2710348784514047e-05,
+            "max_relative_complex_difference": 0.0006231183668988411,
+            "max_wrapped_phase_difference_deg": 0.016389527804218467
+          },
+          "coarser_vs_mesh": {
+            "samples": 150,
+            "min_reference_abs_ohm": 0.008000851265246968,
+            "max_complex_difference_ohm": 2.746675004180167e-05,
+            "max_relative_complex_difference": 0.0013493033979745759,
+            "max_wrapped_phase_difference_deg": 0.025928011428273952
+          }
+        },
+        {
+          "pitch_mm": 0.1,
+          "cells_xy": [
+            640,
+            440
+          ],
+          "solver_vs_mesh": {
+            "samples": 150,
+            "min_reference_abs_ohm": 0.008000851277624165,
+            "max_complex_difference_ohm": 3.397776786583238e-06,
+            "max_relative_complex_difference": 0.00016664619040686384,
+            "max_wrapped_phase_difference_deg": 0.003784556798092094
+          },
+          "coarser_vs_mesh": {
+            "samples": 150,
+            "min_reference_abs_ohm": 0.008000851277624165,
+            "max_complex_difference_ohm": 9.316846360348967e-06,
+            "max_relative_complex_difference": 0.00045695083876286723,
+            "max_wrapped_phase_difference_deg": 0.01260497100613199
+          }
+        },
+        {
+          "pitch_mm": 0.05,
+          "cells_xy": [
+            1280,
+            880
+          ],
+          "solver_vs_mesh": {
+            "samples": 150,
+            "min_reference_abs_ohm": 0.008000851287729857,
+            "max_complex_difference_ohm": 9.069228206300141e-07,
+            "max_relative_complex_difference": 4.4485854539718364e-05,
+            "max_wrapped_phase_difference_deg": 0.0010109083598816302
+          },
+          "coarser_vs_mesh": {
+            "samples": 150,
+            "min_reference_abs_ohm": 0.008000851287729857,
+            "max_complex_difference_ohm": 2.490853971852877e-06,
+            "max_relative_complex_difference": 0.00012217993080662778,
+            "max_wrapped_phase_difference_deg": 0.0027736484382094215
+          }
+        }
+      ],
+      "probes": [
+        {
+          "probe": "load",
+          "drive": "LOAD",
+          "observe": "LOAD",
+          "solver_vs_finest_mesh": {
+            "samples": 6,
+            "min_reference_abs_ohm": 0.009617509938678813,
+            "max_complex_difference_ohm": 8.617767192987017e-07,
+            "max_relative_complex_difference": 4.187233492820252e-05,
+            "max_wrapped_phase_difference_deg": 0.0010011866396563607
+          },
+          "pcbphys_ohm_ri": [
+            [
+              0.009616876054871742,
+              9.144707421290326e-05
+            ],
+            [
+              0.009673101998765558,
+              0.0009093268678717373
+            ],
+            [
+              0.010851373816685472,
+              0.003859367817644246
+            ],
+            [
+              0.011464992969356306,
+              0.005298349966936989
+            ],
+            [
+              0.00997497618238196,
+              0.01109553249134179
+            ],
+            [
+              0.009835813732319808,
+              0.01807768308595956
+            ]
+          ],
+          "finest_mesh_ohm_ri": [
+            [
+              0.009617075150553689,
+              9.144927112055695e-05
+            ],
+            [
+              0.009673301284340104,
+              0.0009093498137124864
+            ],
+            [
+              0.01085156946214995,
+              0.0038594728331564914
+            ],
+            [
+              0.011465139881869086,
+              0.005298584134357203
+            ],
+            [
+              0.009975124524432437,
+              0.011096087477397877
+            ],
+            [
+              0.009835981312596597,
+              0.018078528411911342
+            ]
+          ]
+        },
+        {
+          "probe": "sense",
+          "drive": "LOAD",
+          "observe": "SENSE",
+          "solver_vs_finest_mesh": {
+            "samples": 6,
+            "min_reference_abs_ohm": 0.008992338996751857,
+            "max_complex_difference_ohm": 1.966535793715171e-07,
+            "max_relative_complex_difference": 1.0933234207313305e-05,
+            "max_wrapped_phase_difference_deg": 0.0004090703278484969
+          },
+          "pcbphys_ohm_ri": [
+            [
+              0.008991914041904971,
+              8.285789643797747e-05
+            ],
+            [
+              0.009047964649669548,
+              0.0008234434126894177
+            ],
+            [
+              0.010222308135547083,
+              0.003431088365850176
+            ],
+            [
+              0.010829285369326584,
+              0.00444557529435685
+            ],
+            [
+              0.009320171390676337,
+              0.009382865880464103
+            ],
+            [
+              0.009143709667638809,
+              0.015489040400633074
+            ]
+          ],
+          "finest_mesh_ohm_ri": [
+            [
+              0.008991957250357292,
+              8.28579522503475e-05
+            ],
+            [
+              0.009048008037265236,
+              0.0008234447083436663
+            ],
+            [
+              0.010222347634540644,
+              0.0034310851516629725
+            ],
+            [
+              0.010829275415210055,
+              0.004445592980827462
+            ],
+            [
+              0.009320159614435587,
+              0.009382988009082837
+            ],
+            [
+              0.009143711764999556,
+              0.015489237043027683
+            ]
+          ]
+        }
+      ],
+      "independent_peaks": [],
+      "dct_vs_sparse_on_19x13": {
+        "samples": 150,
+        "min_reference_abs_ohm": 0.00800084997703833,
+        "max_complex_difference_ohm": 1.914936889808736e-11,
+        "max_relative_complex_difference": 2.1067821302329115e-09,
+        "max_wrapped_phase_difference_deg": 1.2068935679684495e-07
+      }
+    },
+    {
+      "case": "shared",
+      "task_sha256": "bd2432ab548fa0675fdf302fd3727e30822eb9953ef7df196502160679b56431",
+      "solver_code_sha256": "ee197106a6d65af783e1b3bc9711a39cb0eb19ab097d10f4c85f3288171a4d7c",
+      "ports": [
+        "REG",
+        "LOAD",
+        "SENSE",
+        "BULK",
+        "HF"
+      ],
+      "frequency_hz": [
+        10000.0,
+        100000.0,
+        1000000.0,
+        5000000.0,
+        10000000.0,
+        12000000.0,
+        13000000.0,
+        13100000.0,
+        14000000.0,
+        20000000.0,
+        25000000.0,
+        30000000.0
+      ],
+      "levels": [
+        {
+          "pitch_mm": 0.4,
+          "cells_xy": [
+            160,
+            110
+          ],
+          "solver_vs_mesh": {
+            "samples": 300,
+            "min_reference_abs_ohm": 0.008000851283420199,
+            "max_complex_difference_ohm": 0.0004549232588319541,
+            "max_relative_complex_difference": 0.015794487593763683,
+            "max_wrapped_phase_difference_deg": 0.6795826217631501
+          },
+          "coarser_vs_mesh": null
+        },
+        {
+          "pitch_mm": 0.2,
+          "cells_xy": [
+            320,
+            220
+          ],
+          "solver_vs_mesh": {
+            "samples": 300,
+            "min_reference_abs_ohm": 0.008000851265246968,
+            "max_complex_difference_ohm": 0.0008484239141786223,
+            "max_relative_complex_difference": 0.009314783892408404,
+            "max_wrapped_phase_difference_deg": 0.5095759541031918
+          },
+          "coarser_vs_mesh": {
+            "samples": 300,
+            "min_reference_abs_ohm": 0.008000851265246968,
+            "max_complex_difference_ohm": 0.0004082741971468942,
+            "max_relative_complex_difference": 0.008674884328266312,
+            "max_wrapped_phase_difference_deg": 0.3443409484559196
+          }
+        },
+        {
+          "pitch_mm": 0.1,
+          "cells_xy": [
+            640,
+            440
+          ],
+          "solver_vs_mesh": {
+            "samples": 300,
+            "min_reference_abs_ohm": 0.008000851277624165,
+            "max_complex_difference_ohm": 0.00022898897714691003,
+            "max_relative_complex_difference": 0.002375740432270456,
+            "max_wrapped_phase_difference_deg": 0.12993263279943842
+          },
+          "coarser_vs_mesh": {
+            "samples": 300,
+            "min_reference_abs_ohm": 0.008000851277624165,
+            "max_complex_difference_ohm": 0.000619483664481993,
+            "max_relative_complex_difference": 0.00692024270266558,
+            "max_wrapped_phase_difference_deg": 0.37964332130375555
+          }
+        },
+        {
+          "pitch_mm": 0.05,
+          "cells_xy": [
+            1280,
+            880
+          ],
+          "solver_vs_mesh": {
+            "samples": 300,
+            "min_reference_abs_ohm": 0.008000851287729857,
+            "max_complex_difference_ohm": 6.11116718560735e-05,
+            "max_relative_complex_difference": 0.0006350362389056467,
+            "max_wrapped_phase_difference_deg": 0.034731137956053815
+          },
+          "coarser_vs_mesh": {
+            "samples": 300,
+            "min_reference_abs_ohm": 0.008000851287729857,
+            "max_complex_difference_ohm": 0.00016787731628864686,
+            "max_relative_complex_difference": 0.0017394780653025492,
+            "max_wrapped_phase_difference_deg": 0.09520149484338515
+          }
+        }
+      ],
+      "probes": [
+        {
+          "probe": "load",
+          "drive": "LOAD",
+          "observe": "LOAD",
+          "solver_vs_finest_mesh": {
+            "samples": 12,
+            "min_reference_abs_ohm": 0.009617509938678813,
+            "max_complex_difference_ohm": 4.855645137738224e-05,
+            "max_relative_complex_difference": 0.0006350362389056467,
+            "max_wrapped_phase_difference_deg": 0.034731137956053815
+          },
+          "pcbphys_ohm_ri": [
+            [
+              0.009616876054871742,
+              9.144707421290326e-05
+            ],
+            [
+              0.009673101998765558,
+              0.0009093268678717373
+            ],
+            [
+              0.011464992969356306,
+              0.005298349966936989
+            ],
+            [
+              0.011112457550135646,
+              0.03321132957299962
+            ],
+            [
+              0.03664495394176788,
+              0.10250620268576802
+            ],
+            [
+              0.1445990598212485,
+              0.16561248221830877
+            ],
+            [
+              0.29465231317685603,
+              0.05978227368300154
+            ],
+            [
+              0.29913199658789513,
+              0.03360698055573864
+            ],
+            [
+              0.18679224705960396,
+              -0.11753727767449483
+            ],
+            [
+              0.013883378514271391,
+              -0.0037844883409504297
+            ],
+            [
+              0.009197104116620362,
+              0.028703340413312527
+            ],
+            [
+              0.008077067709690819,
+              0.050138261838848945
+            ]
+          ],
+          "finest_mesh_ohm_ri": [
+            [
+              0.009617075150553689,
+              9.144927112055695e-05
+            ],
+            [
+              0.009673301284340104,
+              0.0009093498137124864
+            ],
+            [
+              0.011465139881869086,
+              0.005298584134357203
+            ],
+            [
+              0.011112679544690196,
+              0.033212784295235914
+            ],
+            [
+              0.036647224835727236,
+              0.10251088185365645
+            ],
+            [
+              0.14461913419183256,
+              0.16561416278712107
+            ],
+            [
+              0.29465894050861674,
+              0.05973583517438008
+            ],
+            [
+              0.299129322453689,
+              0.033558497796157404
+            ],
+            [
+              0.1867548968155187,
+              -0.117537342046234
+            ],
+            [
+              0.013883044829031391,
+              -0.0037753580268403177
+            ],
+            [
+              0.009197419263514178,
+              0.028712389205292902
+            ],
+            [
+              0.008077566112140954,
+              0.050148195674359214
+            ]
+          ]
+        },
+        {
+          "probe": "sense",
+          "drive": "LOAD",
+          "observe": "SENSE",
+          "solver_vs_finest_mesh": {
+            "samples": 12,
+            "min_reference_abs_ohm": 0.008992338996751857,
+            "max_complex_difference_ohm": 4.807410127555205e-05,
+            "max_relative_complex_difference": 0.00027288233041212974,
+            "max_wrapped_phase_difference_deg": 0.00969774708598973
+          },
+          "pcbphys_ohm_ri": [
+            [
+              0.008991914041904971,
+              8.285789643797747e-05
+            ],
+            [
+              0.009047964649669548,
+              0.0008234434126894177
+            ],
+            [
+              0.010829285369326584,
+              0.00444557529435685
+            ],
+            [
+              0.01028387306160315,
+              0.028785828360633783
+            ],
+            [
+              0.034091019614585515,
+              0.0915220993886667
+            ],
+            [
+              0.13525462662297053,
+              0.14970950285760767
+            ],
+            [
+              0.27574554737303647,
+              0.04994580182519716
+            ],
+            [
+              0.27991347105130654,
+              0.0253662778745779
+            ],
+            [
+              0.17443162527897396,
+              -0.11655606641888808
+            ],
+            [
+              0.012271219665689257,
+              -0.012216135665999975
+            ],
+            [
+              0.007763719095607025,
+              0.01623543048766132
+            ],
+            [
+              0.00660950718968642,
+              0.03434621285999385
+            ]
+          ],
+          "finest_mesh_ohm_ri": [
+            [
+              0.008991957250357292,
+              8.28579522503475e-05
+            ],
+            [
+              0.009048008037265236,
+              0.0008234447083436663
+            ],
+            [
+              0.010829275415210055,
+              0.004445592980827462
+            ],
+            [
+              0.010283912809687577,
+              0.02878620428973964
+            ],
+            [
+              0.03409294484512723,
+              0.0915245611730773
+            ],
+            [
+              0.13527328630609886,
+              0.14970879599748624
+            ],
+            [
+              0.27575164676306024,
+              0.04989974299769429
+            ],
+            [
+              0.27991085216724576,
+              0.025318275159449188
+            ],
+            [
+              0.17439646414576826,
+              -0.1165589286269388
+            ],
+            [
+              0.012270573737880921,
+              -0.012211456042857654
+            ],
+            [
+              0.007763630943362162,
+              0.016239135402163145
+            ],
+            [
+              0.006609550412466013,
+              0.03434984710568249
+            ]
+          ]
+        }
+      ],
+      "independent_peaks": [
+        {
+          "probe": "load",
+          "drive": "LOAD",
+          "observe": "LOAD",
+          "search_bracket_hz": [
+            7000000.0,
+            20000000.0
+          ],
+          "pcbphys": {
+            "frequency_hz": 13063572.90206497,
+            "magnitude_ohm": 0.30118233586705706
+          },
+          "finite_volume": {
+            "frequency_hz": 13063827.339280719,
+            "magnitude_ohm": 0.3011762484607642
+          },
+          "relative_frequency_difference": 1.9476468047341378e-05,
+          "relative_magnitude_difference": 2.0212106113914885e-05
+        },
+        {
+          "probe": "sense",
+          "drive": "LOAD",
+          "observe": "SENSE",
+          "search_bracket_hz": [
+            7000000.0,
+            20000000.0
+          ],
+          "pcbphys": {
+            "frequency_hz": 13084226.151522197,
+            "magnitude_ohm": 0.2810894275707488
+          },
+          "finite_volume": {
+            "frequency_hz": 13084361.643407688,
+            "magnitude_ohm": 0.281083254552256
+          },
+          "relative_frequency_difference": 1.0355253789451346e-05,
+          "relative_magnitude_difference": 2.196153058853234e-05
+        }
+      ],
+      "dct_vs_sparse_on_19x13": {
+        "samples": 300,
+        "min_reference_abs_ohm": 0.00800084997703833,
+        "max_complex_difference_ohm": 1.914936889808736e-11,
+        "max_relative_complex_difference": 2.1067821302329115e-09,
+        "max_wrapped_phase_difference_deg": 1.2068935679684495e-07
+      }
+    },
+    {
+      "case": "cavity",
+      "task_sha256": "6f6ff42a4e6532b728c4edfb2b95da2e277016337b989156d199a3ef011386f2",
+      "solver_code_sha256": "ee197106a6d65af783e1b3bc9711a39cb0eb19ab097d10f4c85f3288171a4d7c",
+      "ports": [
+        "IN",
+        "OUT"
+      ],
+      "frequency_hz": [
+        100000000.0,
+        300000000.0,
+        500000000.0,
+        700000000.0,
+        740000000.0,
+        745000000.0,
+        750000000.0,
+        800000000.0,
+        900000000.0,
+        1100000000.0
+      ],
+      "levels": [
+        {
+          "pitch_mm": 0.4,
+          "cells_xy": [
+            250,
+            150
+          ],
+          "solver_vs_mesh": {
+            "samples": 40,
+            "min_reference_abs_ohm": 0.12166115181113332,
+            "max_complex_difference_ohm": 0.013026992546123214,
+            "max_relative_complex_difference": 0.004253497580219428,
+            "max_wrapped_phase_difference_deg": 0.04200692121793257
+          },
+          "coarser_vs_mesh": null
+        },
+        {
+          "pitch_mm": 0.2,
+          "cells_xy": [
+            500,
+            300
+          ],
+          "solver_vs_mesh": {
+            "samples": 40,
+            "min_reference_abs_ohm": 0.12136079190379699,
+            "max_complex_difference_ohm": 0.003256769060571164,
+            "max_relative_complex_difference": 0.00725654674319834,
+            "max_wrapped_phase_difference_deg": 0.06770927201435224
+          },
+          "coarser_vs_mesh": {
+            "samples": 40,
+            "min_reference_abs_ohm": 0.12136079190379699,
+            "max_complex_difference_ohm": 0.010516817677859442,
+            "max_relative_complex_difference": 0.002990511079778046,
+            "max_wrapped_phase_difference_deg": 0.03389229315040588
+          }
+        },
+        {
+          "pitch_mm": 0.1,
+          "cells_xy": [
+            1000,
+            600
+          ],
+          "solver_vs_mesh": {
+            "samples": 40,
+            "min_reference_abs_ohm": 0.12189210213688123,
+            "max_complex_difference_ohm": 0.0008141814193749543,
+            "max_relative_complex_difference": 0.0019031295932823667,
+            "max_wrapped_phase_difference_deg": 0.017758495253921477
+          },
+          "coarser_vs_mesh": {
+            "samples": 40,
+            "min_reference_abs_ohm": 0.12189210213688123,
+            "max_complex_difference_ohm": 0.0024425876514696733,
+            "max_relative_complex_difference": 0.005315365537919861,
+            "max_wrapped_phase_difference_deg": 0.049950776760430866
+          }
+        },
+        {
+          "pitch_mm": 0.05,
+          "cells_xy": [
+            2000,
+            1200
+          ],
+          "solver_vs_mesh": {
+            "samples": 40,
+            "min_reference_abs_ohm": 0.12202545577725146,
+            "max_complex_difference_ohm": 0.00020890120097339377,
+            "max_relative_complex_difference": 0.0005683503798947405,
+            "max_wrapped_phase_difference_deg": 0.005304129942872721
+          },
+          "coarser_vs_mesh": {
+            "samples": 40,
+            "min_reference_abs_ohm": 0.12202545577725146,
+            "max_complex_difference_ohm": 0.0006106474779037853,
+            "max_relative_complex_difference": 0.0013322776467499498,
+            "max_wrapped_phase_difference_deg": 0.012454365311057735
+          }
+        }
+      ],
+      "probes": [
+        {
+          "probe": "far",
+          "drive": "IN",
+          "observe": "OUT",
+          "solver_vs_finest_mesh": {
+            "samples": 10,
+            "min_reference_abs_ohm": 0.37333721155038857,
+            "max_complex_difference_ohm": 0.00020353394164249655,
+            "max_relative_complex_difference": 1.1455577699247543e-05,
+            "max_wrapped_phase_difference_deg": 0.0006563167530865159
+          },
+          "pcbphys_ohm_ri": [
+            [
+              0.007678131690014742,
+              -1.537836933639119
+            ],
+            [
+              -0.00036630656610701744,
+              -0.6398471596548976
+            ],
+            [
+              -0.010095578617252049,
+              -0.6656531152135281
+            ],
+            [
+              -0.37812293064531466,
+              -2.6880896872674493
+            ],
+            [
+              -11.49375202302214,
+              -8.598052132665034
+            ],
+            [
+              -17.767217048650988,
+              0.02367196361156315
+            ],
+            [
+              -11.355095991572945,
+              8.431924591219532
+            ],
+            [
+              -0.2649113555695992,
+              2.0731897820068745
+            ],
+            [
+              -0.033662460611158934,
+              0.7369492339280623
+            ],
+            [
+              -0.003778901773521885,
+              0.373317811699811
+            ]
+          ],
+          "finest_mesh_ohm_ri": [
+            [
+              0.007678131237439064,
+              -1.5378369472345446
+            ],
+            [
+              -0.0003663080578831588,
+              -0.6398472136353607
+            ],
+            [
+              -0.010095587618226882,
+              -0.6656533109618409
+            ],
+            [
+              -0.3781242653111057,
+              -2.68809439655202
+            ],
+            [
+              -11.49388069642482,
+              -8.598015804426769
+            ],
+            [
+              -17.76721901044145,
+              0.023875488098489685
+            ],
+            [
+              -11.354973945966979,
+              8.431963270764324
+            ],
+            [
+              -0.26491066689784415,
+              2.0731874368823413
+            ],
+            [
+              -0.033662428251952085,
+              0.7369491445395077
+            ],
+            [
+              -0.003778887961746299,
+              0.3733180862669155
+            ]
+          ]
+        }
+      ],
+      "independent_peaks": [
+        {
+          "probe": "far",
+          "drive": "IN",
+          "observe": "OUT",
+          "search_bracket_hz": [
+            680000000.0,
+            810000000.0
+          ],
+          "pcbphys": {
+            "frequency_hz": 744913056.3847698,
+            "magnitude_ohm": 17.76873703554107
+          },
+          "finite_volume": {
+            "frequency_hz": 744912598.2449024,
+            "magnitude_ohm": 17.768741945331577
+          },
+          "relative_frequency_difference": 6.1502499559829e-07,
+          "relative_magnitude_difference": 2.763161580654483e-07
+        }
+      ],
+      "dct_vs_sparse_on_19x13": {
+        "samples": 40,
+        "min_reference_abs_ohm": 0.14284726073432005,
+        "max_complex_difference_ohm": 1.9966735277857954e-11,
+        "max_relative_complex_difference": 1.0926762405908631e-12,
+        "max_wrapped_phase_difference_deg": 6.198355059034787e-11
+      }
+    }
+  ],
+  "full_width_stripes": [
+    {
+      "termination": "open",
+      "frequency_hz": {
+        "geometric": [
+          100000.0,
+          1100000000.0
+        ],
+        "count": 60
+      },
+      "solver_vs_exact": {
+        "samples": 540,
+        "min_reference_abs_ohm": 0.04366564350996898,
+        "max_complex_difference_ohm": 9.004910374510659e-08,
+        "max_relative_complex_difference": 8.061209868914229e-07,
+        "max_wrapped_phase_difference_deg": 1.3614314281169073e-05
+      },
+      "max_excess_above_spatial_only_bound_ohm": 0.0
+    },
+    {
+      "termination": "RL_plus_series_RLC",
+      "frequency_hz": {
+        "geometric": [
+          100000.0,
+          1100000000.0
+        ],
+        "count": 60
+      },
+      "solver_vs_exact": {
+        "samples": 540,
+        "min_reference_abs_ohm": 0.01146619289340364,
+        "max_complex_difference_ohm": 6.351236713997294e-06,
+        "max_relative_complex_difference": 3.383008238848709e-06,
+        "max_wrapped_phase_difference_deg": 0.00019213745985173004
+      },
+      "max_excess_above_spatial_only_bound_ohm": 5.775561310122581e-13
+    }
+  ],
+  "ngspice": {
+    "version": "46",
+    "library_sha256": "44fc701b514080a3f9bf37afe3dd333ddb0b5f2e5e508ec8a2896a802e90ca91",
+    "cells_xy": [
+      19,
+      13
+    ],
+    "decks": 31,
+    "checks": [
+      {
+        "case": "budget",
+        "frequency_hz": [
+          100000.0,
+          1000000.0
+        ],
+        "ngspice_vs_dct": {
+          "samples": 50,
+          "min_reference_abs_ohm": 0.008084175705662647,
+          "max_complex_difference_ohm": 2.265236232144693e-12,
+          "max_relative_complex_difference": 2.4842443369898936e-10,
+          "max_wrapped_phase_difference_deg": 1.4102102212639565e-08
+        }
+      },
+      {
+        "case": "shared",
+        "frequency_hz": [
+          1000000.0,
+          13000000.0,
+          25000000.0
+        ],
+        "ngspice_vs_dct": {
+          "samples": 75,
+          "min_reference_abs_ohm": 0.010027857058961871,
+          "max_complex_difference_ohm": 6.640035635785575e-13,
+          "max_relative_complex_difference": 8.955019168532094e-12,
+          "max_wrapped_phase_difference_deg": 3.6106057229101557e-10
+        }
+      },
+      {
+        "case": "cavity",
+        "frequency_hz": [
+          100000000.0,
+          745000000.0,
+          1100000000.0
+        ],
+        "ngspice_vs_dct": {
+          "samples": 12,
+          "min_reference_abs_ohm": 0.28599045714709825,
+          "max_complex_difference_ohm": 1.0430526931529778e-09,
+          "max_relative_complex_difference": 5.708766536757048e-11,
+          "max_wrapped_phase_difference_deg": 7.748330505862483e-10
+        }
+      }
+    ]
+  },
+  "result_sha256": "86a0703abfbc3179f528baa833797887acff91629b2de7cdae4258ca0ff69f34"
+}

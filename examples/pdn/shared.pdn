@@ -1,0 +1,92 @@
+{
+  "format": "pcbphys.pdn/1",
+  "name": "共享电源面 · 数字负载与采样端",
+  "plane": {
+    "power_net": "1V8",
+    "return_net": "GND",
+    "layers": ["In1.Cu", "In2.Cu"],
+    "origin_mm": [10, 10],
+    "size_mm": [64, 44],
+    "dielectric_mm": 0.15,
+    "er": 4.1,
+    "tan_delta": 0.016,
+    "copper_um": [35, 35],
+    "rho_ohm_m": 1.724e-8,
+    "source": "Synthetic homogeneous plane pair at 20 C"
+  },
+  "ports": [
+    {
+      "id": "REG",
+      "at_mm": [16, 32],
+      "size_mm": [3, 3]
+    },
+    {
+      "id": "LOAD",
+      "at_mm": [58, 25],
+      "size_mm": [1.6, 1.6]
+    },
+    {
+      "id": "SENSE",
+      "at_mm": [52, 46],
+      "size_mm": [1.6, 1.6]
+    },
+    {
+      "id": "BULK",
+      "at_mm": [21, 28],
+      "size_mm": [2, 2]
+    },
+    {
+      "id": "HF",
+      "at_mm": [56, 29],
+      "size_mm": [1.6, 1.6]
+    }
+  ],
+  "shunts": [
+    {
+      "id": "V1",
+      "kind": "source",
+      "port": "REG",
+      "r_mohm": 8,
+      "l_nh": 1.8,
+      "source": "Assumed passive source-off RL"
+    },
+    {
+      "id": "C1",
+      "kind": "decap",
+      "port": "BULK",
+      "r_mohm": 16,
+      "l_nh": 1.1,
+      "c_nf": 10000,
+      "source": "Illustrative effective C, total ESR and mounting ESL"
+    },
+    {
+      "id": "C2",
+      "kind": "decap",
+      "port": "HF",
+      "r_mohm": 10,
+      "l_nh": 0.48,
+      "c_nf": 100,
+      "source": "Illustrative effective C, total ESR and mounting ESL"
+    }
+  ],
+  "probes": [
+    {
+      "id": "load",
+      "drive": "LOAD",
+      "observe": "LOAD",
+      "budget_mv": 40,
+      "step_a": 0.8
+    },
+    {
+      "id": "sense",
+      "drive": "LOAD",
+      "observe": "SENSE",
+      "target_mohm": 25
+    }
+  ],
+  "sweep": {
+    "start_hz": 10000,
+    "stop_hz": 30000000,
+    "points_per_decade": 64
+  }
+}

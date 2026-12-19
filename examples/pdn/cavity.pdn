@@ -1,0 +1,56 @@
+{
+  "format": "pcbphys.pdn/1",
+  "name": "裸板谐振 · 两端转移阻抗",
+  "plane": {
+    "power_net": "1V8",
+    "return_net": "GND",
+    "layers": ["In1.Cu", "In2.Cu"],
+    "origin_mm": [10, 10],
+    "size_mm": [100, 60],
+    "dielectric_mm": 0.2,
+    "er": 4,
+    "tan_delta": 0.006,
+    "copper_um": [35, 35],
+    "rho_ohm_m": 1.724e-8,
+    "source": "Synthetic homogeneous plane pair at 20 C"
+  },
+  "ports": [
+    {
+      "id": "IN",
+      "at_mm": [25, 40],
+      "size_mm": [2, 2]
+    },
+    {
+      "id": "OUT",
+      "at_mm": [95, 40],
+      "size_mm": [2, 2]
+    }
+  ],
+  "shunts": [],
+  "probes": [
+    {
+      "id": "far",
+      "drive": "IN",
+      "observe": "OUT",
+      "target_mohm": [
+        {
+          "hz": 100000000,
+          "mohm": 2200
+        },
+        {
+          "hz": 600000000,
+          "mohm": 4000
+        },
+        {
+          "hz": 1100000000,
+          "mohm": 6000
+        }
+      ]
+    }
+  ],
+  "sweep": {
+    "start_hz": 100000000,
+    "stop_hz": 1100000000,
+    "points_per_decade": 48
+  }
+}
