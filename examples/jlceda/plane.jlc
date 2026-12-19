@@ -1,0 +1,86 @@
+{
+  "format": "pcbphys.jlceda/1",
+  "name": "四层板 · 数字负载与模拟观测端",
+  "project": "Probe/Probe.eprj3",
+  "pcb": "Plane",
+  "thickness_unit": "0.1mm",
+  "source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm, planar projection only",
+  "analysis": {
+    "kind": "pdn",
+    "power_layer": 15,
+    "return_layer": 16,
+    "power_net": "1V8",
+    "return_net": "GND",
+    "rho_ohm_m": 1.724e-8,
+    "ports": [
+      {
+        "id": "REG",
+        "pad_id": "baaf12a900000011"
+      },
+      {
+        "id": "LOAD",
+        "pad_id": "baaf12a900000012"
+      },
+      {
+        "id": "SENSE",
+        "pad_id": "baaf12a900000013"
+      },
+      {
+        "id": "BULK",
+        "pad_id": "baaf12a900000014"
+      },
+      {
+        "id": "HF",
+        "pad_id": "baaf12a900000015"
+      }
+    ],
+    "shunts": [
+      {
+        "id": "V1",
+        "kind": "source",
+        "port": "REG",
+        "r_mohm": 8,
+        "l_nh": 1.8,
+        "source": "Assumed passive source-off RL"
+      },
+      {
+        "id": "C1",
+        "kind": "decap",
+        "port": "BULK",
+        "r_mohm": 16,
+        "l_nh": 1.1,
+        "c_nf": 10000,
+        "source": "Illustrative effective C, total ESR and mounting ESL"
+      },
+      {
+        "id": "C2",
+        "kind": "decap",
+        "port": "HF",
+        "r_mohm": 10,
+        "l_nh": 0.48,
+        "c_nf": 100,
+        "source": "Illustrative effective C, total ESR and mounting ESL"
+      }
+    ],
+    "probes": [
+      {
+        "id": "load",
+        "drive": "LOAD",
+        "observe": "LOAD",
+        "budget_mv": 40,
+        "step_a": 0.8
+      },
+      {
+        "id": "sense",
+        "drive": "LOAD",
+        "observe": "SENSE",
+        "target_mohm": 25
+      }
+    ],
+    "sweep": {
+      "start_hz": 10000,
+      "stop_hz": 30000000,
+      "points_per_decade": 64
+    }
+  }
+}

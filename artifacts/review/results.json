@@ -1,0 +1,2092 @@
+{
+  "format": "pcbphys.review.examples/1",
+  "scope": "Five synthetic saved EasyEDA Pro coupons. No hardware measurement.",
+  "cases": {
+    "step": {
+      "name": "四层板 · 中段线宽突变",
+      "status": "ok",
+      "verdict": "fail",
+      "markers": [
+        {
+          "kind": "receiver_observation",
+          "metrics": [
+            "height_v"
+          ],
+          "port": "far",
+          "offset_mm": 50.8,
+          "locations": [
+            {
+              "layer": "1",
+              "net": "DATA",
+              "uuid": "baaf12a900000013",
+              "at_mm": [
+                59.69,
+                24.13
+              ]
+            }
+          ],
+          "interpretation": "Observed at the far matched port. No causal section is identified."
+        },
+        {
+          "kind": "section_impedance",
+          "section": 1,
+          "offset_mm": 15.24,
+          "length_mm": 20.32,
+          "locations": [
+            {
+              "layer": "1",
+              "net": "DATA",
+              "uuid": "baaf12a900000012",
+              "start_mm": [
+                24.13,
+                24.13
+              ],
+              "end_mm": [
+                44.45,
+                24.13
+              ]
+            }
+          ],
+          "nominal_impedance_ohm": 78.33324985151619,
+          "impedance_error_ohm": 28.333249851516186,
+          "limit_ohm": 7.0,
+          "interpretation": "Local nominal impedance exceeds its allowed deviation. No receiver eye causation is inferred."
+        }
+      ],
+      "board": {
+        "type": "jlceda",
+        "title": "Step",
+        "uuid": "795afc1f0aee1101",
+        "y_axis": "up",
+        "board_sha256": "469184659f793230554a759a111ab48d573855a0a9a36287446c3566db25ac1c",
+        "project_sha256": "9b3f9fe15e11528213194be8f0b353c03de6c86ba5b95baeedaa66cc6f59beb9",
+        "adapter_sha256": "844060c0749e3aed427247d3cb7f98730e4b8d20f909744bf976623a70d00f04",
+        "request_sha256": "0144c940634a9bdd960259084b4d36ab13f631e818a4bff449e93f640a574532",
+        "coordinate_unit": "mil",
+        "layer_order": [
+          1,
+          15,
+          16,
+          2
+        ],
+        "thickness_unit": "0.1mm",
+        "stackup_source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm, planar projection only",
+        "format_check": null,
+        "reference_planes": [
+          {
+            "id": 15,
+            "fill_ids": [
+              "baaf12a900000002"
+            ]
+          }
+        ]
+      },
+      "result_sha256": "5d4182c748886035b57a59896d003514d9b6e4cff44df6813cd1c8c16cde7689",
+      "metrics": {
+        "height_v": 0.8800503258493946,
+        "signed_height_v": 0.8800503258493946,
+        "min_high_v": 0.44002659477651085,
+        "max_low_v": -0.44002373107288373,
+        "min_high_bit": 120,
+        "max_low_bit": 7,
+        "sample_margin_v": 0.44002373107288373,
+        "bits_outside_decision_at_sample": 0,
+        "left_ui": -0.488572438206749,
+        "right_ui": 0.49150981642953884,
+        "width_ui": 0.9800822546362878,
+        "width_ps": 196.01645092725758
+      },
+      "sections": [
+        {
+          "index": 0,
+          "offset_mm": 0.0,
+          "length_mm": 15.24,
+          "width_mm": 0.254,
+          "gap_mm": null,
+          "flight_ps": 87.45830977574447,
+          "entry_flight_ps": 0.0,
+          "nominal_impedance_ohm": 52.136298379865146,
+          "impedance_error_ohm": 2.1362983798651456,
+          "impedance_change_ohm": 0.017285111523413832,
+          "traces": [
+            {
+              "start_mm": [
+                8.89,
+                24.13
+              ],
+              "end_mm": [
+                24.13,
+                24.13
+              ],
+              "uuid": "baaf12a900000011"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "offset_mm": 15.24,
+          "length_mm": 20.32,
+          "width_mm": 0.1016,
+          "gap_mm": null,
+          "flight_ps": 111.49383351328655,
+          "entry_flight_ps": 87.45830977574447,
+          "nominal_impedance_ohm": 78.33324985151619,
+          "impedance_error_ohm": 28.333249851516186,
+          "impedance_change_ohm": 0.01872589894495036,
+          "traces": [
+            {
+              "start_mm": [
+                24.13,
+                24.13
+              ],
+              "end_mm": [
+                44.45,
+                24.13
+              ],
+              "uuid": "baaf12a900000012"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "offset_mm": 35.56,
+          "length_mm": 15.24,
+          "width_mm": 0.254,
+          "gap_mm": null,
+          "flight_ps": 87.45830977574447,
+          "entry_flight_ps": 198.95214328903103,
+          "nominal_impedance_ohm": 52.136298379865146,
+          "impedance_error_ohm": 2.1362983798651456,
+          "impedance_change_ohm": 0.017285111523413832,
+          "traces": [
+            {
+              "start_mm": [
+                44.45,
+                24.13
+              ],
+              "end_mm": [
+                59.69,
+                24.13
+              ],
+              "uuid": "baaf12a900000013"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "metric": "height_v",
+          "value": 0.8800503258493946,
+          "limit": 0.94,
+          "relation": ">=",
+          "change": 6.10643273003089e-05,
+          "margin": -0.05994967415060537,
+          "verdict": "fail",
+          "section": null
+        },
+        {
+          "metric": "width_ui",
+          "value": 0.9800822546362878,
+          "limit": 0.8,
+          "relation": ">=",
+          "change": 2.7548598111826195e-05,
+          "margin": 0.1800822546362878,
+          "verdict": "pass",
+          "section": null
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 2.1362983798651456,
+          "limit": 7.0,
+          "relation": "<=",
+          "change": 0.017285111523413832,
+          "margin": 4.863701620134854,
+          "verdict": "pass",
+          "section": 0
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 28.333249851516186,
+          "limit": 7.0,
+          "relation": "<=",
+          "change": 0.01872589894495036,
+          "margin": -21.333249851516186,
+          "verdict": "fail",
+          "section": 1
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 2.1362983798651456,
+          "limit": 7.0,
+          "relation": "<=",
+          "change": 0.017285111523413832,
+          "margin": 4.863701620134854,
+          "verdict": "pass",
+          "section": 2
+        }
+      ],
+      "mode": "single_ended",
+      "timing": {
+        "rate_bps": 5000000000.0,
+        "ui_ps": 200.0,
+        "edge_10_90_ps": 110.0,
+        "incident_swing_v": 1.0,
+        "advance_ps": 286.4104530647755
+      }
+    },
+    "control": {
+      "name": "四层板 · 等宽基线",
+      "status": "ok",
+      "verdict": "pass",
+      "markers": [],
+      "board": {
+        "type": "jlceda",
+        "title": "Control",
+        "uuid": "795afc1f0aee1105",
+        "y_axis": "up",
+        "board_sha256": "326007bbe252708ea072b3be035d4e2a0e14291fe702334f5a8d7550f624dc2a",
+        "project_sha256": "9b3f9fe15e11528213194be8f0b353c03de6c86ba5b95baeedaa66cc6f59beb9",
+        "adapter_sha256": "844060c0749e3aed427247d3cb7f98730e4b8d20f909744bf976623a70d00f04",
+        "request_sha256": "72a7fd10d0608d1f5f8e4ca4c94b3bcce5c5415ed688e62d2f8e29fdb2d1d81a",
+        "coordinate_unit": "mil",
+        "layer_order": [
+          1,
+          15,
+          16,
+          2
+        ],
+        "thickness_unit": "0.1mm",
+        "stackup_source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm, planar projection only",
+        "format_check": null,
+        "reference_planes": [
+          {
+            "id": 15,
+            "fill_ids": [
+              "baaf12a900000002"
+            ]
+          }
+        ]
+      },
+      "result_sha256": "6a84783a15b7de94b3fbbc6df8ffbab7061a663d8c0063c3cd48e4c489e98d3c",
+      "metrics": {
+        "height_v": 0.959540137733881,
+        "signed_height_v": 0.959540137733881,
+        "min_high_v": 0.4797701582076082,
+        "max_low_v": -0.4797699795262728,
+        "min_high_bit": 120,
+        "max_low_bit": 7,
+        "sample_margin_v": 0.4797699795262728,
+        "bits_outside_decision_at_sample": 0,
+        "left_ui": -0.49988143198164237,
+        "right_ui": 0.49988145377523785,
+        "width_ui": 0.9997628857568802,
+        "width_ps": 199.95257715137603
+      },
+      "sections": [
+        {
+          "index": 0,
+          "offset_mm": 0.0,
+          "length_mm": 15.24,
+          "width_mm": 0.254,
+          "gap_mm": null,
+          "flight_ps": 87.45830977574447,
+          "entry_flight_ps": 0.0,
+          "nominal_impedance_ohm": 52.136298379865146,
+          "impedance_error_ohm": 2.1362983798651456,
+          "impedance_change_ohm": 0.017285111523413832,
+          "traces": [
+            {
+              "start_mm": [
+                8.89,
+                24.13
+              ],
+              "end_mm": [
+                24.13,
+                24.13
+              ],
+              "uuid": "baaf12a900000011"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "offset_mm": 15.24,
+          "length_mm": 20.32,
+          "width_mm": 0.254,
+          "gap_mm": null,
+          "flight_ps": 116.61107970099263,
+          "entry_flight_ps": 87.45830977574447,
+          "nominal_impedance_ohm": 52.136298379865146,
+          "impedance_error_ohm": 2.1362983798651456,
+          "impedance_change_ohm": 0.017285111523413832,
+          "traces": [
+            {
+              "start_mm": [
+                24.13,
+                24.13
+              ],
+              "end_mm": [
+                44.45,
+                24.13
+              ],
+              "uuid": "baaf12a900000012"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "offset_mm": 35.56,
+          "length_mm": 15.24,
+          "width_mm": 0.254,
+          "gap_mm": null,
+          "flight_ps": 87.45830977574447,
+          "entry_flight_ps": 204.06938947673711,
+          "nominal_impedance_ohm": 52.136298379865146,
+          "impedance_error_ohm": 2.1362983798651456,
+          "impedance_change_ohm": 0.017285111523413832,
+          "traces": [
+            {
+              "start_mm": [
+                44.45,
+                24.13
+              ],
+              "end_mm": [
+                59.69,
+                24.13
+              ],
+              "uuid": "baaf12a900000013"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "metric": "height_v",
+          "value": 0.959540137733881,
+          "limit": 0.94,
+          "relation": ">=",
+          "change": 5.792402721189774e-05,
+          "margin": 0.01954013773388108,
+          "verdict": "pass",
+          "section": null
+        },
+        {
+          "metric": "width_ui",
+          "value": 0.9997628857568802,
+          "limit": 0.8,
+          "relation": ">=",
+          "change": 0.00013203027124153444,
+          "margin": 0.19976288575688017,
+          "verdict": "pass",
+          "section": null
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 2.1362983798651456,
+          "limit": 7.0,
+          "relation": "<=",
+          "change": 0.017285111523413832,
+          "margin": 4.863701620134854,
+          "verdict": "pass",
+          "section": 0
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 2.1362983798651456,
+          "limit": 7.0,
+          "relation": "<=",
+          "change": 0.017285111523413832,
+          "margin": 4.863701620134854,
+          "verdict": "pass",
+          "section": 1
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 2.1362983798651456,
+          "limit": 7.0,
+          "relation": "<=",
+          "change": 0.017285111523413832,
+          "margin": 4.863701620134854,
+          "verdict": "pass",
+          "section": 2
+        }
+      ],
+      "mode": "single_ended",
+      "timing": {
+        "rate_bps": 5000000000.0,
+        "ui_ps": 200.0,
+        "edge_10_90_ps": 110.0,
+        "incident_swing_v": 1.0,
+        "advance_ps": 291.52769925248157
+      }
+    },
+    "plane": {
+      "name": "四层板 · 数字负载与模拟观测端",
+      "status": "ok",
+      "verdict": "fail",
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 13050446.902376074,
+          "magnitude_mohm": 301.18344076936694,
+          "target_mohm": 50.0,
+          "ratio": 6.023668815387339,
+          "spatial_bound_mohm": 0.042724993148093054,
+          "numeric_guard_mohm": 3.1118344076936696e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 13071079.39988838,
+          "magnitude_mohm": 281.4130280463083,
+          "target_mohm": 25.0,
+          "ratio": 11.256521121852332,
+          "spatial_bound_mohm": 0.04069620363624597,
+          "numeric_guard_mohm": 2.914130280463083e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "board": {
+        "type": "jlceda",
+        "title": "Plane",
+        "uuid": "795afc1f0aee1103",
+        "y_axis": "up",
+        "board_sha256": "83202ce861cfd45de62a24cee11ce6f845535a78c91434d94329841dd7c4e6ee",
+        "project_sha256": "9b3f9fe15e11528213194be8f0b353c03de6c86ba5b95baeedaa66cc6f59beb9",
+        "adapter_sha256": "844060c0749e3aed427247d3cb7f98730e4b8d20f909744bf976623a70d00f04",
+        "request_sha256": "9c003a49897add794ef8f44ab64c2df4d578f833ebdd75d3019ddfd7f4c83903",
+        "coordinate_unit": "mil",
+        "layer_order": [
+          1,
+          15,
+          16,
+          2
+        ],
+        "thickness_unit": "0.1mm",
+        "stackup_source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm, planar projection only",
+        "format_check": null,
+        "power_fill_ids": [
+          "baaf12a900000002"
+        ],
+        "return_fill_ids": [
+          "baaf12a900000003"
+        ],
+        "port_projection": "virtual_uniform_pair_ports_no_pad_connectivity_inferred",
+        "pad_ids": {
+          "REG": "baaf12a900000011",
+          "LOAD": "baaf12a900000012",
+          "SENSE": "baaf12a900000013",
+          "BULK": "baaf12a900000014",
+          "HF": "baaf12a900000015"
+        }
+      },
+      "result_sha256": "bffff8b31fca55071f13de3c09a7e70afcf09412af5246e4562e26b4a26f8383",
+      "ports": [
+        {
+          "id": "REG",
+          "at_mm": [
+            8.636,
+            24.13
+          ],
+          "size_mm": [
+            3.048,
+            3.048
+          ]
+        },
+        {
+          "id": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "size_mm": [
+            1.524,
+            1.524
+          ]
+        },
+        {
+          "id": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "size_mm": [
+            1.524,
+            1.524
+          ]
+        },
+        {
+          "id": "BULK",
+          "at_mm": [
+            13.462,
+            20.574
+          ],
+          "size_mm": [
+            2.032,
+            2.032
+          ]
+        },
+        {
+          "id": "HF",
+          "at_mm": [
+            48.26,
+            21.336
+          ],
+          "size_mm": [
+            1.524,
+            1.524
+          ]
+        }
+      ],
+      "shunts": [
+        {
+          "id": "V1",
+          "port": "REG",
+          "kind": "source",
+          "r_mohm": 8.0,
+          "l_nh": 1.8,
+          "c_nf": null,
+          "source": "Assumed passive source-off RL"
+        },
+        {
+          "id": "C1",
+          "port": "BULK",
+          "kind": "decap",
+          "r_mohm": 16.0,
+          "l_nh": 1.1,
+          "c_nf": 10000.0,
+          "source": "Illustrative effective C, total ESR and mounting ESL"
+        },
+        {
+          "id": "C2",
+          "port": "HF",
+          "kind": "decap",
+          "r_mohm": 10.0,
+          "l_nh": 0.48,
+          "c_nf": 100.0,
+          "source": "Illustrative effective C, total ESR and mounting ESL"
+        }
+      ]
+    },
+    "pair": {
+      "name": "六层板 · 内层差分通道",
+      "status": "ok",
+      "verdict": "pass",
+      "markers": [],
+      "board": {
+        "type": "jlceda",
+        "title": "Pair",
+        "uuid": "795afc1f0aee1104",
+        "y_axis": "up",
+        "board_sha256": "610ed6eb1170847f3fc7455605738b7e2208f2e9b98d7e691ccd2e39a298d94c",
+        "project_sha256": "9b3f9fe15e11528213194be8f0b353c03de6c86ba5b95baeedaa66cc6f59beb9",
+        "adapter_sha256": "844060c0749e3aed427247d3cb7f98730e4b8d20f909744bf976623a70d00f04",
+        "request_sha256": "566d4f4491ad07e9151f1dde79374e737bb626641f23ca0b49b274cf7be035b0",
+        "coordinate_unit": "mil",
+        "layer_order": [
+          1,
+          15,
+          16,
+          17,
+          18,
+          2
+        ],
+        "thickness_unit": "0.1mm",
+        "stackup_source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm, planar projection only",
+        "format_check": null,
+        "reference_planes": [
+          {
+            "id": 17,
+            "fill_ids": [
+              "baaf12a900000003"
+            ]
+          },
+          {
+            "id": 15,
+            "fill_ids": [
+              "baaf12a900000002"
+            ]
+          }
+        ]
+      },
+      "result_sha256": "fefd2a0ecd5a2c613aa2a638243db966deb24b5ed49969b5bd62a76f416606de",
+      "metrics": {
+        "height_v": 0.9753969576678257,
+        "signed_height_v": 0.9753969576678257,
+        "min_high_v": 0.4876984805881214,
+        "max_low_v": -0.4876984770797044,
+        "min_high_bit": 120,
+        "max_low_bit": 7,
+        "sample_margin_v": 0.4876984770797044,
+        "bits_outside_decision_at_sample": 0,
+        "left_ui": -0.4995227938000503,
+        "right_ui": 0.49952291031773655,
+        "width_ui": 0.9990457041177869,
+        "width_ps": 399.61828164711477
+      },
+      "sections": [
+        {
+          "index": 0,
+          "offset_mm": 0.0,
+          "length_mm": 22.098,
+          "width_mm": 0.1524,
+          "gap_mm": 0.2286,
+          "flight_ps": 149.2533867708693,
+          "entry_flight_ps": 0.0,
+          "nominal_impedance_ohm": 91.5467552307981,
+          "impedance_error_ohm": 8.453244769201902,
+          "impedance_change_ohm": 0.004262780398335053,
+          "traces": [
+            {
+              "start_mm": [
+                8.89,
+                24.257
+              ],
+              "end_mm": [
+                30.988,
+                24.257
+              ],
+              "uuid": "baaf12a900000011"
+            },
+            {
+              "start_mm": [
+                8.89,
+                23.876
+              ],
+              "end_mm": [
+                30.988,
+                23.876
+              ],
+              "uuid": "baaf12a900000013"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "offset_mm": 22.098,
+          "length_mm": 28.702,
+          "width_mm": 0.1524,
+          "gap_mm": 0.2286,
+          "flight_ps": 193.85784718515208,
+          "entry_flight_ps": 149.2533867708693,
+          "nominal_impedance_ohm": 91.5467552307981,
+          "impedance_error_ohm": 8.453244769201902,
+          "impedance_change_ohm": 0.004262780398335053,
+          "traces": [
+            {
+              "start_mm": [
+                30.988,
+                24.257
+              ],
+              "end_mm": [
+                59.69,
+                24.257
+              ],
+              "uuid": "baaf12a900000011"
+            },
+            {
+              "start_mm": [
+                30.988,
+                23.876
+              ],
+              "end_mm": [
+                59.69,
+                23.876
+              ],
+              "uuid": "baaf12a900000012"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "metric": "height_v",
+          "value": 0.9753969576678257,
+          "limit": 0.8,
+          "relation": ">=",
+          "change": 3.620123145113277e-05,
+          "margin": 0.1753969576678257,
+          "verdict": "pass",
+          "section": null
+        },
+        {
+          "metric": "width_ui",
+          "value": 0.9990457041177869,
+          "limit": 0.8,
+          "relation": ">=",
+          "change": 1.7524431582538469e-06,
+          "margin": 0.19904570411778688,
+          "verdict": "pass",
+          "section": null
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 8.453244769201902,
+          "limit": 15.0,
+          "relation": "<=",
+          "change": 0.004262780398335053,
+          "margin": 6.546755230798098,
+          "verdict": "pass",
+          "section": 0
+        },
+        {
+          "metric": "impedance_error_ohm",
+          "value": 8.453244769201902,
+          "limit": 15.0,
+          "relation": "<=",
+          "change": 0.004262780398335053,
+          "margin": 6.546755230798098,
+          "verdict": "pass",
+          "section": 1
+        }
+      ],
+      "mode": "differential",
+      "timing": {
+        "rate_bps": 2500000000.0,
+        "ui_ps": 400.0,
+        "edge_10_90_ps": 200.0,
+        "incident_swing_v": 1.0,
+        "advance_ps": 343.11123395602135
+      }
+    },
+    "slot": {
+      "name": "四层板 · 参考层开槽",
+      "status": "abstain",
+      "verdict": "inconclusive",
+      "markers": [
+        {
+          "kind": "model_exclusion",
+          "reason": "reference_gap",
+          "at_mm": [
+            34.29,
+            24.13
+          ],
+          "layer": 15,
+          "object_id": null,
+          "root_cause": null
+        }
+      ],
+      "board": {
+        "type": "jlceda",
+        "title": "Slot",
+        "uuid": "795afc1f0aee1102",
+        "y_axis": "up",
+        "board_sha256": "b00dfb75dec17176d8c80bd6738e4bd1366f9bd20a9d56cf909256b942e7e0fd",
+        "project_sha256": "9b3f9fe15e11528213194be8f0b353c03de6c86ba5b95baeedaa66cc6f59beb9",
+        "adapter_sha256": "844060c0749e3aed427247d3cb7f98730e4b8d20f909744bf976623a70d00f04",
+        "request_sha256": "1993906a7a4fcaddee599169bcd104b466875090bcbdd7a1accae14192ccd235",
+        "coordinate_unit": "mil",
+        "layer_order": [
+          1,
+          15,
+          16,
+          2
+        ],
+        "thickness_unit": "0.1mm",
+        "stackup_source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm, planar projection only",
+        "format_check": null
+      },
+      "result_sha256": "57a1e4c36bbd66588fbf5affe932c14eec09a2e93cbdf67d42282442dd3be089",
+      "reason": "reference_gap"
+    }
+  },
+  "fixed_layout_variants": [
+    {
+      "l_nh": 0.2,
+      "c_nf": 60,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 18835642.883181848,
+          "magnitude_mohm": 593.4373477714578,
+          "target_mohm": 50.0,
+          "ratio": 11.868746955429156,
+          "spatial_bound_mohm": 0.10793206669017201,
+          "numeric_guard_mohm": 6.034373477714578e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 18857295.510000538,
+          "magnitude_mohm": 556.3535191913304,
+          "target_mohm": 25.0,
+          "ratio": 22.254140767653215,
+          "spatial_bound_mohm": 0.10241423713754567,
+          "numeric_guard_mohm": 5.663535191913305e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "2a5f8ec1facd9efcf138c4a2ebcd7e7b0fc005b4f5f627f960df6483775184f8",
+      "result_sha256": "d061945edaa23f0011b911291fbfa5c3e57296f70f3264d1f07946380ada0f8e",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 11.868746955429156,
+          "worst_hz": 18835642.883181848,
+          "peak_mohm": 593.4373477714578,
+          "at_13mhz_mohm": 132.96997022434172,
+          "at_13mhz_bound_mohm": 0.0059776827048138425,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 7055856.3017092515,
+              "last_sample_hz": 29072196.254935563,
+              "previous_in_limit_hz": 7047944.292193409,
+              "next_in_limit_hz": 29104832.649872772,
+              "max_ratio": 11.868746955429156,
+              "peak_ratio_hz": 18835642.883181848,
+              "over_samples": 116,
+              "confirmed_samples": 116
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 22.254140767653215,
+          "worst_hz": 18857295.510000538,
+          "peak_mohm": 556.3535191913304,
+          "at_13mhz_mohm": 118.93831361107453,
+          "at_13mhz_bound_mohm": 0.005822407841197559,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4282692.705907061,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 4277890.353932523,
+              "next_in_limit_hz": null,
+              "max_ratio": 22.254140767653215,
+              "peak_ratio_hz": 18857295.510000538,
+              "over_samples": 166,
+              "confirmed_samples": 166
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 0.2,
+      "c_nf": 100,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 14557569.385491895,
+          "magnitude_mohm": 366.8283807260259,
+          "target_mohm": 50.0,
+          "ratio": 7.336567614520518,
+          "spatial_bound_mohm": 0.056223111158611776,
+          "numeric_guard_mohm": 3.7682838072602595e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 14580584.613734897,
+          "magnitude_mohm": 343.28185064912816,
+          "target_mohm": 25.0,
+          "ratio": 13.731274025965126,
+          "spatial_bound_mohm": 0.053456757958237976,
+          "numeric_guard_mohm": 3.532818506491282e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "048041c331b6c494740df223d966dfee73bd525ac04e441d001775a4ae2c705e",
+      "result_sha256": "a536b0b18f0e6d194b666c66e272ae9d30af4f2921d9b9c43229377f517a6704",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 7.336567614520518,
+          "worst_hz": 14557569.385491895,
+          "peak_mohm": 366.8283807260259,
+          "at_13mhz_mohm": 241.06232141539493,
+          "at_13mhz_bound_mohm": 0.022085578131902723,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 6648515.655020117,
+              "last_sample_hz": 21498275.498111103,
+              "previous_in_limit_hz": 6641060.412611616,
+              "next_in_limit_hz": 21522409.42330453,
+              "max_ratio": 7.336567614520518,
+              "peak_ratio_hz": 14557569.385491895,
+              "over_samples": 106,
+              "confirmed_samples": 106
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 13.731274025965126,
+          "worst_hz": 14580584.613734897,
+          "peak_mohm": 343.28185064912816,
+          "at_13mhz_mohm": 221.27635828160507,
+          "at_13mhz_bound_mohm": 0.02111774748042027,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4173590.397829491,
+              "last_sample_hz": 25841340.761109006,
+              "previous_in_limit_hz": 4168910.3865692127,
+              "next_in_limit_hz": 25870350.203512017,
+              "max_ratio": 13.731274025965126,
+              "peak_ratio_hz": 14580584.613734897,
+              "over_samples": 149,
+              "confirmed_samples": 149
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 0.2,
+      "c_nf": 140,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 12275969.810438879,
+          "magnitude_mohm": 267.14959827427964,
+          "target_mohm": 50.0,
+          "ratio": 5.342991965485592,
+          "spatial_bound_mohm": 0.036684118848847924,
+          "numeric_guard_mohm": 2.771495982742797e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 12304209.863067573,
+          "magnitude_mohm": 249.65740921586934,
+          "target_mohm": 25.0,
+          "ratio": 9.986296368634774,
+          "spatial_bound_mohm": 0.03496676061367094,
+          "numeric_guard_mohm": 2.5965740921586937e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "074d3c27a9f9ea4ea6e39b594785e10822bc8bf7f7d7059bc6bd097a4091b8be",
+      "result_sha256": "c1cc28ca53377fa595a9f707628ac283365a859b285509c47baae0f6a6ab12e0",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 5.342991965485592,
+          "worst_hz": 12275969.810438879,
+          "peak_mohm": 267.14959827427964,
+          "at_13mhz_mohm": 233.39234441943833,
+          "at_13mhz_bound_mohm": 0.03356191972738214,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 6321174.536430909,
+              "last_sample_hz": 17566933.976752948,
+              "previous_in_limit_hz": 6314086.3545086915,
+              "next_in_limit_hz": 17586654.585064534,
+              "max_ratio": 5.342991965485592,
+              "peak_ratio_hz": 12275969.810438879,
+              "over_samples": 99,
+              "confirmed_samples": 99
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 9.986296368634774,
+          "worst_hz": 12304209.863067573,
+          "peak_mohm": 249.65740921586934,
+          "at_13mhz_mohm": 220.7293535871819,
+          "at_13mhz_bound_mohm": 0.0317787246989539,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4076404.4291071384,
+              "last_sample_hz": 21186986.129801814,
+              "previous_in_limit_hz": 4071833.3963005743,
+              "next_in_limit_hz": 21210770.602113362,
+              "max_ratio": 9.986296368634774,
+              "peak_ratio_hz": 12304209.863067573,
+              "over_samples": 142,
+              "confirmed_samples": 142
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 0.48,
+      "c_nf": 60,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 16905029.078613743,
+          "magnitude_mohm": 486.6992927338934,
+          "target_mohm": 50.0,
+          "ratio": 9.733985854677869,
+          "spatial_bound_mohm": 0.08197020488731753,
+          "numeric_guard_mohm": 4.966992927338934e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 16922031.975762457,
+          "magnitude_mohm": 455.7473272601679,
+          "target_mohm": 25.0,
+          "ratio": 18.229893090406716,
+          "spatial_bound_mohm": 0.07784863980725952,
+          "numeric_guard_mohm": 4.657473272601679e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "4d1eb2e6bbe024ba6f36779175288958be55d1c37efcb53c679c93f98328f3cb",
+      "result_sha256": "a583d477cf9697aed95e64de9e6834dc17299ce538c7818fdac99cac2e458f9a",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 9.733985854677869,
+          "worst_hz": 16905029.078613743,
+          "peak_mohm": 486.6992927338934,
+          "at_13mhz_mohm": 145.69795255661504,
+          "at_13mhz_bound_mohm": 0.007279130564562914,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 7032146.879356633,
+              "last_sample_hz": 22713266.507998005,
+              "previous_in_limit_hz": 7024261.45614969,
+              "next_in_limit_hz": 22738764.37990176,
+              "max_ratio": 9.733985854677869,
+              "peak_ratio_hz": 16905029.078613743,
+              "over_samples": 107,
+              "confirmed_samples": 107
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 18.229893090406716,
+          "worst_hz": 16922031.975762457,
+          "peak_mohm": 455.7473272601679,
+          "at_13mhz_mohm": 130.92552561816572,
+          "at_13mhz_bound_mohm": 0.007065482073227718,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4277890.353932523,
+              "last_sample_hz": 25239600.893138565,
+              "previous_in_limit_hz": 4273093.387024362,
+              "next_in_limit_hz": 25267934.82345407,
+              "max_ratio": 18.229893090406716,
+              "peak_ratio_hz": 16922031.975762457,
+              "over_samples": 148,
+              "confirmed_samples": 148
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 0.48,
+      "c_nf": 100,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 13050446.902376074,
+          "magnitude_mohm": 301.18344076936694,
+          "target_mohm": 50.0,
+          "ratio": 6.023668815387339,
+          "spatial_bound_mohm": 0.042724993148093054,
+          "numeric_guard_mohm": 3.1118344076936696e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 13071079.39988838,
+          "magnitude_mohm": 281.4130280463083,
+          "target_mohm": 25.0,
+          "ratio": 11.256521121852332,
+          "spatial_bound_mohm": 0.04069620363624597,
+          "numeric_guard_mohm": 2.914130280463083e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "86dcf7ea23314eba892af82d208e5021c5715f61eba93a8e5e5ac994930c7878",
+      "result_sha256": "bffff8b31fca55071f13de3c09a7e70afcf09412af5246e4562e26b4a26f8383",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 6.023668815387339,
+          "worst_hz": 13050446.902376074,
+          "peak_mohm": 301.18344076936694,
+          "at_13mhz_mohm": 300.85716878021657,
+          "at_13mhz_bound_mohm": 0.04215566112855554,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 6603909.411095263,
+              "last_sample_hz": 17042755.78549192,
+              "previous_in_limit_hz": 6596504.18742457,
+              "next_in_limit_hz": 17061887.952314,
+              "max_ratio": 6.023668815387339,
+              "peak_ratio_hz": 13050446.902376074,
+              "over_samples": 94,
+              "confirmed_samples": 94
+            },
+            {
+              "first_sample_hz": 29605440.72690359,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 29598798.19752571,
+              "next_in_limit_hz": null,
+              "max_ratio": 1.030417849514518,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 15,
+              "confirmed_samples": 15
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 11.256521121852332,
+          "worst_hz": 13071079.39988838,
+          "peak_mohm": 281.4130280463083,
+          "at_13mhz_mohm": 280.7982149922858,
+          "at_13mhz_bound_mohm": 0.03999082118236609,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4168910.3865692127,
+              "last_sample_hz": 19044914.6647618,
+              "previous_in_limit_hz": 4164235.623189859,
+              "next_in_limit_hz": 19066294.45152081,
+              "max_ratio": 11.256521121852332,
+              "peak_ratio_hz": 13071079.39988838,
+              "over_samples": 137,
+              "confirmed_samples": 137
+            },
+            {
+              "first_sample_hz": 26876289.423154484,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 26846151.981492724,
+              "next_in_limit_hz": null,
+              "max_ratio": 1.4117662687069785,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 24,
+              "confirmed_samples": 24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 0.48,
+      "c_nf": 140,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 10995579.113318147,
+          "magnitude_mohm": 219.54788828846281,
+          "target_mohm": 50.0,
+          "ratio": 4.390957765769256,
+          "spatial_bound_mohm": 0.0278823967088225,
+          "numeric_guard_mohm": 2.2954788828846284e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 11019291.096460683,
+          "magnitude_mohm": 204.7845185256032,
+          "target_mohm": 25.0,
+          "ratio": 8.191380741024128,
+          "spatial_bound_mohm": 0.02663076297909714,
+          "numeric_guard_mohm": 2.1478451852560324e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "6b88eacbeeff886d8860c228eb9f36c9e1bc09a12e452ee65531fa2342159c73",
+      "result_sha256": "96a9aeccc7b62350bc7b18c27792cda3b008687577fdeee8341861ac10c153ff",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 4.390957765769256,
+          "worst_hz": 10995579.113318147,
+          "peak_mohm": 219.54788828846281,
+          "at_13mhz_mohm": 86.78936035082931,
+          "at_13mhz_bound_mohm": 0.011882823070274674,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 6250649.321369151,
+              "last_sample_hz": 14067520.237153992,
+              "previous_in_limit_hz": 6243640.222147705,
+              "next_in_limit_hz": 14083312.409930378,
+              "max_ratio": 4.390957765769256,
+              "peak_ratio_hz": 10995579.113318147,
+              "over_samples": 88,
+              "confirmed_samples": 88
+            },
+            {
+              "first_sample_hz": 27057825.880906407,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 27027484.87526605,
+              "next_in_limit_hz": null,
+              "max_ratio": 1.2012219668085964,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 20,
+              "confirmed_samples": 20
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 8.191380741024128,
+          "worst_hz": 11019291.096460683,
+          "peak_mohm": 204.7845185256032,
+          "at_13mhz_mohm": 85.65424238561181,
+          "at_13mhz_bound_mohm": 0.011270108866923782,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4067267.4891730933,
+              "last_sample_hz": 15773154.346190052,
+              "previous_in_limit_hz": 4062706.7019770634,
+              "next_in_limit_hz": 15790861.260732513,
+              "max_ratio": 8.191380741024128,
+              "peak_ratio_hz": 11019291.096460683,
+              "over_samples": 126,
+              "confirmed_samples": 126
+            },
+            {
+              "first_sample_hz": 23755828.797269326,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 23729190.450984526,
+              "next_in_limit_hz": null,
+              "max_ratio": 1.731648980079481,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 30,
+              "confirmed_samples": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 1.2,
+      "c_nf": 60,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 13802242.080324305,
+          "magnitude_mohm": 336.0710211358636,
+          "target_mohm": 50.0,
+          "ratio": 6.721420422717272,
+          "spatial_bound_mohm": 0.04896371618760196,
+          "numeric_guard_mohm": 3.4607102113586363e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 13816124.227549424,
+          "magnitude_mohm": 313.8982603585322,
+          "target_mohm": 25.0,
+          "ratio": 12.555930414341287,
+          "spatial_bound_mohm": 0.046638553922904426,
+          "numeric_guard_mohm": 3.2389826035853223e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "b82c8557d72abc4df3a215ab57fc98c510302e0c3e05ada764b7bf15b4ccc0a8",
+      "result_sha256": "ed498cef452114f396ae05b784c781b0555ce158dca3dc12758bca1fc0e54140",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 6.721420422717272,
+          "worst_hz": 13802242.080324305,
+          "peak_mohm": 336.0710211358636,
+          "at_13mhz_mohm": 241.27649545687305,
+          "at_13mhz_bound_mohm": 0.022130843723608316,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 6969310.5218259785,
+              "last_sample_hz": 16221842.17708334,
+              "previous_in_limit_hz": 6961495.559501098,
+              "next_in_limit_hz": 16240052.787773287,
+              "max_ratio": 6.721420422717272,
+              "peak_ratio_hz": 13802242.080324305,
+              "over_samples": 81,
+              "confirmed_samples": 81
+            },
+            {
+              "first_sample_hz": 22309167.321745098,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 22284151.173939284,
+              "next_in_limit_hz": null,
+              "max_ratio": 1.8735622544464974,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 30,
+              "confirmed_samples": 30
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 12.555930414341287,
+          "worst_hz": 13816124.227549424,
+          "peak_mohm": 313.8982603585322,
+          "at_13mhz_mohm": 221.48094425856175,
+          "at_13mhz_bound_mohm": 0.021160549640806214,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4273093.387024362,
+              "last_sample_hz": 17157871.43508616,
+              "previous_in_limit_hz": 4268301.799144081,
+              "next_in_limit_hz": 17177132.830528285,
+              "max_ratio": 12.555930414341287,
+              "peak_ratio_hz": 13816124.227549424,
+              "over_samples": 120,
+              "confirmed_samples": 120
+            },
+            {
+              "first_sample_hz": 20577864.291644983,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 20554789.52210188,
+              "next_in_limit_hz": null,
+              "max_ratio": 2.9962941729633785,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 38,
+              "confirmed_samples": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 1.2,
+      "c_nf": 100,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 10642903.957995001,
+          "magnitude_mohm": 208.67765041448123,
+          "target_mohm": 50.0,
+          "ratio": 4.173553008289625,
+          "spatial_bound_mohm": 0.025580049643807078,
+          "numeric_guard_mohm": 2.1867765041448125e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 10659730.177899934,
+          "magnitude_mohm": 194.32281496193062,
+          "target_mohm": 25.0,
+          "ratio": 7.772912598477225,
+          "spatial_bound_mohm": 0.024467110057090225,
+          "numeric_guard_mohm": 2.0432281496193065e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "509f7c1ab55522cb0a9ea9d47147c367c65553847e0cab14717957046602c437",
+      "result_sha256": "a78a7c69d66cdc92f80e4d860119f948a330655eb557447307629da883cd3f57",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 4.173553008289625,
+          "worst_hz": 10642903.957995001,
+          "peak_mohm": 208.67765041448123,
+          "at_13mhz_mohm": 25.048466662259543,
+          "at_13mhz_bound_mohm": 0.0054385392262453975,
+          "at_13mhz_verdict": "pass",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 6479143.614328964,
+              "last_sample_hz": 12323109.5165705,
+              "previous_in_limit_hz": 6471878.29545921,
+              "next_in_limit_hz": 12336943.417026816,
+              "max_ratio": 4.173553008289625,
+              "peak_ratio_hz": 10642903.957995001,
+              "over_samples": 79,
+              "confirmed_samples": 79
+            },
+            {
+              "first_sample_hz": 18959634.989014696,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 18938374.803711087,
+              "next_in_limit_hz": null,
+              "max_ratio": 2.060386204855121,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 40,
+              "confirmed_samples": 40
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 7.772912598477225,
+          "worst_hz": 10659730.177899934,
+          "peak_mohm": 194.32281496193062,
+          "at_13mhz_mohm": 27.283364502531345,
+          "at_13mhz_bound_mohm": 0.005187593670967622,
+          "at_13mhz_verdict": "fail",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4154901.8165418594,
+              "last_sample_hz": 13078120.65893132,
+              "previous_in_limit_hz": 4150242.7615236957,
+              "next_in_limit_hz": 13092802.133530576,
+              "max_ratio": 7.772912598477225,
+              "peak_ratio_hz": 10659730.177899934,
+              "over_samples": 113,
+              "confirmed_samples": 113
+            },
+            {
+              "first_sample_hz": 16664585.881238617,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 16645899.22487369,
+              "next_in_limit_hz": null,
+              "max_ratio": 3.347994235144229,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 51,
+              "confirmed_samples": 51
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "l_nh": 1.2,
+      "c_nf": 140,
+      "markers": [
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "load",
+          "port": "LOAD",
+          "at_mm": [
+            50.546,
+            17.399
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 8958107.658823004,
+          "magnitude_mohm": 152.61508049995774,
+          "target_mohm": 50.0,
+          "ratio": 3.0523016099991547,
+          "spatial_bound_mohm": 0.016724512419959276,
+          "numeric_guard_mohm": 1.6261508049995776e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000012",
+          "drive_pad_id": "baaf12a900000012"
+        },
+        {
+          "type": "impedance_excess",
+          "role": "observation",
+          "probe_id": "sense",
+          "port": "SENSE",
+          "at_mm": [
+            44.704,
+            38.608
+          ],
+          "drive": "LOAD",
+          "drive_mm": [
+            50.546,
+            17.399
+          ],
+          "layers": [
+            "15",
+            "16"
+          ],
+          "nets": [
+            "1V8",
+            "GND"
+          ],
+          "frequency_hz": 8976136.658388479,
+          "magnitude_mohm": 141.77057020118903,
+          "target_mohm": 25.0,
+          "ratio": 5.670822808047562,
+          "spatial_bound_mohm": 0.01604729082662937,
+          "numeric_guard_mohm": 1.5177057020118906e-07,
+          "root_cause": null,
+          "pad_id": "baaf12a900000013",
+          "drive_pad_id": "baaf12a900000012"
+        }
+      ],
+      "task_sha256": "5bd51e37204b7c82e19264768adfb0247e8928d9d5a88b45d3a4c147d16f3839",
+      "result_sha256": "2d788e325a3a93b85e7625ba3ac4b956bfc852407789d27e2617b6fa9046a0ac",
+      "probes": [
+        {
+          "observe": "LOAD",
+          "target_mohm": 50.0,
+          "worst_ratio": 3.0523016099991547,
+          "worst_hz": 8958107.658823004,
+          "peak_mohm": 152.61508049995774,
+          "at_13mhz_mohm": 20.724946637108065,
+          "at_13mhz_bound_mohm": 0.003248597224105528,
+          "at_13mhz_verdict": "pass",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 6070944.337329425,
+              "last_sample_hz": 10263515.768617123,
+              "previous_in_limit_hz": 6064136.748382998,
+              "next_in_limit_hz": 10275037.57285687,
+              "max_ratio": 3.0523016099991547,
+              "peak_ratio_hz": 8958107.658823004,
+              "over_samples": 69,
+              "confirmed_samples": 69
+            },
+            {
+              "first_sample_hz": 17370940.053543616,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 17351461.334430605,
+              "next_in_limit_hz": null,
+              "max_ratio": 2.129727812785479,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 46,
+              "confirmed_samples": 46
+            }
+          ]
+        },
+        {
+          "observe": "SENSE",
+          "target_mohm": 25.0,
+          "worst_ratio": 5.670822808047562,
+          "worst_hz": 8976136.658388479,
+          "peak_mohm": 141.77057020118903,
+          "at_13mhz_mohm": 13.862694960934416,
+          "at_13mhz_bound_mohm": 0.003201998934147233,
+          "at_13mhz_verdict": "pass",
+          "band_verdict": "fail",
+          "excess_bands": [
+            {
+              "first_sample_hz": 4044514.6377804447,
+              "last_sample_hz": 10929064.269453393,
+              "previous_in_limit_hz": 4039979.3642526404,
+              "next_in_limit_hz": 10941333.21723654,
+              "max_ratio": 5.670822808047562,
+              "peak_ratio_hz": 8976136.658388479,
+              "over_samples": 105,
+              "confirmed_samples": 105
+            },
+            {
+              "first_sample_hz": 14647350.68761002,
+              "last_sample_hz": 30000000.0,
+              "previous_in_limit_hz": 14630926.036502203,
+              "next_in_limit_hz": null,
+              "max_ratio": 3.4785325119289023,
+              "peak_ratio_hz": 30000000.0,
+              "over_samples": 60,
+              "confirmed_samples": 60
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "native_format": {
+    "version": "JLCEDA Pro 4.1.128.eafc08c8",
+    "checks": {
+      "step": {
+        "ok": true,
+        "summary": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      },
+      "control": {
+        "ok": true,
+        "summary": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      },
+      "plane": {
+        "ok": true,
+        "summary": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      },
+      "pair": {
+        "ok": true,
+        "summary": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      },
+      "slot": {
+        "ok": true,
+        "summary": {
+          "error": 0,
+          "warning": 0,
+          "info": 1,
+          "byCode": {
+            "REF_UNVERIFIABLE": 1
+          }
+        }
+      }
+    }
+  },
+  "mixed_reviews": {
+    "total": 7,
+    "ok": 6,
+    "abstain": 1,
+    "invalid": 0,
+    "fail": 3
+  },
+  "board_bytes_unchanged": true,
+  "index_sha256": "b9649be4777c001bc83466d0e9d2ff9978aa90b9e598efa608d288a8c7f0efb2",
+  "batch_sha256": "dbedc7bbcf40b62cff93b747ec5e0658b761e0b5cba90d278340249511c593c6",
+  "generator_sha256": "51bc65fc0542d542139b631ec9f12b40089309ef21311680e38851d4d25e7d25",
+  "template_sha256": "1ada8f7c4f6da2499a339f97cc9849059710ad1ad653475c3a0673593f2fc842",
+  "result_sha256": "e263075305a408debbdcfd8cd19f030e4bbed241f21d44675d1c8222f36a1bba"
+}

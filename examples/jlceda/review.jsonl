@@ -1,0 +1,7 @@
+{"id":"baseline","path":"jlceda/control.jlc"}
+{"id":"narrow","path":"jlceda/step.jlc"}
+{"id":"inner-pair","path":"jlceda/pair.jlc"}
+{"id":"supply","path":"jlceda/plane.jlc"}
+{"id":"low-band","path":"pdn/budget.pdn"}
+{"id":"ki-6","path":"eye/buried-6.eye"}
+{"id":"slot","path":"jlceda/slot.jlc"}

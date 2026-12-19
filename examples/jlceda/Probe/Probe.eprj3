@@ -1,0 +1,78 @@
+{
+  "name": "Probe",
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "31ac0bab00dd8801": {
+        "uuid": "31ac0bab00dd8801",
+        "title": "Coupon Step",
+        "zIndex": 1
+      },
+      "31ac0bab00dd8802": {
+        "uuid": "31ac0bab00dd8802",
+        "title": "Coupon Slot",
+        "zIndex": 2
+      },
+      "31ac0bab00dd8803": {
+        "uuid": "31ac0bab00dd8803",
+        "title": "Coupon Plane",
+        "zIndex": 3
+      },
+      "31ac0bab00dd8804": {
+        "uuid": "31ac0bab00dd8804",
+        "title": "Coupon Pair",
+        "zIndex": 4
+      },
+      "31ac0bab00dd8805": {
+        "uuid": "31ac0bab00dd8805",
+        "title": "Coupon Control",
+        "zIndex": 5
+      }
+    },
+    "schematics": {},
+    "sheets": {},
+    "pcbs": {
+      "795afc1f0aee1101": {
+        "uuid": "795afc1f0aee1101",
+        "title": "Step",
+        "board": "31ac0bab00dd8801",
+        "parent_uuid": "",
+        "source": ""
+      },
+      "795afc1f0aee1102": {
+        "uuid": "795afc1f0aee1102",
+        "title": "Slot",
+        "board": "31ac0bab00dd8802",
+        "parent_uuid": "",
+        "source": ""
+      },
+      "795afc1f0aee1103": {
+        "uuid": "795afc1f0aee1103",
+        "title": "Plane",
+        "board": "31ac0bab00dd8803",
+        "parent_uuid": "",
+        "source": ""
+      },
+      "795afc1f0aee1104": {
+        "uuid": "795afc1f0aee1104",
+        "title": "Pair",
+        "board": "31ac0bab00dd8804",
+        "parent_uuid": "",
+        "source": ""
+      },
+      "795afc1f0aee1105": {
+        "uuid": "795afc1f0aee1105",
+        "title": "Control",
+        "board": "31ac0bab00dd8805",
+        "parent_uuid": "",
+        "source": ""
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "boards": [],
+  "config": {}
+}

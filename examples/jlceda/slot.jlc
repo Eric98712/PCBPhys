@@ -1,0 +1,34 @@
+{
+  "format": "pcbphys.jlceda/1",
+  "name": "四层板 · 参考层开槽",
+  "project": "Probe/Probe.eprj3",
+  "pcb": "Slot",
+  "thickness_unit": "0.1mm",
+  "source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm, planar projection only",
+  "analysis": {
+    "kind": "eye",
+    "nets": [
+      "DATA"
+    ],
+    "signal_layer": 1,
+    "reference_net": "GND",
+    "clearance_mm": 1.1,
+    "reference_ohm": 50,
+    "bitrate_bps": 5000000000,
+    "loss": {
+      "model": "lossless"
+    },
+    "edge": {
+      "rise_ps": 110,
+      "incident_v": 1
+    },
+    "limits": {
+      "min_height_v": 0.94,
+      "min_width_ui": 0.8,
+      "max_impedance_error_ohm": 7
+    },
+    "settings": {
+      "extent_h": 96
+    }
+  }
+}
