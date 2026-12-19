@@ -6,6 +6,8 @@ from hashlib import sha256
 from math import isclose
 from pathlib import Path
 
+from benchmarks import pdn_standalone, review_latency
+
 from pcbphys.contract import decode, digest
 from pcbphys.eye.analysis import eye_code_hash
 from pcbphys.jlceda import _code_hash as jlceda_code_hash
@@ -111,6 +113,30 @@ def _replay(folder, stats):
         _require((a["status"] == "ok") == (a["metrics"] is not None), "withheld metrics")
 
 
+def _latency(doc, stats, timing):
+    _require(doc["benchmark_sha256"] == _source(ROOT / "benchmarks/review_latency.py"), "latency script")
+    for name, solver in (("step", eye_code_hash()), ("slot", None), ("plane", pdn_code_hash())):
+        row = doc["cases"][name]
+        for key in ("board_sha256", "project_sha256", "adapter_sha256"):
+            _require(row[key] == stats["cases"][name]["board"][key], f"timing {name} {key}")
+        _require(row["review_sha256"] == code_hash() and row["solver_sha256"] == solver, "timed source")
+        _require(row["requests_sha256"] == digest(list(review_latency.packets(name))), "timed packets")
+        _require(sum(row["verdict_counts"].values()) == review_latency.COUNT, "review count")
+        for backend in ("numpy", "native") if name == "plane" else ("numpy",):
+            t = row[backend]
+            ms = t["round_trips_ms"]
+            _require(len(ms) == review_latency.COUNT and min(ms) > 0, "round trip times")
+            fresh = review_latency._timing(ms)
+            _require(all(isclose(t[k], fresh[k]) for k in ("median_ms", "p95_ms")), "timing summary")
+    plane = doc["cases"]["plane"]
+    _require(plane["backend"] == timing["native"], "same PDN library")
+    _require(plane["max_peak_delta_mohm"] < 1e-7, "AI feedback peak difference")
+    _require(
+        isclose(plane["speedup"], plane["numpy"]["median_ms"] / plane["native"]["median_ms"]),
+        "AI speedup",
+    )
+
+
 def audit_review():
     def record(name):
         return _checked(decode((OUT / name).read_bytes()))
@@ -120,6 +146,14 @@ def audit_review():
     eye = record("eye/reference.json")
     pdn = record("pdn/reference.json")
     timing = record("pdn/backend.json")
+    standalone = record("pdn/standalone.json")
+    _require(standalone["source_sha256"] == pdn_standalone.sources(), "standalone plane API")
+    _require(standalone["code_sha256"] == pdn_code_hash(), "standalone comparison")
+    for entry in standalone["cases"].values():
+        _require(entry["max_complex_difference_ohm"] < 1e-10, "C++ matrix comparison")
+        _require(sum(entry["matched_limits"].values()) == entry["samples"], "C++ limits")
+    latency = record("review/latency.json")
+    _latency(latency, stats, timing)
     src = ROOT / "benchmarks/external"
     _require(eye["solver_code_sha256"] == eye_code_hash(), "eye sources")
     _require(eye["driver_sha256"] == _source(src / "eye_spice.py"), "eye driver")
@@ -152,6 +186,9 @@ def audit_review():
             ),
             "pdn_ngspice_decks": pdn["ngspice"]["decks"],
             "native_benchmark_sha256": timing["result_sha256"],
+            "standalone_sha256": standalone["result_sha256"],
+            "standalone_matrix_entries": sum(v["entries"] for v in standalone["cases"].values()),
+            "latency_sha256": latency["result_sha256"],
             "native_max_difference_ohm": max(row["max_delta_ohm"] for row in timing["timing"]),
             "hardware_validation": "not_established",
         },

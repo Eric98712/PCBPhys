@@ -1,0 +1,66 @@
+{
+  "format": "pcbphys.pdn.standalone/1",
+  "scope": "C++17 geometry, materials, impedance and pointwise limits. Both implementations share a passive plane model. No continuous-band claim or hardware measurements.",
+  "system": "Windows",
+  "machine": "AMD64",
+  "numpy": "2.3.5",
+  "python": "3.13.9",
+  "code_sha256": "ee197106a6d65af783e1b3bc9711a39cb0eb19ab097d10f4c85f3288171a4d7c",
+  "source_sha256": {
+    "pdn_standalone.py": "c5e0cf2b38f3aecb808baab4474bad39792bb0b804a14c4bf1ea56a283c31b5a",
+    "build_pdn.py": "c7a3d4f62145dac8becacaf455291b394e50397b2a7bee64b6cde26409e85f1f",
+    "pcbphys_pdn.cpp": "56cb0f06e43d1263a3620204158f1caa46e25949b539c4946357a4ef386ccc9a",
+    "pcbphys_pdn.h": "52739e594b3c54023fd29edf57c74df806adccd50d452bdd6a37919a821f9afd",
+    "plane_pair.cpp": "e299d037ef9a6b7ff20f7a68d153cbcb5842b547f8ff5b86bd2a7f14b75fe8bc",
+    "plane_pair.hpp": "ff9be65e232784fc7a836792ed8210bfb80e4428d9148b2acc05d6170bb98730",
+    "example_plane.cpp": "dd7b95ab3f519c212fd1110d794f23881e39aab2e0f2e89707c7e1616ca164cf"
+  },
+  "binary_sha256": "765b69a19bde7b93642340226beb07d3e1833e8e01a83f7d68f4b8b4899cd10e",
+  "cases": {
+    "shared": {
+      "task_sha256": "bd2432ab548fa0675fdf302fd3727e30822eb9953ef7df196502160679b56431",
+      "matrix_csv_sha256": "6ea48c1716abbf63b9308c6cbb874b6df99afd6c3ee747482d73e2778fa945a3",
+      "transfer_csv_sha256": "76f6f4554146470f84abc3482ac4f6c4c46daae3e34c9f5b3f6767705e03f60e",
+      "ports": 5,
+      "samples": 3001,
+      "entries": 75025,
+      "max_complex_difference_ohm": 1.855320616390414e-15,
+      "max_wrapped_phase_difference_deg": 1.4710509448035714e-12,
+      "max_bound_difference_ohm": 3.8624702394796095e-19,
+      "drive": "LOAD",
+      "observe": "SENSE",
+      "peak_hz": 13085640.0,
+      "peak_mohm": 281.08929958415933,
+      "worst_hz": 13085640.0,
+      "worst_ratio": 11.243571983366373,
+      "matched_limits": {
+        "below": 1205,
+        "above": 1795,
+        "inconclusive": 1
+      }
+    },
+    "cavity": {
+      "task_sha256": "6f6ff42a4e6532b728c4edfb2b95da2e277016337b989156d199a3ef011386f2",
+      "matrix_csv_sha256": "0a4caceb17344d3d89c0899795d89eff10ef143ed7d525460c66598108266c5c",
+      "transfer_csv_sha256": "9a319f6b1a4f59f78efcfc05bbdcd7b095a9da784ab55f93ea0086eaaa609d96",
+      "ports": 2,
+      "samples": 4001,
+      "entries": 16004,
+      "max_complex_difference_ohm": 1.778056055693871e-14,
+      "max_wrapped_phase_difference_deg": 5.468864959690765e-12,
+      "max_bound_difference_ohm": 1.7889335846010823e-18,
+      "drive": "IN",
+      "observe": "OUT",
+      "peak_hz": 745000000.0,
+      "peak_mohm": 17767.23281818909,
+      "worst_hz": 744750000.0,
+      "worst_ratio": 3.843114749836592,
+      "matched_limits": {
+        "below": 3801,
+        "above": 200,
+        "inconclusive": 0
+      }
+    }
+  },
+  "result_sha256": "425765e833bd72597df99d78ff1ada182827de4c7de25af94f044f813ce4c8d1"
+}

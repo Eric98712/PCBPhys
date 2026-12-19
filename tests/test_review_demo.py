@@ -49,6 +49,15 @@ def test_only_one_single_frequency_sense_pass_and_all_sampled_bands_fail():
     assert seen == [(140, 1.2)]
 
 
+def test_timed_requests_preserve_board_and_change_analysis_conditions():
+    cases = decode((FOLDER / "latency.json").read_bytes())["cases"]
+    assert cases["step"]["distinct_scenarios"] == cases["plane"]["distinct_scenarios"] == 61
+    assert cases["slot"]["distinct_scenarios"] == 1
+    assert cases["slot"]["verdict_counts"] == {"inconclusive": 61}
+    assert cases["plane"]["max_peak_delta_mohm"] < 1e-7
+    assert cases["plane"]["backend"].startswith("cpp17/2:")
+
+
 def test_demo_display_binds_raw_ids_to_copper_and_planes():
     stats = decode((FOLDER / "results.json").read_bytes())
     data = review_audit._page(FOLDER / "index.html", stats)

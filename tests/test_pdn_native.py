@@ -6,15 +6,18 @@ import ctypes as ct
 import hashlib
 import os
 import shutil
+import subprocess
 from pathlib import Path
 
 import numpy as np
 import pytest
+from benchmarks import pdn_standalone
 from benchmarks.pdn_backend import JOBS, stress
 from tools.build_pdn import build
 
 from pcbphys.contract import decode, digest
 from pcbphys.pdn import impedance, load_task, solve
+from pcbphys.pdn.analysis import _code_hash
 from pcbphys.pdn.cavity import prepare, sheet, terminations
 from pcbphys.pdn.native import NativeTermination
 
@@ -40,6 +43,38 @@ def test_backend_rejects_arbitrary_job_path(tmp_path):
     path.write_text("{}", encoding="utf-8")
     with pytest.raises(ValueError):
         NativeTermination(path)
+
+
+def test_standalone_record_binds_native_sources_and_fixtures():
+    saved = decode((ROOT / "artifacts/pdn/standalone.json").read_bytes())
+    assert saved["source_sha256"] == pdn_standalone.sources()
+    assert saved["code_sha256"] == _code_hash()
+    assert saved["result_sha256"] == digest({k: v for k, v in saved.items() if k != "result_sha256"})
+    for name, case in saved["cases"].items():
+        job = load_task(JOBS / (name + ".pdn"))
+        assert case["task_sha256"] == digest(job.model_dump(mode="json"))
+        assert case["entries"] == len(job.ports) ** 2 * pdn_standalone.CASES[name]
+        assert sum(case["matched_limits"].values()) == case["samples"]
+        assert case["max_complex_difference_ohm"] < 1e-11
+
+
+def test_standalone_driver_from_an_unrelated_working_directory(tmp_path, monkeypatch):
+    if not any(shutil.which(cc) for cc in ("g++", "clang++", "cl")):
+        pytest.skip("C++17 compiler required to reproduce the standalone demonstration")
+    monkeypatch.chdir(tmp_path)
+    program = build(directory=tmp_path / "C++ plane demo", example=True)
+    report = pdn_standalone.run(program)
+    control = decode((ROOT / "artifacts/pdn/standalone.json").read_bytes())["cases"]
+    assert sum(c["entries"] for c in report["cases"].values()) == 91029
+    for name, case in report["cases"].items():
+        assert case["matched_limits"] == control[name]["matched_limits"]
+        assert case["peak_mohm"] == pytest.approx(control[name]["peak_mohm"], rel=1e-8)
+        assert case["max_complex_difference_ohm"] < 1e-10
+    assert report["cases"]["cavity"]["peak_hz"] != report["cases"]["cavity"]["worst_hz"]
+    assert report["cases"]["shared"]["matched_limits"]["inconclusive"] == 1
+    bad = subprocess.run([str(program), "unknown"], capture_output=True, timeout=20, check=False)
+    assert bad.returncode == 2 and b"Usage:" in bad.stderr
+    assert not list(tmp_path.glob("*.csv"))
 
 
 def test_abi_native_shapes_and_invalid_status(native):
