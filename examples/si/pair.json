@@ -1,0 +1,33 @@
+{
+  "format": "pcbphys.si/1",
+  "stackup": {
+    "kind": "microstrip",
+    "height_mm": 0.2,
+    "thickness_mm": 0.035,
+    "er": 4.2,
+    "source": "Nominal SI test coupon, no mask or dielectric tolerance included"
+  },
+  "loss": {
+    "model": "lossless"
+  },
+  "reference_ohm": 50,
+  "sweep": {
+    "start_hz": 0,
+    "stop_hz": 6000000000,
+    "points": 301
+  },
+  "edge": {
+    "rise_ps": 280,
+    "incident_v": 1
+  },
+  "name": "50 mm coupled microstrip",
+  "kicad": {
+    "path": "boards/pair.kicad_pcb",
+    "nets": [
+      "AGG",
+      "VIC"
+    ],
+    "reference_net": "GND",
+    "clearance_mm": 2
+  }
+}

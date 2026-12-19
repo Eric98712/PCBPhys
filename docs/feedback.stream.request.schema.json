@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "Board": {
+      "additionalProperties": false,
+      "properties": {
+        "board": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[^/\\\\:\\x00]+\\.kicad_pcb$",
+          "title": "Board",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "board"
+      ],
+      "title": "Board",
+      "type": "object"
+    },
+    "Explicit": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "pair": "#/$defs/Pair",
+                "separate": "#/$defs/Separate"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Pair"
+              },
+              {
+                "$ref": "#/$defs/Separate"
+              }
+            ]
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sections"
+      ],
+      "title": "Explicit",
+      "type": "object"
+    },
+    "Pair": {
+      "additionalProperties": false,
+      "description": "Both strips present throughout a common parallel run.",
+      "properties": {
+        "gap_mm": {
+          "description": "Clear edge-to-edge gap, in mm",
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Gap Mm",
+          "type": "number"
+        },
+        "kind": {
+          "const": "pair",
+          "title": "Kind",
+          "type": "string"
+        },
+        "length_mm": {
+          "maximum": 100000,
+          "minimum": 1e-05,
+          "title": "Length Mm",
+          "type": "number"
+        },
+        "widths_mm": {
+          "items": {
+            "maximum": 300,
+            "minimum": 1e-05,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Widths Mm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "length_mm",
+        "widths_mm",
+        "gap_mm"
+      ],
+      "title": "Pair",
+      "type": "object"
+    },
+    "Separate": {
+      "additionalProperties": false,
+      "description": "Two ideal isolated lines. Zero length is a through connection.",
+      "properties": {
+        "kind": {
+          "const": "separate",
+          "title": "Kind",
+          "type": "string"
+        },
+        "lengths_mm": {
+          "items": {
+            "maximum": 100000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Lengths Mm",
+          "type": "array"
+        },
+        "widths_mm": {
+          "items": {
+            "maximum": 300,
+            "minimum": 1e-05,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Widths Mm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "lengths_mm",
+        "widths_mm"
+      ],
+      "title": "Separate",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Explicit"
+    },
+    {
+      "$ref": "#/$defs/Board"
+    }
+  ]
+}

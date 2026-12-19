@@ -1,0 +1,1820 @@
+{
+  "$defs": {
+    "CaseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "currents_a": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "dissipated_w": {
+          "type": "number"
+        },
+        "id": {
+          "type": "string"
+        },
+        "input_power_w": {
+          "type": "number"
+        },
+        "interface_loss_w": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "kelvin": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "branch_a": {
+                "type": "number"
+              },
+              "error_ohm": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "error_sign_resolved": {
+                "type": "boolean"
+              },
+              "error_v": {
+                "type": "number"
+              },
+              "reference_ohm": {
+                "type": "number"
+              },
+              "reference_v": {
+                "type": "number"
+              },
+              "relative_error": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "resistor": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "resistor",
+              "branch_a",
+              "reference_ohm",
+              "reference_v",
+              "error_v",
+              "error_sign_resolved",
+              "error_ohm",
+              "relative_error"
+            ],
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "layer_loss_w": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "links": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "current_a": {
+                "type": "number"
+              },
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "via",
+                  "resistor"
+                ]
+              },
+              "layers": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "loss_w": {
+                "type": "number"
+              },
+              "nonuniform_loss_w": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "voltage_v": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "layers",
+              "current_a",
+              "voltage_v",
+              "loss_w",
+              "nonuniform_loss_w"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "mesh_check": {
+          "properties": {
+            "observation_change_v": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "violations": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "passed",
+            "violations"
+          ],
+          "type": "object"
+        },
+        "observation_sign_resolved": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "type": "object"
+        },
+        "observation_v": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "port_v": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "type": "object"
+        },
+        "power_interval_w": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "power_residual_w": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "currents_a",
+        "port_v",
+        "observation_v",
+        "observation_sign_resolved",
+        "kelvin",
+        "links",
+        "layer_loss_w",
+        "interface_loss_w",
+        "input_power_w",
+        "dissipated_w",
+        "power_residual_w",
+        "mesh_check"
+      ],
+      "type": "object"
+    },
+    "Contact": {
+      "additionalProperties": false,
+      "properties": {
+        "contact_ohm_mm2": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Specific contact resistivity for a finite distributed interface",
+          "title": "Contact Ohm Mm2"
+        },
+        "edge_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Edge Mm"
+        },
+        "holes_mm": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "minItems": 3,
+            "type": "array"
+          },
+          "title": "Holes Mm",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
+        "mode": {
+          "default": "ideal",
+          "enum": [
+            "ideal",
+            "uniform",
+            "interface"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net"
+        },
+        "outline_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outline Mm"
+        },
+        "pad": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pad"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Contact",
+      "type": "object"
+    },
+    "Copper": {
+      "additionalProperties": false,
+      "properties": {
+        "holes_mm": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "minItems": 3,
+            "type": "array"
+          },
+          "title": "Holes Mm",
+          "type": "array"
+        },
+        "layer": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Layer",
+          "type": "string"
+        },
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "outline_mm": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "minItems": 3,
+          "title": "Outline Mm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "layer",
+        "net",
+        "outline_mm"
+      ],
+      "title": "Copper",
+      "type": "object"
+    },
+    "KelvinReference": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_ohm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Ohm"
+        },
+        "resistor": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Resistor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resistor"
+      ],
+      "title": "KelvinReference",
+      "type": "object"
+    },
+    "KiCad": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "plating_um": {
+          "exclusiveMinimum": 0,
+          "title": "Plating Um",
+          "type": "number"
+        },
+        "via_model": {
+          "default": "axial",
+          "enum": [
+            "axial",
+            "shell"
+          ],
+          "title": "Via Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "plating_um"
+      ],
+      "title": "KiCad",
+      "type": "object"
+    },
+    "Layer": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Material"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "thickness_um": {
+          "exclusiveMinimum": 0,
+          "title": "Thickness Um",
+          "type": "number"
+        },
+        "z_mm": {
+          "description": "Copper midplane coordinate in ascending stack order",
+          "title": "Z Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "z_mm",
+        "thickness_um"
+      ],
+      "title": "Layer",
+      "type": "object"
+    },
+    "LoadCase": {
+      "additionalProperties": false,
+      "properties": {
+        "currents_a": {
+          "minProperties": 1,
+          "patternProperties": {
+            "^\\S(?:.*\\S)?$": {
+              "type": "number"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Currents A",
+          "type": "object"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "currents_a"
+      ],
+      "title": "LoadCase",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha_per_k": {
+          "default": 0.00393,
+          "title": "Alpha Per K",
+          "type": "number"
+        },
+        "rho20_ohm_m": {
+          "default": 1.724e-08,
+          "exclusiveMinimum": 0,
+          "title": "Rho20 Ohm M",
+          "type": "number"
+        },
+        "source": {
+          "default": "Nominal copper, linear temperature coefficient",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "title": "Material",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kelvin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KelvinReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "negative": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Negative",
+          "type": "string"
+        },
+        "positive": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Positive",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "positive",
+        "negative"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Pair": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "negative": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Negative",
+          "type": "string"
+        },
+        "positive": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Positive",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "positive",
+        "negative"
+      ],
+      "title": "Pair",
+      "type": "object"
+    },
+    "Probe": {
+      "additionalProperties": false,
+      "properties": {
+        "at_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At Mm"
+        },
+        "holes_mm": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "minItems": 3,
+            "type": "array"
+          },
+          "title": "Holes Mm",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
+        "net": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net"
+        },
+        "outline_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outline Mm"
+        },
+        "pad": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pad"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Probe",
+      "type": "object"
+    },
+    "Resistor": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "negative": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Negative",
+          "type": "string"
+        },
+        "positive": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Positive",
+          "type": "string"
+        },
+        "resistance_ohm": {
+          "exclusiveMinimum": 0,
+          "title": "Resistance Ohm",
+          "type": "number"
+        },
+        "source": {
+          "default": "Ideal lumped resistor at the specified operating point",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "positive",
+        "negative",
+        "resistance_ohm"
+      ],
+      "title": "Resistor",
+      "type": "object"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_tolerance_ohm": {
+          "default": 1e-07,
+          "minimum": 0,
+          "title": "Absolute Tolerance Ohm",
+          "type": "number"
+        },
+        "levels": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Levels",
+          "type": "integer"
+        },
+        "max_edge_mm": {
+          "default": 0.8,
+          "exclusiveMinimum": 0,
+          "title": "Max Edge Mm",
+          "type": "number"
+        },
+        "max_nodes": {
+          "default": 250000,
+          "maximum": 2000000,
+          "minimum": 8,
+          "title": "Max Nodes",
+          "type": "integer"
+        },
+        "relative_tolerance": {
+          "default": 0.01,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Relative Tolerance",
+          "type": "number"
+        },
+        "via_sides": {
+          "default": 48,
+          "maximum": 512,
+          "minimum": 12,
+          "multipleOf": 4,
+          "title": "Via Sides",
+          "type": "integer"
+        }
+      },
+      "title": "Settings",
+      "type": "object"
+    },
+    "Via": {
+      "additionalProperties": false,
+      "properties": {
+        "at_mm": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "At Mm",
+          "type": "array"
+        },
+        "drill_mm": {
+          "description": "Finished hole inside diameter, not tool diameter",
+          "exclusiveMinimum": 0,
+          "title": "Drill Mm",
+          "type": "number"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Layers",
+          "type": "array"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Material"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "model": {
+          "default": "axial",
+          "enum": [
+            "axial",
+            "shell"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "plating_um": {
+          "exclusiveMinimum": 0,
+          "title": "Plating Um",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "net",
+        "at_mm",
+        "drill_mm",
+        "plating_um",
+        "layers"
+      ],
+      "title": "Via",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "else": {
+    "properties": {
+      "quality": {
+        "properties": {
+          "passed": {
+            "const": false
+          },
+          "reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "ok"
+      }
+    }
+  },
+  "properties": {
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/CaseResult"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "format": {
+      "const": "pcbphys.dc.result/1"
+    },
+    "h_ohm": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "type": "array"
+    },
+    "hardware_validation": {
+      "const": "not_established"
+    },
+    "kelvin_error_ohm_per_drive": {
+      "additionalProperties": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "links": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "a_per_a": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "via",
+              "resistor"
+            ]
+          },
+          "layers": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "enum": [
+              "axial",
+              "lumped",
+              "shell"
+            ]
+          },
+          "resistance_ohm": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "layers",
+          "resistance_ohm",
+          "model",
+          "a_per_a"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "mesh_delta": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "h_ohm": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "kelvin_error_ohm_per_drive": {
+              "additionalProperties": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            "z_ohm": {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "z_ohm",
+            "h_ohm",
+            "kelvin_error_ohm_per_drive"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "maxItems": 2048,
+      "title": "Observations",
+      "type": "array"
+    },
+    "ports": {
+      "items": {
+        "$ref": "#/$defs/Pair"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "title": "Ports",
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "geometry_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "geos": {
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "kicad_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "numpy": {
+          "type": "string"
+        },
+        "protocol_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "scipy": {
+          "type": "string"
+        },
+        "shapely": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry_sha256",
+        "protocol_sha256",
+        "input_sha256",
+        "code_sha256",
+        "version",
+        "python",
+        "numpy",
+        "scipy",
+        "shapely",
+        "geos"
+      ],
+      "type": "object"
+    },
+    "quality": {
+      "additionalProperties": false,
+      "properties": {
+        "flux_indicator": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "per_port": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "worst_edge": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "contribution": {
+                      "type": "number"
+                    },
+                    "endpoints_mm": {
+                      "items": {
+                        "items": {
+                          "type": "number"
+                        },
+                        "type": "array"
+                      },
+                      "type": "array"
+                    },
+                    "layer_index": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "net": {
+                      "type": "string"
+                    },
+                    "port_index": {
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "layer_index",
+                    "net",
+                    "endpoints_mm",
+                    "port_index",
+                    "contribution"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "per_port",
+            "max",
+            "limit",
+            "passed",
+            "worst_edge"
+          ],
+          "type": "object"
+        },
+        "levels": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "changes": {
+                "additionalProperties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "absolute_tolerance": {
+                      "type": "number"
+                    },
+                    "change_at_index": {
+                      "type": "number"
+                    },
+                    "limit_at_index": {
+                      "type": "number"
+                    },
+                    "max_abs_change": {
+                      "type": "number"
+                    },
+                    "passed": {
+                      "type": "boolean"
+                    },
+                    "worst_margin_index": {
+                      "items": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "max_abs_change",
+                    "absolute_tolerance",
+                    "worst_margin_index",
+                    "change_at_index",
+                    "limit_at_index",
+                    "passed"
+                  ],
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              "checks": {
+                "additionalProperties": false,
+                "properties": {
+                  "initial_matrix_residual_a": {
+                    "type": "number"
+                  },
+                  "iterative_refinements": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "max_kcl_a_per_unit_a": {
+                    "type": "number"
+                  },
+                  "max_power_mismatch_normalized": {
+                    "type": "number"
+                  },
+                  "max_reciprocity_mismatch_normalized": {
+                    "type": "number"
+                  },
+                  "min_driving_resistance_ohm": {
+                    "type": "number"
+                  },
+                  "min_normalized_power_increment": {
+                    "type": "number"
+                  },
+                  "min_symmetric_eigenvalue_ohm": {
+                    "type": "number"
+                  },
+                  "passed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "initial_matrix_residual_a",
+                  "iterative_refinements",
+                  "max_kcl_a_per_unit_a",
+                  "max_power_mismatch_normalized",
+                  "max_reciprocity_mismatch_normalized",
+                  "min_symmetric_eigenvalue_ohm",
+                  "min_driving_resistance_ohm",
+                  "passed"
+                ],
+                "type": "object"
+              },
+              "copper_area_mm2": {
+                "type": "number"
+              },
+              "driven_components": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "interfaces": {
+                "additionalProperties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "max_local_edge_mm": {
+                      "type": "number"
+                    },
+                    "passed": {
+                      "type": "boolean"
+                    },
+                    "transfer_length_mm": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "transfer_length_mm",
+                    "max_local_edge_mm",
+                    "passed"
+                  ],
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              "matrix_nnz": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "max_edge_mm": {
+                "type": "number"
+              },
+              "mesh_nodes": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "physical_components": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "triangles": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "unit_drives": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "unknowns": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "wall_internal_nodes": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "wall_triangles": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "max_edge_mm",
+              "mesh_nodes",
+              "triangles",
+              "wall_triangles",
+              "wall_internal_nodes",
+              "unknowns",
+              "physical_components",
+              "driven_components",
+              "matrix_nnz",
+              "copper_area_mm2",
+              "unit_drives",
+              "checks",
+              "changes",
+              "interfaces"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "resolution_screen": {
+          "additionalProperties": false,
+          "properties": {
+            "findings": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "feature": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "layer": {
+                    "type": "string"
+                  },
+                  "limit_mm": {
+                    "type": "number"
+                  },
+                  "size_mm": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "layer",
+                  "id",
+                  "feature",
+                  "size_mm",
+                  "limit_mm"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "passed",
+            "findings"
+          ],
+          "type": "object"
+        },
+        "surface_gap_screen": {
+          "additionalProperties": false,
+          "properties": {
+            "abstain_at_or_below": {
+              "type": "number"
+            },
+            "findings": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "abstain": {
+                    "type": "boolean"
+                  },
+                  "contacts": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "gap_mm": {
+                    "type": "number"
+                  },
+                  "gap_over_thickness": {
+                    "type": "number"
+                  },
+                  "layer": {
+                    "type": "string"
+                  },
+                  "net": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "contacts",
+                  "net",
+                  "layer",
+                  "gap_mm",
+                  "gap_over_thickness",
+                  "abstain"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "passed": {
+              "type": "boolean"
+            },
+            "warn_at_or_below": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "abstain_at_or_below",
+            "warn_at_or_below",
+            "findings",
+            "passed"
+          ],
+          "type": "object"
+        },
+        "variational_bounds": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "available": {
+                  "const": false
+                },
+                "reason": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "available",
+                "reason"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "available": {
+                  "const": true
+                },
+                "diagonal_gap_ohm": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "diagonal_gap_relative": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "lower_power_matrix_ohm": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "method": {
+                  "const": "potential_stream_p1"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "roundoff_padding_ohm": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "type": "array"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "upper_power_matrix_ohm": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "z_entry_lower_ohm": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                },
+                "z_entry_upper_ohm": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "available",
+                "method",
+                "scope",
+                "lower_power_matrix_ohm",
+                "upper_power_matrix_ohm",
+                "z_entry_lower_ohm",
+                "z_entry_upper_ohm",
+                "diagonal_gap_ohm",
+                "diagonal_gap_relative",
+                "roundoff_padding_ohm",
+                "passed"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "resolution_screen",
+        "passed",
+        "reasons",
+        "levels",
+        "flux_indicator",
+        "variational_bounds",
+        "surface_gap_screen"
+      ],
+      "type": "object"
+    },
+    "result_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "scope": {
+      "const": "isothermal_ohmic_dc"
+    },
+    "specification": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/LoadCase"
+          },
+          "maxItems": 10000,
+          "title": "Cases",
+          "type": "array"
+        },
+        "contacts": {
+          "items": {
+            "$ref": "#/$defs/Contact"
+          },
+          "minItems": 2,
+          "title": "Contacts",
+          "type": "array"
+        },
+        "format": {
+          "const": "pcbphys.dc/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "layers": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Layer"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "const": "from_board",
+              "type": "string"
+            }
+          ],
+          "title": "Layers"
+        },
+        "material": {
+          "$ref": "#/$defs/Material"
+        },
+        "probes": {
+          "items": {
+            "$ref": "#/$defs/Probe"
+          },
+          "title": "Probes",
+          "type": "array"
+        },
+        "resistors": {
+          "items": {
+            "$ref": "#/$defs/Resistor"
+          },
+          "title": "Resistors",
+          "type": "array"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        },
+        "temperature_c": {
+          "default": 20.0,
+          "exclusiveMinimum": -273.15,
+          "title": "Temperature C",
+          "type": "number"
+        },
+        "vias": {
+          "items": {
+            "$ref": "#/$defs/Via"
+          },
+          "title": "Vias",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "layers",
+        "temperature_c",
+        "material",
+        "vias",
+        "contacts",
+        "probes",
+        "resistors",
+        "cases",
+        "settings"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "abstain"
+      ]
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "z_ohm": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "name",
+    "status",
+    "scope",
+    "hardware_validation",
+    "provenance",
+    "specification",
+    "ports",
+    "observations",
+    "z_ohm",
+    "h_ohm",
+    "mesh_delta",
+    "links",
+    "kelvin_error_ohm_per_drive",
+    "quality",
+    "warnings",
+    "cases",
+    "result_sha256"
+  ],
+  "then": {
+    "properties": {
+      "mesh_delta": {
+        "type": "object"
+      },
+      "quality": {
+        "properties": {
+          "levels": {
+            "minItems": 2
+          },
+          "passed": {
+            "const": true
+          },
+          "reasons": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  },
+  "title": "PCBPhys DC result v1",
+  "type": "object"
+}

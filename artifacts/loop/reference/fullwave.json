@@ -1,0 +1,3957 @@
+{
+  "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+  "evidence": "numerical_comparison_only",
+  "format": "pcbphys.loop.fullwave/1",
+  "hardware_validation": "not_established",
+  "holdout": {
+    "all_extractions_stable": true,
+    "cases": {
+      "sheet4": {
+        "effective_series_change_nh": [
+          1.856173090738601,
+          1.860219809689175,
+          1.8669906674451366,
+          1.8765255717729166,
+          1.8888812340845116,
+          1.9041320188546234,
+          1.9223710501000004,
+          1.9437115886253469,
+          1.9682886999833442,
+          1.9962612412057652
+        ],
+        "excess_nh": 1.8548377623965486,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.033917368103213885,
+        "fit_hz": [
+          25000000.0,
+          50000000.0,
+          75000000.0,
+          100000000.0,
+          125000000.0,
+          150000000.0,
+          175000000.0,
+          200000000.0,
+          225000000.0,
+          250000000.0
+        ],
+        "grid_sha256": "347ae9d4017adcf5fb23a32331751ad3179f38e6a0c2d04c386a7209535f1bf0",
+        "max_extraction_change_nh": 0.0014753393441118146,
+        "narrower_band_nh": 1.854710149133503,
+        "slot": {
+          "actual_time_s": 2.499933282326876e-09,
+          "board": "split.kicad_pcb",
+          "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+          "case": "sheet4_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": [
+              2,
+              6
+            ],
+            "cells": [
+              86,
+              87,
+              45
+            ],
+            "copper_mm": 0.0,
+            "dielectric_cells": 4,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 30262,
+          "json_sha256": "4553a343f7ccc64b883e22e9aabe2396a386d78abfbfd72b2a531a63be6a81d8",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2018,
+            "port_ut_1": 2018
+          },
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 3.25324256597155e-05,
+            "port_ut_1": 3.448912346705351e-05
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 8.260965178530422e-14,
+          "xml_sha256": "e33dac0a3e1703379e09966740022b96a65e83eb3ef82857c95d49e6834daefb"
+        },
+        "solid": {
+          "actual_time_s": 2.499933282326876e-09,
+          "board": "step.kicad_pcb",
+          "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+          "case": "sheet4_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": null,
+            "cells": [
+              86,
+              87,
+              45
+            ],
+            "copper_mm": 0.0,
+            "dielectric_cells": 4,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 30262,
+          "json_sha256": "5c1059fb55901900119e849c25d1c8fb4e3d84d752625ffacf3ed0b87a652e8f",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2018,
+            "port_ut_1": 2018
+          },
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 1.6893106849643213e-06,
+            "port_ut_1": 1.7933342373713361e-06
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 8.260965178530422e-14,
+          "xml_sha256": "fb6b85b740541f973d0e8191691d0ad76f1af5724923f12ad5e22f80a915bf3d"
+        },
+        "stable_extraction": true,
+        "window_estimates_nh": {
+          "1.5": 1.8533624230524368,
+          "2.0": 1.8542546401206161,
+          "2.5": 1.8548377623965486
+        }
+      },
+      "sheet8": {
+        "effective_series_change_nh": [
+          1.865505772737004,
+          1.8695621802340792,
+          1.8763489144289174,
+          1.8859054846282224,
+          1.8982880605385857,
+          1.9135703369667227,
+          1.9318446586894278,
+          1.95322341819243,
+          1.9778407449469777,
+          2.0058545127169642
+        ],
+        "excess_nh": 1.86416737462567,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.0287429142142257,
+        "fit_hz": [
+          25000000.0,
+          50000000.0,
+          75000000.0,
+          100000000.0,
+          125000000.0,
+          150000000.0,
+          175000000.0,
+          200000000.0,
+          225000000.0,
+          250000000.0
+        ],
+        "grid_sha256": "77c97186dd45a0e4213264547a000c4dfc7d59fa141f796c0893e0a0ba0fdc51",
+        "max_extraction_change_nh": 0.0010482998080889594,
+        "narrower_band_nh": 1.8640407223133308,
+        "slot": {
+          "actual_time_s": 2.499979171517046e-09,
+          "board": "split.kicad_pcb",
+          "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+          "case": "sheet8_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": [
+              2,
+              6
+            ],
+            "cells": [
+              97,
+              104,
+              49
+            ],
+            "copper_mm": 0.0,
+            "dielectric_cells": 8,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 48107,
+          "json_sha256": "4339151785c69963f6e05adedb319897e1a8f8d6237aa79119caaa4d63fad3bf",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2005,
+            "port_ut_1": 2005
+          },
+          "refinement_sha256": "3f341ef557858c184b7c3d7e4456d4bf4fd735d32670eb7d8efce142210fbb2e",
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 3.270544477991423e-05,
+            "port_ut_1": 3.399478646457195e-05
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 5.196705617721009e-14,
+          "xml_sha256": "1105b31252e05be877b781c16fdc77ea1dbcb6c467733474f91fccb08923c462"
+        },
+        "solid": {
+          "actual_time_s": 2.499979171517046e-09,
+          "board": "step.kicad_pcb",
+          "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+          "case": "sheet8_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": null,
+            "cells": [
+              97,
+              104,
+              49
+            ],
+            "copper_mm": 0.0,
+            "dielectric_cells": 8,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 48107,
+          "json_sha256": "d94c0de108b40905ae509f7d996f2488006d6c5d5d791937cebb7651108912b1",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2005,
+            "port_ut_1": 2005
+          },
+          "refinement_sha256": "3f341ef557858c184b7c3d7e4456d4bf4fd735d32670eb7d8efce142210fbb2e",
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 2.0580999600522426e-06,
+            "port_ut_1": 2.1140643495899372e-06
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 5.196705617721009e-14,
+          "xml_sha256": "b7c8f2dc176d5851b68907b10dae59bae23522d4be49192a73e8a50de3261397"
+        },
+        "stable_extraction": true,
+        "window_estimates_nh": {
+          "1.5": 1.863119074817581,
+          "2.0": 1.8635289451058863,
+          "2.5": 1.86416737462567
+        }
+      },
+      "thick2": {
+        "effective_series_change_nh": [
+          1.7325637656352362,
+          1.7362281521063616,
+          1.7423591720778844,
+          1.750992726974303,
+          1.762179757187745,
+          1.7759869283517005,
+          1.7924975265261018,
+          1.811812574618735,
+          1.8340521879956353,
+          1.859357194452759
+        ],
+        "excess_nh": 1.7313535271755773,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.10765880419811813,
+        "fit_hz": [
+          25000000.0,
+          50000000.0,
+          75000000.0,
+          100000000.0,
+          125000000.0,
+          150000000.0,
+          175000000.0,
+          200000000.0,
+          225000000.0,
+          250000000.0
+        ],
+        "grid_sha256": "5c92ff0785dca859d8d1e334a2b0798797143d0d6958cd60de683f87407b94f6",
+        "max_extraction_change_nh": 0.0005922323189897494,
+        "narrower_band_nh": 1.731239773790262,
+        "slot": {
+          "actual_time_s": 2.499942200227955e-09,
+          "board": "split.kicad_pcb",
+          "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+          "case": "thick2_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": [
+              2,
+              6
+            ],
+            "cells": [
+              71,
+              74,
+              43
+            ],
+            "copper_mm": 0.035,
+            "dielectric_cells": 2,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 27198,
+          "json_sha256": "9317d61fd856e2804eae769c32cfe3b496f70856f56f9c245972c82b8b640531",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2093,
+            "port_ut_1": 2093
+          },
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 3.288308816678753e-05,
+            "port_ut_1": 3.644013874269866e-05
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.191639827295957e-14,
+          "xml_sha256": "717be10439902b4a50a83314dced3bbb961e43651cb22b9b75092aacf44e33e9"
+        },
+        "solid": {
+          "actual_time_s": 2.499942200227955e-09,
+          "board": "step.kicad_pcb",
+          "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+          "case": "thick2_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": null,
+            "cells": [
+              71,
+              74,
+              43
+            ],
+            "copper_mm": 0.035,
+            "dielectric_cells": 2,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 27198,
+          "json_sha256": "cc88323c6e3683d15157d707cfe2cd01dd616b6637e4d70056c40a95afbf1c33",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2093,
+            "port_ut_1": 2093
+          },
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 2.7333913794068533e-06,
+            "port_ut_1": 3.188834385925224e-06
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.191639827295957e-14,
+          "xml_sha256": "04b31af4ea1e96e26f4f127cc89c460f047f1a6ccc319daf9b6652749b024d49"
+        },
+        "stable_extraction": true,
+        "window_estimates_nh": {
+          "1.5": 1.731945759494567,
+          "2.0": 1.730773185491242,
+          "2.5": 1.7313535271755773
+        }
+      },
+      "thick4": {
+        "effective_series_change_nh": [
+          1.7756137663733305,
+          1.7793407847017406,
+          1.7855757543026805,
+          1.7943539529892873,
+          1.8057255094247782,
+          1.8197561464818586,
+          1.8365281439420897,
+          1.8561415287613297,
+          1.8787155061742642,
+          1.9043901517432156
+        ],
+        "excess_nh": 1.7743833009334173,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.08079746723645287,
+        "fit_hz": [
+          25000000.0,
+          50000000.0,
+          75000000.0,
+          100000000.0,
+          125000000.0,
+          150000000.0,
+          175000000.0,
+          200000000.0,
+          225000000.0,
+          250000000.0
+        ],
+        "grid_sha256": "347ae9d4017adcf5fb23a32331751ad3179f38e6a0c2d04c386a7209535f1bf0",
+        "max_extraction_change_nh": 0.0016333627868332368,
+        "narrower_band_nh": 1.7742706255278393,
+        "slot": {
+          "actual_time_s": 2.499933282326876e-09,
+          "board": "split.kicad_pcb",
+          "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+          "case": "thick4_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": [
+              2,
+              6
+            ],
+            "cells": [
+              86,
+              87,
+              45
+            ],
+            "copper_mm": 0.035,
+            "dielectric_cells": 4,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 30262,
+          "json_sha256": "f96b36738a4d72983f7309076a076d415ddb0ff00f6af2c79c07841fd2a48258",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2018,
+            "port_ut_1": 2018
+          },
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 3.310501638897466e-05,
+            "port_ut_1": 3.608348088381456e-05
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 8.260965178530422e-14,
+          "xml_sha256": "afa5e919cfd7f6a85a316e6445ed8842de551d59aa9568d7c9395791a3b96627"
+        },
+        "solid": {
+          "actual_time_s": 2.499933282326876e-09,
+          "board": "step.kicad_pcb",
+          "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+          "case": "thick4_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": null,
+            "cells": [
+              86,
+              87,
+              45
+            ],
+            "copper_mm": 0.035,
+            "dielectric_cells": 4,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 30262,
+          "json_sha256": "286a780b2b662304d5a37503a16dbbae59158a5051763c149ae98b9cad678eb0",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2018,
+            "port_ut_1": 2018
+          },
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 2.2003768829256816e-06,
+            "port_ut_1": 2.4842483952883078e-06
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 8.260965178530422e-14,
+          "xml_sha256": "8ed10ae9b1ad27f56b04e02d8f0981bc7d38f55d1aef81aa7bfa92d243acee9d"
+        },
+        "stable_extraction": true,
+        "window_estimates_nh": {
+          "1.5": 1.772749938146584,
+          "2.0": 1.7737188532472923,
+          "2.5": 1.7743833009334173
+        }
+      },
+      "thick8": {
+        "effective_series_change_nh": [
+          1.7807067597874957,
+          1.7844198959770206,
+          1.790631184487237,
+          1.7993750940332982,
+          1.8107006341327239,
+          1.82467211021607,
+          1.8413700988259543,
+          1.86089264920894,
+          1.8833567222661287,
+          1.9088998843002591
+        ],
+        "excess_nh": 1.7794810013506834,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.07770129386032276,
+        "fit_hz": [
+          25000000.0,
+          50000000.0,
+          75000000.0,
+          100000000.0,
+          125000000.0,
+          150000000.0,
+          175000000.0,
+          200000000.0,
+          225000000.0,
+          250000000.0
+        ],
+        "grid_sha256": "77c97186dd45a0e4213264547a000c4dfc7d59fa141f796c0893e0a0ba0fdc51",
+        "max_extraction_change_nh": 0.0017768093445553745,
+        "narrower_band_nh": 1.7793705362056957,
+        "slot": {
+          "actual_time_s": 2.499979171517046e-09,
+          "board": "split.kicad_pcb",
+          "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+          "case": "thick8_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": [
+              2,
+              6
+            ],
+            "cells": [
+              97,
+              104,
+              49
+            ],
+            "copper_mm": 0.035,
+            "dielectric_cells": 8,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 48107,
+          "json_sha256": "7c70e9979535e2b671a378cd281a235804918c5f5d4cf1070deba5bc062fda1f",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2005,
+            "port_ut_1": 2005
+          },
+          "refinement_sha256": "3f341ef557858c184b7c3d7e4456d4bf4fd735d32670eb7d8efce142210fbb2e",
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 3.3194826811266995e-05,
+            "port_ut_1": 3.576201868180623e-05
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 5.196705617721009e-14,
+          "xml_sha256": "51080c28d804e2c96f1b616188deab4388e1a69bb8294d35e5fe4cf07639a619"
+        },
+        "solid": {
+          "actual_time_s": 2.499979171517046e-09,
+          "board": "step.kicad_pcb",
+          "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+          "case": "thick8_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.coupon-fdtd/1",
+          "geometry": {
+            "aperture_mm": null,
+            "cells": [
+              97,
+              104,
+              49
+            ],
+            "copper_mm": 0.035,
+            "dielectric_cells": 8,
+            "dielectric_x_mm": [
+              -31,
+              31
+            ],
+            "dielectric_y_mm": [
+              -7,
+              8
+            ],
+            "er": 4.2,
+            "height_mm": 0.2,
+            "inner_width_mm": 0.2,
+            "outer_width_mm": 0.4,
+            "plane_x_mm": [
+              -30,
+              30
+            ],
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 25,
+            "step_offset_mm": 10,
+            "voltage_odd_symmetry": true
+          },
+          "iterations": 48107,
+          "json_sha256": "fdcc76ea7869338b428d30f7344ff33bcc8680e03a4c5eb8375f8254e68315e6",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2005,
+            "port_ut_1": 2005
+          },
+          "refinement_sha256": "3f341ef557858c184b7c3d7e4456d4bf4fd735d32670eb7d8efce142210fbb2e",
+          "script_sha256": "9b600fe33175637c79926b3282b5e90eb34ae49464259db03732d4ef0caf6c09",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 2.3473134465024356e-06,
+            "port_ut_1": 2.5385692194210846e-06
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 5.196705617721009e-14,
+          "xml_sha256": "d1bdd63a0e0f825190ededd01617d3c75999dc36092025f5be1170a4144f6080"
+        },
+        "stable_extraction": true,
+        "window_estimates_nh": {
+          "1.5": 1.777704192006128,
+          "2.0": 1.778780295322222,
+          "2.5": 1.7794810013506834
+        }
+      }
+    },
+    "sheet_mesh_8_minus_4_nh": 0.00932961222912132,
+    "thick_mesh_4_minus_2_nh": 0.043029773757840006,
+    "thick_mesh_8_minus_4_nh": 0.005097700417266093,
+    "thickness_change_nh": {
+      "4": -0.08045446146313129,
+      "8": -0.08468637327498652
+    }
+  },
+  "limitations": [
+    "Both solver families use ideal copper. Neither is a measured hardware reference.",
+    "Time cap may be reached before decay. Compare windows and extractions.",
+    "A slot changes odd terminal impedance. Only its low-frequency slope is compared.",
+    "Via terminal paths include launches, end fields and plane spreading. Compare only matched changes.",
+    "Observed variations are not bounds. No result calibrates the fast solver."
+  ],
+  "processor_sha256": "22c48f821c2c172ad737eecb160e1cb15dfc8b00cc8f9096b57f305180ec1c9f",
+  "slot": {
+    "cases": {
+      "base2": {
+        "effective_series_change_nh": [
+          1.8901701572021983,
+          1.898067703534768,
+          1.911388648982751,
+          1.930300151949761,
+          1.954987302693543,
+          2.043979348941206,
+          2.1784110840521715,
+          2.6361418139828467,
+          3.5342119955454896,
+          5.472328646065023,
+          10.83713332586962
+        ],
+        "excess_nh": 1.8875304838969715,
+        "fast_board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+        "fast_minus_fdtd_nh": 0.030218493658522583,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.016009539404171047,
+        "max_window_change_nh": 0.00012022762642893703,
+        "slot": {
+          "actual_time_s": 2.499940932854321e-09,
+          "case": "base2_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              43,
+              73,
+              39
+            ],
+            "dielectric_cells": 2,
+            "er": 4.2,
+            "half_slot_mm": [
+              1.0,
+              3
+            ],
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 14196,
+          "json_sha256": "a4fe016d6ba371947cf6df2f33f753670f4bc5c282891326d6433eea389a4083",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2029,
+            "port_ut_1": 2029
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 1.174520900720273e-06,
+            "port_ut_1": 8.896692993225053e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 1.761017845065033e-13,
+          "xml_sha256": "d3edc09161f132588696c5ddbfa2e9207437dac26e544360c4cc9c2c1d7032d7"
+        },
+        "slot_z_odd_ohm": [
+          [
+            0.0014581616671354102,
+            2.90454635099905
+          ],
+          [
+            0.0014878534107424328,
+            5.819225077212196
+          ],
+          [
+            0.0014986045373791515,
+            8.754361916652254
+          ],
+          [
+            0.0015155133941087604,
+            11.720583635242079
+          ],
+          [
+            0.0015885359473749615,
+            14.728898021486629
+          ],
+          [
+            0.0017229732417973803,
+            22.511986592568775
+          ],
+          [
+            0.0016107429123954106,
+            30.84209476463961
+          ],
+          [
+            0.003200006665263136,
+            50.2955809704704
+          ],
+          [
+            0.006397395301697653,
+            76.77724235965509
+          ],
+          [
+            0.025959860235683228,
+            119.37365162864184
+          ],
+          [
+            0.18033309543129208,
+            210.34112289970042
+          ]
+        ],
+        "solid": {
+          "actual_time_s": 2.499940932854321e-09,
+          "case": "base2_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              43,
+              73,
+              39
+            ],
+            "dielectric_cells": 2,
+            "er": 4.2,
+            "half_slot_mm": null,
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 14196,
+          "json_sha256": "0c462def841334f5eb49020166cbcab7b86d6e433bd5d7537d8ff3515e561382",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2029,
+            "port_ut_1": 2029
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 1.0095008620374096e-06,
+            "port_ut_1": 8.598394954228363e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 1.761017845065033e-13,
+          "xml_sha256": "2812a3ed2fcb08c6854034c83ad4bf6890d42e10bd6632c9916586f0a12f8a1f"
+        },
+        "solid_z_odd_ohm": [
+          [
+            0.00013680359229620314,
+            2.310731883008941
+          ],
+          [
+            0.00013955761460535777,
+            4.626633966524021
+          ],
+          [
+            0.00014701637835050308,
+            6.952920555312515
+          ],
+          [
+            0.00016006665165129236,
+            9.294896924606627
+          ],
+          [
+            0.0001758059502355445,
+            11.658011147484949
+          ],
+          [
+            0.00020493093386117454,
+            17.69597371252657
+          ],
+          [
+            0.0002865427947961991,
+            23.99841450648273
+          ],
+          [
+            0.0006665192019341169,
+            37.873055335526324
+          ],
+          [
+            0.0015893668501234396,
+            54.571133476785825
+          ],
+          [
+            0.0040526728274256855,
+            76.3940829473747
+          ],
+          [
+            0.010691801382326272,
+            108.20354757212506
+          ]
+        ],
+        "window_estimates_nh": {
+          "1.5": 1.8875929749029097,
+          "2.0": 1.8874102562705426,
+          "2.5": 1.8875304838969715
+        }
+      },
+      "base4": {
+        "effective_series_change_nh": [
+          1.8930312707826027,
+          1.9008891531180572,
+          1.9141363312496507,
+          1.9329349466259398,
+          1.9574684832028746,
+          2.0458822712929767,
+          2.179356119860723,
+          2.633082989265656,
+          3.5202267538146947,
+          5.42240557869126,
+          10.612725825742062
+        ],
+        "excess_nh": 1.890406282992893,
+        "fast_board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+        "fast_minus_fdtd_nh": 0.02734269456260119,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.01446392492904347,
+        "max_window_change_nh": 0.0001094690831386913,
+        "slot": {
+          "actual_time_s": 2.499987455899748e-09,
+          "case": "base4_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              51,
+              85,
+              45
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": [
+              1.0,
+              3
+            ],
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "efce82206035639f11653348cc5c2742a10b6db9d2be9875fe582bc942816283",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 1.1139607825459755e-06,
+            "port_ut_1": 7.956657244073444e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492301537379913e-14,
+          "xml_sha256": "86dcb25b989f7853d54805842713fbbcb1553b53f022826690122cb0b5b51fa0"
+        },
+        "slot_z_odd_ohm": [
+          [
+            0.0014442957186054683,
+            2.9625989264849975
+          ],
+          [
+            0.0014702303835030933,
+            5.935415000512438
+          ],
+          [
+            0.0014807670124935615,
+            8.928852361422946
+          ],
+          [
+            0.0015011376096619308,
+            11.95361154797363
+          ],
+          [
+            0.0015767821239876763,
+            15.020775816861509
+          ],
+          [
+            0.0017101962643003915,
+            22.9528550166851
+          ],
+          [
+            0.001611525863493127,
+            31.43538779868573
+          ],
+          [
+            0.003204362091101131,
+            51.205489695394945
+          ],
+          [
+            0.006405220498579344,
+            78.00378445369866
+          ],
+          [
+            0.025739825987305398,
+            120.7814692627031
+          ],
+          [
+            0.17452865910784177,
+            210.67705598652117
+          ]
+        ],
+        "solid": {
+          "actual_time_s": 2.499987455899748e-09,
+          "case": "base4_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              51,
+              85,
+              45
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": null,
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "2c6274be50862f1191fd62f79a3442283c4469afae46543db14d9331725d1aac",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 6.515655225324046e-07,
+            "port_ut_1": 5.020758538062096e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492301537379913e-14,
+          "xml_sha256": "b84f24b897ba32f0a1977807ee48fc093c92ab87359eeca2ee0b6a6a5d1af60a"
+        },
+        "solid_z_odd_ohm": [
+          [
+            0.00015612402067860995,
+            2.36788561315436
+          ],
+          [
+            0.00015974843964603494,
+            4.741051120767596
+          ],
+          [
+            0.00016859773642868996,
+            7.1248213705559795
+          ],
+          [
+            0.0001834621926036722,
+            9.524613856698817
+          ],
+          [
+            0.00020126311312241264,
+            11.945991513629656
+          ],
+          [
+            0.00023731391664599358,
+            18.132358481482388
+          ],
+          [
+            0.0003318439102903367,
+            24.588738622975328
+          ],
+          [
+            0.0007431746334979762,
+            38.79737843234109
+          ],
+          [
+            0.0017200399379418293,
+            55.885547436189675
+          ],
+          [
+            0.004284806737863162,
+            78.19399543570117
+          ],
+          [
+            0.011078486035330622,
+            110.65447152037937
+          ]
+        ],
+        "window_estimates_nh": {
+          "1.5": 1.8904765625853077,
+          "2.0": 1.8902968139097542,
+          "2.5": 1.890406282992893
+        }
+      },
+      "base6": {
+        "effective_series_change_nh": [
+          1.8937220019639869,
+          1.9015680802420056,
+          1.914796258806561,
+          1.93356918394729,
+          1.9580701451089166,
+          2.046362056213022,
+          2.179631104595059,
+          2.632503839761122,
+          3.517298763320191,
+          5.411725741120751,
+          10.56450294713383
+        ],
+        "excess_nh": 1.8911007817934657,
+        "fast_board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+        "fast_minus_fdtd_nh": 0.02664819576202837,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.014091367323509907,
+        "max_window_change_nh": 0.00011072971751668881,
+        "slot": {
+          "actual_time_s": 2.499979144717483e-09,
+          "case": "base6_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              55,
+              93,
+              49
+            ],
+            "dielectric_cells": 6,
+            "er": 4.2,
+            "half_slot_mm": [
+              1.0,
+              3
+            ],
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 38624,
+          "json_sha256": "08686d31432defa6a54669cffca00703dc04f393736767ab130b36513741d464",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2033,
+            "port_ut_1": 2033
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 1.1355408656234832e-06,
+            "port_ut_1": 9.346557991850748e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 6.472605490672853e-14,
+          "xml_sha256": "86ff979045d9c53e21cde165ddfde7133167bea8e8435367daf92b4798ce757f"
+        },
+        "slot_z_odd_ohm": [
+          [
+            0.0014664543845429772,
+            2.977508308294956
+          ],
+          [
+            0.0014954293702803298,
+            5.96525619957052
+          ],
+          [
+            0.0015093536689624366,
+            8.973671046495648
+          ],
+          [
+            0.0015320974261018193,
+            12.01347806208277
+          ],
+          [
+            0.0016094765124631978,
+            15.095785749690302
+          ],
+          [
+            0.001754654102516697,
+            23.06628876015237
+          ],
+          [
+            0.0016669146845879376,
+            31.588312466648386
+          ],
+          [
+            0.003302061770291926,
+            51.441532418477
+          ],
+          [
+            0.0065416346885384625,
+            78.32651326178804
+          ],
+          [
+            0.02580398976759017,
+            121.16828792060494
+          ],
+          [
+            0.17322556267290845,
+            210.87224855949648
+          ]
+        ],
+        "solid": {
+          "actual_time_s": 2.499979144717483e-09,
+          "case": "base6_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              55,
+              93,
+              49
+            ],
+            "dielectric_cells": 6,
+            "er": 4.2,
+            "half_slot_mm": null,
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 38624,
+          "json_sha256": "22f950a39dc94e5b255a286ea7b728547012c5103e86d05e9f09cd9724bb915f",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2033,
+            "port_ut_1": 2033
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 5.754633498270322e-07,
+            "port_ut_1": 5.034842564923443e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 6.472605490672853e-14,
+          "xml_sha256": "15313f9947261677dfea7ce2986830fffecac458e2941dac1c5c0825dca5ef86"
+        },
+        "solid_z_odd_ohm": [
+          [
+            0.00016130729790892322,
+            2.3825779953638144
+          ],
+          [
+            0.00016599457564237492,
+            4.770465737332694
+          ],
+          [
+            0.0001764641065214574,
+            7.169018088559274
+          ],
+          [
+            0.00019317556176637365,
+            9.583683364684203
+          ],
+          [
+            0.00021315984206089363,
+            12.020056358146466
+          ],
+          [
+            0.00025818651357323465,
+            18.244661758364572
+          ],
+          [
+            0.0003618797757510401,
+            24.740799400916742
+          ],
+          [
+            0.0008060558030220918,
+            39.03615033316631
+          ],
+          [
+            0.0018190093499897476,
+            56.226673351133684
+          ],
+          [
+            0.004394573299708358,
+            78.66469334173561
+          ],
+          [
+            0.011165605101902596,
+            111.30415401686642
+          ]
+        ],
+        "window_estimates_nh": {
+          "1.5": 1.8911661723290913,
+          "2.0": 1.890990052075949,
+          "2.5": 1.8911007817934657
+        }
+      },
+      "larger_box": {
+        "effective_series_change_nh": [
+          1.89287404310435,
+          1.9007713182460457,
+          1.9140316642852886,
+          1.9328085156289052,
+          1.957324306749966,
+          2.045841166754849,
+          2.1792044395913392,
+          2.632926527697319,
+          3.5200272520663165,
+          5.421740210023112,
+          10.610855252477565
+        ],
+        "excess_nh": 1.8902538597386738,
+        "fast_board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+        "fast_minus_fdtd_nh": 0.027495117816820347,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.01454572764137696,
+        "max_window_change_nh": 1.498717952808093e-05,
+        "slot": {
+          "actual_time_s": 2.49993775630198e-09,
+          "case": "larger_box_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 5,
+            "cells": [
+              57,
+              97,
+              57
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": [
+              1.0,
+              3
+            ],
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "ad5bc357c81d4a27eca436c44c9f367023754529365dc22b86a0386e531ecd20",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 5.147045259911849e-07,
+            "port_ut_1": 3.7943333285279936e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492112831005735e-14,
+          "xml_sha256": "c2fd9da2f8d45dd8568ec2095ac1611f2d76678bb693e9916eeeae2703866145"
+        },
+        "slot_z_odd_ohm": [
+          [
+            6.29171288934521e-05,
+            2.962416187584538
+          ],
+          [
+            6.704135049219096e-05,
+            5.9350733554708395
+          ],
+          [
+            7.590464145593859e-05,
+            8.928350709838984
+          ],
+          [
+            8.673301363358575e-05,
+            11.952914569467142
+          ],
+          [
+            9.526731454672673e-05,
+            15.019878591554809
+          ],
+          [
+            0.00014201545562129707,
+            22.951747029362622
+          ],
+          [
+            0.00029312755899721854,
+            31.43349049262457
+          ],
+          [
+            0.0009286354433293508,
+            51.202483015839654
+          ],
+          [
+            0.004227970039582276,
+            77.99907097957603
+          ],
+          [
+            0.02236608250281856,
+            120.77097071620761
+          ],
+          [
+            0.1619049442618311,
+            210.65103756182216
+          ]
+        ],
+        "solid": {
+          "actual_time_s": 2.49993775630198e-09,
+          "case": "larger_box_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 5,
+            "cells": [
+              57,
+              97,
+              57
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": null,
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "96272b7f9b742a5c802e1f3bbd6df8701e035430a9e06e367ff6274674383b05",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 6.112769815752926e-07,
+            "port_ut_1": 4.073150030862672e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492112831005735e-14,
+          "xml_sha256": "687612ae873c2df6a90240fadfa898919e3ec7e907dc624c3604af2a19141602"
+        },
+        "solid_z_odd_ohm": [
+          [
+            1.3009313763312433e-05,
+            2.3677522687857944
+          ],
+          [
+            1.5750086111911692e-05,
+            4.740783513559647
+          ],
+          [
+            2.1949213242888766e-05,
+            7.124418365261912
+          ],
+          [
+            3.173985628467574e-05,
+            9.524075756068918
+          ],
+          [
+            4.411636943939338e-05,
+            11.945320760165595
+          ],
+          [
+            9.151509712804151e-05,
+            18.13134734444617
+          ],
+          [
+            0.0001843213201412672,
+            24.587317834534158
+          ],
+          [
+            0.0005583892744298207,
+            38.795109060556285
+          ],
+          [
+            0.0015395108203943174,
+            55.88208746852122
+          ],
+          [
+            0.004021475386797645,
+            78.18872268250514
+          ],
+          [
+            0.01067833596322252,
+            110.64608283335761
+          ]
+        ],
+        "window_estimates_nh": {
+          "1.5": 1.8902388725591457,
+          "2.0": 1.8902616305120428,
+          "2.5": 1.8902538597386738
+        }
+      },
+      "longer": {
+        "effective_series_change_nh": [
+          1.8938235511213308,
+          1.9092720153464218,
+          1.9353944006122585,
+          1.9727645181195679,
+          2.0222284619550988,
+          2.207580845260815,
+          2.508342564268462,
+          3.749114413970474,
+          7.523125419847245,
+          30.91552456953806,
+          -122.24712277439353
+        ],
+        "excess_nh": 1.8887196646785565,
+        "fast_board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+        "fast_minus_fdtd_nh": 0.029029312876937663,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.01536983673110548,
+        "max_window_change_nh": 6.0673064507632546e-05,
+        "slot": {
+          "actual_time_s": 2.499987455899748e-09,
+          "case": "longer_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              56,
+              85,
+              45
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": [
+              1.0,
+              3
+            ],
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 13,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "590cf45e8be5e375c4bcadfc86d79d50655f14c1e81506a92b11b2caf05ae31f",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 9.071741507734987e-07,
+            "port_ut_1": 6.349944787124337e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492301537379913e-14,
+          "xml_sha256": "f65b8a17e54ee1411e8cd15d9de5a718b7f498ae308df76cd85b490a537d88bc"
+        },
+        "slot_z_odd_ohm": [
+          [
+            0.0015724849450779775,
+            4.002174741615035
+          ],
+          [
+            0.0015770234757610459,
+            8.029799099571365
+          ],
+          [
+            0.0016069863562751467,
+            12.108962070959132
+          ],
+          [
+            0.0016834515049400781,
+            16.26706489191524
+          ],
+          [
+            0.0018011211936874334,
+            20.53358389624543
+          ],
+          [
+            0.0019328694345178664,
+            31.89769374544409
+          ],
+          [
+            0.002125075897559589,
+            44.802210771662494
+          ],
+          [
+            0.005756320133632351,
+            79.85652484481646
+          ],
+          [
+            0.027844325816830297,
+            148.5021880400207
+          ],
+          [
+            0.6712873785508915,
+            424.88993802651424
+          ],
+          [
+            5.1444413865769345,
+            -617.2998184817807
+          ]
+        ],
+        "solid": {
+          "actual_time_s": 2.499987455899748e-09,
+          "case": "longer_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              56,
+              85,
+              45
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": null,
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 13,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "7dbd9840c2ad685fd2f35f5dd31fe5daa366dab7d641cde32c25b1550be6eb4b",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 6.102621915480797e-07,
+            "port_ut_1": 5.21003495739176e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492301537379913e-14,
+          "xml_sha256": "da798dbb445a240d7b2ea2aa7e75c4f9850b0fb876655e09bf0607e8b0c681e7"
+        },
+        "solid_z_odd_ohm": [
+          [
+            0.0002518707208001152,
+            3.4072125260752246
+          ],
+          [
+            0.0002544505770751902,
+            6.830168112147986
+          ],
+          [
+            0.00026551114051990193,
+            10.284895821730444
+          ],
+          [
+            0.0002858500088494413,
+            13.788015884960423
+          ],
+          [
+            0.00030974005400632407,
+            17.357074856266266
+          ],
+          [
+            0.0003636866803037659,
+            26.6962039211864
+          ],
+          [
+            0.0005133917369914161,
+            36.92202019907011
+          ],
+          [
+            0.0013824123544288996,
+            62.1892393942206
+          ],
+          [
+            0.004524215273139978,
+            101.23299693796724
+          ],
+          [
+            0.020605551409144492,
+            182.07997585267543
+          ],
+          [
+            0.2669358171412721,
+            534.8521700097917
+          ]
+        ],
+        "window_estimates_nh": {
+          "1.5": 1.8886589916140488,
+          "2.0": 1.888754844408709,
+          "2.5": 1.8887196646785565
+        }
+      },
+      "short_slot": {
+        "effective_series_change_nh": [
+          1.1470415694844658,
+          1.1514023066188976,
+          1.1587331883481258,
+          1.169113089960623,
+          1.1826426859574892,
+          1.2312655112615758,
+          1.3040599605417773,
+          1.5470947175248124,
+          2.00417989025985,
+          2.917249420638013,
+          5.067551446709299
+        ],
+        "excess_nh": 1.1455893297258404,
+        "fast_board_sha256": "cc2c76a8ba27a2d169c0e78683f70c3ff3979158a4374cc4ddc16e209745ac4d",
+        "fast_minus_fdtd_nh": 0.017960377738880817,
+        "fast_nh": 1.1635497074647212,
+        "fast_relative_difference": 0.015677850057471243,
+        "max_window_change_nh": 2.640670702880321e-05,
+        "slot": {
+          "actual_time_s": 2.499987455899748e-09,
+          "case": "short_slot_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              51,
+              78,
+              45
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": [
+              1.0,
+              1.5
+            ],
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "e268efc66a533c280c655cfacba43c327bdbd17f0565da20e993b2d44c2fdd85",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 7.750001253655689e-07,
+            "port_ut_1": 4.86362858921951e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492301537379913e-14,
+          "xml_sha256": "feb027770482f4786abc8a6e5eb0cc68426dc0a37a34e29e3477e28cba9d5c09"
+        },
+        "slot_z_odd_ohm": [
+          [
+            0.0004600744059529342,
+            2.727711612145306
+          ],
+          [
+            0.0004694087550722992,
+            5.463443865341628
+          ],
+          [
+            0.0004786751794300003,
+            8.215321543540561
+          ],
+          [
+            0.0004943340162419249,
+            10.991661271880664
+          ],
+          [
+            0.0005250606532177275,
+            13.80105860360586
+          ],
+          [
+            0.0005802682879243357,
+            21.02955140630347
+          ],
+          [
+            0.0006294663021628614,
+            28.68041179816138
+          ],
+          [
+            0.0013164277349232616,
+            46.080480819213726
+          ],
+          [
+            0.0027934247746123782,
+            68.46921401680365
+          ],
+          [
+            0.008348825449344772,
+            101.0974112642967
+          ],
+          [
+            0.03335394730597729,
+            158.4124663438976
+          ]
+        ],
+        "solid": {
+          "actual_time_s": 2.499987455899748e-09,
+          "case": "short_slot_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              51,
+              78,
+              45
+            ],
+            "dielectric_cells": 4,
+            "er": 4.2,
+            "half_slot_mm": null,
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": true,
+            "width_mm": 0.2
+          },
+          "iterations": 26337,
+          "json_sha256": "73884d292e3d0df34dd1dc895fca4e754dbad6cece621f5c036a04004a814f07",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2026,
+            "port_ut_1": 2026
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 7.586046838425196e-07,
+            "port_ut_1": 6.669969007565171e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 9.492301537379913e-14,
+          "xml_sha256": "9504d5dd5b6caedcadcfe88bf335c43c4047015788d83db5fc57f32ca8be4933"
+        },
+        "solid_z_odd_ohm": [
+          [
+            0.00015926607218754165,
+            2.367357875339856
+          ],
+          [
+            0.00016238653093451504,
+            4.739996459781574
+          ],
+          [
+            0.0001705791544705155,
+            7.123241241945016
+          ],
+          [
+            0.00018467139911922063,
+            9.522510434026282
+          ],
+          [
+            0.00020182076097896408,
+            11.943367816592986
+          ],
+          [
+            0.00023759500040658238,
+            18.128450392705084
+          ],
+          [
+            0.00032881470490475547,
+            24.583586606282736
+          ],
+          [
+            0.0007416144024620833,
+            38.789968720738436
+          ],
+          [
+            0.0017279390245539092,
+            55.87658037737816
+          ],
+          [
+            0.004289829220922738,
+            78.18538789288304
+          ],
+          [
+            0.011103362011677368,
+            110.65191915388681
+          ]
+        ],
+        "window_estimates_nh": {
+          "1.5": 1.1456041029313428,
+          "2.0": 1.1455629230188116,
+          "2.5": 1.1455893297258404
+        }
+      },
+      "two_port": {
+        "effective_series_change_nh": [
+          1.8901714612437703,
+          1.8980688770743708,
+          1.9113896117718672,
+          1.930300917958422,
+          1.9549879911618657,
+          2.043980052393443,
+          2.1784116388934076,
+          2.636142166155417,
+          3.534211863755724,
+          5.472327485094073,
+          10.837130094693602
+        ],
+        "excess_nh": 1.8875318488725914,
+        "fast_board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+        "fast_minus_fdtd_nh": 0.030217128682902716,
+        "fast_nh": 1.9177489775554941,
+        "fast_relative_difference": 0.016008804673124377,
+        "max_window_change_nh": 0.00012040243293576225,
+        "slot": {
+          "actual_time_s": 2.499907010964496e-09,
+          "case": "two_port_slot",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              85,
+              73,
+              39
+            ],
+            "dielectric_cells": 2,
+            "er": 4.2,
+            "half_slot_mm": [
+              1.0,
+              3
+            ],
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": false,
+            "width_mm": 0.2
+          },
+          "iterations": 14248,
+          "json_sha256": "f7e1017292289b0322a333b8d06303431a28628af41927971c720b292e600f3d",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2036,
+            "port_it_2": 2036,
+            "port_ut_1": 2036,
+            "port_ut_2": 2036
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 9.918445172179992e-07,
+            "port_it_2": 4.636151686447667e-07,
+            "port_ut_1": 6.022422072825745e-07,
+            "port_ut_2": 4.615360041619296e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 1.754566964461325e-13,
+          "xml_sha256": "d4bea05ce14c9c46b62079ef7c737b7cf0bc12b8bf459fda292b2bc98b79f6cd"
+        },
+        "slot_two_port": {
+          "max_a2_over_a1": 0.0014885404685904067,
+          "peak_singular_value": 1.0000014505462458,
+          "s11": [
+            [
+              0.002879424839632605,
+              0.03523313333122731
+            ],
+            [
+              0.01133822129127987,
+              0.06952957157395945
+            ],
+            [
+              0.02514344853299577,
+              0.101994038369381
+            ],
+            [
+              0.04387661331993403,
+              0.1318079825792462
+            ],
+            [
+              0.0669865200568786,
+              0.1582583865481678
+            ],
+            [
+              0.13944861937434894,
+              0.20619238694125402
+            ],
+            [
+              0.22356116865074607,
+              0.22463880287659382
+            ],
+            [
+              0.38396632428168714,
+              0.17619995286397655
+            ],
+            [
+              0.48681185311512276,
+              0.04619129010033951
+            ],
+            [
+              0.5087167003885084,
+              -0.11807551842003733
+            ],
+            [
+              0.4504326949484974,
+              -0.2750560530630618
+            ]
+          ],
+          "s21": [
+            [
+              0.996094638239222,
+              -0.08055114730272285
+            ],
+            [
+              0.9845518086179794,
+              -0.1601149594891295
+            ],
+            [
+              0.965600708388903,
+              -0.23774491034217826
+            ],
+            [
+              0.9396511565564936,
+              -0.31256998881160614
+            ],
+            [
+              0.9072422884626359,
+              -0.3838228733474478
+            ],
+            [
+              0.8023136174409459,
+              -0.5424692900756878
+            ],
+            [
+              0.672297042259507,
+              -0.6689728819801035
+            ],
+            [
+              0.3780728310329678,
+              -0.8237187487144979
+            ],
+            [
+              0.0824537055067057,
+              -0.8683259580174598
+            ],
+            [
+              -0.19266818758042362,
+              -0.8306408368849316
+            ],
+            [
+              -0.4422560199401156,
+              -0.7248735873401815
+            ]
+          ]
+        },
+        "slot_z_odd_ohm": [
+          [
+            0.0014742975906754836,
+            2.9045457275580504
+          ],
+          [
+            0.0015039725905467553,
+            5.819224034328323
+          ],
+          [
+            0.0015150124418523894,
+            8.754360374612775
+          ],
+          [
+            0.0015322206002447872,
+            11.720581191416523
+          ],
+          [
+            0.0016051454078029525,
+            14.728894526170782
+          ],
+          [
+            0.001739343375712135,
+            22.511981474202884
+          ],
+          [
+            0.0016268578218840992,
+            30.842087116054074
+          ],
+          [
+            0.0032155808448370393,
+            50.295566982800565
+          ],
+          [
+            0.0064095114649810854,
+            76.77721743537266
+          ],
+          [
+            0.025958728525171275,
+            119.37360761967898
+          ],
+          [
+            0.1802755822207741,
+            210.34104482405232
+          ]
+        ],
+        "solid": {
+          "actual_time_s": 2.499907010964496e-09,
+          "case": "two_port_solid",
+          "csxcad": "0.7.0",
+          "end_criteria": 1e-07,
+          "format": "pcbphys.loop.fdtd/1",
+          "geometry": {
+            "box_extra_mm": 0,
+            "cells": [
+              85,
+              73,
+              39
+            ],
+            "dielectric_cells": 2,
+            "er": 4.2,
+            "half_slot_mm": null,
+            "height_mm": 0.2,
+            "plane_y_mm": [
+              -6,
+              7
+            ],
+            "port_offset_mm": 9,
+            "voltage_odd_symmetry": false,
+            "width_mm": 0.2
+          },
+          "iterations": 14248,
+          "json_sha256": "a2c758f7bc4aeb0130948138d69278388007ad918d8426c899982ff86869fa82",
+          "openems": "0.37.0",
+          "probe_samples": {
+            "port_it_1": 2036,
+            "port_it_2": 2036,
+            "port_ut_1": 2036,
+            "port_ut_2": 2036
+          },
+          "script_sha256": "285c5144df751b2fa6d4485d99c6424be4e8840a490ecd740e07043710656146",
+          "stop": "time_cap",
+          "tail_peak_fraction": {
+            "port_it_1": 8.004843176992801e-07,
+            "port_it_2": 3.4528286436688686e-07,
+            "port_ut_1": 5.827524612989467e-07,
+            "port_ut_2": 3.3780803770374245e-07
+          },
+          "time_limit_s": 2.5e-09,
+          "time_step_s": 1.754566964461325e-13,
+          "xml_sha256": "8ae34c12b1aaf878f6710e17c8ecd0365f5b1b0f6cd31d5e021cb2dbe5072619"
+        },
+        "solid_two_port": {
+          "max_a2_over_a1": 0.001679038132950287,
+          "peak_singular_value": 1.0000010583898638,
+          "s11": [
+            [
+              0.0015521760879557145,
+              0.02198590267404191
+            ],
+            [
+              0.006161568138958684,
+              0.0435172232841047
+            ],
+            [
+              0.013723725861251257,
+              0.06415245231522053
+            ],
+            [
+              0.024063107901983405,
+              0.08347562278765425
+            ],
+            [
+              0.036943158360262185,
+              0.10110754443576787
+            ],
+            [
+              0.07826087128001469,
+              0.13573441742965847
+            ],
+            [
+              0.1280819398363756,
+              0.15418178360789
+            ],
+            [
+              0.22917875795809656,
+              0.13916078023390133
+            ],
+            [
+              0.29825535709486145,
+              0.0677795221076879
+            ],
+            [
+              0.31081928900634914,
+              -0.029378616420744297
+            ],
+            [
+              0.2626994856971087,
+              -0.115451689764761
+            ]
+          ],
+          "s21": [
+            [
+              0.997283696506915,
+              -0.0702457866201458
+            ],
+            [
+              0.9891763827944939,
+              -0.13997581660974542
+            ],
+            [
+              0.975776860151063,
+              -0.2086865642265051
+            ],
+            [
+              0.9572495134606809,
+              -0.2758983607748212
+            ],
+            [
+              0.9338154522442154,
+              -0.3411657696506274
+            ],
+            [
+              0.8556235907672819,
+              -0.4933058760192672
+            ],
+            [
+              0.7536039570195244,
+              -0.6260122664737539
+            ],
+            [
+              0.5000265181796726,
+              -0.8234435383728337
+            ],
+            [
+              0.21099877739246223,
+              -0.9283771241930484
+            ],
+            [
+              -0.08935685819448619,
+              -0.9457638735094553
+            ],
+            [
+              -0.3853373896506979,
+              -0.8769620821599837
+            ]
+          ]
+        },
+        "solid_z_odd_ohm": [
+          [
+            0.00015100691615832013,
+            2.310730849891199
+          ],
+          [
+            0.00015353535893477356,
+            4.6266321862834685
+          ],
+          [
+            0.0001610289774229042,
+            6.952918105865671
+          ],
+          [
+            0.00017422616078619258,
+            9.294893518186198
+          ],
+          [
+            0.0001898409965307919,
+            11.65800657072559
+          ],
+          [
+            0.00021818333094739353,
+            17.695966936690393
+          ],
+          [
+            0.00029914009910443694,
+            23.998405114812044
+          ],
+          [
+            0.0006770490087515048,
+            37.873039688282354
+          ],
+          [
+            0.0015948399466772319,
+            54.571109380562916
+          ],
+          [
+            0.004047841018720846,
+            76.39404805665636
+          ],
+          [
+            0.010666066914330875,
+            108.20349994959349
+          ]
+        ],
+        "window_estimates_nh": {
+          "1.5": 1.8875941825779028,
+          "2.0": 1.8874114464396556,
+          "2.5": 1.8875318488725914
+        }
+      }
+    },
+    "controls": {
+      "box_change_nh": -0.00015242325421915837,
+      "full_minus_half_domain_nh": 1.364975619866371e-06,
+      "mesh_4_minus_2_nh": 0.002875799095921394,
+      "mesh_6_minus_4_nh": 0.0006944988005728181,
+      "port_distance_change_nh": -0.0016866183143364744,
+      "slot_reduction_fast_nh": 0.7541992700907729,
+      "slot_reduction_fdtd_nh": 0.7448169532670526
+    },
+    "fit_hz": [
+      100000000.0,
+      200000000.0,
+      300000000.0,
+      400000000.0,
+      500000000.0
+    ],
+    "frequency_hz": [
+      100000000.0,
+      200000000.0,
+      300000000.0,
+      400000000.0,
+      500000000.0,
+      750000000.0,
+      1000000000.0,
+      1500000000.0,
+      2000000000.0,
+      2500000000.0,
+      3000000000.0
+    ]
+  },
+  "via": {
+    "controls": {
+      "far-near": {
+        "direction_agrees": true,
+        "max_extraction_change_nh": 0.002715826990585146,
+        "mesh_4_minus_2_nh": 0.0032060085538927474,
+        "mesh_6_minus_4_nh": 0.001649646484790157,
+        "mesh_range_nh": 0.0048556550386829045,
+        "observed_spread_nh": 0.007571482029268051,
+        "resolved_sign": true
+      },
+      "near-double": {
+        "direction_agrees": true,
+        "max_extraction_change_nh": 0.0014485197953200135,
+        "mesh_4_minus_2_nh": -0.01743393454169606,
+        "mesh_6_minus_4_nh": -0.008443545096584515,
+        "mesh_range_nh": 0.025877479638280576,
+        "observed_spread_nh": 0.02732599943360059,
+        "resolved_sign": true
+      },
+      "near-skew": {
+        "direction_agrees": true,
+        "max_extraction_change_nh": 0.0013740969234974365,
+        "mesh_4_minus_2_nh": -0.017030731092080753,
+        "mesh_6_minus_4_nh": -0.008228596070074534,
+        "mesh_range_nh": 0.025259327162155287,
+        "observed_spread_nh": 0.026633424085652724,
+        "resolved_sign": true
+      },
+      "skew-double": {
+        "direction_agrees": true,
+        "max_extraction_change_nh": 0.0001795261319803565,
+        "mesh_4_minus_2_nh": -0.0004032034496153081,
+        "mesh_6_minus_4_nh": -0.0002149490265099807,
+        "mesh_range_nh": 0.0006181524761252888,
+        "observed_spread_nh": 0.0007976786081056453,
+        "resolved_sign": true
+      }
+    },
+    "fit_hz": [
+      100000000.0,
+      200000000.0,
+      300000000.0,
+      400000000.0,
+      500000000.0
+    ],
+    "levels": {
+      "2": {
+        "cases": {
+          "double": {
+            "estimates_nh": {
+              "laplace_4_9": 2.862713366100829,
+              "laplace_5_10": 2.8626480783084958,
+              "taper_5": 2.8628098570039313,
+              "taper_7": 2.862755816261455,
+              "taper_9": 2.862761403779375
+            },
+            "fast_aperture_nh": 0.2312286833879741,
+            "fast_barrel_nh": 0.45558790096660123,
+            "fast_board_sha256": "39c4ac25ef934354dc1e95f0538a4d8050318bd07946449c09a5da7e8dc48d52",
+            "max_common_over_differential": {
+              "it": 5.0054053575408865e-05,
+              "ut": 9.172151722007355e-09
+            },
+            "reference": {
+              "actual_time_s": 2.499812401913673e-09,
+              "case": "double2",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  77,
+                  94,
+                  49
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 2,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 12650,
+              "json_sha256": "711b8b122891cbfae2df707fee31f766355ed1beddeb52daad5c528b2a0323b5",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2109,
+                "port_it_2": 2109,
+                "port_ut_1": 2109,
+                "port_ut_2": 2109
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.018007569596466797,
+                "port_it_2": 0.01785623036697897,
+                "port_ut_1": 0.028578758071732074,
+                "port_ut_2": 0.02857878345761236
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 1.976136286097765e-13,
+              "xml_sha256": "d7f8c6ba9a1c3f9dfe9c161ed33ac7991107152954589b5446dfecdfe060a124"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 3.152993141070755,
+              "2.0": 1.8771496764429358,
+              "2.5": 2.6724138914231483
+            },
+            "total_path_nh": 2.862755816261455
+          },
+          "far": {
+            "estimates_nh": {
+              "laplace_4_9": 3.6150847583538437,
+              "laplace_5_10": 3.6124867014106083,
+              "taper_5": 3.61919634386075,
+              "taper_7": 3.616205977681555,
+              "taper_9": 3.6184260545021183
+            },
+            "fast_aperture_nh": 0.9253327224797637,
+            "fast_barrel_nh": 1.1469369763804147,
+            "fast_board_sha256": "86e93726d0cf760511413f128a7577e2e5ae79affff03c1399e4c20d8a29a88f",
+            "max_common_over_differential": {
+              "it": 6.385214710811856e-05,
+              "ut": 3.120377825966525e-08
+            },
+            "reference": {
+              "actual_time_s": 2.499812401913673e-09,
+              "case": "far2",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  77,
+                  94,
+                  49
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 2,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 12650,
+              "json_sha256": "467076edb83f8b017275f51a621e9063c37b282fa4d7504b32f6c6768f26ed93",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2109,
+                "port_it_2": 2109,
+                "port_ut_1": 2109,
+                "port_ut_2": 2109
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.030831036728204246,
+                "port_it_2": 0.030628160486405143,
+                "port_ut_1": 0.04643657784171711,
+                "port_ut_2": 0.046436557734340494
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 1.976136286097765e-13,
+              "xml_sha256": "884ad4c9d40a8300786f96f0cb7434afd0453c7f7d6f8469160d1cdd94505b15"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 0.355356188246608,
+              "2.0": 5.658811445103086,
+              "2.5": 4.683437023012715
+            },
+            "total_path_nh": 3.616205977681555
+          },
+          "near": {
+            "estimates_nh": {
+              "laplace_4_9": 3.1499954995378063,
+              "laplace_5_10": 3.1491073288608367,
+              "taper_5": 3.15106415683237,
+              "taper_7": 3.1506635866091157,
+              "taper_9": 3.1506174027040212
+            },
+            "fast_aperture_nh": 0.4234356952183648,
+            "fast_barrel_nh": 0.6966867627588804,
+            "fast_board_sha256": "0cc8ef9296b1f5d00968eaafc56bd43b2638c4e148323af7b1e6e04c04a775b7",
+            "max_common_over_differential": {
+              "it": 5.5291895292042836e-05,
+              "ut": 3.4015313606203436e-08
+            },
+            "reference": {
+              "actual_time_s": 2.499812401913673e-09,
+              "case": "near2",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  77,
+                  94,
+                  49
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 2,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 12650,
+              "json_sha256": "3d38c9c1c332bd4f2d69ef8d3787d08f42998481c507c38c0c68090104c7d6c9",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2109,
+                "port_it_2": 2109,
+                "port_ut_1": 2109,
+                "port_ut_2": 2109
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.03991235053728801,
+                "port_it_2": 0.039603781050697395,
+                "port_ut_1": 0.06294916305201416,
+                "port_ut_2": 0.06294918837292703
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 1.976136286097765e-13,
+              "xml_sha256": "bb62a67c9bd911b0bb057dbb8f32db7941b4c9ffa35a97e17f1a38a7a1f5ae83"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 2.9336687021328274,
+              "2.0": 5.788936247185082,
+              "2.5": 0.9357788189000695
+            },
+            "total_path_nh": 3.1506635866091157
+          },
+          "skew": {
+            "estimates_nh": {
+              "laplace_4_9": 2.9464828818335778,
+              "laplace_5_10": 2.9463749943349247,
+              "taper_5": 2.9464316697702024,
+              "taper_7": 2.9465571551597063,
+              "taper_9": 2.946512755633501
+            },
+            "fast_aperture_nh": 0.3054503680301407,
+            "fast_barrel_nh": 0.5373674521991326,
+            "fast_board_sha256": "c10fa50ca7ded1df9a3f854d2f27069c8c2b8b8cc036ef0a0e9a37616ecb86d8",
+            "max_common_over_differential": {
+              "it": 5.156279955717189e-05,
+              "ut": 2.3359820536045066e-07
+            },
+            "reference": {
+              "actual_time_s": 2.499812401913673e-09,
+              "case": "skew2",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  77,
+                  94,
+                  49
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 2,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    -2
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 12650,
+              "json_sha256": "bbaf9b92d3e8c79bfb15c266814661d3132a16c094bf6c374d28578bb21e7585",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2109,
+                "port_it_2": 2109,
+                "port_ut_1": 2109,
+                "port_ut_2": 2109
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.025600664287057644,
+                "port_it_2": 0.025395342349884945,
+                "port_ut_1": 0.04005305124147549,
+                "port_ut_2": 0.040053047414435286
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 1.976136286097765e-13,
+              "xml_sha256": "24380aebe5c5bb108fd0d0830c6105c8ddf3c6d9897f9e912d1f7d0a2f6ea482"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 4.143581730751316,
+              "2.0": 2.992685518615643,
+              "2.5": 1.7771313742782422
+            },
+            "total_path_nh": 2.9465571551597063
+          }
+        },
+        "cells_through_outer_dielectric": 2,
+        "changes": {
+          "far-near": {
+            "aperture_delta_nh": 0.501897027261399,
+            "aperture_relative_difference": 0.07809092552283303,
+            "barrel_delta_nh": 0.4502502136215343,
+            "barrel_relative_difference": -0.0328480880455968,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.46508925881603735,
+              "laplace_5_10": 0.4633793725497717,
+              "taper_5": 0.4681321870283801,
+              "taper_7": 0.46554239107243944,
+              "taper_9": 0.46780865179809705
+            },
+            "fdtd_delta_nh": 0.46554239107243944,
+            "left": "far",
+            "max_extraction_change_nh": 0.002589795955940666,
+            "right": "near",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "near-double": {
+            "aperture_delta_nh": 0.19220701183039074,
+            "aperture_relative_difference": -0.3324007490374693,
+            "barrel_delta_nh": 0.24109886179227918,
+            "barrel_relative_difference": -0.16258299836387868,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.2872821334369773,
+              "laplace_5_10": 0.2864592505523409,
+              "taper_5": 0.28825429982843875,
+              "taper_7": 0.2879077703476609,
+              "taper_9": 0.2878559989246461
+            },
+            "fdtd_delta_nh": 0.2879077703476609,
+            "left": "near",
+            "max_extraction_change_nh": 0.0014485197953200135,
+            "right": "double",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "near-skew": {
+            "aperture_delta_nh": 0.11798532718822413,
+            "aperture_relative_difference": -0.4219421389596515,
+            "barrel_delta_nh": 0.1593193105597478,
+            "barrel_relative_difference": -0.21943022849215188,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.20351261770422857,
+              "laplace_5_10": 0.202732334525912,
+              "taper_5": 0.20463248706216763,
+              "taper_7": 0.20410643144940943,
+              "taper_9": 0.20410464707052034
+            },
+            "fdtd_delta_nh": 0.20410643144940943,
+            "left": "near",
+            "max_extraction_change_nh": 0.0013740969234974365,
+            "right": "skew",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "skew-double": {
+            "aperture_delta_nh": 0.07422168464216661,
+            "aperture_relative_difference": -0.11431385681935391,
+            "barrel_delta_nh": 0.08177955123253139,
+            "barrel_relative_difference": -0.024125958991835006,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.08376951573274871,
+              "laplace_5_10": 0.0837269160264289,
+              "taper_5": 0.08362181276627112,
+              "taper_7": 0.08380133889825148,
+              "taper_9": 0.08375135185412574
+            },
+            "fdtd_delta_nh": 0.08380133889825148,
+            "left": "skew",
+            "max_extraction_change_nh": 0.0001795261319803565,
+            "right": "double",
+            "same_sign": true,
+            "stable_extraction": true
+          }
+        }
+      },
+      "4": {
+        "cases": {
+          "double": {
+            "estimates_nh": {
+              "laplace_4_9": 2.8998482567358823,
+              "laplace_5_10": 2.899786948697485,
+              "taper_5": 2.8998537276533076,
+              "taper_7": 2.899892916160145,
+              "taper_9": 2.899870159381746
+            },
+            "fast_aperture_nh": 0.2312286833879741,
+            "fast_barrel_nh": 0.45558790096660123,
+            "fast_board_sha256": "39c4ac25ef934354dc1e95f0538a4d8050318bd07946449c09a5da7e8dc48d52",
+            "max_common_over_differential": {
+              "it": 2.6190843179490938e-05,
+              "ut": 4.9202610453187716e-08
+            },
+            "reference": {
+              "actual_time_s": 2.499979609888771e-09,
+              "case": "double4",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  105,
+                  146,
+                  67
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 4,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 28664,
+              "json_sha256": "099edf7fa2c31f79dc089b880643357810348f75029140f3a2d77681b3dd69df",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2048,
+                "port_it_2": 2048,
+                "port_ut_1": 2048,
+                "port_ut_2": 2048
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.015377402473005407,
+                "port_it_2": 0.01530775891279754,
+                "port_ut_1": 0.025001169602045077,
+                "port_ut_2": 0.025001176700104658
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 8.721670422441986e-14,
+              "xml_sha256": "01d204fa335aba98cefa4e8854ec7502441a023e85b4ef299bb5bd4d7d4c6fcc"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 3.4975073075898395,
+              "2.0": 2.567656466191604,
+              "2.5": 2.150510655988035
+            },
+            "total_path_nh": 2.899892916160145
+          },
+          "far": {
+            "estimates_nh": {
+              "laplace_4_9": 3.6379109640867346,
+              "laplace_5_10": 3.63569440863677,
+              "taper_5": 3.641171473560439,
+              "taper_7": 3.639115151592442,
+              "taper_9": 3.640319936105437
+            },
+            "fast_aperture_nh": 0.9253327224797637,
+            "fast_barrel_nh": 1.1469369763804147,
+            "fast_board_sha256": "86e93726d0cf760511413f128a7577e2e5ae79affff03c1399e4c20d8a29a88f",
+            "max_common_over_differential": {
+              "it": 3.313433852755625e-05,
+              "ut": 1.8194542256429735e-07
+            },
+            "reference": {
+              "actual_time_s": 2.499979609888771e-09,
+              "case": "far4",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  105,
+                  146,
+                  67
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 4,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 28664,
+              "json_sha256": "b3d44811366344fb9d441d19c84ad7be84e232c809472f8f27b393bdb3824de0",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2048,
+                "port_it_2": 2048,
+                "port_ut_1": 2048,
+                "port_ut_2": 2048
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.031927944404140964,
+                "port_it_2": 0.03180684504263338,
+                "port_ut_1": 0.04767107290025676,
+                "port_ut_2": 0.047671059472402785
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 8.721670422441986e-14,
+              "xml_sha256": "a41d0a036f5949214feaee36b7233720f1b035903a3d64d8948ec9f0548f6160"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 1.9156284982659129,
+              "2.0": 6.5498636915604935,
+              "2.5": 3.023741240798147
+            },
+            "total_path_nh": 3.639115151592442
+          },
+          "near": {
+            "estimates_nh": {
+              "laplace_4_9": 3.1696185011731144,
+              "laplace_5_10": 3.1689144661096624,
+              "taper_5": 3.1697072469435215,
+              "taper_7": 3.17036675196611,
+              "taper_9": 3.1701621215335587
+            },
+            "fast_aperture_nh": 0.4234356952183648,
+            "fast_barrel_nh": 0.6966867627588804,
+            "fast_board_sha256": "0cc8ef9296b1f5d00968eaafc56bd43b2638c4e148323af7b1e6e04c04a775b7",
+            "max_common_over_differential": {
+              "it": 2.870485034511618e-05,
+              "ut": 1.9144999919699774e-07
+            },
+            "reference": {
+              "actual_time_s": 2.499979609888771e-09,
+              "case": "near4",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  105,
+                  146,
+                  67
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 4,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 28664,
+              "json_sha256": "54142ec8c978d891c1ddaf4a67ff22e2a91671aa67afd20299175d70d9f60605",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2048,
+                "port_it_2": 2048,
+                "port_ut_1": 2048,
+                "port_ut_2": 2048
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.04120350241243528,
+                "port_it_2": 0.04102426486901052,
+                "port_ut_1": 0.06491914836635199,
+                "port_ut_2": 0.06491915109407241
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 8.721670422441986e-14,
+              "xml_sha256": "de03bf6e04a7bae8228f004015fc01bf3e1aae047317d13560ab75e9f13cfe66"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 4.574704195739346,
+              "2.0": 3.805895912827155,
+              "2.5": 1.045079005809709
+            },
+            "total_path_nh": 3.17036675196611
+          },
+          "skew": {
+            "estimates_nh": {
+              "laplace_4_9": 2.9832150216772297,
+              "laplace_5_10": 2.9831483998254833,
+              "taper_5": 2.9831873948357246,
+              "taper_7": 2.983291051608781,
+              "taper_9": 2.98327134229821
+            },
+            "fast_aperture_nh": 0.3054503680301407,
+            "fast_barrel_nh": 0.5373674521991326,
+            "fast_board_sha256": "c10fa50ca7ded1df9a3f854d2f27069c8c2b8b8cc036ef0a0e9a37616ecb86d8",
+            "max_common_over_differential": {
+              "it": 2.6955157744418878e-05,
+              "ut": 2.260281438306407e-07
+            },
+            "reference": {
+              "actual_time_s": 2.499979609888771e-09,
+              "case": "skew4",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  105,
+                  146,
+                  67
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 4,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    -2
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 28664,
+              "json_sha256": "2dcce87cc19e739559a3ad31f367cf05e6fdfdd63ad1926ac0bd8eac3eeecbe8",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2048,
+                "port_it_2": 2048,
+                "port_ut_1": 2048,
+                "port_ut_2": 2048
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.023880779345739123,
+                "port_it_2": 0.023772879472429228,
+                "port_ut_1": 0.03812879854430353,
+                "port_ut_2": 0.03812877471697642
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 8.721670422441986e-14,
+              "xml_sha256": "448069fe1a18b78348957f922e812489c2c07333cdf3f5f3a996e14aedd36e56"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 3.925634402242527,
+              "2.0": 3.984744724370039,
+              "2.5": 3.1091288864874036
+            },
+            "total_path_nh": 2.983291051608781
+          }
+        },
+        "cells_through_outer_dielectric": 4,
+        "changes": {
+          "far-near": {
+            "aperture_delta_nh": 0.501897027261399,
+            "aperture_relative_difference": 0.07071731372627954,
+            "barrel_delta_nh": 0.4502502136215343,
+            "barrel_relative_difference": -0.039462931541833446,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.46829246291362026,
+              "laplace_5_10": 0.46677994252710775,
+              "taper_5": 0.47146422661691734,
+              "taper_7": 0.4687483996263322,
+              "taper_9": 0.47015781457187833
+            },
+            "fdtd_delta_nh": 0.4687483996263322,
+            "left": "far",
+            "max_extraction_change_nh": 0.002715826990585146,
+            "right": "near",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "near-double": {
+            "aperture_delta_nh": 0.19220701183039074,
+            "aperture_relative_difference": -0.28936929792988153,
+            "barrel_delta_nh": 0.24109886179227918,
+            "barrel_relative_difference": -0.10860560292700161,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.2697702444372321,
+              "laplace_5_10": 0.2691275174121772,
+              "taper_5": 0.26985351929021384,
+              "taper_7": 0.27047383580596485,
+              "taper_9": 0.2702919621518127
+            },
+            "fdtd_delta_nh": 0.27047383580596485,
+            "left": "near",
+            "max_extraction_change_nh": 0.0013463183937876266,
+            "right": "double",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "near-skew": {
+            "aperture_delta_nh": 0.11798532718822413,
+            "aperture_relative_difference": -0.3693177309353205,
+            "barrel_delta_nh": 0.1593193105597478,
+            "barrel_relative_difference": -0.1483698296708984,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.18640347949588465,
+              "laplace_5_10": 0.18576606628417913,
+              "taper_5": 0.18651985210779687,
+              "taper_7": 0.18707570035732868,
+              "taper_9": 0.1868907792353487
+            },
+            "fdtd_delta_nh": 0.18707570035732868,
+            "left": "near",
+            "max_extraction_change_nh": 0.001309634073149546,
+            "right": "skew",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "skew-double": {
+            "aperture_delta_nh": 0.07422168464216661,
+            "aperture_relative_difference": -0.11003184612108285,
+            "barrel_delta_nh": 0.08177955123253139,
+            "barrel_relative_difference": -0.019407918503185795,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.08336676494134743,
+              "laplace_5_10": 0.08336145112799809,
+              "taper_5": 0.08333366718241697,
+              "taper_7": 0.08339813544863617,
+              "taper_9": 0.08340118291646403
+            },
+            "fdtd_delta_nh": 0.08339813544863617,
+            "left": "skew",
+            "max_extraction_change_nh": 6.446826621919755e-05,
+            "right": "double",
+            "same_sign": true,
+            "stable_extraction": true
+          }
+        }
+      },
+      "6": {
+        "cases": {
+          "double": {
+            "estimates_nh": {
+              "laplace_4_9": 2.9025391443455946,
+              "laplace_5_10": 2.9024831485958167,
+              "taper_5": 2.9025119542799103,
+              "taper_7": 2.9025757573131488,
+              "taper_9": 2.9025513798731333
+            },
+            "fast_aperture_nh": 0.2312286833879741,
+            "fast_barrel_nh": 0.45558790096660123,
+            "fast_board_sha256": "39c4ac25ef934354dc1e95f0538a4d8050318bd07946449c09a5da7e8dc48d52",
+            "max_common_over_differential": {
+              "it": 1.7462158743318796e-05,
+              "ut": 1.5511569251785804e-07
+            },
+            "reference": {
+              "actual_time_s": 2.499951944191541e-09,
+              "case": "double6",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  127,
+                  194,
+                  83
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 6,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 48235,
+              "json_sha256": "c697aeccad53c6792774f6ac5c1c4ab68b84ee1e7446e4921f2dfe340fce63d9",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2010,
+                "port_it_2": 2010,
+                "port_ut_1": 2010,
+                "port_ut_2": 2010
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.014061864403511207,
+                "port_it_2": 0.014020558986213226,
+                "port_ut_1": 0.023138731908288284,
+                "port_ut_2": 0.02313872631001399
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 5.182858804170292e-14,
+              "xml_sha256": "5b74cb82856d06895bc47720fbf4f2f02c33e9ebefeb73496b91363d609b4f47"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 3.5255981525866416,
+              "2.0": 2.919950492864208,
+              "2.5": 2.2510362965405504
+            },
+            "total_path_nh": 2.9025757573131488
+          },
+          "far": {
+            "estimates_nh": {
+              "laplace_4_9": 3.6337366777007314,
+              "laplace_5_10": 3.6316746266484197,
+              "taper_5": 3.6364596487129566,
+              "taper_7": 3.6350040941336514,
+              "taper_9": 3.635803896142704
+            },
+            "fast_aperture_nh": 0.9253327224797637,
+            "fast_barrel_nh": 1.1469369763804147,
+            "fast_board_sha256": "86e93726d0cf760511413f128a7577e2e5ae79affff03c1399e4c20d8a29a88f",
+            "max_common_over_differential": {
+              "it": 2.2051294593629218e-05,
+              "ut": 2.367069939813425e-08
+            },
+            "reference": {
+              "actual_time_s": 2.499951944191541e-09,
+              "case": "far6",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  127,
+                  194,
+                  83
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 6,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 48235,
+              "json_sha256": "a9430ec6093cb5fa7a616742efc1cee522d391615c329cdfb276f5a0cbc4929e",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2010,
+                "port_it_2": 2010,
+                "port_ut_1": 2010,
+                "port_ut_2": 2010
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.03274629269065642,
+                "port_it_2": 0.032660264204224874,
+                "port_ut_1": 0.048928791831327645,
+                "port_ut_2": 0.04892877991062891
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 5.182858804170292e-14,
+              "xml_sha256": "a1d3245d45a8d8040242114c5103f17d31727153a42d94af28fcb3aa72c631bd"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 2.7635458095723893,
+              "2.0": 6.42589818866118,
+              "2.5": 2.337211142012395
+            },
+            "total_path_nh": 3.6350040941336514
+          },
+          "near": {
+            "estimates_nh": {
+              "laplace_4_9": 3.1639592397422107,
+              "laplace_5_10": 3.1633434463137737,
+              "taper_5": 3.1638750909962186,
+              "taper_7": 3.164606048022529,
+              "taper_9": 3.1645548672448394
+            },
+            "fast_aperture_nh": 0.4234356952183648,
+            "fast_barrel_nh": 0.6966867627588804,
+            "fast_board_sha256": "0cc8ef9296b1f5d00968eaafc56bd43b2638c4e148323af7b1e6e04c04a775b7",
+            "max_common_over_differential": {
+              "it": 1.9077564279115415e-05,
+              "ut": 1.6970890958658256e-07
+            },
+            "reference": {
+              "actual_time_s": 2.499951944191541e-09,
+              "case": "near6",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  127,
+                  194,
+                  83
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 6,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 48235,
+              "json_sha256": "7b581e6e841021aefd66173683f9600e828bea137f31f7dc6a835b59d5ff7eb2",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2010,
+                "port_it_2": 2010,
+                "port_ut_1": 2010,
+                "port_ut_2": 2010
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.037941475087423765,
+                "port_it_2": 0.037805860765785605,
+                "port_ut_1": 0.06007736909920801,
+                "port_ut_2": 0.0600773878206404
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 5.182858804170292e-14,
+              "xml_sha256": "d941cf9ddb0b070918a6484946dabea4b4dacac0748e44f985829d69b7670641"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 5.095005758999183,
+              "2.0": 2.6347236428768817,
+              "2.5": 1.9432703962912654
+            },
+            "total_path_nh": 3.164606048022529
+          },
+          "skew": {
+            "estimates_nh": {
+              "laplace_4_9": 2.9856956478184054,
+              "laplace_5_10": 2.985645632252089,
+              "taper_5": 2.985701197480328,
+              "taper_7": 2.985758943735275,
+              "taper_9": 2.985754394140109
+            },
+            "fast_aperture_nh": 0.3054503680301407,
+            "fast_barrel_nh": 0.5373674521991326,
+            "fast_board_sha256": "c10fa50ca7ded1df9a3f854d2f27069c8c2b8b8cc036ef0a0e9a37616ecb86d8",
+            "max_common_over_differential": {
+              "it": 1.7976963500705623e-05,
+              "ut": 2.8283610033075745e-08
+            },
+            "reference": {
+              "actual_time_s": 2.499951944191541e-09,
+              "case": "skew6",
+              "csxcad": "0.7.0",
+              "end_criteria": 1e-07,
+              "format": "pcbphys.loop.via-fdtd/1",
+              "geometry": {
+                "antipad_radius_mm": 0.5,
+                "cells": [
+                  127,
+                  194,
+                  83
+                ],
+                "er": 4.2,
+                "excitation": [
+                  1,
+                  -1
+                ],
+                "outer_dielectric_cells": 6,
+                "outer_z_mm": [
+                  -0.2,
+                  1.2
+                ],
+                "pad_radius_mm": 0.3,
+                "plane_x_mm": [
+                  -5,
+                  5
+                ],
+                "plane_y_mm": [
+                  -6,
+                  7
+                ],
+                "plane_z_mm": [
+                  0,
+                  1
+                ],
+                "port_x_mm": [
+                  -4,
+                  4
+                ],
+                "post_radius_mm": 0.17,
+                "returns_xy_mm": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    -2
+                  ]
+                ],
+                "signal_xy_mm": [
+                  0,
+                  0
+                ],
+                "trace_width_mm": 0.4
+              },
+              "iterations": 48235,
+              "json_sha256": "03fa5dd9d0656884c75c8cde7c30561016a952acd68167d4a8bb2299b72bfdc5",
+              "openems": "0.37.0",
+              "probe_samples": {
+                "port_it_1": 2010,
+                "port_it_2": 2010,
+                "port_ut_1": 2010,
+                "port_ut_2": 2010
+              },
+              "script_sha256": "0d1bcf867e92cee17b325105d3d542cd09d1539393a10efcb5fae1026d0559d0",
+              "stop": "time_cap",
+              "tail_peak_fraction": {
+                "port_it_1": 0.02257959473245416,
+                "port_it_2": 0.022511612795130614,
+                "port_ut_1": 0.03622256240953501,
+                "port_ut_2": 0.036222566100530415
+              },
+              "time_limit_s": 2.5e-09,
+              "time_step_s": 5.182858804170292e-14,
+              "xml_sha256": "8a58cc58f3c93a8334950069a5d9ca845a5e9042f0d1589155396b48d251d67b"
+            },
+            "rejected_rectangular_window_nh": {
+              "1.5": 3.670883423683595,
+              "2.0": 4.062092943733341,
+              "2.5": 3.6450156325224143
+            },
+            "total_path_nh": 2.985758943735275
+          }
+        },
+        "cells_through_outer_dielectric": 6,
+        "changes": {
+          "far-near": {
+            "aperture_delta_nh": 0.501897027261399,
+            "aperture_relative_difference": 0.06696239793231529,
+            "barrel_delta_nh": 0.4502502136215343,
+            "barrel_relative_difference": -0.04283145445895098,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.46977743795852067,
+              "laplace_5_10": 0.46833118033464594,
+              "taper_5": 0.472584557716738,
+              "taper_7": 0.47039804611112235,
+              "taper_9": 0.4712490288978648
+            },
+            "fdtd_delta_nh": 0.47039804611112235,
+            "left": "far",
+            "max_extraction_change_nh": 0.002186511605615671,
+            "right": "near",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "near-double": {
+            "aperture_delta_nh": 0.19220701183039074,
+            "aperture_relative_difference": -0.26647025689267,
+            "barrel_delta_nh": 0.24109886179227918,
+            "barrel_relative_difference": -0.07988171466907368,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.26142009539661615,
+              "laplace_5_10": 0.26086029771795705,
+              "taper_5": 0.2613631367163083,
+              "taper_7": 0.26203029070938033,
+              "taper_9": 0.2620034873717061
+            },
+            "fdtd_delta_nh": 0.26203029070938033,
+            "left": "near",
+            "max_extraction_change_nh": 0.0011699929914232854,
+            "right": "double",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "near-skew": {
+            "aperture_delta_nh": 0.11798532718822413,
+            "aperture_relative_difference": -0.3403006011284212,
+            "barrel_delta_nh": 0.1593193105597478,
+            "barrel_relative_difference": -0.10918708360042506,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.17826359192380536,
+              "laplace_5_10": 0.17769781406168494,
+              "taper_5": 0.17817389351589075,
+              "taper_7": 0.17884710428725414,
+              "taper_9": 0.17880047310473035
+            },
+            "fdtd_delta_nh": 0.17884710428725414,
+            "left": "near",
+            "max_extraction_change_nh": 0.0011492902255691995,
+            "right": "skew",
+            "same_sign": true,
+            "stable_extraction": true
+          },
+          "skew-double": {
+            "aperture_delta_nh": 0.07422168464216661,
+            "aperture_relative_difference": -0.10773212911661045,
+            "barrel_delta_nh": 0.08177955123253139,
+            "barrel_relative_difference": -0.016874025268421855,
+            "estimated_changes_nh": {
+              "laplace_4_9": 0.08315650347281078,
+              "laplace_5_10": 0.0831624836562721,
+              "taper_5": 0.08318924320041754,
+              "taper_7": 0.08318318642212619,
+              "taper_9": 0.08320301426697574
+            },
+            "fdtd_delta_nh": 0.08318318642212619,
+            "left": "skew",
+            "max_extraction_change_nh": 2.668294931540416e-05,
+            "right": "double",
+            "same_sign": true,
+            "stable_extraction": true
+          }
+        }
+      }
+    }
+  }
+}

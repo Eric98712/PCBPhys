@@ -1,0 +1,617 @@
+{
+  "$defs": {
+    "Coating": {
+      "additionalProperties": false,
+      "description": "Uniform film on the substrate and a rectangular cap on each surface strip.",
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "model": {
+          "const": "rectangular_conformal",
+          "title": "Model",
+          "type": "string"
+        },
+        "source": {
+          "description": "Material record or an explicit scenario label",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "thickness_mm": {
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Thickness Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "thickness_mm",
+        "er",
+        "source"
+      ],
+      "title": "Coating",
+      "type": "object"
+    },
+    "Controls": {
+      "additionalProperties": false,
+      "properties": {
+        "coupling_atol": {
+          "default": 0.001,
+          "exclusiveMinimum": 0,
+          "maximum": 0.01,
+          "title": "Coupling Atol",
+          "type": "number"
+        },
+        "extent_h": {
+          "default": 96.0,
+          "maximum": 96,
+          "minimum": 12,
+          "title": "Extent H",
+          "type": "number"
+        },
+        "matrix_rtol": {
+          "default": 0.015,
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "title": "Matrix Rtol",
+          "type": "number"
+        },
+        "resolution": {
+          "default": 12,
+          "maximum": 32,
+          "minimum": 8,
+          "multipleOf": 2,
+          "title": "Resolution",
+          "type": "integer"
+        },
+        "scattering_atol": {
+          "default": 0.01,
+          "exclusiveMinimum": 0,
+          "maximum": 0.03,
+          "title": "Scattering Atol",
+          "type": "number"
+        }
+      },
+      "title": "Controls",
+      "type": "object"
+    },
+    "Lossless": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "lossless",
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "Lossless",
+      "type": "object"
+    },
+    "Pair": {
+      "additionalProperties": false,
+      "description": "Both strips present throughout a common parallel run.",
+      "properties": {
+        "gap_mm": {
+          "description": "Clear edge-to-edge gap, in mm",
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Gap Mm",
+          "type": "number"
+        },
+        "kind": {
+          "const": "pair",
+          "title": "Kind",
+          "type": "string"
+        },
+        "length_mm": {
+          "maximum": 100000,
+          "minimum": 1e-05,
+          "title": "Length Mm",
+          "type": "number"
+        },
+        "widths_mm": {
+          "items": {
+            "maximum": 300,
+            "minimum": 1e-05,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Widths Mm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "length_mm",
+        "widths_mm",
+        "gap_mm"
+      ],
+      "title": "Pair",
+      "type": "object"
+    },
+    "Ply": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Height Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "height_mm",
+        "er"
+      ],
+      "title": "Ply",
+      "type": "object"
+    },
+    "Separate": {
+      "additionalProperties": false,
+      "description": "Two ideal isolated lines. Zero length is a through connection.",
+      "properties": {
+        "kind": {
+          "const": "separate",
+          "title": "Kind",
+          "type": "string"
+        },
+        "lengths_mm": {
+          "items": {
+            "maximum": 100000,
+            "minimum": 0,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Lengths Mm",
+          "type": "array"
+        },
+        "widths_mm": {
+          "items": {
+            "maximum": 300,
+            "minimum": 1e-05,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Widths Mm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "lengths_mm",
+        "widths_mm"
+      ],
+      "title": "Separate",
+      "type": "object"
+    },
+    "Stackup": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "height_mm": {
+          "description": "Total dielectric below copper. Mirrored for stripline unless upper_plies are provided.",
+          "maximum": 10,
+          "minimum": 0.001,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "microstrip",
+            "stripline"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lower_plies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Ply"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Plies"
+        },
+        "side_er": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dielectric in the copper thickness beside an internal trace",
+          "title": "Side Er"
+        },
+        "source": {
+          "default": "user_specified_nominal",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "thickness_mm": {
+          "description": "Zero for an ideal sheet",
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Thickness Mm",
+          "type": "number"
+        },
+        "upper_plies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Ply"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Plies"
+        }
+      },
+      "required": [
+        "kind",
+        "height_mm",
+        "thickness_mm",
+        "er"
+      ],
+      "title": "Stackup",
+      "type": "object"
+    },
+    "Sweep": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "maximum": 16385,
+          "minimum": 2,
+          "title": "Points",
+          "type": "integer"
+        },
+        "start_hz": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Start Hz",
+          "type": "number"
+        },
+        "stop_hz": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000.0,
+          "title": "Stop Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stop_hz",
+        "points"
+      ],
+      "title": "Sweep",
+      "type": "object"
+    },
+    "TwoNets": {
+      "additionalProperties": false,
+      "properties": {
+        "clearance_mm": {
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Clearance Mm",
+          "type": "number"
+        },
+        "nets": {
+          "description": "Drive line first",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Nets",
+          "type": "array"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "port_inset_mm": {
+          "default": 0.0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Port Inset Mm",
+          "type": "number"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        },
+        "side_er": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side Er"
+        },
+        "signal_layer": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signal Layer"
+        }
+      },
+      "required": [
+        "path",
+        "nets",
+        "reference_net",
+        "clearance_mm"
+      ],
+      "title": "TwoNets",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "if": {
+    "anyOf": [
+      {
+        "properties": {
+          "sweep": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "sweep"
+        ]
+      },
+      {
+        "properties": {
+          "reference_ohm": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reference_ohm"
+        ]
+      }
+    ]
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "kicad": {
+          "type": "object"
+        },
+        "sections": {
+          "type": "null"
+        },
+        "stackup": {
+          "const": "from_board"
+        }
+      },
+      "required": [
+        "kicad"
+      ]
+    },
+    {
+      "properties": {
+        "kicad": {
+          "type": "null"
+        },
+        "sections": {
+          "contains": {
+            "properties": {
+              "kind": {
+                "const": "pair"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "stackup": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "sections"
+      ]
+    }
+  ],
+  "properties": {
+    "coating": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Coating"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "format": {
+      "const": "pcbphys.coupling/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "kicad": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TwoNets"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "loss": {
+      "$ref": "#/$defs/Lossless"
+    },
+    "name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Name",
+      "type": "string"
+    },
+    "reference_ohm": {
+      "anyOf": [
+        {
+          "maximum": 100000.0,
+          "minimum": 0.1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Ohm"
+    },
+    "sections": {
+      "anyOf": [
+        {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "pair": "#/$defs/Pair",
+                "separate": "#/$defs/Separate"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Pair"
+              },
+              {
+                "$ref": "#/$defs/Separate"
+              }
+            ]
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sections"
+    },
+    "settings": {
+      "$ref": "#/$defs/Controls"
+    },
+    "stackup": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stackup"
+        },
+        {
+          "const": "from_board",
+          "type": "string"
+        }
+      ],
+      "title": "Stackup"
+    },
+    "sweep": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Sweep"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "format",
+    "name",
+    "stackup"
+  ],
+  "then": {
+    "properties": {
+      "reference_ohm": {
+        "type": "number"
+      },
+      "sweep": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "sweep",
+      "reference_ohm"
+    ]
+  },
+  "title": "CouplingTask",
+  "type": "object"
+}

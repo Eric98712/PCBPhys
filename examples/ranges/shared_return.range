@@ -1,0 +1,8 @@
+{
+  "format": "pcbphys.dc.range/1",
+  "currents_a": {"power": [0.5, 2], "analog": [-0.02, 0.02]},
+  "targets": [
+    {"kind": "observation", "id": "remote", "limit_v": 0.002},
+    {"kind": "observation", "id": "local", "limit_v": 0.0001}
+  ]
+}

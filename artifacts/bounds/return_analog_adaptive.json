@@ -1,0 +1,589 @@
+{
+  "adaptive_steps": 8,
+  "available": true,
+  "base_reasons": [],
+  "cases": {
+    "forward": {
+      "currents_a": {
+        "analog": 0.1
+      },
+      "kelvin_error_interval_v": {},
+      "kelvin_error_sign": {},
+      "kelvin_width_within_tolerance": {},
+      "observation_interval_v": {
+        "local": [
+          5.248911385850164e-06,
+          5.268206193791706e-06
+        ],
+        "remote": [
+          0.0006075776259589354,
+          0.0006075998954053328
+        ]
+      },
+      "observation_sign": {
+        "local": 1,
+        "remote": 1
+      },
+      "observation_width_within_tolerance": {
+        "local": true,
+        "remote": true
+      },
+      "power_interval_w": [
+        8.122390994688995e-05,
+        8.122502753381145e-05
+      ],
+      "power_width_within_tolerance": true
+    },
+    "reverse": {
+      "currents_a": {
+        "analog": -0.1
+      },
+      "kelvin_error_interval_v": {},
+      "kelvin_error_sign": {},
+      "kelvin_width_within_tolerance": {},
+      "observation_interval_v": {
+        "local": [
+          -5.268206193791706e-06,
+          -5.248911385850164e-06
+        ],
+        "remote": [
+          -0.0006075998954053328,
+          -0.0006075776259589354
+        ]
+      },
+      "observation_sign": {
+        "local": -1,
+        "remote": -1
+      },
+      "observation_width_within_tolerance": {
+        "local": true,
+        "remote": true
+      },
+      "power_interval_w": [
+        8.122390994688995e-05,
+        8.122502753381145e-05
+      ],
+      "power_width_within_tolerance": true
+    }
+  },
+  "checks": {
+    "active_triangles": 11725,
+    "column_component": [
+      0,
+      0,
+      0
+    ],
+    "completed_steps": 8,
+    "direct_gap_diagonal_ohm": [
+      1.1175704031475959e-07,
+      4.43744987973504e-07,
+      3.3311618389601345e-07
+    ],
+    "face_unknowns_including_gauges": 36264,
+    "hypercircle_mismatch_normalized": 1.9432539743903393e-12,
+    "lower_roundoff_fraction_of_p2_loss": 1e-10,
+    "marked_fraction": 0.6,
+    "max_cell_divergence_error_a": 7.494005416219807e-15,
+    "max_hybrid_residual_a": 1.0030576269721406e-12,
+    "max_integrated_flux_residual_a": 1.003057627812918e-12,
+    "max_primal_residual_a": 9.855901803663443e-13,
+    "min_nested_energy_gain_ohm": 6.407383809985565e-08,
+    "p2_unknowns_including_gauges": 24538,
+    "refinement": [
+      {
+        "active_triangles": 3735,
+        "direct_gap_diagonal_ohm": [
+          1.895626371989504e-05,
+          0.0001695754001072094,
+          0.0001563553433672092
+        ],
+        "face_unknowns_including_gauges": 11894,
+        "hypercircle_mismatch_normalized": 1.9892667910824468e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 6.161737786669619e-15,
+        "max_hybrid_residual_a": 1.0059490403399304e-12,
+        "max_integrated_flux_residual_a": 1.0059490408846288e-12,
+        "max_primal_residual_a": 5.993724874916688e-13,
+        "p2_unknowns_including_gauges": 8158,
+        "triangles_including_walls": 3960,
+        "upper_roundoff_padding_ohm": [
+          8.294163883700801e-13,
+          2.1051483396401517e-12,
+          1.5095452719736463e-12
+        ]
+      },
+      {
+        "active_triangles": 3967,
+        "direct_gap_diagonal_ohm": [
+          9.91461365080688e-06,
+          7.727899261567107e-05,
+          6.978458476601679e-05
+        ],
+        "face_unknowns_including_gauges": 12604,
+        "hypercircle_mismatch_normalized": 3.4743320858914296e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 8.965050923848139e-15,
+        "max_hybrid_residual_a": 1.956277037850339e-12,
+        "max_integrated_flux_residual_a": 1.956277037939261e-12,
+        "max_primal_residual_a": 5.53421941976257e-13,
+        "min_nested_energy_gain_ohm": 3.5201234248143314e-06,
+        "p2_unknowns_including_gauges": 8636,
+        "triangles_including_walls": 4192,
+        "upper_roundoff_padding_ohm": [
+          8.409784919340422e-13,
+          2.130158124315569e-12,
+          1.5262298646209436e-12
+        ]
+      },
+      {
+        "active_triangles": 4238,
+        "direct_gap_diagonal_ohm": [
+          5.848402245266266e-06,
+          4.1344767359444524e-05,
+          3.2621715239878945e-05
+        ],
+        "face_unknowns_including_gauges": 13444,
+        "hypercircle_mismatch_normalized": 3.662235629770429e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 8.382183835919932e-15,
+        "max_hybrid_residual_a": 1.926023166379417e-12,
+        "max_integrated_flux_residual_a": 1.9260231662437594e-12,
+        "max_primal_residual_a": 7.182136443616611e-13,
+        "min_nested_energy_gain_ohm": 1.8798768899362483e-06,
+        "p2_unknowns_including_gauges": 9205,
+        "triangles_including_walls": 4463,
+        "upper_roundoff_padding_ohm": [
+          8.423000758600438e-13,
+          2.132165258967539e-12,
+          1.5270493231257485e-12
+        ]
+      },
+      {
+        "active_triangles": 4579,
+        "direct_gap_diagonal_ohm": [
+          3.617040689954365e-06,
+          2.104442823419959e-05,
+          1.4670253881018005e-05
+        ],
+        "face_unknowns_including_gauges": 14498,
+        "hypercircle_mismatch_normalized": 8.384292958926948e-13,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 7.965850201685498e-15,
+        "max_hybrid_residual_a": 4.216517907331091e-13,
+        "max_integrated_flux_residual_a": 4.2165178799462427e-13,
+        "max_primal_residual_a": 5.853524512972181e-13,
+        "min_nested_energy_gain_ohm": 1.0374644057573397e-06,
+        "p2_unknowns_including_gauges": 9918,
+        "triangles_including_walls": 4807,
+        "upper_roundoff_padding_ohm": [
+          8.192424124724443e-13,
+          2.0731388453718622e-12,
+          1.4846491548563766e-12
+        ]
+      },
+      {
+        "active_triangles": 5053,
+        "direct_gap_diagonal_ohm": [
+          2.427025101283175e-06,
+          1.0389453219343604e-05,
+          7.315031228810855e-06
+        ],
+        "face_unknowns_including_gauges": 15954,
+        "hypercircle_mismatch_normalized": 3.3598180802966396e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 9.270362255620057e-15,
+        "max_hybrid_residual_a": 1.7068165796572674e-12,
+        "max_integrated_flux_residual_a": 1.7068165795927473e-12,
+        "max_primal_residual_a": 5.806138002168697e-13,
+        "min_nested_energy_gain_ohm": 5.600112504244553e-07,
+        "p2_unknowns_including_gauges": 10900,
+        "triangles_including_walls": 5289,
+        "upper_roundoff_padding_ohm": [
+          8.396631644513144e-13,
+          2.124494274598277e-12,
+          1.5214460056445943e-12
+        ]
+      },
+      {
+        "active_triangles": 5721,
+        "direct_gap_diagonal_ohm": [
+          1.2735040896193324e-06,
+          5.095101994063648e-06,
+          3.5946407121293963e-06
+        ],
+        "face_unknowns_including_gauges": 17996,
+        "hypercircle_mismatch_normalized": 5.592176992815787e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 6.74503855546682e-15,
+        "max_hybrid_residual_a": 2.5705325683709926e-12,
+        "max_integrated_flux_residual_a": 2.570532562071547e-12,
+        "max_primal_residual_a": 1.1285254163716984e-12,
+        "min_nested_energy_gain_ohm": 4.808138797506272e-07,
+        "p2_unknowns_including_gauges": 12274,
+        "triangles_including_walls": 5965,
+        "upper_roundoff_padding_ohm": [
+          8.577363328314486e-13,
+          2.170134470691035e-12,
+          1.5541370717898609e-12
+        ]
+      },
+      {
+        "active_triangles": 6820,
+        "direct_gap_diagonal_ohm": [
+          5.324616562916337e-07,
+          2.4213705934128597e-06,
+          1.9056997651730307e-06
+        ],
+        "face_unknowns_including_gauges": 21354,
+        "hypercircle_mismatch_normalized": 5.478927608961018e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 8.1601392309949e-15,
+        "max_hybrid_residual_a": 2.5668029058368287e-12,
+        "max_integrated_flux_residual_a": 2.566802906094909e-12,
+        "max_primal_residual_a": 7.357796487137271e-13,
+        "min_nested_energy_gain_ohm": 3.056668717076174e-07,
+        "p2_unknowns_including_gauges": 14533,
+        "triangles_including_walls": 7072,
+        "upper_roundoff_padding_ohm": [
+          8.567753437958876e-13,
+          2.1676799232257023e-12,
+          1.552392601990384e-12
+        ]
+      },
+      {
+        "active_triangles": 8566,
+        "direct_gap_diagonal_ohm": [
+          2.622955349339774e-07,
+          1.0371960025677898e-06,
+          7.699868042224146e-07
+        ],
+        "face_unknowns_including_gauges": 26666,
+        "hypercircle_mismatch_normalized": 4.417250298237161e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 8.1601392309949e-15,
+        "max_hybrid_residual_a": 2.5239376134349185e-12,
+        "max_integrated_flux_residual_a": 2.523937613350546e-12,
+        "max_primal_residual_a": 3.0198034908253183e-12,
+        "min_nested_energy_gain_ohm": 1.2296551708416113e-07,
+        "p2_unknowns_including_gauges": 18099,
+        "triangles_including_walls": 8826,
+        "upper_roundoff_padding_ohm": [
+          8.481371126207461e-13,
+          2.145796115323495e-12,
+          1.536713216559892e-12
+        ]
+      },
+      {
+        "active_triangles": 11725,
+        "direct_gap_diagonal_ohm": [
+          1.1175704031475959e-07,
+          4.43744987973504e-07,
+          3.3311618389601345e-07
+        ],
+        "face_unknowns_including_gauges": 36264,
+        "hypercircle_mismatch_normalized": 1.9432539743903393e-12,
+        "lower_roundoff_fraction_of_p2_loss": 1e-10,
+        "max_cell_divergence_error_a": 7.494005416219807e-15,
+        "max_hybrid_residual_a": 1.0030576269721406e-12,
+        "max_integrated_flux_residual_a": 1.003057627812918e-12,
+        "max_primal_residual_a": 9.855901803663443e-13,
+        "min_nested_energy_gain_ohm": 6.407383809985565e-08,
+        "p2_unknowns_including_gauges": 24538,
+        "triangles_including_walls": 11993,
+        "upper_roundoff_padding_ohm": [
+          8.280343610112006e-13,
+          2.094927264928912e-12,
+          1.5002827360721026e-12
+        ]
+      }
+    ],
+    "triangles_including_walls": 11993,
+    "upper_roundoff_padding_ohm": [
+      8.280343610112006e-13,
+      2.094927264928912e-12,
+      1.5002827360721026e-12
+    ]
+  },
+  "columns": [
+    {
+      "id": "analog",
+      "kind": "port"
+    },
+    {
+      "id": "remote",
+      "kind": "observation"
+    },
+    {
+      "id": "local",
+      "kind": "observation"
+    }
+  ],
+  "enclosure_sha256": "c661b215766abc04420891d1575f8f9682f3fe4bc4a4fd2da3d0e6d503a8341e",
+  "extra_levels": 0,
+  "format": "pcbphys.dc.enclosure/1",
+  "hardware_validation": "not_established",
+  "lower_ohm": [
+    [
+      0.008122390994689052,
+      0.006075859971858587,
+      5.258400848500471e-05
+    ],
+    [
+      0.006075859971858587,
+      0.020549491469408317,
+      0.007358278545926083
+    ],
+    [
+      5.258400848500471e-05,
+      0.007358278545926083,
+      0.014716508630880466
+    ]
+  ],
+  "method": "p2_hybrid_bdm1",
+  "protocol": {
+    "cases": [
+      {
+        "currents_a": {
+          "analog": 0.1
+        },
+        "id": "forward"
+      },
+      {
+        "currents_a": {
+          "analog": -0.1
+        },
+        "id": "reverse"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_ohm_mm2": null,
+        "edge_mm": null,
+        "holes_mm": [],
+        "id": "STAR",
+        "layer": "F.Cu",
+        "mode": "ideal",
+        "net": "GND",
+        "outline_mm": [
+          [
+            106.5,
+            75.5
+          ],
+          [
+            106.5,
+            78.5
+          ],
+          [
+            103.5,
+            78.5
+          ],
+          [
+            103.5,
+            75.5
+          ]
+        ],
+        "pad": null
+      },
+      {
+        "contact_ohm_mm2": null,
+        "edge_mm": null,
+        "holes_mm": [],
+        "id": "ANALOG",
+        "layer": "F.Cu",
+        "mode": "ideal",
+        "net": "GND",
+        "outline_mm": [
+          [
+            152.5,
+            82.5
+          ],
+          [
+            152.5,
+            85.5
+          ],
+          [
+            149.5,
+            85.5
+          ],
+          [
+            149.5,
+            82.5
+          ]
+        ],
+        "pad": null
+      }
+    ],
+    "format": "pcbphys.dc/1",
+    "layers": [
+      {
+        "id": "F.Cu",
+        "material": null,
+        "thickness_um": 35.0,
+        "z_mm": 0.0
+      },
+      {
+        "id": "B.Cu",
+        "material": null,
+        "thickness_um": 35.0,
+        "z_mm": 1.565
+      }
+    ],
+    "material": {
+      "alpha_per_k": 0.00393,
+      "rho20_ohm_m": 1.724e-08,
+      "source": "Nominal copper for a design-state comparison. No readings or fitted corrections."
+    },
+    "observations": [
+      {
+        "id": "remote",
+        "kelvin": null,
+        "negative": "REMOTE",
+        "positive": "ADC"
+      },
+      {
+        "id": "local",
+        "kelvin": null,
+        "negative": "LOCAL",
+        "positive": "ADC"
+      }
+    ],
+    "ports": [
+      {
+        "id": "analog",
+        "negative": "STAR",
+        "positive": "ANALOG"
+      }
+    ],
+    "probes": [
+      {
+        "at_mm": null,
+        "holes_mm": [],
+        "id": "REMOTE",
+        "layer": "F.Cu",
+        "net": "GND",
+        "outline_mm": [
+          [
+            114.75,
+            67.25
+          ],
+          [
+            114.75,
+            68.75
+          ],
+          [
+            113.25,
+            68.75
+          ],
+          [
+            113.25,
+            67.25
+          ]
+        ],
+        "pad": null
+      },
+      {
+        "at_mm": null,
+        "holes_mm": [],
+        "id": "ADC",
+        "layer": "F.Cu",
+        "net": "GND",
+        "outline_mm": [
+          [
+            141.75,
+            85.25
+          ],
+          [
+            141.75,
+            86.75
+          ],
+          [
+            140.25,
+            86.75
+          ],
+          [
+            140.25,
+            85.25
+          ]
+        ],
+        "pad": null
+      },
+      {
+        "at_mm": null,
+        "holes_mm": [],
+        "id": "LOCAL",
+        "layer": "F.Cu",
+        "net": "GND",
+        "outline_mm": [
+          [
+            141.75,
+            67.25
+          ],
+          [
+            141.75,
+            68.75
+          ],
+          [
+            140.25,
+            68.75
+          ],
+          [
+            140.25,
+            67.25
+          ]
+        ],
+        "pad": null
+      }
+    ],
+    "resistors": [],
+    "settings": {
+      "absolute_tolerance_ohm": 1e-07,
+      "levels": 3,
+      "max_edge_mm": 0.65,
+      "max_nodes": 250000,
+      "relative_tolerance": 0.01,
+      "via_sides": 48
+    },
+    "temperature_c": 20.0,
+    "vias": []
+  },
+  "provenance": {
+    "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+    "geometry_sha256": "8216b0ed9aa465aaf40c96771a31818c6ca201eef674ac58b6ab8cdcde0f72c5",
+    "geos": "3.14.1",
+    "input_sha256": "972a232684b00acf135eefead6374e9b0caac9fea7d992b486a1c5fd4ee2db72",
+    "kicad_sha256": "94d697ed0cb397372f9b1d901751eb0d9cef417409e3e103d18f96efb4c67c57",
+    "numpy": "2.3.5",
+    "protocol_sha256": "805562653c5646bff94c54dc9025b2e9ea7445dc8fad921c5e630290ec2f1380",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "version": "0.6.0"
+  },
+  "reasons": [],
+  "result_sha256": "b40a75ef43f4de519cbbd4f351c40823e1d9341afc8e58543028928048a50eae",
+  "scope": "specified_continuum_sheet_and_shell_model_floating_point",
+  "status": "ok",
+  "unavailable_point_observations": [],
+  "upper_ohm": [
+    [
+      0.008122502753381087,
+      0.006075915241784093,
+      5.258716731141398e-05
+    ],
+    [
+      0.006075915241784093,
+      0.020549935218555533,
+      0.007358408938373135
+    ],
+    [
+      5.258716731141398e-05,
+      0.007358408938373135,
+      0.01471684175003811
+    ]
+  ],
+  "warnings": [
+    "Ideal area contacts short the covered copper to a single potential",
+    "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+    "Check each interval width and sign before use. A valid interval may be too wide for a decision."
+  ]
+}

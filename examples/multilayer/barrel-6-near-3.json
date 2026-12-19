@@ -1,0 +1,20 @@
+{
+  "format": "pcbphys.loop/1",
+  "er": 4.2,
+  "test_frequency_hz": 100000000,
+  "reference_ohm": 50,
+  "name": "barrel-6-near In3–In4",
+  "geometry": {
+    "kind": "via_board",
+    "path": "boards/barrel-6-near.kicad_pcb",
+    "net": "SIG",
+    "reference_net": "GND",
+    "drill_basis": "finished",
+    "plating_um": 20,
+    "reference_layers": [
+      "In3.Cu",
+      "In4.Cu"
+    ]
+  },
+  "source": "Six-layer ideal coupon, plated barrel between two selected adjacent grounds. Nominal finished drill."
+}

@@ -1,0 +1,53 @@
+{
+  "format": "pcbphys.loop.batch/1",
+  "cases": [
+    {
+      "id": "slot",
+      "path": "slot.json"
+    },
+    {
+      "id": "slot-solid",
+      "path": "slot-solid.json"
+    },
+    {
+      "id": "slot-short",
+      "path": "slot-short.json"
+    },
+    {
+      "id": "slot-offset",
+      "path": "slot-offset.json"
+    },
+    {
+      "id": "via-far",
+      "path": "via-far.json"
+    },
+    {
+      "id": "via-near",
+      "path": "via-near.json"
+    },
+    {
+      "id": "via-double",
+      "path": "via-double.json"
+    },
+    {
+      "id": "via-skew",
+      "path": "via-skew.json"
+    },
+    {
+      "id": "via-ring",
+      "path": "via-ring.json"
+    },
+    {
+      "id": "slot-open",
+      "path": "slot-open.json"
+    },
+    {
+      "id": "slot-hf",
+      "path": "slot-hf.json"
+    },
+    {
+      "id": "via-missing",
+      "path": "via-missing.json"
+    }
+  ]
+}

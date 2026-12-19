@@ -1,0 +1,738 @@
+{
+  "accepted": 9,
+  "coverage": 0.75,
+  "format": "pcbphys.loop.batch-result/1",
+  "hardware_validation": "not_established",
+  "provenance": {
+    "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+    "input_sha256": "ceb37a6b29425d104764c458d7c4239e51ef38cf6c4f34d743a8e48fc82e5886",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "result_sha256": "7272e12787cf8536b610080cb967704df8620d81e57dcf3c462848e824c7caa9",
+  "rows": [
+    {
+      "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+      "id": "slot",
+      "input_sha256": "3578671310de657ce534ec6972182be60ddb9e8fdd7eea60a0470145c53fb8c5",
+      "metrics": {
+        "aperture_path": {
+          "equivalent_straight_length_mm": 4.546579254377024,
+          "negative_exit_mm": -3.0,
+          "negative_neck_mm": 3.0,
+          "positive_exit_mm": 3.0,
+          "positive_neck_mm": 4.0
+        },
+        "negative_fraction": 0.4967004188310421,
+        "positive_fraction": 0.5032995811689579,
+        "quantity": "slot_excess_nh",
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 1.2049572198635354,
+          "reflection_abs": 0.01204869754199012
+        },
+        "straight_nh_per_mm": 0.4218004064724625,
+        "value_nh": 1.9177489775554941
+      },
+      "name": "横向 6 mm 开槽",
+      "quality": {
+        "checks": {
+          "charge_tail": 2.5212160718579444e-14,
+          "control_identity": false,
+          "degrees": 6604,
+          "energy_work_relative": 1.157839777383513e-16,
+          "iterations": 21,
+          "max_signal_stream_change": 0.004892495025146733,
+          "order": 12,
+          "residual": 6.562493068347077e-10,
+          "tests": {
+            "closer_boundary": {
+              "change_nh": 0.0004006163305119159,
+              "fraction_change": 0.00027471334994477736,
+              "relative_change": 0.00020889925386510772
+            },
+            "coarser_grid": {
+              "change_nh": 0.004690571316274594,
+              "fraction_change": 7.830029074840095e-06,
+              "relative_change": 0.002445873454331623
+            },
+            "constrained_window": {
+              "change_nh": 5.748035932917617e-05,
+              "fraction_change": 9.188932242193415e-05,
+              "relative_change": 2.9972827519086946e-05
+            }
+          }
+        },
+        "electrical_length": 0.008886838638047045,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 0.00027471334994477736,
+        "max_relative_change": 0.002445873454331623,
+        "observed_change_nh": 0.004690571316274594,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 13.0
+      },
+      "result_sha256": "65f645ecb2c0f9e5405ad05e435434f17b2316301a8242d0433705e605a553d1",
+      "status": "ok"
+    },
+    {
+      "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+      "id": "slot-solid",
+      "input_sha256": "864d5c8f57e3bc8508f42a55ff2464d73c99004d8d768a862dcc2e093ef0cb40",
+      "metrics": {
+        "aperture_path": null,
+        "negative_fraction": null,
+        "positive_fraction": null,
+        "quantity": "slot_excess_nh",
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.0,
+          "reflection_abs": 0.0
+        },
+        "straight_nh_per_mm": 0.4218004064724625,
+        "value_nh": 0.0
+      },
+      "name": "完整参考平面",
+      "quality": {
+        "checks": {
+          "charge_tail": 2.5212160718579444e-14,
+          "control_identity": true,
+          "degrees": 0,
+          "energy_work_relative": 0.0,
+          "iterations": 0,
+          "max_signal_stream_change": 0.0,
+          "order": 12,
+          "residual": 0.0,
+          "tests": {}
+        },
+        "electrical_length": 0.008886838638047045,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 0.0,
+        "max_relative_change": 0.0,
+        "observed_change_nh": 0.0,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 13.0
+      },
+      "result_sha256": "4d35b340cc9e427d77b215fe3156065ed909536dcd67178c9931b28881481848",
+      "status": "ok"
+    },
+    {
+      "board_sha256": "cc2c76a8ba27a2d169c0e78683f70c3ff3979158a4374cc4ddc16e209745ac4d",
+      "id": "slot-short",
+      "input_sha256": "a1a0b995f81e29271b3ac220fa1b7205a97f7131f13b1bad68c12bbcf9617134",
+      "metrics": {
+        "aperture_path": {
+          "equivalent_straight_length_mm": 2.7585314988089853,
+          "negative_exit_mm": -1.5,
+          "negative_neck_mm": 4.5,
+          "positive_exit_mm": 1.5,
+          "positive_neck_mm": 5.5
+        },
+        "negative_fraction": 0.49858016704488584,
+        "positive_fraction": 0.5014198329551142,
+        "quantity": "slot_excess_nh",
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.7310798426115442,
+          "reflection_abs": 0.007310603060997123
+        },
+        "straight_nh_per_mm": 0.4218004064724625,
+        "value_nh": 1.1635497074647212
+      },
+      "name": "横向 3 mm 开槽",
+      "quality": {
+        "checks": {
+          "charge_tail": 2.5212160718579444e-14,
+          "control_identity": false,
+          "degrees": 5840,
+          "energy_work_relative": 1.9083379377822043e-16,
+          "iterations": 19,
+          "max_signal_stream_change": 0.005001870633120411,
+          "order": 12,
+          "residual": 7.200735405007596e-10,
+          "tests": {
+            "closer_boundary": {
+              "change_nh": 0.0010768608634552645,
+              "fraction_change": 0.00030207040718788214,
+              "relative_change": 0.0009254962263723614
+            },
+            "coarser_grid": {
+              "change_nh": 0.0033559513691472365,
+              "fraction_change": 1.2956541862452209e-05,
+              "relative_change": 0.0028842354973038302
+            }
+          }
+        },
+        "electrical_length": 0.008886838638047045,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 0.00030207040718788214,
+        "max_relative_change": 0.0028842354973038302,
+        "observed_change_nh": 0.0033559513691472365,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 13.0
+      },
+      "result_sha256": "173493650d1a662ecc0cefa90f3854275bbbd9b34cb69f1d63f6de5025665b81",
+      "status": "ok"
+    },
+    {
+      "board_sha256": null,
+      "id": "slot-offset",
+      "input_sha256": "cf9c677b4c47115db275b650309af2af08a3825a21a233d8627014db4d407d89",
+      "metrics": {
+        "aperture_path": {
+          "equivalent_straight_length_mm": 3.119601067474135,
+          "negative_exit_mm": -1.0,
+          "negative_neck_mm": 5.0,
+          "positive_exit_mm": 5.0,
+          "positive_neck_mm": 2.0
+        },
+        "negative_fraction": 0.7720452242169462,
+        "positive_fraction": 0.2279547757830538,
+        "quantity": "slot_excess_nh",
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.8267723092538525,
+          "reflection_abs": 0.008267440535904764
+        },
+        "straight_nh_per_mm": 0.4218004064724625,
+        "value_nh": 1.315848998292518
+      },
+      "name": "向正侧偏移 2 mm",
+      "quality": {
+        "checks": {
+          "charge_tail": 2.5212160718579444e-14,
+          "control_identity": false,
+          "degrees": 6288,
+          "energy_work_relative": 1.6874626588093509e-16,
+          "iterations": 21,
+          "max_signal_stream_change": 0.025479254827282867,
+          "order": 12,
+          "residual": 7.506593320288443e-10,
+          "tests": {
+            "closer_boundary": {
+              "change_nh": 0.000198651192885535,
+              "fraction_change": 0.00026430652106623764,
+              "relative_change": 0.00015096807699311267
+            },
+            "coarser_grid": {
+              "change_nh": 0.004386285061974249,
+              "fraction_change": 0.0003080149583964964,
+              "relative_change": 0.0033334258472408414
+            }
+          }
+        },
+        "electrical_length": 0.008886838638047045,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 0.0003080149583964964,
+        "max_relative_change": 0.0033334258472408414,
+        "observed_change_nh": 0.004386285061974249,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 13.0
+      },
+      "result_sha256": "e0283e593f6bf15179c7e2c0b5315f7965836aa514805a893373567418cb361f",
+      "status": "ok"
+    },
+    {
+      "board_sha256": "86e93726d0cf760511413f128a7577e2e5ae79affff03c1399e4c20d8a29a88f",
+      "id": "via-far",
+      "input_sha256": "0e578dd813af73560bbced3fedec064426b5791ff5c787715a69ca5c88690993",
+      "metrics": {
+        "alternative_aperture_source": {
+          "observed_change_nh": 1.7103762850467774e-11,
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999998
+          },
+          "value_nh": 0.9253327224797637
+        },
+        "quantity": "via_section_nh",
+        "return_distances_mm": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 3.0
+        },
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+        },
+        "section_nh_per_mm": 1.1469369763804147,
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.7206417558254402,
+          "reflection_abs": 0.0072062304420681626
+        },
+        "value_nh": 1.1469369763804147
+      },
+      "name": "单地孔 · 3 mm",
+      "quality": {
+        "checks": {
+          "aperture_source": {
+            "balance_abs": 2.220446049250313e-16,
+            "coarser_basis": {
+              "change_nh": 1.7103762850467774e-11,
+              "fraction_change": 1.1102230246251565e-16,
+              "relative_change": 1.848390577243616e-11
+            },
+            "energy_work_relative": 0.0,
+            "order": 10,
+            "pair_exact_relative": 1.1102230246251565e-16,
+            "residual": 2.220446049250313e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 6.869130359015622e-11,
+            "wrong_sign_peak": 0.0
+          },
+          "barrel_source": {
+            "balance_abs": 4.440892098500626e-16,
+            "coarser_basis": {
+              "change_nh": 2.220446049250313e-16,
+              "fraction_change": 2.220446049250313e-16,
+              "relative_change": 1.9359791296098543e-16
+            },
+            "energy_work_relative": 1.5487833034833933e-16,
+            "order": 10,
+            "pair_exact_relative": 0.0,
+            "residual": 8.881784197001252e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 7.743916517416967e-16,
+            "wrong_sign_peak": 0.0
+          }
+        },
+        "electrical_length": 0.002510147346193067,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 2.220446049250313e-16,
+        "max_relative_change": 1.848390577243616e-11,
+        "observed_change_nh": 2.220446049250313e-16,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 3.671937438
+      },
+      "result_sha256": "2329825ff9ef7079e08c00e137dec2f89406850c6e70ab1acbd39162dc61ed57",
+      "status": "ok"
+    },
+    {
+      "board_sha256": "0cc8ef9296b1f5d00968eaafc56bd43b2638c4e148323af7b1e6e04c04a775b7",
+      "id": "via-near",
+      "input_sha256": "f881dc0f6f721e11fe1eb1140df3637451c131a37f397412aa445d62e7ae29a7",
+      "metrics": {
+        "alternative_aperture_source": {
+          "observed_change_nh": 1.7990375895116095e-05,
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+          },
+          "value_nh": 0.4234356952183648
+        },
+        "quantity": "via_section_nh",
+        "return_distances_mm": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+        },
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999998
+        },
+        "section_nh_per_mm": 0.6966867627588804,
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.43774120314731074,
+          "reflection_abs": 0.004377370092668763
+        },
+        "value_nh": 0.6966867627588804
+      },
+      "name": "单地孔 · 1 mm",
+      "quality": {
+        "checks": {
+          "aperture_source": {
+            "balance_abs": 0.0,
+            "coarser_basis": {
+              "change_nh": 1.7990375895116095e-05,
+              "fraction_change": 2.220446049250313e-16,
+              "relative_change": 4.248667766622391e-05
+            },
+            "energy_work_relative": 0.0,
+            "order": 10,
+            "pair_exact_relative": 3.583308472165925e-08,
+            "residual": 2.220446049250313e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 6.479265318164188e-05,
+            "wrong_sign_peak": 0.0
+          },
+          "barrel_source": {
+            "balance_abs": 1.1102230246251565e-16,
+            "coarser_basis": {
+              "change_nh": 5.734335228879672e-11,
+              "fraction_change": 2.220446049250313e-16,
+              "relative_change": 8.230865771256652e-11
+            },
+            "energy_work_relative": 1.274860478281041e-16,
+            "order": 10,
+            "pair_exact_relative": 4.440892098500626e-16,
+            "residual": 4.440892098500626e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 1.4729451122451537e-10,
+            "wrong_sign_peak": 0.0
+          }
+        },
+        "electrical_length": 0.0011429414018781373,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 2.220446049250313e-16,
+        "max_relative_change": 4.248667766622391e-05,
+        "observed_change_nh": 5.734335228879672e-11,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 1.671937438
+      },
+      "result_sha256": "55308612e9adf90e798498109d4b2f6205ecdce760f1a230b613f5f04b219794",
+      "status": "ok"
+    },
+    {
+      "board_sha256": "39c4ac25ef934354dc1e95f0538a4d8050318bd07946449c09a5da7e8dc48d52",
+      "id": "via-double",
+      "input_sha256": "7b61139c452b78138ac7c0e0f3f13bd79d574045318bf595526d57757f755a4e",
+      "metrics": {
+        "alternative_aperture_source": {
+          "observed_change_nh": 1.5920623547271973e-05,
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5000000000000001,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5000000000000001
+          },
+          "value_nh": 0.2312286833879741
+        },
+        "quantity": "via_section_nh",
+        "return_distances_mm": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0,
+          "f5a8612c-cc32-5659-8323-e367b16f058c": 1.0
+        },
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5000000000000001,
+          "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5
+        },
+        "section_nh_per_mm": 0.45558790096660123,
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.2862543205482137,
+          "reflection_abs": 0.0028625314774948516
+        },
+        "value_nh": 0.45558790096660123
+      },
+      "name": "双地孔 · ±1 mm",
+      "quality": {
+        "checks": {
+          "aperture_source": {
+            "balance_abs": 2.220446049250313e-16,
+            "coarser_basis": {
+              "change_nh": 1.5920623547271973e-05,
+              "fraction_change": 1.1102230246251565e-16,
+              "relative_change": 6.885228646378214e-05
+            },
+            "energy_work_relative": 3.841125618886128e-16,
+            "order": 10,
+            "pair_exact_relative": null,
+            "residual": 5.551115123125783e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 4.1578552941812896e-05,
+            "wrong_sign_peak": 0.0
+          },
+          "barrel_source": {
+            "balance_abs": 1.1102230246251565e-16,
+            "coarser_basis": {
+              "change_nh": 7.311351524208476e-11,
+              "fraction_change": 1.1102230246251565e-16,
+              "relative_change": 1.604816876983848e-10
+            },
+            "energy_work_relative": 1.9495215252609796e-16,
+            "order": 10,
+            "pair_exact_relative": null,
+            "residual": 3.3306690738754696e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 1.707143849970239e-10,
+            "wrong_sign_peak": 0.0
+          }
+        },
+        "electrical_length": 0.001599630954848468,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 1.1102230246251565e-16,
+        "max_relative_change": 6.885228646378214e-05,
+        "observed_change_nh": 7.311351524208476e-11,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 2.34
+      },
+      "result_sha256": "18c65412bfdbf8f50c0f675ffdaa2987b0dc5ce84a74a96244bffc8c6c34fd3d",
+      "status": "ok"
+    },
+    {
+      "board_sha256": "c10fa50ca7ded1df9a3f854d2f27069c8c2b8b8cc036ef0a0e9a37616ecb86d8",
+      "id": "via-skew",
+      "input_sha256": "44d5bd4d3c5e752bcbaccad7fbdf0e8700896a1a0abced5219979e8a2b0448ab",
+      "metrics": {
+        "alternative_aperture_source": {
+          "observed_change_nh": 8.677505389409479e-06,
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.6608082713185013,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 0.33919172868149894
+          },
+          "value_nh": 0.3054503680301407
+        },
+        "quantity": "via_section_nh",
+        "return_distances_mm": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0,
+          "f5a8612c-cc32-5659-8323-e367b16f058c": 2.0
+        },
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.6252859942199542,
+          "f5a8612c-cc32-5659-8323-e367b16f058c": 0.37471400578004554
+        },
+        "section_nh_per_mm": 0.5373674521991326,
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.33763792802141185,
+          "reflection_abs": 0.0033763600351230474
+        },
+        "value_nh": 0.5373674521991326
+      },
+      "name": "双地孔 · +1 / −2 mm",
+      "quality": {
+        "checks": {
+          "aperture_source": {
+            "balance_abs": 2.220446049250313e-16,
+            "coarser_basis": {
+              "change_nh": 8.677505389409479e-06,
+              "fraction_change": 1.0978770496050672e-05,
+              "relative_change": 2.8408888309321713e-05
+            },
+            "energy_work_relative": 1.4538833678786308e-16,
+            "order": 10,
+            "pair_exact_relative": null,
+            "residual": 4.440892098500626e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 6.395744304683202e-05,
+            "wrong_sign_peak": 0.0
+          },
+          "barrel_source": {
+            "balance_abs": 3.3306690738754696e-16,
+            "coarser_basis": {
+              "change_nh": 3.6770586575585185e-11,
+              "fraction_change": 2.0296486713533568e-11,
+              "relative_change": 6.842726783154534e-11
+            },
+            "energy_work_relative": 4.958497668297876e-16,
+            "order": 10,
+            "pair_exact_relative": null,
+            "residual": 4.440892098500626e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 1.6327299801357345e-10,
+            "wrong_sign_peak": 0.0
+          }
+        },
+        "electrical_length": 0.002283233927005933,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 1.0978770496050672e-05,
+        "max_relative_change": 2.8408888309321713e-05,
+        "observed_change_nh": 3.6770586575585185e-11,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 3.34
+      },
+      "result_sha256": "2216e727053559c7c06bcf713b6da8f984c1fd1c07163eef85aa63bdd4116f8f",
+      "status": "ok"
+    },
+    {
+      "board_sha256": null,
+      "id": "via-ring",
+      "input_sha256": "4b9493d8b1baffd3285f4f76890b188b43e64c18526ee6a516169b711d0c7f56",
+      "metrics": {
+        "alternative_aperture_source": {
+          "observed_change_nh": 1.0895773494001837e-06,
+          "return_fractions": {
+            "G1": 0.24999999999999975,
+            "G2": 0.2500000000000001,
+            "G3": 0.25,
+            "G4": 0.25000000000000017
+          },
+          "value_nh": 0.14857075732396705
+        },
+        "quantity": "via_section_nh",
+        "return_distances_mm": {
+          "G1": 1.0,
+          "G2": 1.0,
+          "G3": 1.0,
+          "G4": 1.0
+        },
+        "return_fractions": {
+          "G1": 0.24999999999999994,
+          "G2": 0.25,
+          "G3": 0.24999999999999986,
+          "G4": 0.25
+        },
+        "section_nh_per_mm": 0.36467049747341496,
+        "sensitivity": {
+          "model": "isolated_series_L_between_equal_resistances",
+          "reactance_ohm": 0.22912923116868314,
+          "reflection_abs": 0.0022912862970447586
+        },
+        "value_nh": 0.36467049747341496
+      },
+      "name": "四个等距回流孔",
+      "quality": {
+        "checks": {
+          "aperture_source": {
+            "balance_abs": 5.551115123125783e-17,
+            "coarser_basis": {
+              "change_nh": 1.0895773494001837e-06,
+              "fraction_change": 3.0531133177191805e-16,
+              "relative_change": 7.333726831749924e-06
+            },
+            "energy_work_relative": 1.4945377468295e-16,
+            "order": 10,
+            "pair_exact_relative": null,
+            "residual": 7.771561172376096e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 6.139433105464774e-05,
+            "wrong_sign_peak": 0.0
+          },
+          "barrel_source": {
+            "balance_abs": 3.3306690738754696e-16,
+            "coarser_basis": {
+              "change_nh": 8.120448757864551e-11,
+              "fraction_change": 1.6653345369377348e-16,
+              "relative_change": 2.226790709455882e-10
+            },
+            "energy_work_relative": 0.0,
+            "order": 10,
+            "pair_exact_relative": null,
+            "residual": 8.881784197001252e-16,
+            "surface_limit": 0.002,
+            "surface_relative": 2.023591585407147e-10,
+            "wrong_sign_peak": 0.0
+          }
+        },
+        "electrical_length": 0.001599630954848468,
+        "electrical_limit": 0.05,
+        "max_fraction_change": 3.0531133177191805e-16,
+        "max_relative_change": 7.333726831749924e-06,
+        "observed_change_nh": 8.120448757864551e-11,
+        "passed": true,
+        "reasons": [],
+        "span_mm": 2.34
+      },
+      "result_sha256": "563aaf75e803295b14f1525f9faffcdf05fe69581b7115b74fe04986f419dd8b",
+      "status": "ok"
+    },
+    {
+      "board_sha256": null,
+      "id": "slot-open",
+      "input_sha256": "185b43490b528bff4330ad730d697ef9f100f59d9b3552d2c4433b7ac9172b4a",
+      "metrics": null,
+      "name": "贯穿平面边缘",
+      "quality": {
+        "coordinates_mm": null,
+        "detail": "Outside the supported local geometry",
+        "diagnostics": {},
+        "passed": false,
+        "reasons": [
+          "open_or_split_plane"
+        ]
+      },
+      "result_sha256": "ccd141491b74a6028901e06dd52da0f79ff0c0bf1788ab88dec73fc068cda304",
+      "status": "abstain"
+    },
+    {
+      "board_sha256": null,
+      "id": "slot-hf",
+      "input_sha256": "6f08405f6ee5475407ea6f63a9e2993d79f7f464a62ecaad1c76ba59b3b9565e",
+      "metrics": null,
+      "name": "电尺寸过大",
+      "quality": {
+        "coordinates_mm": null,
+        "detail": "Local dimension exceeds 0.05 wavelength in the declared dielectric",
+        "diagnostics": {
+          "electrical_length": 0.1777367727609409,
+          "electrical_limit": 0.05,
+          "span_mm": 13.0
+        },
+        "passed": false,
+        "reasons": [
+          "electrically_large"
+        ]
+      },
+      "result_sha256": "8ce12111e756cb90025a3dce4329037955ab1200fddfdd6477945e880f3bd473",
+      "status": "abstain"
+    },
+    {
+      "board_sha256": null,
+      "id": "via-missing",
+      "input_sha256": "5ca9544221e7431d29e54202f48123a50079555ea841cd3cf6b8fdea5626c8df",
+      "metrics": null,
+      "name": "没有回流孔",
+      "quality": {
+        "coordinates_mm": [
+          0.0,
+          0.0
+        ],
+        "detail": "Outside the supported local geometry",
+        "diagnostics": {},
+        "passed": false,
+        "reasons": [
+          "no_return_conductor"
+        ]
+      },
+      "result_sha256": "7e1bb4e58eb66d27071da04d98935380616fc508a88d4383e8bc890976af0a1f",
+      "status": "abstain"
+    }
+  ],
+  "scope": "local_pec_external_inductance",
+  "spec": {
+    "cases": [
+      {
+        "id": "slot",
+        "path": "slot.json"
+      },
+      {
+        "id": "slot-solid",
+        "path": "slot-solid.json"
+      },
+      {
+        "id": "slot-short",
+        "path": "slot-short.json"
+      },
+      {
+        "id": "slot-offset",
+        "path": "slot-offset.json"
+      },
+      {
+        "id": "via-far",
+        "path": "via-far.json"
+      },
+      {
+        "id": "via-near",
+        "path": "via-near.json"
+      },
+      {
+        "id": "via-double",
+        "path": "via-double.json"
+      },
+      {
+        "id": "via-skew",
+        "path": "via-skew.json"
+      },
+      {
+        "id": "via-ring",
+        "path": "via-ring.json"
+      },
+      {
+        "id": "slot-open",
+        "path": "slot-open.json"
+      },
+      {
+        "id": "slot-hf",
+        "path": "slot-hf.json"
+      },
+      {
+        "id": "via-missing",
+        "path": "via-missing.json"
+      }
+    ],
+    "format": "pcbphys.loop.batch/1"
+  },
+  "status": "abstain",
+  "total": 12
+}

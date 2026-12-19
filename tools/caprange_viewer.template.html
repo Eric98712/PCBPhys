@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电容范围与采样误差 · PCBPhys</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122e37;--sub:#506970;--mint:#007564;--navy:#355c9d;--line:#d7e2df;--warn:#ac4315;--pale:#f1f6f4;--ok:#006856}
+body{margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:#f1f5f4;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}a{color:#00695f;text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #57ae9c;outline-offset:3px}button{border:0;background:none}
+main,.bar{margin:auto;width:min(1220px,calc(100% - 64px))}.mast{background:white;border-bottom:1px solid var(--line)}
+.row,.bar,.brand,.links,.switch,.legend,.rail,.key,.title{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row,.bar,.title{justify-content:space-between}.bar{min-height:64px;padding:12px 0}.brand{font-size:20px;letter-spacing:-.4px;font-weight:720}.brand small{font:12px Consolas,monospace;color:var(--sub)}.links{gap:6px 22px;font-size:14px}
+.title{margin:26px 0 18px;align-items:flex-end;gap:9px}.title p{color:var(--sub);margin-top:5px}h1{font-size:clamp(25px,3.2vw,36px);line-height:1.3;letter-spacing:-.5px}h2{font-size:18px;line-height:1.4}h3{font-size:15px}
+.badge{display:inline-flex;background:#e0ebe8;border-radius:30px;font-size:13px;color:#315d58;padding:5px 12px}
+.panel{border:1px solid var(--line);border-radius:16px;background:#fff;min-width:0;box-shadow:0 3px 10px #183f3904}
+.grid{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(320px,1fr);gap:17px}.pad{padding:22px}
+.head{padding:18px 21px 0}.switch{border-radius:9px;padding:3px;background:#edf2f1;gap:2px}.switch button{border-radius:7px;padding:6px 12px;color:#495f67;font-size:14px}.switch button[aria-pressed=true]{background:#fff;color:var(--mint);box-shadow:0 1px 5px #07272714;font-weight:680}
+.legend{font-size:13px;color:#45616a;gap:5px 18px;margin:13px 21px 0}.key{gap:7px}i{display:inline-block;width:20px;border-top:3px solid var(--navy)}.wide i{border-color:var(--mint);border-top-style:dashed}.limit i{border-top:2px dashed #c45c28}
+.plot{padding:0 12px 2px}#plot{display:block;width:100%;cursor:crosshair;touch-action:pan-y}svg text{fill:#52676d;font:12px "Segoe UI","Microsoft YaHei",sans-serif}.slider{padding:12px 22px 19px;border-top:1px solid #e2ebe8}.rail{justify-content:space-between;font-size:14px}output{font:bold 18px "Segoe UI",sans-serif;color:var(--mint)}input[type=range]{display:block;width:100%;accent-color:var(--mint);margin:7px 0 10px;height:20px}
+.picks{display:flex;flex-wrap:wrap;gap:7px}.picks button{font-size:13px;padding:4px 11px;background:#fff;border:1px solid #cfddda;border-radius:8px}.picks button[aria-pressed=true]{color:var(--ok);font-weight:660;background:#e7f5ef;border-color:#84b9ac}.picks button:hover{border-color:var(--mint)}
+.sub{font-size:13px;color:var(--sub)}#spot{margin:9px 0 0}.metric{padding:16px 0 12px;border-top:1px solid #e4ecea;margin-top:13px}.metric b{font-size:15px}.large{font:650 38px/1.35 "Segoe UI",sans-serif;letter-spacing:-1px}.large small{font-size:15px;margin-left:6px;color:var(--sub);letter-spacing:0;font-weight:500}.first{color:var(--navy)}.second{color:var(--mint)}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;color:var(--ok);background:#def3e9}.over{background:#fff0e7;color:var(--warn)}.box{padding:12px 14px;border-radius:10px;background:var(--pale);font-size:14px;color:#33565c}.aside{display:flex;flex-direction:column}.aside .box{margin-top:auto}.panel .sub+.box{margin-top:13px}
+.lower{margin-top:17px;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:14px 0 10px}th,td{padding:9px 7px;border-bottom:1px solid #e2eae8}th{color:#51656f;background:#f4f7f6;font-size:13px;font-weight:520}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}td.err{color:var(--warn);font-weight:650}
+.note{position:relative;padding-left:15px;margin-top:14px;color:#35535b;font-size:14px}.note:before{position:absolute;top:7px;bottom:5px;left:0;content:"";width:3px;background:#689e90;border-radius:4px}.note b{color:var(--ink)}
+footer{padding:18px 2px 34px;font-size:13px;color:var(--sub)}footer .links{margin-bottom:6px;font-size:13px;gap:6px 17px}
+@media(max-width:1024px){main,.bar{width:calc(100% - 40px)}.grid{gap:14px}.pad{padding:17px}.head{padding:16px 17px 0}.legend{margin:12px 17px 0}.slider{padding:12px 17px 17px}.switch button{font-size:13px;padding:5px 10px}}
+@media(max-width:870px){main,.bar{max-width:740px}.grid{grid-template-columns:1fr}.lower{margin-top:14px}.links{gap:5px 13px}.aside>.box{margin-top:7px}.metric{padding:10px 0 5px}.aside{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.aside>h2,.aside>#spot,.aside>.box{grid-column:1/-1}}
+@media(max-width:600px){main,.bar{width:calc(100% - 24px)}.title{margin:18px 0 13px}.title p{font-size:14px}.bar{gap:6px}.brand{font-size:18px}.links{font-size:13px}.pad{padding:15px}.head{padding:14px 14px 0}.legend{margin:12px 13px 0;font-size:12px;gap:4px 10px}i{width:14px}.plot{padding:0 5px}.slider{padding:10px 14px 13px}.picks{gap:5px}.picks button{padding:4px 8px;font-size:12px}h2{font-size:17px}.sub{font-size:12px}.metric b{font-size:14px}.metric .row{gap:6px}.large{font-size:31px}.large small{font-size:13px}.lower .row{gap:4px}th,td{font-size:12px;padding:8px 2px}th{font-size:11px}.panel{border-radius:13px}.key{gap:5px}.note,.box{font-size:13px}.tag{font-size:11px;padding:2px 8px}}
+@media(max-width:390px){.pad{padding:13px}.aside{display:block}.large{font-size:31px}.badge{font-size:12px}.links{font-size:12px}th,td{font-size:11px}.title h1{font-size:22px}td:first-child{white-space:nowrap}.sub{font-size:12px}.legend{gap:4px 8px}.switch button{font-size:12px}.picks button{padding:4px 7px}}
+</style></head>
+<body>
+<div class="mast"><div class="bar"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#00776a"/><path d="M6 21H11L16 8L21 21H26 M5 25H27" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="2.3" fill="white"/></svg>PCBPhys <small id="packageVersion"></small></div><nav class="links"><a href="index.html">采样窗口 ↗</a><a href="../si/index.html">信号完整性 ↗</a><a href="../multilayer/index.html">多层板 ↗</a><a href="../../docs/caprange.md">区间方法 ↗</a></nav></div></div>
+<main>
+<header class="title"><div><h1>电容不确定时，哪种线距更稳？</h1><p>受扰线近端 100 Ω，远端 1 MΩ 并联 2–10 pF。观察入射边沿中点后 3.15–3.25 ns。</p></div><span class="badge">无源电路 · 单次边沿 · 尚无实板数据</span></header>
+<div class="grid">
+<section class="panel">
+<div class="row head"><h2>窗内最大干扰</h2><div class="switch" role="group" aria-label="显示方式"><button data-mode="interval">查看整个范围</button><button data-mode="three">只看三点</button></div></div>
+<div class="legend"><span class="key"><i></i>0.30 mm</span><span class="key wide"><i></i>0.80 mm</span><span class="key limit"><i></i>1 mV 示例预算</span></div>
+<div class="plot"><svg role="img" aria-label="横轴为远端电容 pF，纵轴为窗内峰值 mV。两种线距的最坏值都在区间内部。" id="plot"></svg></div>
+<div class="slider"><div class="rail"><label for="cap">远端并联电容</label><output id="unit" for="cap"></output></div>
+<input id="cap" type="range" aria-label="电容，单位皮法" min="2" max="10" step="0.05" value="2.85">
+<div class="picks" role="group" aria-label="切换电容"><button data-pf="2">2 pF</button><button data-pf="2.85">2.85 pF</button><button data-pf="5">5 pF</button><button data-pf="5.85">5.85 pF</button><button data-pf="10">10 pF</button></div></div>
+</section>
+<aside class="panel pad aside"><h2>当前电容下的读数</h2><p class="sub" id="spot"></p>
+<div class="metric"><div class="row"><b>线距 0.30 mm</b><span class="tag" id="tag0"></span></div><div class="large first"><span id="val0"></span><small>mV</small></div><p class="sub" id="check0"></p></div>
+<div class="metric"><div class="row"><b>线距 0.80 mm</b><span class="tag" id="tag1"></span></div><div class="large second"><span id="val1"></span><small>mV</small></div><p class="sub" id="check1"></p></div>
+<div class="box" id="hint" role="status"></div></aside>
+</div>
+<div class="grid lower">
+<section class="panel pad"><div class="row"><h2>两种检查会给出相反的排序</h2><span class="sub">电压单位为 mV</span></div>
+<table><thead><tr><th>线距</th><th>三点峰值</th><th>区间最坏值</th><th>预算判定</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="sub" id="where"></p><p class="box">计入数值变化后，预算判断见末列。若只查 2、5、10 pF，较窄的线距看起来更好。允许电容在三点之间变化后，较窄的走线会超出预算。这里比较的是最坏情况，单个电容下的排序仍会改变。</p>
+</section>
+<section class="panel pad"><h2>怎么看这组证据</h2><p class="note"><b>曲线</b>　每隔 0.05 pF 求一次四端口方程，用直线连接。电压计时从 1 V、280 ps 入射边沿的 50% 处开始。</p>
+<p class="note"><b>区间</b>　按传递函数的曲率限制检查采样点之间的峰值。只在固定材料、几何和离散时域模型内成立。</p>
+<p class="note" id="evidence"></p></section>
+</div>
+<footer><nav class="links"><a href="caprange-pair.json">0.30 mm 区间记录</a><a href="caprange-wide.json">0.80 mm 区间记录</a><a href="caprange-check.json">四端口与电路复核</a><a href="caprange-timing.json">计时</a><a href="../../examples/si/near100-pair.range">输入示例</a></nav>
+<p>近端 100 Ω 和 2–10 pF 是这次独立试验的假设。与采样窗口页的 50 Ω 条件不同。两种算法共用截面参数，未模拟实际 ADC 的开关和反冲。</p></footer>
+</main>
+<script>
+"use strict";
+const db=@@RANGE@@;
+const $=id=>document.getElementById(id);
+$("packageVersion").textContent="v"+db.project_version;
+const names=['pair','wide'],gaps=['0.30','0.80'],colors=['#355c9d','#007564'];
+const mv=(v,n=3)=>(v*1000).toFixed(n),value=(k,c)=>db.cases[k].grid_peaks_v[c];
+const index=p=>Math.round(20*(p-2)),controls=[0,60,160],maxV=0.0012;
+let active=index(2.85),mode='interval',mapping;
+const snap=idx=>mode==='three'?controls.reduce((a,b)=>Math.abs(idx-b)<Math.abs(idx-a)?b:a):Math.max(0,Math.min(160,idx));
+function draw(){
+ const el=$('plot'),width=Math.max(240,Math.round(el.getBoundingClientRect().width)),height=width<440?243:288;
+ const l=39,r=width-17,top=27,b=height-33;
+ const x=c=>l+c/160*(r-l),y=v=>b-v/maxV*(b-top);
+ mapping={width,l,r};
+ let s='<rect x="'+l+'" y="'+top+'" width="'+(r-l)+'" height="'+(y(.001)-top)+'" fill="#fff5ec"/>';
+ s+='<text x="10" y="15">mV</text><text x="'+r+'" y="15" text-anchor="end">电容 / pF</text>';
+ for(let n=0;n<=6;n++){
+  let yy=y(n*.0002),limit=n===5;
+  s+='<path d="M'+l+' '+yy+'H'+r+'" stroke="'+(limit?'#c45c28':'#dee7e5')+'" '+(limit?'stroke-dasharray="5 4"':'')+'/>';
+  s+='<text x="'+(l-7)+'" y="'+(yy+4)+'" text-anchor="end">'+(n/5).toFixed(1)+'</text>'
+ }
+ for(let n=2;n<=10;n+=(width<340?2:1)){
+  s+='<text x="'+x(index(n))+'" y="'+(b+21)+'" text-anchor="middle">'+n+'</text>'
+ }
+ s+='<path d="M'+x(active)+' '+top+'V'+b+'" stroke="#63818b" stroke-dasharray="3 3"/>';
+ for(let [j,k] of names.entries()){
+  const color=colors[j];
+  if(mode==='interval'){
+   const path=db.cases[k].grid_peaks_v.map((v,i)=>x(i)+','+y(v)).join(' ');
+   s+='<polyline points="'+path+'" fill="none" stroke-linejoin="round" stroke="'+color+'" stroke-width="2.7" '+(j?'stroke-dasharray="7 4"':'')+'/>';
+  }
+  for(let i of controls)s+='<circle cx="'+x(i)+'" cy="'+y(value(k,i))+'" r="4" stroke="'+color+'" stroke-width="2" fill="white"/>';
+  s+='<circle cx="'+x(active)+'" cy="'+y(value(k,active))+'" r="5.8" fill="'+color+'" stroke="white" stroke-width="2"/>';
+ }
+ el.setAttribute("viewBox","0 0 "+width+" "+height);
+ el.setAttribute('height',height);el.innerHTML=s;
+}
+function update(){
+ active=snap(active);
+ const p=db.grid_pf[active];
+ $('unit').textContent=p.toFixed(2)+' pF';$('cap').value=p;
+ $('cap').setAttribute('aria-valuetext',p.toFixed(2)+' pF');
+ $('spot').textContent=(mode==='three'?'仅显示 2、5、10 pF。':'圆环标出 2、5、10 pF。')+'当前 '+p.toFixed(2)+' pF，读数未加数值变化。';
+ for(let [j,k] of names.entries()){
+  let v=value(k,active),tag=$('tag'+j),row=Object.values(db.circuits).find(t=>t.pf===p&&t.name===k);
+  $('val'+j).textContent=mv(v,4);
+  tag.textContent=v>.001?'高于预算':'不高于预算';tag.classList.toggle('over',v>.001);
+  $('check'+j).textContent=row?'ngspice 160 段 · '+mv(row.circuit_160_v,4)+' mV':'该点无单独电路复核';
+ }
+ document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.mode===mode)));
+ document.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.pf)===p)));
+ const a=value('pair',active),b=value('wide',active);
+ $('hint').textContent=mode==='three'?'三个固定点都没有超出预算。切换到整个范围，检查中间是否有遗漏。':
+ a>.001?'这个电容落在三个固定检查点之间。窄间距超出 1 mV，宽间距仍在预算内。':
+ '在当前电容下，'+(a<b?'0.30':'0.80')+' mm 线距的峰值较低。单点结果无法决定整个电容范围的排序。';
+ draw();
+}
+$('compare').innerHTML=names.map((k,i)=>{
+ const c=db.cases[k],above=c.worst_case_budget==='exceeded';
+ return '<tr><td>'+gaps[i]+' mm</td><td>'+mv(Math.max(...c.sampled_2_5_10_v))+'</td><td class="'+(above?'err':'')+'">'+(Math.floor(1e8*c.adaptive_peak_v[0])/1e5).toFixed(5)+'–<wbr>'+(Math.ceil(1e8*c.adaptive_peak_v[1])/1e5).toFixed(5)+'</td><td><span class="tag '+(above?'over':'')+'">'+(above?'存在超标点':'全范围预算内')+'</span></td></tr>'
+}).join('');
+$('where').textContent='两种线距下，搜索分别在 '+names.map(k=>db.cases[k].witness_pf.toFixed(3)+' pF').join('、')+' 找到了接近最坏值的工况。';
+$('evidence').innerHTML='<b>复核</b>　四端口直算 '+db.summary.direct_checks+' 个点。ngspice 两档网格与快速模型对 '+db.summary.matching_budget_count+'/'+db.summary.circuit_points+' 个电容工况的峰值是否超限判断一致。';
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update()});
+document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{active=index(+b.dataset.pf);if(!controls.includes(active))mode='interval';update()});
+$('cap').addEventListener('input',e=>{active=index(+e.target.value);update()});
+$('cap').addEventListener('keydown',e=>{
+ if(mode!=='three')return;
+ const step=({ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:1,PageDown:-1})[e.key];
+ if(step){e.preventDefault();active=controls[Math.min(2,Math.max(0,controls.indexOf(active)+step))];update()}
+});
+$('plot').addEventListener('click',e=>{
+ const rect=$('plot').getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width*mapping.width;
+ if(px<mapping.l||px>mapping.r)return;
+ active=Math.round((px-mapping.l)*160/(mapping.r-mapping.l));update()
+});
+addEventListener('resize',draw);update();
+</script>
+</body></html>

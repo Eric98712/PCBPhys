@@ -1,0 +1,21 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "Periodic shell | KiCad via with opposed SMD force contacts",
+  "layers": [
+    {"id": "F.Cu", "z_mm": 0, "thickness_um": 35},
+    {"id": "B.Cu", "z_mm": 1.565, "thickness_um": 35}
+  ],
+  "kicad": {"path": "dc_via.kicad_pcb", "plating_um": 25, "via_model": "shell"},
+  "contacts": [
+    {"id": "input", "pad": "J1.1"},
+    {"id": "output", "pad": "J2.1"}
+  ],
+  "probes": [
+    {"id": "S+", "layer": "F.Cu", "net": "VBUS", "at_mm": [12, 10]},
+    {"id": "S-", "layer": "B.Cu", "net": "VBUS", "at_mm": [28, 10]}
+  ],
+  "ports": [{"id": "drive", "positive": "input", "negative": "output"}],
+  "observations": [{"id": "sense", "positive": "S+", "negative": "S-"}],
+  "cases": [{"id": "one_amp", "currents_a": {"drive": 1}}],
+  "settings": {"max_edge_mm": 0.25, "levels": 2}
+}

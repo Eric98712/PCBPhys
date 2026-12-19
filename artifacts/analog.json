@@ -1,0 +1,1456 @@
+{
+  "scope": "Analytical planar DC check only, no hardware measurements.",
+  "nominal_modes": 65536,
+  "series_tail_bounds_exact_arithmetic": {
+    "max_z_tail_uohm_at_65536": 2.700588947899478e-06,
+    "max_h_tail_uohm_at_128": 1.5706934277987537e-12
+  },
+  "ports": [
+    "A",
+    "B"
+  ],
+  "observations": [
+    "near",
+    "far",
+    "middle",
+    "pads",
+    "reversed"
+  ],
+  "currents_a": {
+    "A_only": [
+      1.0,
+      0.0
+    ],
+    "B_only": [
+      0.0,
+      1.0
+    ],
+    "A_reversed": [
+      -1.0,
+      0.0
+    ],
+    "mixed": [
+      1.0,
+      0.35
+    ],
+    "null": [
+      1.0,
+      -0.9480497424609962
+    ],
+    "plus_5nV": [
+      1.0,
+      -0.9480390753259935
+    ],
+    "minus_5nV": [
+      1.0,
+      -0.9480604095959988
+    ],
+    "plus_20nV": [
+      1.0,
+      -0.9480070739209858
+    ],
+    "minus_20nV": [
+      1.0,
+      -0.9480924110010064
+    ]
+  },
+  "z_uohm": [
+    [
+      913.3208784800282,
+      252.33669760501724
+    ],
+    [
+      252.33669760501724,
+      895.6489749196952
+    ]
+  ],
+  "h_uohm": [
+    [
+      271.218538302808,
+      -31.679915400583912
+    ],
+    [
+      7.7819119415384845,
+      7.976725973130513
+    ],
+    [
+      212.75706165825306,
+      253.04364641020618
+    ],
+    [
+      444.3788056640657,
+      468.7294197354291
+    ],
+    [
+      -271.218538302808,
+      31.679915400583912
+    ]
+  ],
+  "mode_checks": [
+    {
+      "modes": 32,
+      "max_z_difference_uohm": 1.4093830151030995,
+      "max_h_difference_uohm": 0.00010075760207726644
+    },
+    {
+      "modes": 128,
+      "max_z_difference_uohm": 0.08839202396979454,
+      "max_h_difference_uohm": 0.0
+    },
+    {
+      "modes": 512,
+      "max_z_difference_uohm": 0.005517987591700281,
+      "max_h_difference_uohm": 0.0
+    },
+    {
+      "modes": 2048,
+      "max_z_difference_uohm": 0.0003457963368772021,
+      "max_h_difference_uohm": 0.0
+    },
+    {
+      "modes": 8192,
+      "max_z_difference_uohm": 2.1309255900624213e-05,
+      "max_h_difference_uohm": 0.0
+    },
+    {
+      "modes": 32768,
+      "max_z_difference_uohm": 1.014851072102252e-06,
+      "max_h_difference_uohm": 0.0
+    }
+  ],
+  "runs": [
+    {
+      "first_max_edge_mm": 0.8,
+      "levels": 2,
+      "last_max_edge_mm": 0.4,
+      "mesh_nodes": 725,
+      "status": "abstain",
+      "reasons": [
+        "uniform_edge_unresolved",
+        "large_interior_flux_jumps",
+        "variational_power_gap_exceeds_tolerance",
+        "mesh_change_exceeds_tolerance",
+        "load_case_mesh_change_exceeds_tolerance"
+      ],
+      "max_kcl_residual": 2.6144451187315454e-15,
+      "flux_indicator": 0.3451660626631504,
+      "max_z_error_uohm": 30.21929007594466,
+      "max_h_error_uohm": 1.8112183544360407,
+      "z_uohm": [
+        [
+          883.1015884040836,
+          254.67388351168793
+        ],
+        [
+          254.67388351168776,
+          874.160935927296
+        ]
+      ],
+      "h_uohm": [
+        [
+          269.79101655098657,
+          -30.640647753925204
+        ],
+        [
+          7.800620895421096,
+          7.979516251355015
+        ],
+        [
+          212.5101905350822,
+          252.36729697541944
+        ],
+        [
+          443.55788813195187,
+          466.918201380993
+        ],
+        [
+          -269.79101655098657,
+          30.640647753925204
+        ]
+      ],
+      "h_error_uohm": [
+        [
+          -1.427521751821406,
+          1.0392676466587096
+        ],
+        [
+          0.018708953882611824,
+          0.0027902782245025786
+        ],
+        [
+          -0.24687112317088264,
+          -0.6763494347867345
+        ],
+        [
+          -0.8209175321138266,
+          -1.8112183544360407
+        ],
+        [
+          1.427521751821406,
+          -1.0392676466587096
+        ]
+      ],
+      "cases": {
+        "A_only": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 444378.8056640657,
+          "pads_fem_nv": 443557.88813195186,
+          "pads_error_nv": -820.9175321138265,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 3043.2635428668827,
+          "observation_error_nv": [
+            -1427.521751821406,
+            18.708953882611826,
+            -246.87112317088264,
+            -820.9175321138265,
+            1427.521751821406
+          ]
+        },
+        "B_only": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 468729.41973542905,
+          "pads_fem_nv": 466918.201380993,
+          "pads_error_nv": -1811.2183544360407,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 5698.410689944182,
+          "observation_error_nv": [
+            1039.2676466587097,
+            2.7902782245025786,
+            -676.3494347867345,
+            -1811.2183544360407,
+            -1039.2676466587097
+          ]
+        },
+        "A_reversed": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": -444378.8056640657,
+          "pads_fem_nv": -443557.88813195186,
+          "pads_error_nv": 820.9175321138265,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -3043.2635428668827,
+          "observation_error_nv": [
+            1427.521751821406,
+            -18.708953882611826,
+            246.87112317088264,
+            820.9175321138265,
+            -1427.521751821406
+          ]
+        },
+        "mixed": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 608434.1025714658,
+          "pads_fem_nv": 606979.2586152995,
+          "pads_error_nv": -1454.8439561663622,
+          "pads_absolute_floor_nv": 135.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 5037.707284347346,
+          "observation_error_nv": [
+            -1063.7780754909047,
+            19.685551261186628,
+            -483.5934253462587,
+            -1454.8439561663622,
+            1063.7780754909047
+          ]
+        },
+        "null": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 0.0,
+          "pads_fem_nv": 896.207562349862,
+          "pads_error_nv": 896.207562349862,
+          "pads_absolute_floor_nv": 194.80497424609962,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": null,
+          "pads_mesh_change_nv": -2359.113244171687,
+          "observation_error_nv": [
+            -2412.7991765842607,
+            16.063631330477993,
+            394.3417842923252,
+            896.207562349862,
+            2412.7991765842607
+          ]
+        },
+        "plus_5nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 5.000000000024516,
+          "pads_fem_nv": 901.1882418392004,
+          "pads_error_nv": 896.1882418391759,
+          "pads_absolute_floor_nv": 194.80390753259934,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -2359.0524584555565,
+          "observation_error_nv": [
+            -2412.7880905759557,
+            16.063661094752433,
+            394.3345695815899,
+            896.1882418391759,
+            2412.7880905759557
+          ]
+        },
+        "minus_5nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": -5.000000000024516,
+          "pads_fem_nv": 891.2268828605778,
+          "pads_error_nv": 896.2268828606022,
+          "pads_absolute_floor_nv": 194.8060409595999,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -2359.1740298878167,
+          "observation_error_nv": [
+            -2412.810262592566,
+            16.063601566202706,
+            394.3489990030605,
+            896.2268828606022,
+            2412.810262592566
+          ]
+        },
+        "plus_20nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 19.999999999989644,
+          "pads_fem_nv": 916.130280307053,
+          "pads_error_nv": 896.1302803070633,
+          "pads_absolute_floor_nv": 194.80070739209856,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -2358.8701013071673,
+          "observation_error_nv": [
+            -2412.754832551095,
+            16.063750387574903,
+            394.31292544941107,
+            896.1302803070633,
+            2412.754832551095
+          ]
+        },
+        "minus_20nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": -19.999999999989644,
+          "pads_fem_nv": 876.2848443927252,
+          "pads_error_nv": 896.2848443927148,
+          "pads_absolute_floor_nv": 194.80924110010065,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -2359.356387036206,
+          "observation_error_nv": [
+            -2412.843520617372,
+            16.063512273379388,
+            394.3706431352393,
+            896.2848443927148,
+            2412.843520617372
+          ]
+        }
+      },
+      "result_sha256": "5442d4745e28554eaff562023f781c9a29ff3efe318f433995eb69b2222b1bd8",
+      "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6"
+    },
+    {
+      "first_max_edge_mm": 0.8,
+      "levels": 3,
+      "last_max_edge_mm": 0.2,
+      "mesh_nodes": 2785,
+      "status": "abstain",
+      "reasons": [
+        "large_interior_flux_jumps",
+        "variational_power_gap_exceeds_tolerance",
+        "mesh_change_exceeds_tolerance",
+        "load_case_mesh_change_exceeds_tolerance"
+      ],
+      "max_kcl_residual": 9.98220603398714e-14,
+      "flux_indicator": 0.11968882551574715,
+      "max_z_error_uohm": 9.420655933865277,
+      "max_h_error_uohm": 0.45005534655593543,
+      "z_uohm": [
+        [
+          903.9002225461629,
+          252.89295445496543
+        ],
+        [
+          252.8929544549655,
+          888.9989690371721
+        ]
+      ],
+      "h_uohm": [
+        [
+          270.82821943082337,
+          -31.554820056196434
+        ],
+        [
+          7.784578540782737,
+          7.9757328751977274
+        ],
+        [
+          212.74437032885683,
+          252.95564870905915
+        ],
+        [
+          444.19529830646195,
+          468.27936438887315
+        ],
+        [
+          -270.82821943082337,
+          31.554820056196434
+        ]
+      ],
+      "h_error_uohm": [
+        [
+          -0.39031887198460447,
+          0.12509534438747852
+        ],
+        [
+          0.002666599244252599,
+          -0.0009930979327852085
+        ],
+        [
+          -0.012691329396235336,
+          -0.08799770114702785
+        ],
+        [
+          -0.18350735760374595,
+          -0.45005534655593543
+        ],
+        [
+          0.39031887198460447,
+          -0.12509534438747852
+        ]
+      ],
+      "cases": {
+        "A_only": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 444378.8056640657,
+          "pads_fem_nv": 444195.29830646195,
+          "pads_error_nv": -183.50735760374596,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 637.4101745100805,
+          "observation_error_nv": [
+            -390.31887198460447,
+            2.666599244252599,
+            -12.691329396235336,
+            -183.50735760374596,
+            390.31887198460447
+          ]
+        },
+        "B_only": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 468729.41973542905,
+          "pads_fem_nv": 468279.3643888731,
+          "pads_error_nv": -450.0553465559354,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 1361.1630078801054,
+          "observation_error_nv": [
+            125.09534438747853,
+            -0.9930979327852084,
+            -87.99770114702784,
+            -450.0553465559354,
+            -125.09534438747853
+          ]
+        },
+        "A_reversed": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": -444378.8056640657,
+          "pads_fem_nv": -444195.29830646195,
+          "pads_error_nv": 183.50735760374596,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -637.4101745100805,
+          "observation_error_nv": [
+            390.31887198460447,
+            -2.666599244252599,
+            12.691329396235336,
+            183.50735760374596,
+            -390.31887198460447
+          ]
+        },
+        "mixed": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 608434.1025714658,
+          "pads_fem_nv": 608093.0758425676,
+          "pads_error_nv": -341.02672889823117,
+          "pads_absolute_floor_nv": 135.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 1113.8172272681174,
+          "observation_error_nv": [
+            -346.5355014490375,
+            2.319014967777183,
+            -43.4905247977276,
+            -341.02672889823117,
+            346.5355014490375
+          ]
+        },
+        "null": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 0.0,
+          "pads_fem_nv": 243.16749779176382,
+          "pads_error_nv": 243.16749779176382,
+          "pads_absolute_floor_nv": 194.80497424609962,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": null,
+          "pads_mesh_change_nv": -653.0400645580881,
+          "observation_error_nv": [
+            -508.9154810142141,
+            3.608105483668014,
+            70.73486851336283,
+            243.16749779176382,
+            508.9154810142141
+          ]
+        },
+        "plus_5nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 5.000000000024516,
+          "pads_fem_nv": 248.1626969906472,
+          "pads_error_nv": 243.16269699062266,
+          "pads_absolute_floor_nv": 194.80390753259934,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -653.0255448485225,
+          "observation_error_nv": [
+            -508.9141466052853,
+            3.6080948901589798,
+            70.733929829987,
+            243.16269699062266,
+            508.9141466052853
+          ]
+        },
+        "minus_5nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": -5.000000000024516,
+          "pads_fem_nv": 238.17229859288048,
+          "pads_error_nv": 243.172298592905,
+          "pads_absolute_floor_nv": 194.8060409595999,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -653.0545842676539,
+          "observation_error_nv": [
+            -508.91681542319714,
+            3.6081160771778955,
+            70.73580719673865,
+            243.172298592905,
+            508.91681542319714
+          ]
+        },
+        "plus_20nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": 19.999999999989644,
+          "pads_fem_nv": 263.148294587243,
+          "pads_error_nv": 243.14829458725336,
+          "pads_absolute_floor_nv": 194.80070739209856,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -652.9819857198258,
+          "observation_error_nv": [
+            -508.91014337855296,
+            3.6080631096284885,
+            70.73111377994086,
+            243.14829458725336,
+            508.91014337855296
+          ]
+        },
+        "minus_20nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm",
+            "input_power_w",
+            "h_ohm",
+            "layer_loss_w_per_a2",
+            "power_interval_w"
+          ],
+          "pads_reference_nv": -19.999999999989644,
+          "pads_fem_nv": 223.18670099639309,
+          "pads_error_nv": 243.18670099638274,
+          "pads_absolute_floor_nv": 194.80924110010065,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -653.0981433963503,
+          "observation_error_nv": [
+            -508.92081864992946,
+            3.608147857706693,
+            70.73862324678478,
+            243.18670099638274,
+            508.92081864992946
+          ]
+        }
+      },
+      "result_sha256": "bffa7cb81399a7535872579e1af85b0cbf4b639950fa768ece3f7fccc122427a",
+      "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6"
+    },
+    {
+      "first_max_edge_mm": 0.8,
+      "levels": 4,
+      "last_max_edge_mm": 0.1,
+      "mesh_nodes": 10913,
+      "status": "abstain",
+      "reasons": [
+        "load_case_mesh_change_exceeds_tolerance"
+      ],
+      "max_kcl_residual": 6.72261725453982e-14,
+      "flux_indicator": 0.0377785155845204,
+      "max_z_error_uohm": 2.8085960692898237,
+      "max_h_error_uohm": 0.24263761743759713,
+      "z_uohm": [
+        [
+          910.5122824107384,
+          252.47204540237223
+        ],
+        [
+          252.47204540237215,
+          893.6751144441338
+        ]
+      ],
+      "h_uohm": [
+        [
+          270.9759006853704,
+          -31.593528354623164
+        ],
+        [
+          7.782210162978154,
+          7.976213670382229
+        ],
+        [
+          212.76328704300613,
+          253.01499098946087
+        ],
+        [
+          444.33246099642065,
+          468.61680919149063
+        ],
+        [
+          -270.9759006853704,
+          31.593528354623164
+        ]
+      ],
+      "h_error_uohm": [
+        [
+          -0.24263761743759713,
+          0.08638704596075056
+        ],
+        [
+          0.0002982214396694198,
+          -0.0005123027482834989
+        ],
+        [
+          0.006225384753056132,
+          -0.028655420745299105
+        ],
+        [
+          -0.046344667645030216,
+          -0.112610543938406
+        ],
+        [
+          0.24263761743759713,
+          -0.08638704596075056
+        ]
+      ],
+      "cases": {
+        "A_only": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 444378.8056640657,
+          "pads_fem_nv": 444332.46099642065,
+          "pads_error_nv": -46.34466764503022,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 137.16268995871573,
+          "observation_error_nv": [
+            -242.63761743759713,
+            0.2982214396694198,
+            6.225384753056132,
+            -46.34466764503022,
+            242.63761743759713
+          ]
+        },
+        "B_only": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 468729.41973542905,
+          "pads_fem_nv": 468616.80919149064,
+          "pads_error_nv": -112.610543938406,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 337.44480261752943,
+          "observation_error_nv": [
+            86.38704596075056,
+            -0.512302748283499,
+            -28.655420745299104,
+            -112.610543938406,
+            -86.38704596075056
+          ]
+        },
+        "A_reversed": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": -444378.8056640657,
+          "pads_fem_nv": -444332.46099642065,
+          "pads_error_nv": 46.34466764503022,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -137.16268995871573,
+          "observation_error_nv": [
+            242.63761743759713,
+            -0.2982214396694198,
+            -6.225384753056132,
+            46.34466764503022,
+            -242.63761743759713
+          ]
+        },
+        "mixed": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 608434.1025714658,
+          "pads_fem_nv": 608348.3442134423,
+          "pads_error_nv": -85.75835802344251,
+          "pads_absolute_floor_nv": 135.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 255.26837087485103,
+          "observation_error_nv": [
+            -212.40215135136762,
+            0.11891547776926342,
+            -3.804012507822949,
+            -85.75835802344251,
+            212.40215135136762
+          ]
+        },
+        "null": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm"
+          ],
+          "pads_reference_nv": 0.0,
+          "pads_fem_nv": 60.4157295341543,
+          "pads_error_nv": 60.4157295341543,
+          "pads_absolute_floor_nv": 194.80497424609962,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": null,
+          "pads_mesh_change_nv": -182.75176825763472,
+          "observation_error_nv": [
+            -324.53683411265075,
+            0.7839099282414136,
+            33.39214901075115,
+            60.4157295341543,
+            324.53683411265075
+          ]
+        },
+        "plus_5nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm"
+          ],
+          "pads_reference_nv": 5.000000000024516,
+          "pads_fem_nv": 65.41452830230226,
+          "pads_error_nv": 60.414528302277745,
+          "pads_absolute_floor_nv": 194.80390753259934,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -182.74816868836928,
+          "observation_error_nv": [
+            -324.5359126103557,
+            0.7839044634389477,
+            33.39184333949136,
+            60.414528302277745,
+            324.5359126103557
+          ]
+        },
+        "minus_5nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm"
+          ],
+          "pads_reference_nv": -5.000000000024516,
+          "pads_fem_nv": 55.41693076600634,
+          "pads_error_nv": 60.41693076603086,
+          "pads_absolute_floor_nv": 194.8060409595999,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -182.75536782690014,
+          "observation_error_nv": [
+            -324.5377556149458,
+            0.7839153930438794,
+            33.392454682010936,
+            60.41693076603086,
+            324.5377556149458
+          ]
+        },
+        "plus_20nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm"
+          ],
+          "pads_reference_nv": 19.999999999989644,
+          "pads_fem_nv": 80.41092460663772,
+          "pads_error_nv": 60.41092460664808,
+          "pads_absolute_floor_nv": 194.80070739209856,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -182.73736998057294,
+          "observation_error_nv": [
+            -324.5331481035248,
+            0.7838880690307033,
+            33.39092632579331,
+            60.41092460664808,
+            324.5331481035248
+          ]
+        },
+        "minus_20nV": {
+          "mesh_check_passed": false,
+          "violations": [
+            "z_ohm"
+          ],
+          "pads_reference_nv": -19.999999999989644,
+          "pads_fem_nv": 40.42053446167088,
+          "pads_error_nv": 60.42053446166052,
+          "pads_absolute_floor_nv": 194.80924110010065,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -182.76616653469642,
+          "observation_error_nv": [
+            -324.5405201217767,
+            0.7839317874512768,
+            33.393371695708986,
+            60.42053446166052,
+            324.5405201217767
+          ]
+        }
+      },
+      "result_sha256": "a49e4237f0fe979192a1292c85190adfc4948ed0801c7a4f4359bf3c5f76e3c1",
+      "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6"
+    },
+    {
+      "first_max_edge_mm": 0.8,
+      "levels": 5,
+      "last_max_edge_mm": 0.05,
+      "mesh_nodes": 43201,
+      "status": "ok",
+      "reasons": [],
+      "max_kcl_residual": 2.5508366035750796e-12,
+      "flux_indicator": 0.01137602346073079,
+      "max_z_error_uohm": 0.8147436651066231,
+      "max_h_error_uohm": 0.036549982847971285,
+      "z_uohm": [
+        [
+          912.5061348149216,
+          252.37033382481277
+        ],
+        [
+          252.37033382481243,
+          895.0781979972629
+        ]
+      ],
+      "h_uohm": [
+        [
+          271.18198831996,
+          -31.660582279039964
+        ],
+        [
+          7.782433688387409,
+          7.9770591322949755
+        ],
+        [
+          212.7451783303837,
+          253.02778185105396
+        ],
+        [
+          444.3666859211887,
+          468.70136715647396
+        ],
+        [
+          -271.18198831996,
+          31.660582279039964
+        ]
+      ],
+      "h_error_uohm": [
+        [
+          -0.036549982847971285,
+          0.01933312154394777
+        ],
+        [
+          0.0005217468489245188,
+          0.0003331591644628037
+        ],
+        [
+          -0.011883327869356523,
+          -0.01586455915220759
+        ],
+        [
+          -0.012119742876935853,
+          -0.028052578955085894
+        ],
+        [
+          0.036549982847971285,
+          -0.01933312154394777
+        ]
+      ],
+      "cases": {
+        "A_only": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 444378.8056640657,
+          "pads_fem_nv": 444366.68592118873,
+          "pads_error_nv": -12.119742876935852,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 34.22492476809437,
+          "observation_error_nv": [
+            -36.54998284797128,
+            0.5217468489245188,
+            -11.883327869356524,
+            -12.119742876935852,
+            36.54998284797128
+          ]
+        },
+        "B_only": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 468729.41973542905,
+          "pads_fem_nv": 468701.367156474,
+          "pads_error_nv": -28.052578955085895,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 84.5579649833201,
+          "observation_error_nv": [
+            19.333121543947772,
+            0.3331591644628037,
+            -15.86455915220759,
+            -28.052578955085895,
+            -19.333121543947772
+          ]
+        },
+        "A_reversed": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": -444378.8056640657,
+          "pads_fem_nv": -444366.68592118873,
+          "pads_error_nv": 12.119742876935852,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -34.22492476809437,
+          "observation_error_nv": [
+            36.54998284797128,
+            -0.5217468489245188,
+            11.883327869356524,
+            12.119742876935852,
+            -36.54998284797128
+          ]
+        },
+        "mixed": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 608434.1025714658,
+          "pads_fem_nv": 608412.1644259547,
+          "pads_error_nv": -21.938145511150864,
+          "pads_absolute_floor_nv": 135.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 63.82021251225641,
+          "observation_error_nv": [
+            -29.78339030761633,
+            0.6383525564869236,
+            -17.43592357268068,
+            -21.938145511150864,
+            29.78339030761633
+          ]
+        },
+        "null": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 0.0,
+          "pads_fem_nv": 14.475497376773786,
+          "pads_error_nv": 14.475497376773786,
+          "pads_absolute_floor_nv": 194.80497424609962,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": null,
+          "pads_mesh_change_nv": -45.94023215736819,
+          "observation_error_nv": [
+            -54.87874374870234,
+            0.20589538885706163,
+            3.1570633491630975,
+            14.475497376773786,
+            54.87874374870234
+          ]
+        },
+        "plus_5nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 5.000000000024516,
+          "pads_fem_nv": 19.475198136185544,
+          "pads_error_nv": 14.475198136161028,
+          "pads_absolute_floor_nv": 194.80390753259934,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -45.939330166140174,
+          "observation_error_nv": [
+            -54.87853751962555,
+            0.20589894271084677,
+            3.1568941197593867,
+            14.475198136161028,
+            54.87853751962555
+          ]
+        },
+        "minus_5nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": -5.000000000024516,
+          "pads_fem_nv": 9.475796617416238,
+          "pads_error_nv": 14.475796617440754,
+          "pads_absolute_floor_nv": 194.8060409595999,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -45.94113414859622,
+          "observation_error_nv": [
+            -54.878949977724915,
+            0.20589183500327646,
+            3.1572325785668083,
+            14.475796617440754,
+            54.878949977724915
+          ]
+        },
+        "plus_20nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 19.999999999989644,
+          "pads_fem_nv": 34.47430041420398,
+          "pads_error_nv": 14.474300414214335,
+          "pads_absolute_floor_nv": 194.80070739209856,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -45.936624192456115,
+          "observation_error_nv": [
+            -54.877918832612046,
+            0.20590960427135518,
+            3.1563864315753594,
+            14.474300414214335,
+            54.877918832612046
+          ]
+        },
+        "minus_20nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": -19.999999999989644,
+          "pads_fem_nv": -5.5233056606021975,
+          "pads_error_nv": 14.476694339387446,
+          "pads_absolute_floor_nv": 194.80924110010065,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -45.943840122280264,
+          "observation_error_nv": [
+            -54.87956866473843,
+            0.20588117344192103,
+            3.1577402667237306,
+            14.476694339387446,
+            54.87956866473843
+          ]
+        }
+      },
+      "result_sha256": "a0d65b4977a2be2b9dfe4e30d793201b60eb7ddb66ebfed2fa78b937f5543558",
+      "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6"
+    },
+    {
+      "first_max_edge_mm": 0.05,
+      "levels": 2,
+      "last_max_edge_mm": 0.025,
+      "mesh_nodes": 157897,
+      "status": "ok",
+      "reasons": [],
+      "max_kcl_residual": 3.789472587719528e-12,
+      "flux_indicator": 0.004046894101803086,
+      "max_z_error_uohm": 0.2938733926973087,
+      "max_h_error_uohm": 0.012446418274131742,
+      "z_uohm": [
+        [
+          913.0270050873308,
+          252.34659666014016
+        ],
+        [
+          252.34659666014016,
+          895.4363903643291
+        ]
+      ],
+      "h_uohm": [
+        [
+          271.20672950174486,
+          -31.66746898230978
+        ],
+        [
+          7.781959731946644,
+          7.9766911304303525
+        ],
+        [
+          212.75610691755307,
+          253.04052941547852
+        ],
+        [
+          444.3774247211196,
+          468.72152775963144
+        ],
+        [
+          -271.20672950174486,
+          31.66746898230978
+        ]
+      ],
+      "h_error_uohm": [
+        [
+          -0.011808801063134967,
+          0.012446418274131742
+        ],
+        [
+          4.779040815969422e-05,
+          -3.484270015994477e-05
+        ],
+        [
+          -0.0009547406999916349,
+          -0.003116994727646663
+        ],
+        [
+          -0.0013809429460403047,
+          -0.007891975797641362
+        ],
+        [
+          0.011808801063134967,
+          -0.012446418274131742
+        ]
+      ],
+      "cases": {
+        "A_only": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 444378.8056640657,
+          "pads_fem_nv": 444377.42472111963,
+          "pads_error_nv": -1.3809429460403047,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 4.089947698332659,
+          "observation_error_nv": [
+            -11.808801063134966,
+            0.04779040815969422,
+            -0.9547406999916349,
+            -1.3809429460403047,
+            11.808801063134966
+          ]
+        },
+        "B_only": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 468729.41973542905,
+          "pads_fem_nv": 468721.5277596314,
+          "pads_error_nv": -7.891975797641361,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 23.76242841611951,
+          "observation_error_nv": [
+            12.446418274131743,
+            -0.03484270015994477,
+            -3.116994727646663,
+            -7.891975797641361,
+            -12.446418274131743
+          ]
+        },
+        "A_reversed": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": -444378.8056640657,
+          "pads_fem_nv": -444377.42472111963,
+          "pads_error_nv": 1.3809429460403047,
+          "pads_absolute_floor_nv": 100.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -4.089947698332659,
+          "observation_error_nv": [
+            11.808801063134966,
+            -0.04779040815969422,
+            0.9547406999916349,
+            1.3809429460403047,
+            -11.808801063134966
+          ]
+        },
+        "mixed": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 608434.1025714658,
+          "pads_fem_nv": 608429.9594369907,
+          "pads_error_nv": -4.1431344751470185,
+          "pads_absolute_floor_nv": 135.0,
+          "pads_within_absolute_floor": false,
+          "pads_sign_resolved": true,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": 12.406797643974485,
+          "observation_error_nv": [
+            -7.452554667190889,
+            0.03559546310388296,
+            -2.0456888546950722,
+            -4.1431344751470185,
+            7.452554667190889
+          ]
+        },
+        "null": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 0.0,
+          "pads_fem_nv": 6.101042676382069,
+          "pads_error_nv": 6.101042676382069,
+          "pads_absolute_floor_nv": 194.80497424609962,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": null,
+          "pads_mesh_change_nv": -18.4380164418173,
+          "observation_error_nv": [
+            -23.608624702485102,
+            0.08082302107312658,
+            2.0003253488017676,
+            6.101042676382069,
+            23.608624702485102
+          ]
+        },
+        "plus_5nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 5.000000000024516,
+          "pads_fem_nv": 11.100958491685759,
+          "pads_error_nv": 6.100958491661243,
+          "pads_absolute_floor_nv": 194.80390753259934,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -18.437762964785392,
+          "observation_error_nv": [
+            -23.60849193482756,
+            0.08082264940099856,
+            2.0002920993840085,
+            6.100958491661243,
+            23.60849193482756
+          ]
+        },
+        "minus_5nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": -5.000000000024516,
+          "pads_fem_nv": 1.1011268611325897,
+          "pads_error_nv": 6.1011268611571055,
+          "pads_absolute_floor_nv": 194.8060409595999,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": true,
+          "pads_mesh_change_nv": -18.438269918849205,
+          "observation_error_nv": [
+            -23.60875747014265,
+            0.08082339274440757,
+            2.0003585982195267,
+            6.1011268611571055,
+            23.60875747014265
+          ]
+        },
+        "plus_20nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": 19.999999999989644,
+          "pads_fem_nv": 26.100705937325777,
+          "pads_error_nv": 6.100705937336134,
+          "pads_absolute_floor_nv": 194.80070739209856,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -18.437002533689682,
+          "observation_error_nv": [
+            -23.608093632017553,
+            0.08082153438546152,
+            2.0001923512120467,
+            6.100705937336134,
+            23.608093632017553
+          ]
+        },
+        "minus_20nV": {
+          "mesh_check_passed": true,
+          "violations": [],
+          "pads_reference_nv": -19.999999999989644,
+          "pads_fem_nv": -13.89862058445322,
+          "pads_error_nv": 6.101379415536425,
+          "pads_absolute_floor_nv": 194.80924110010065,
+          "pads_within_absolute_floor": true,
+          "pads_sign_resolved": false,
+          "pads_wrong_sign": false,
+          "pads_mesh_change_nv": -18.43903034994491,
+          "observation_error_nv": [
+            -23.609155772952654,
+            0.08082450775994461,
+            2.0004583464185934,
+            6.101379415536425,
+            23.609155772952654
+          ]
+        }
+      },
+      "result_sha256": "472fdea52fe595f73e5f848d948a0cb26f0e8d2e2d6c73b4d577d1a8d665eba7",
+      "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6"
+    }
+  ]
+}

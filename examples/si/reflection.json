@@ -1,0 +1,15 @@
+{
+  "format": "pcbphys.si.compare/1",
+  "metric": "max_s11_abs",
+  "margin": 0.01,
+  "scenarios": [
+    {
+      "id": "er-low",
+      "er": 3.9
+    },
+    {
+      "id": "er-high",
+      "er": 4.5
+    }
+  ]
+}

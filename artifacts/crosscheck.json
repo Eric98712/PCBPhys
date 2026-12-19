@@ -1,0 +1,542 @@
+{
+  "scope": "Numerical cross-check only; neither method is hardware ground truth",
+  "provenance": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+  "fixtures": {
+    "strip": {
+      "fem": [
+        {
+          "max_edge_mm": 0.5,
+          "nodes": 1044,
+          "area_mm2": 120.0,
+          "drive_ohm": 0.0016419047619047897,
+          "transfer_ohm": 0.0011493333333333546,
+          "max_kcl_a_per_unit_a": 3.352873534367973e-14,
+          "power_mismatch": 1.7168630689590357e-14,
+          "drive_interval_ohm": [
+            0.001641904761740571,
+            0.0016419047620689535
+          ]
+        },
+        {
+          "max_edge_mm": 0.25,
+          "nodes": 4025,
+          "area_mm2": 120.0,
+          "drive_ohm": 0.001641904761904672,
+          "transfer_ohm": 0.001149333333333262,
+          "max_kcl_a_per_unit_a": 3.419486915845482e-14,
+          "power_mismatch": 6.180707048252971e-14,
+          "drive_interval_ohm": [
+            0.0016419047617405673,
+            0.001641904762068964
+          ]
+        },
+        {
+          "max_edge_mm": 0.125,
+          "nodes": 15960,
+          "area_mm2": 120.0,
+          "drive_ohm": 0.001641904761904551,
+          "transfer_ohm": 0.0011493333333332204,
+          "max_kcl_a_per_unit_a": 2.9454216843305403e-13,
+          "power_mismatch": 1.5517800815593537e-13,
+          "drive_interval_ohm": [
+            0.0016419047617405506,
+            0.0016419047620689963
+          ]
+        },
+        {
+          "max_edge_mm": 0.0625,
+          "nodes": 64014,
+          "area_mm2": 119.99999999999999,
+          "drive_ohm": 0.0016419047619072279,
+          "transfer_ohm": 0.0011493333333353283,
+          "max_kcl_a_per_unit_a": 8.764100556390986e-13,
+          "power_mismatch": 1.5581192682729708e-12,
+          "drive_interval_ohm": [
+            0.001641904761740479,
+            0.0016419047620689282
+          ]
+        }
+      ],
+      "fvm": [
+        {
+          "name": "strip",
+          "step_mm": 0.25,
+          "cells": 1920,
+          "area_mm2": 120.0,
+          "drive_ohm": 0.0016419047619045735,
+          "transfer_ohm": 0.001149333333333191,
+          "probe_volts": [
+            0.849999999999985,
+            0.1499999999999914
+          ],
+          "source_current_a": 609.0487238979817,
+          "sink_current_a": 609.0487238978769,
+          "power_w": 609.0487238979118,
+          "energy_error_rel": 1.147977205359112e-13,
+          "current_error_rel": 1.7210324932375632e-13,
+          "max_cell_imbalance_rel": 5.921189464666821e-15
+        },
+        {
+          "name": "strip",
+          "step_mm": 0.125,
+          "cells": 7680,
+          "area_mm2": 120.0,
+          "drive_ohm": 0.0016419047619041262,
+          "transfer_ohm": 0.001149333333332857,
+          "probe_volts": [
+            0.8499999999999546,
+            0.14999999999997377
+          ],
+          "source_current_a": 609.0487238981476,
+          "sink_current_a": 609.0487238978001,
+          "power_w": 609.0487238979117,
+          "energy_error_rel": 3.8732564245845677e-13,
+          "current_error_rel": 5.706286693954228e-13,
+          "max_cell_imbalance_rel": 1.0362081563164115e-14
+        },
+        {
+          "name": "strip",
+          "step_mm": 0.0625,
+          "cells": 30720,
+          "area_mm2": 120.0,
+          "drive_ohm": 0.0016419047619029303,
+          "transfer_ohm": 0.001149333333331974,
+          "probe_volts": [
+            0.8499999999998702,
+            0.14999999999991723
+          ],
+          "source_current_a": 609.0487238985912,
+          "sink_current_a": 609.0487238975613,
+          "power_w": 609.0487238979118,
+          "energy_error_rel": 1.115497850279543e-12,
+          "current_error_rel": 1.6909797566402911e-12,
+          "max_cell_imbalance_rel": 1.1842378929321792e-14
+        },
+        {
+          "name": "strip",
+          "step_mm": 0.03125,
+          "cells": 122880,
+          "area_mm2": 120.0,
+          "drive_ohm": 0.0016419047618995363,
+          "transfer_ohm": 0.0011493333333294556,
+          "probe_volts": [
+            0.8499999999996237,
+            0.1499999999997576
+          ],
+          "source_current_a": 609.0487238998502,
+          "sink_current_a": 609.0487238969158,
+          "power_w": 609.0487238979117,
+          "energy_error_rel": 3.1827901347184017e-12,
+          "current_error_rel": 4.8179576662492915e-12,
+          "max_cell_imbalance_rel": 1.480297366162164e-14
+        }
+      ],
+      "fine_delta_percent": {
+        "drive_ohm": 4.684475030103386e-10,
+        "transfer_ohm": 5.10969044853482e-10
+      }
+    },
+    "constriction": {
+      "fem": [
+        {
+          "max_edge_mm": 0.5,
+          "nodes": 912,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.0036774084900788964,
+          "transfer_ohm": 0.003183991897735167,
+          "max_kcl_a_per_unit_a": 2.842170943040401e-14,
+          "power_mismatch": 9.906213327617401e-15,
+          "drive_interval_ohm": [
+            0.003677408489711192,
+            0.0037853366315170143
+          ]
+        },
+        {
+          "max_edge_mm": 0.25,
+          "nodes": 3445,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.0037072009079010017,
+          "transfer_ohm": 0.0032138386169337867,
+          "max_kcl_a_per_unit_a": 2.573496971081113e-13,
+          "power_mismatch": 2.3115914632685644e-13,
+          "drive_interval_ohm": [
+            0.0037072009075311387,
+            0.0037487284996737453
+          ]
+        },
+        {
+          "max_edge_mm": 0.125,
+          "nodes": 13458,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.003718993017492651,
+          "transfer_ohm": 0.0032256358396850642,
+          "max_kcl_a_per_unit_a": 1.16995302334999e-12,
+          "power_mismatch": 7.203150732407844e-13,
+          "drive_interval_ohm": [
+            0.0037189930171234306,
+            0.003736305275757759
+          ]
+        },
+        {
+          "max_edge_mm": 0.0625,
+          "nodes": 52992,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.0037237939038272188,
+          "transfer_ohm": 0.003230437302250086,
+          "max_kcl_a_per_unit_a": 1.6969314842185668e-11,
+          "power_mismatch": 1.616587158636165e-11,
+          "drive_interval_ohm": [
+            0.003723793903394641,
+            0.0037314022338900753
+          ]
+        }
+      ],
+      "fvm": [
+        {
+          "name": "constriction",
+          "step_mm": 0.25,
+          "cells": 1600,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.003769614716210578,
+          "transfer_ohm": 0.003276224407951524,
+          "probe_volts": [
+            0.934556931489925,
+            0.0654430685100598
+          ],
+          "source_current_a": 265.27910019548483,
+          "sink_current_a": 265.27910019540883,
+          "power_w": 265.2791001954225,
+          "energy_error_rel": 2.350627337183939e-13,
+          "current_error_rel": 2.8648940290017563e-13,
+          "max_cell_imbalance_rel": 2.0391502109039207e-14
+        },
+        {
+          "name": "constriction",
+          "step_mm": 0.125,
+          "cells": 6400,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.0037439096956408693,
+          "transfer_ohm": 0.003250542775632635,
+          "probe_volts": [
+            0.9341107344839394,
+            0.06588926551599772
+          ],
+          "source_current_a": 267.10045949140437,
+          "sink_current_a": 267.1004594910867,
+          "power_w": 267.10045949114414,
+          "energy_error_rel": 9.742745184350894e-13,
+          "current_error_rel": 1.1892193117115071e-12,
+          "max_cell_imbalance_rel": 2.3627861086389195e-14
+        },
+        {
+          "name": "constriction",
+          "step_mm": 0.0625,
+          "cells": 25600,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.0037339261780753178,
+          "transfer_ohm": 0.0032405660012929196,
+          "probe_volts": [
+            0.93393546721948,
+            0.06606453278035959
+          ],
+          "source_current_a": 267.81461451266773,
+          "sink_current_a": 267.81461451180076,
+          "power_w": 267.8146145119562,
+          "energy_error_rel": 2.656722356901398e-12,
+          "current_error_rel": 3.237223726728459e-12,
+          "max_cell_imbalance_rel": 3.871369032709528e-14
+        },
+        {
+          "name": "constriction",
+          "step_mm": 0.03125,
+          "cells": 102400,
+          "area_mm2": 100.0,
+          "drive_ohm": 0.0037300066259194904,
+          "transfer_ohm": 0.003236648524981808,
+          "probe_volts": [
+            0.9338663237873996,
+            0.06613367621229344
+          ],
+          "source_current_a": 268.09603850327966,
+          "sink_current_a": 268.09603850165274,
+          "power_w": 268.09603850196817,
+          "energy_error_rel": 4.891871462474142e-12,
+          "current_error_rel": 6.068405562043707e-12,
+          "max_cell_imbalance_rel": 4.287664466362458e-14
+        }
+      ],
+      "fine_delta_percent": {
+        "drive_ohm": -0.1665606181259882,
+        "transfer_ohm": -0.19190291079741462
+      }
+    },
+    "side_notch": {
+      "fem": [
+        {
+          "max_edge_mm": 0.5,
+          "nodes": 973,
+          "area_mm2": 108.0,
+          "drive_ohm": 0.002588433484569711,
+          "transfer_ohm": 0.0020801079643761092,
+          "max_kcl_a_per_unit_a": 5.595524044110789e-14,
+          "power_mismatch": 4.05460564941051e-14,
+          "drive_interval_ohm": [
+            0.0025884334843107627,
+            0.0026202929735480583
+          ]
+        },
+        {
+          "max_edge_mm": 0.25,
+          "nodes": 3702,
+          "area_mm2": 108.0,
+          "drive_ohm": 0.002597297000327582,
+          "transfer_ohm": 0.0020887221470629967,
+          "max_kcl_a_per_unit_a": 5.684341886080802e-14,
+          "power_mismatch": 3.673426303063952e-15,
+          "drive_interval_ohm": [
+            0.0025972970000678617,
+            0.0026111825752390817
+          ]
+        },
+        {
+          "max_edge_mm": 0.125,
+          "nodes": 14720,
+          "area_mm2": 108.0,
+          "drive_ohm": 0.0026014581565537553,
+          "transfer_ohm": 0.00209281282499454,
+          "max_kcl_a_per_unit_a": 1.2443379659998755e-12,
+          "power_mismatch": 1.0984313695778444e-12,
+          "drive_interval_ohm": [
+            0.002601458156290752,
+            0.00260678879712087
+          ]
+        },
+        {
+          "max_edge_mm": 0.0625,
+          "nodes": 57882,
+          "area_mm2": 107.99999999999999,
+          "drive_ohm": 0.002603054285055714,
+          "transfer_ohm": 0.0020943936501973937,
+          "max_kcl_a_per_unit_a": 2.5410784587620583e-12,
+          "power_mismatch": 3.098346110946568e-12,
+          "drive_interval_ohm": [
+            0.0026030542847873435,
+            0.002605142624245905
+          ]
+        }
+      ],
+      "fvm": [
+        {
+          "name": "side_notch",
+          "step_mm": 0.25,
+          "cells": 1728,
+          "area_mm2": 108.0,
+          "drive_ohm": 0.0026163128206545317,
+          "transfer_ohm": 0.002107508326225688,
+          "probe_volts": [
+            0.8987474719213885,
+            0.09322134767969882
+          ],
+          "source_current_a": 382.2172914895653,
+          "sink_current_a": 382.2172914894798,
+          "power_w": 382.21729148950345,
+          "energy_error_rel": 1.6180754010247998e-13,
+          "current_error_rel": 2.2367512896519293e-13,
+          "max_cell_imbalance_rel": 1.297338668501589e-14
+        },
+        {
+          "name": "side_notch",
+          "step_mm": 0.125,
+          "cells": 6912,
+          "area_mm2": 108.0,
+          "drive_ohm": 0.002608919107437657,
+          "transfer_ohm": 0.0021001963095836624,
+          "probe_volts": [
+            0.8985005169598591,
+            0.09349422006230432
+          ],
+          "source_current_a": 383.30050063612254,
+          "sink_current_a": 383.30050063579546,
+          "power_w": 383.30050063588476,
+          "energy_error_rel": 6.203384047246186e-13,
+          "current_error_rel": 8.53317518715146e-13,
+          "max_cell_imbalance_rel": 1.4112789631484406e-14
+        },
+        {
+          "name": "side_notch",
+          "step_mm": 0.0625,
+          "cells": 27648,
+          "area_mm2": 108.0,
+          "drive_ohm": 0.0026060011809705104,
+          "transfer_ohm": 0.002097309337782797,
+          "probe_volts": [
+            0.8984016935327024,
+            0.09360185188346322
+          ],
+          "source_current_a": 383.72968028647875,
+          "sink_current_a": 383.7296802856293,
+          "power_w": 383.7296802858882,
+          "energy_error_rel": 1.5389642993058392e-12,
+          "current_error_rel": 2.2137147452908327e-12,
+          "max_cell_imbalance_rel": 2.4669759249253483e-14
+        },
+        {
+          "name": "side_notch",
+          "step_mm": 0.03125,
+          "cells": 110592,
+          "area_mm2": 108.0,
+          "drive_ohm": 0.002604847111590333,
+          "transfer_ohm": 0.002096167191516865,
+          "probe_volts": [
+            0.8983623060510924,
+            0.09364436994270553
+          ],
+          "source_current_a": 383.8996905232844,
+          "sink_current_a": 383.8996905210933,
+          "power_w": 383.89969052174246,
+          "energy_error_rel": 4.016503837021865e-12,
+          "current_error_rel": 5.70744514126096e-12,
+          "max_cell_imbalance_rel": 1.9374798323363628e-14
+        }
+      ],
+      "fine_delta_percent": {
+        "drive_ohm": -0.06882655518021252,
+        "transfer_ohm": -0.08460877198388506
+      }
+    },
+    "slot": {
+      "fem": [
+        {
+          "max_edge_mm": 0.5,
+          "nodes": 946,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.0022550325165299825,
+          "transfer_ohm": 0.0017636748959426974,
+          "max_kcl_a_per_unit_a": 3.7636560534792807e-14,
+          "power_mismatch": 2.7116683276158613e-14,
+          "drive_interval_ohm": [
+            0.0022550325163045405,
+            0.002276681273509704
+          ]
+        },
+        {
+          "max_edge_mm": 0.25,
+          "nodes": 3542,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.002261291679921321,
+          "transfer_ohm": 0.0017698849186901966,
+          "max_kcl_a_per_unit_a": 1.8640644583456378e-13,
+          "power_mismatch": 1.3060529714385513e-13,
+          "drive_interval_ohm": [
+            0.0022612916796954873,
+            0.002269856509685205
+          ]
+        },
+        {
+          "max_edge_mm": 0.125,
+          "nodes": 13954,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.0022638456591940553,
+          "transfer_ohm": 0.0017724430395245029,
+          "max_kcl_a_per_unit_a": 4.446443213623752e-13,
+          "power_mismatch": 3.6666156099634955e-13,
+          "drive_interval_ohm": [
+            0.002263845658968501,
+            0.002267099432464125
+          ]
+        },
+        {
+          "max_edge_mm": 0.0625,
+          "nodes": 54778,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.0022648216723029535,
+          "transfer_ohm": 0.001773420631724376,
+          "max_kcl_a_per_unit_a": 3.561595462997502e-12,
+          "power_mismatch": 3.746416905858965e-12,
+          "drive_interval_ohm": [
+            0.0022648216720679865,
+            0.0022660965257243954
+          ]
+        }
+      ],
+      "fvm": [
+        {
+          "name": "slot",
+          "step_mm": 0.25,
+          "cells": 1632,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.0022735250690563476,
+          "transfer_ohm": 0.0017821933010265308,
+          "probe_volts": [
+            0.8934426980432436,
+            0.10955281475893468
+          ],
+          "source_current_a": 439.84560082949133,
+          "sink_current_a": 439.8456008293956,
+          "power_w": 439.84560082941874,
+          "energy_error_rel": 1.6503301555900158e-13,
+          "current_error_rel": 2.1763163523990496e-13,
+          "max_cell_imbalance_rel": 1.0248746607367744e-14
+        },
+        {
+          "name": "slot",
+          "step_mm": 0.125,
+          "cells": 6528,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.0022686354177356627,
+          "transfer_ohm": 0.001777259505700755,
+          "probe_volts": [
+            0.8931821058608512,
+            0.10977746895597236
+          ],
+          "source_current_a": 440.7936119581988,
+          "sink_current_a": 440.7936119577608,
+          "power_w": 440.79361195788107,
+          "energy_error_rel": 7.208695925068216e-13,
+          "current_error_rel": 9.937425903144126e-13,
+          "max_cell_imbalance_rel": 1.2272045656671717e-14
+        },
+        {
+          "name": "slot",
+          "step_mm": 0.0625,
+          "cells": 26112,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.002266709413769622,
+          "transfer_ohm": 0.001775318985258134,
+          "probe_volts": [
+            0.893080296188296,
+            0.10986610275283804
+          ],
+          "source_current_a": 441.1681505910204,
+          "sink_current_a": 441.1681505899004,
+          "power_w": 441.16815059022304,
+          "energy_error_rel": 1.8073440598383561e-12,
+          "current_error_rel": 2.538682541597999e-12,
+          "max_cell_imbalance_rel": 1.6348836073421227e-14
+        },
+        {
+          "name": "slot",
+          "step_mm": 0.03125,
+          "cells": 104448,
+          "area_mm2": 102.0,
+          "drive_ohm": 0.0022659488964433144,
+          "transfer_ohm": 0.0017745534156974063,
+          "probe_volts": [
+            0.8930403206003106,
+            0.10990111632134986
+          ],
+          "source_current_a": 441.31621925349816,
+          "sink_current_a": 441.3162192511669,
+          "power_w": 441.3162192519398,
+          "energy_error_rel": 3.5311693975469024e-12,
+          "current_error_rel": 5.282521223133086e-12,
+          "max_cell_imbalance_rel": 2.042918847121499e-14
+        }
+      ],
+      "fine_delta_percent": {
+        "drive_ohm": -0.04974622958753283,
+        "transfer_ohm": -0.06383487603189852
+      }
+    }
+  }
+}

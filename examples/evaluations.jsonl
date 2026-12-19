@@ -1,0 +1,9 @@
+{"id":"evaluation-1","path":"strip.json"}
+{"id":"evaluation-2","path":"si/step.json"}
+{"id":"evaluation-3","path":"si/pair.json"}
+{"id":"evaluation-4","path":"si/sampling.json"}
+{"id":"evaluation-5","path":"si/split.json","local_check_hz":100000000}
+{"id":"evaluation-6","path":"loop/slot.json"}
+{"id":"evaluation-7","path":"loop/via-skew.json"}
+{"id":"evaluation-8","path":"loop/via-missing.json"}
+{"id":"evaluation-9","path":"loop/slot.json"}

@@ -1,0 +1,10 @@
+{
+  "name": "transition-hop-6-mixed",
+  "format": "pcbphys.transition/1",
+  "kicad": {
+    "path": "boards/hop-6-mixed.kicad_pcb",
+    "net": "SIG",
+    "reference_net": "GND",
+    "probe_offset_mm": 0.85
+  }
+}

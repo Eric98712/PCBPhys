@@ -1,0 +1,120 @@
+{
+  "context": {
+    "affected_reference": "In1.Cu",
+    "coating": null,
+    "net_names": [
+      "AGG",
+      "VIC"
+    ],
+    "reference_layers": [
+      "In1.Cu",
+      "In3.Cu"
+    ],
+    "reference_net": "GND",
+    "signal_layer": "In2.Cu",
+    "type": "kicad"
+  },
+  "family": "coupling",
+  "format": "pcbphys.coupling.result/1",
+  "hardware_validation": "not_established",
+  "intervals": [],
+  "metrics": null,
+  "port_order": [
+    "near1",
+    "near2",
+    "far1",
+    "far2"
+  ],
+  "provenance": {
+    "board_sha256": "5b6b8108359a18102b1f3cb766a6e52cfd41226bbb671e120fa3cce18c3ee402",
+    "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+    "input_sha256": "0f77aa984b5857fee2892a6744e1275778e78ca7a228d8d6660166a5453d3395",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "version": "0.6.0"
+  },
+  "quality": {
+    "coordinates_mm": [
+      125.0,
+      76.0
+    ],
+    "detail": "In1.Cu / GND does not cover the selected traces and margin",
+    "diagnostics": {},
+    "passed": false,
+    "reasons": [
+      "reference_gap"
+    ],
+    "section_index": null
+  },
+  "reference_ohm": 50.0,
+  "resolved_stackup": {
+    "er": 4.4,
+    "height_mm": 0.3,
+    "kind": "stripline",
+    "lower_plies": [
+      {
+        "er": 4.4,
+        "height_mm": 0.3
+      }
+    ],
+    "side_er": 3.7,
+    "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+    "thickness_mm": 0.035,
+    "upper_plies": [
+      {
+        "er": 3.7,
+        "height_mm": 0.18
+      }
+    ]
+  },
+  "result_sha256": "d29df6148dd46cd284499c0431a2294c2b0ab503b4dd2e6c260860db10fe1427",
+  "scope": "lossless_four_port",
+  "sections": [],
+  "specification": {
+    "coating": null,
+    "format": "pcbphys.coupling/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "path": "../multilayer/boards/buried-6-gap.kicad_pcb",
+      "port_inset_mm": 3.0,
+      "reference_net": "GND",
+      "side_er": 3.7,
+      "signal_layer": "In2.Cu"
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "inner-6-gap",
+    "reference_ohm": 50.0,
+    "sections": null,
+    "settings": {
+      "coupling_atol": 0.001,
+      "extent_h": 96.0,
+      "matrix_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.01
+    },
+    "stackup": "from_board",
+    "sweep": {
+      "points": 161,
+      "start_hz": 0.0,
+      "stop_hz": 2000000000.0
+    }
+  },
+  "status": "abstain",
+  "sweep": null,
+  "warnings": [
+    "Ideal continuous reference, quasi-static fields. No conductor loss, end fringing, bends, vias, pads or active devices.",
+    "Bare conductors. Solder mask is omitted unless explicitly specified.",
+    "Integrated mutual terms are distributed geometry indicators, not lumped circuit elements.",
+    "Sensitivity reports changes under numerical checks. It excludes model error and material tolerances.",
+    "Matched equal real ports, incident wave on near1. Sampled maxima, not continuous bounds.",
+    "Signed projections are coherent contributions at the stated frequency, not the effect of deleting a section."
+  ]
+}

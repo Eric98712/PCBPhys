@@ -1,0 +1,41 @@
+{
+  "actual_time_s": 4.999996957139167e-09,
+  "base_script_sha256": "2cb9c9a4d017e610cd6485501d9921ab804774ea96f0c94e757dbb9d1794f465",
+  "case": "buried-4-odd-middle-x30",
+  "csxcad": "0.7.0",
+  "end_criteria": 1e-12,
+  "format": "pcbphys.multilayer.launch-fdtd/1",
+  "geometry": {
+    "cells": [
+      305,
+      49,
+      23
+    ],
+    "centre_pitch_mm": 1.0,
+    "dx_mm": 0.2,
+    "half_mm": 30,
+    "layers": 4,
+    "lower_er": 4.2,
+    "lower_mm": 0.2,
+    "mesh": "middle",
+    "mode": "odd",
+    "probe_offsets_mm": [
+      3.0,
+      6.0
+    ],
+    "symmetry": "PEC",
+    "thickness_mm": 0.035,
+    "upper_and_side_er": 4.2,
+    "upper_mm": 0.2,
+    "wall_mm": 3.0,
+    "width_mm": 0.24
+  },
+  "iterations": 55131,
+  "npz_sha256": "6e92cd8071f91e3e869329e8eda535dd4b799efd21e9bd58582d0b953e7d3eb5",
+  "openems": "0.37.0",
+  "reached_time_limit": true,
+  "script_sha256": "9f569d4b1288d445a0e98301c6b8692ee49039ca7e2dfea542f7c3c7c192aa2c",
+  "time_limit_s": 5e-09,
+  "time_step_s": 9.069302129725865e-14,
+  "xml_sha256": "c9cd86180f60bf39ead69fc3d2b88ded120d1e7027bcd18eff1f9618dad047b2"
+}

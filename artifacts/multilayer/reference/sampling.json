@@ -1,0 +1,355 @@
+{
+  "format": "pcbphys.multilayer.sampling/1",
+  "pairs": {
+    "10": {
+      "all_meshes_wide_lower": true,
+      "p2_reduction_fraction": 0.8992956970089577,
+      "si_reduction_fraction": 0.8992760241083118
+    },
+    "2": {
+      "all_meshes_wide_lower": true,
+      "p2_reduction_fraction": 0.8961765635527501,
+      "si_reduction_fraction": 0.896163357129439
+    },
+    "5": {
+      "all_meshes_wide_lower": true,
+      "p2_reduction_fraction": 0.9020415243855939,
+      "si_reduction_fraction": 0.9020207605193532
+    }
+  },
+  "result_sha256": "897d97a7b5bd5c9d6e6f8547e44d0957ad378e142ee60f4e6a5c0d80b167bd7e",
+  "rows": {
+    "buried-6-10pF": {
+      "p2_quadrature": [
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 4.547151651490989e-06,
+          "n": 5,
+          "peak_v": 0.0003142637991274972,
+          "quadrature_change_v": 1.6274769470728834e-12,
+          "signed_v": 0.0003142637991274972
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 9.869084248869298e-07,
+          "n": 9,
+          "peak_v": 0.0003113489063788893,
+          "quadrature_change_v": 1.4949961821281375e-12,
+          "signed_v": 0.0003113489063788893
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 2.425570620369225e-07,
+          "n": 15,
+          "peak_v": 0.00031073104482070923,
+          "quadrature_change_v": 1.4692459109577166e-12,
+          "signed_v": 0.00031073104482070923
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 5.158591680800824e-08,
+          "n": 24,
+          "peak_v": 0.00031057051653366505,
+          "quadrature_change_v": 1.4628078628709605e-12,
+          "signed_v": 0.00031057051653366505
+        }
+      ],
+      "p2_refinement_v": 1.6052828704418145e-07,
+      "peak_difference_v": 4.9665910752767425e-08,
+      "same_modes_quadrature": {
+        "at_ps": 650.0,
+        "max_waveform_difference_v": 1.0523272926882613e-12,
+        "peak_v": 0.0003105232484570008,
+        "quadrature_change_v": 1.4606866603898873e-12,
+        "signed_v": 0.0003105232484570008
+      },
+      "sample_step_change_v": 2.3978340885121366e-09,
+      "si": {
+        "at_ps": 650.0,
+        "peak_v": 0.0003105208506229123,
+        "signed_v": 0.0003105208506229123
+      },
+      "si_result_sha256": "8ab65772aa6d8bb3ece16b40e26739a50df2dfef5c0d69c6639dd9e8e42a110b"
+    },
+    "buried-6-2pF": {
+      "p2_quadrature": [
+        {
+          "at_ps": 526.75,
+          "max_waveform_difference_v": 5.792759838820459e-06,
+          "n": 5,
+          "peak_v": 0.0005047851606109263,
+          "quadrature_change_v": 1.7755909204456076e-14,
+          "signed_v": 0.0005047851606109263
+        },
+        {
+          "at_ps": 526.25,
+          "max_waveform_difference_v": 1.265633115843357e-06,
+          "n": 9,
+          "peak_v": 0.0005003770494131168,
+          "quadrature_change_v": 1.7008617245477167e-14,
+          "signed_v": 0.0005003770494131168
+        },
+        {
+          "at_ps": 526.0,
+          "max_waveform_difference_v": 3.1767066102758503e-07,
+          "n": 15,
+          "peak_v": 0.0004994366770662487,
+          "quadrature_change_v": 1.6922268589251695e-14,
+          "signed_v": 0.0004994366770662487
+        },
+        {
+          "at_ps": 526.0,
+          "max_waveform_difference_v": 7.463961244013294e-08,
+          "n": 24,
+          "peak_v": 0.0004991913896181151,
+          "quadrature_change_v": 1.682085248744399e-14,
+          "signed_v": 0.0004991913896181151
+        }
+      ],
+      "p2_refinement_v": 2.452874481336095e-07,
+      "peak_difference_v": 7.566860160646786e-08,
+      "same_modes_quadrature": {
+        "at_ps": 526.0,
+        "max_waveform_difference_v": 4.8284566991387e-12,
+        "peak_v": 0.0004991190055837716,
+        "quadrature_change_v": 1.6798856947627928e-14,
+        "signed_v": 0.0004991190055837716
+      },
+      "sample_step_change_v": 3.2845672630300513e-09,
+      "si": {
+        "at_ps": 525.0,
+        "peak_v": 0.0004991157210165086,
+        "signed_v": 0.0004991157210165086
+      },
+      "si_result_sha256": "907c3c0dc3ddec0c8c06db6fb01d8262c66f5dd50a525ba54cbacc86fd877c56"
+    },
+    "buried-6-5pF": {
+      "p2_quadrature": [
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 5.418151075201212e-06,
+          "n": 5,
+          "peak_v": 0.00042890728426410793,
+          "quadrature_change_v": 2.2102167822768092e-13,
+          "signed_v": 0.00042890728426410793
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 1.1717913989572784e-06,
+          "n": 9,
+          "peak_v": 0.00042495761504559015,
+          "quadrature_change_v": 2.157312705283576e-13,
+          "signed_v": 0.00042495761504559015
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 2.862540787635661e-07,
+          "n": 15,
+          "peak_v": 0.00042412397969808263,
+          "quadrature_change_v": 2.1470545195464616e-13,
+          "signed_v": 0.00042412397969808263
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 6.104554586486158e-08,
+          "n": 24,
+          "peak_v": 0.00042390832265702764,
+          "quadrature_change_v": 2.1438760247061207e-13,
+          "signed_v": 0.00042390832265702764
+        }
+      ],
+      "p2_refinement_v": 2.1565704105499682e-07,
+      "peak_difference_v": 6.401649076315978e-08,
+      "same_modes_quadrature": {
+        "at_ps": 650.0,
+        "max_waveform_difference_v": 2.0698198200958667e-12,
+        "peak_v": 0.00042384739321113567,
+        "quadrature_change_v": 2.142838761393803e-13,
+        "signed_v": 0.00042384739321113567
+      },
+      "sample_step_change_v": 3.0870448711954428e-09,
+      "si": {
+        "at_ps": 650.0,
+        "peak_v": 0.0004238443061662645,
+        "signed_v": 0.0004238443061662645
+      },
+      "si_result_sha256": "2351d252e2e830c23325acfd184f3272a62f4cc02043d9160a5b0e9156122f70"
+    },
+    "buried-6-wide-10pF": {
+      "p2_quadrature": [
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 4.3646940014996203e-07,
+          "n": 5,
+          "peak_v": 3.164913050109274e-05,
+          "quadrature_change_v": 1.5819472180101475e-13,
+          "signed_v": 3.164913050109274e-05
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 1.0051677481073102e-07,
+          "n": 9,
+          "peak_v": 3.136467108113165e-05,
+          "quadrature_change_v": 1.4216982553221347e-13,
+          "signed_v": 3.136467108113165e-05
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 1.929863899610175e-08,
+          "n": 15,
+          "peak_v": 3.129496182403095e-05,
+          "quadrature_change_v": 1.3904012731366926e-13,
+          "signed_v": 3.129496182403095e-05
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 3.0916008527843443e-09,
+          "n": 24,
+          "peak_v": 3.1275787397090707e-05,
+          "quadrature_change_v": 1.3830092776188463e-13,
+          "signed_v": 3.1275787397090707e-05
+        }
+      ],
+      "p2_refinement_v": 1.9174426940245476e-08,
+      "peak_difference_v": 1.107274918022566e-09,
+      "same_modes_quadrature": {
+        "at_ps": 650.0,
+        "max_waveform_difference_v": 1.388540636095524e-13,
+        "peak_v": 3.127708871304583e-05,
+        "quadrature_change_v": 1.38033237279351e-13,
+        "signed_v": 3.127708871304583e-05
+      },
+      "sample_step_change_v": 1.94041037103747e-10,
+      "si": {
+        "at_ps": 650.0,
+        "peak_v": 3.127689467200873e-05,
+        "signed_v": 3.127689467200873e-05
+      },
+      "si_result_sha256": "b8c16a54e0fcd68b36b63f93d0bbba66c31fa2bb97017d920b8198ecc7f36183"
+    },
+    "buried-6-wide-2pF": {
+      "p2_quadrature": [
+        {
+          "at_ps": 475.0,
+          "max_waveform_difference_v": 5.537092507196034e-07,
+          "n": 5,
+          "peak_v": 5.236608532771025e-05,
+          "quadrature_change_v": 1.5347214741359705e-15,
+          "signed_v": 5.236608532771025e-05
+        },
+        {
+          "at_ps": 474.5,
+          "max_waveform_difference_v": 1.3202632508695837e-07,
+          "n": 9,
+          "peak_v": 5.1959549556920704e-05,
+          "quadrature_change_v": 1.4250507318548073e-15,
+          "signed_v": 5.1959549556920704e-05
+        },
+        {
+          "at_ps": 474.5,
+          "max_waveform_difference_v": 2.7628288107560135e-08,
+          "n": 15,
+          "peak_v": 5.18565853963309e-05,
+          "quadrature_change_v": 1.3974608438245952e-15,
+          "signed_v": 5.18565853963309e-05
+        },
+        {
+          "at_ps": 474.5,
+          "max_waveform_difference_v": 5.233923194383782e-09,
+          "n": 24,
+          "peak_v": 5.182776551503075e-05,
+          "quadrature_change_v": 1.4394582725966803e-15,
+          "signed_v": 5.182776551503075e-05
+        }
+      ],
+      "p2_refinement_v": 2.8819881300147033e-08,
+      "peak_difference_v": 1.264640756962795e-09,
+      "same_modes_quadrature": {
+        "at_ps": 474.5,
+        "max_waveform_difference_v": 6.339794683153654e-13,
+        "peak_v": 5.18289764331255e-05,
+        "quadrature_change_v": 1.4163776438705152e-15,
+        "signed_v": 5.18289764331255e-05
+      },
+      "sample_step_change_v": 2.475558851715385e-09,
+      "si": {
+        "at_ps": 472.5,
+        "peak_v": 5.182650087427379e-05,
+        "signed_v": 5.182650087427379e-05
+      },
+      "si_result_sha256": "e63b07f767544fcfe6e6f5c572af1d92a72be0d075f6b2d5e4bb4f49af44a09e"
+    },
+    "buried-6-wide-5pF": {
+      "p2_quadrature": [
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 5.129767928084943e-07,
+          "n": 5,
+          "peak_v": 4.2019144022969785e-05,
+          "quadrature_change_v": 1.9034642763553016e-14,
+          "signed_v": 4.2019144022969785e-05
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 1.1784012605888238e-07,
+          "n": 9,
+          "peak_v": 4.164302812830948e-05,
+          "quadrature_change_v": 1.8512233737496048e-14,
+          "signed_v": 4.164302812830948e-05
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 2.2786137352027763e-08,
+          "n": 15,
+          "peak_v": 4.155074544021595e-05,
+          "quadrature_change_v": 1.839933613055809e-14,
+          "signed_v": 4.155074544021595e-05
+        },
+        {
+          "at_ps": 650.0,
+          "max_waveform_difference_v": 4.354130330462872e-09,
+          "n": 24,
+          "peak_v": 4.152541308774222e-05,
+          "quadrature_change_v": 1.8421670523257725e-14,
+          "signed_v": 4.152541308774222e-05
+        }
+      ],
+      "p2_refinement_v": 2.5332352473728624e-08,
+      "peak_difference_v": 2.529688630784261e-09,
+      "same_modes_quadrature": {
+        "at_ps": 650.0,
+        "max_waveform_difference_v": 2.72450342993745e-13,
+        "peak_v": 4.152808005689628e-05,
+        "quadrature_change_v": 1.8380328532550692e-14,
+        "signed_v": 4.152808005689628e-05
+      },
+      "sample_step_change_v": 1.3728052327316486e-10,
+      "si": {
+        "at_ps": 650.0,
+        "peak_v": 4.1527942776373006e-05,
+        "signed_v": 4.1527942776373006e-05
+      },
+      "si_result_sha256": "8f17736c56d565e81511c35f39c9990b30d9e2495845929e98a1b2e49f52fe35"
+    }
+  },
+  "scope": "P2 electrostatics and independent uniform lossless modal boundary equations with positive-frequency quadrature. Three capacitances, no hardware, package or ADC model. Sampled peaks only.",
+  "script_sha256": "0638b67e933b698d5449a600e71232f9d8ed48cbf4b8fbe0e034f3d005190088",
+  "summary": {
+    "all_meshes_wide_lower": true,
+    "max_quadrature_change_v": 1.6274769470728834e-12,
+    "max_waveform_difference_v": 7.463961244013294e-08,
+    "p2_refinement_v": 2.452874481336095e-07,
+    "peak_difference_v": 7.566860160646786e-08,
+    "sample_step_change_v": 3.2845672630300513e-09
+  },
+  "triangles_sha256": "f68cf5fdfd3fe46c06671d3019066a3a58359a01e4f844d558b2f2de361088f7",
+  "waveform_check_ps": [
+    0,
+    1500
+  ],
+  "window_ps": [
+    300.0,
+    650.0
+  ],
+  "window_sample_ps": 0.25
+}

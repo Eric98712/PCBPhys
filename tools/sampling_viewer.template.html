@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="拖动采样时间，查看相同激励下两种走线间距和三种端接电容对采样端串扰的影响。">
+<title>采样窗口 · PCBPhys 信号完整性</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153339;--sub:#526b71;--sea:#006d62;--gold:#b34e17;--blue:#405d9a;--line:#d6e2e0;--bg:#f2f5f4;--dim:#edf3f1}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:#00685e;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}button,input{font:inherit}button{background:none;color:inherit;border:0;cursor:pointer;transition:background .12s}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #4082ac;outline-offset:3px}button:hover{background:#dceae7}svg{display:block;max-width:100%}
+.wrap{max-width:1290px;margin:auto;padding:0 34px}
+.mast{background:white;border-bottom:1px solid var(--line)}.bar,.brand,.nav,.row,.seg,.choices,.label,.legend,.large,.readline,.hint,.tick,.group,.railhead{display:flex;align-items:center}.bar,.row,.readline,.tick,.railhead{justify-content:space-between}
+.bar{min-height:63px;gap:12px}.brand{font-size:20px;font-weight:700;gap:10px;letter-spacing:-.025em}.brand small{font:12px Consolas,monospace;background:#e5f1ee;color:#215c54;letter-spacing:0;padding:3px 7px;border-radius:5px}.nav{gap:22px;flex-wrap:wrap;font-size:14px}.nav a{color:#34555a}
+header.row{margin:26px 0 22px;gap:12px;flex-wrap:wrap}h1{font-weight:680;font-size:clamp(29px,3vw,36px);line-height:1.3;letter-spacing:-.04em}header p{margin-top:6px;color:var(--sub)}.label{color:#5a6a6d;gap:7px;font-size:13px}.label:before,.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 2px 12px #1a353808}
+.grid{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(334px,1fr);gap:18px}
+.grid>*{min-width:0}
+h2{font-size:19px;letter-spacing:-.02em;line-height:1.45}h3{font-size:15px}.pad{padding:20px 23px}.head{gap:10px;flex-wrap:wrap;padding:20px 22px 0}.kicker{font-weight:650;color:var(--sea);font-size:14px}
+.seg{gap:3px;padding:3px;border-radius:10px;background:#e5eeec}.seg button{font-size:14px;padding:5px 13px;border-radius:8px;font-weight:600;color:#39565c}.seg button[aria-pressed=true]{background:#fff;color:var(--sea);box-shadow:0 1px 4px #18392f19}
+.legend{padding:9px 22px 4px;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}.legend span,.key{display:inline-flex;align-items:center;gap:7px}.dash{display:inline-block;width:20px;height:0;border-top:3px solid var(--gold);border-radius:1px}.sample{width:12px;height:12px;background:#dcf0ed;border:1px solid #61a299;border-radius:2px}.budgetkey{display:inline-block;border-top:1.5px dashed #ae7d41;width:17px}.chart{position:relative;padding:0 11px 2px}.chart svg{width:100%;cursor:crosshair;touch-action:pan-y}.chart text{fill:#50656b;font-family:inherit;font-size:12px}
+.rail{border-top:1px solid var(--line);padding:13px 22px 17px}.railhead{gap:8px;font-size:14px;flex-wrap:wrap}.railhead output{color:var(--sea);font-size:18px;font-weight:650}.tick{font-size:12px;color:var(--sub);margin-top:-3px}input[type="range"]{width:100%;margin:5px 0 0;accent-color:var(--sea);cursor:pointer}.choices{gap:7px;margin-top:11px;flex-wrap:wrap}.choices button{font-size:13px;font-weight:550;border-radius:7px;padding:5px 11px;border:1px solid var(--line);color:#2f5054}.choices button[aria-pressed=true]{background:#e6f3ef;color:#005e54;border-color:#9fc9bd}
+.caption{font-size:13px;color:var(--sub);line-height:1.65}.smalltop{margin-top:6px}
+.readout{display:flex;flex-direction:column}.readout .seg{margin:15px 0 18px}.readout .seg button{flex:1}
+.large{font:650 clamp(38px,3.8vw,50px)/1.15 "Segoe UI",sans-serif;gap:10px;margin:6px 0 2px;letter-spacing:-.04em}.large small{font:500 20px "Segoe UI",sans-serif;letter-spacing:0;align-self:flex-end;margin-bottom:4px;color:#355961}
+.status{padding:4px 9px;color:#016458;background:#e2f2ed;border-radius:7px;font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:7px}.over{background:#fbeee4;color:#9f3b0b}.unknown{background:#f9f1d8;color:#795911}
+.lines{margin:16px 0}.readline{padding:7px 0;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e6eceb;font-size:14px}.readline span{color:var(--sub)}.readline b{font-weight:620}.readline:last-child{border-bottom:0}
+.hint{margin-top:auto;border-radius:10px;background:#f1f6f5;padding:12px;font-size:13px;color:#35595d;line-height:1.7}
+.lower{margin-top:18px;grid-template-columns:minmax(0,1.94fr) minmax(334px,1fr)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0;font-size:14px;line-height:1.45}th,td{text-align:right;padding:10px 7px;border-bottom:1px solid #e3ece9;overflow-wrap:anywhere}th{color:var(--sub);background:#f2f6f5;font-weight:520;font-size:13px}th:first-child,td:first-child{text-align:left;width:20%}td:first-child{font-weight:650}tbody tr.active{background:#edf8f4}td.hit{font-weight:660;color:var(--sea)}td.over{background:none;color:#ab4310}
+#summary{color:#35595d;background:#f0f5f3;border-radius:9px;padding:11px 13px;font-size:14px}
+#circuit{margin:4px 0 8px;width:100%}#circuit text{font:13px "Segoe UI","Microsoft YaHei",sans-serif;fill:#39555c}.space{height:9px}
+footer{padding:20px 1px 36px;font-size:13px;color:var(--sub)}footer .nav{margin:7px 0;font-size:13px;gap:6px 20px}footer a{font-weight:580}
+@media(max-width:1090px){.wrap{padding:0 22px}.grid{gap:13px;grid-template-columns:minmax(0,1.65fr) minmax(298px,1fr)}.pad{padding:17px}.head{padding:17px 17px 0}.legend{padding-left:17px}.rail{padding:13px 17px}.choices{gap:5px}.choices button{padding:5px 8px;font-size:12px}th,td{padding:9px 4px}.nav{gap:15px}}
+@media(max-width:870px){.wrap{max-width:780px}.grid{grid-template-columns:1fr}.readout .seg{margin:10px 0}.lines{margin:10px 0}.lower{margin-top:13px}.nav{gap:12px}#circuit{max-width:440px;margin:8px auto}.readout .large{font-size:42px}}
+@media(max-width:600px){.wrap{padding:0 12px}.bar{flex-wrap:wrap;padding:11px 0;gap:7px}.brand{font-size:18px}.brand svg{width:29px}.nav{font-size:13px;gap:7px 15px}header.row{margin:18px 0 14px;gap:5px}header p{font-size:14px}.pad{padding:15px}.head{padding:15px 14px 0}.legend{padding:10px 13px 4px;gap:6px 12px;font-size:12px}.chart{padding:0 5px}.rail{padding:10px 14px 14px}.seg button{font-size:13px;padding:5px 9px}.choices{display:grid;grid-template-columns:1fr 1fr}.choices button{padding:6px 3px;font-size:13px}.readline{font-size:13px}.large{font-size:39px}th,td{font-size:12px;letter-spacing:-.015em;padding:8px 2px}th{font-size:11px}h2{font-size:18px}.grid .panel{border-radius:12px}#summary{font-size:13px}.caption{font-size:12.5px}.label{font-size:12px}}
+@media(max-width:365px){.stage th,.stage td{font-size:11px}.stage th{font-size:10px}.pad{padding:13px}.railhead{font-size:13px}.railhead output{font-size:16px}.nav{font-size:12px;gap:6px 11px}.legend{gap:4px 10px}.dash{width:14px}}
+</style></head>
+<body>
+<div class="mast"><div class="wrap"><nav class="bar">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#00776a"/><path d="M6 21H11L16 8L21 21H26 M5 25H27" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="2.3" fill="white"/></svg>PCBPhys <small id="packageVersion"></small></div>
+<div class="nav"><a href="caprange.html">电容不确定性 ↗</a><a href="../si/index.html">信号完整性 ↗</a><a href="../loop/index.html">回流探针 ↗</a><a href="../multilayer/index.html">多层板 ↗</a><a href="../../docs/sampling.md">计算与验证 ↗</a></div>
+</nav></div></div>
+<main class="wrap">
+<header class="row"><div><h1>采样窗口里的串扰</h1><p>改变采样时刻，比较两种线距在三种输入电容下的残余干扰。</p></div><span class="label">无源端接仿真 · 未做实板验证</span></header>
+<div class="grid">
+<section class="panel">
+<div class="row head"><h2>采样端电压</h2><div class="seg" id="scale" role="group" aria-label="波形范围"><button data-v="wide">边沿全景</button><button data-v="zoom">窗口附近</button></div></div>
+<div class="legend"><span><i class="dash"></i>0.30 mm 线距</span><span><i class="dash" style="border-color:var(--sea)"></i>0.80 mm 线距</span><span><i class="sample"></i>采样区间</span><span id="budgetkey"><i class="budgetkey"></i>−1 mV 预算线</span></div>
+<div class="chart"><svg id="wave" role="img" aria-label="两种间距下的干扰波形，横轴为皮秒，纵轴为毫伏"></svg></div>
+<div class="rail"><div class="railhead"><label for="time"><b>采样中心</b> · 相对入射边沿中点</label><output id="timevalue" for="time"></output></div>
+<input type="range" min="100" max="3400" value="2000" step="5" id="time" aria-label="采样中心时刻，单位皮秒">
+<div class="tick"><span>100 ps</span><span>3,400 ps</span></div>
+<div class="choices" id="preset" role="group" aria-label="常用时间窗"><button data-v="early">边沿后 0.4 ns</button><button data-v="instant">2 ns 单点</button><button data-v="late">2 ns ± 50 ps</button><button data-v="later">2.5 ns ± 50 ps</button></div>
+</div></section>
+<aside class="panel pad readout">
+<div class="row"><h2>远端输入电容</h2><span class="caption">并联 1 MΩ</span></div>
+<div class="seg" id="load" role="group" aria-label="远端输入电容"><button data-v="2">2 pF</button><button data-v="5">5 pF</button><button data-v="10">10 pF</button></div>
+<div class="row"><span class="kicker" id="focuslabel"></span><span id="verdict" role="status" class="status"></span></div>
+<div class="large"><span id="worst"></span><small>mV</small></div>
+<div id="interval" class="caption"></div>
+<div class="lines">
+<div class="readline"><span>示例预算 · 绝对值</span><b>1.000 mV</b></div>
+<div class="readline"><span>采样窗内有符号均值</span><b id="mean"></b></div>
+<div class="readline"><span>数值检查变化合计</span><b id="shift"></b></div>
+<div class="readline"><span>ngspice 窗内峰值</span><b id="spice"></b></div>
+<div class="readline"><span>整段波形峰值</span><b id="allpeak"></b></div>
+</div>
+<div class="hint" id="contrast"></div>
+</aside></div>
+<div class="grid lower">
+<section class="panel pad stage"><div class="row" style="flex-wrap:wrap;gap:9px"><h2>六组工况对照</h2>
+<div class="seg" id="gap" role="group" aria-label="读取哪一组线距"><button data-v="gap30">读 0.30 mm</button><button data-v="gap80">读 0.80 mm</button></div></div>
+<p class="caption smalltop">当前选中的线距和电容会同步到上方读数。单位为 mV，示例预算为 1 mV。</p>
+<table><thead><tr><th>电容</th><th>0.30 mm<br>全程峰值</th><th>0.30 mm<br>窗内峰值</th><th>0.80 mm<br>全程峰值</th><th>0.80 mm<br>窗内峰值</th></tr></thead><tbody id="cases"></tbody></table>
+<p id="summary"></p><p class="caption smalltop">仅筛查这三个离散电容值。窗口内取电压绝对值的最大值，判定同时考虑数值变化。均值只供参考。</p>
+</section>
+<section class="panel pad"><h2>激励和端接</h2>
+<svg id="circuit" viewBox="0 0 324 133" role="img" aria-label="并行 50 毫米信号线与无源受扰线">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 49H25V27H43" stroke="#b34e17" stroke-width="2.4"/><path d="M47 39H274M47 89H274" stroke="#34575f" stroke-width="2"/>
+<path d="M70 39H250" stroke="#b34e17" stroke-width="5"/><path d="M70 89H250" stroke="#00776a" stroke-width="5"/>
+<path d="M78 52V76M74 56L78 52L82 56M74 72L78 76L82 72" stroke="#91a7a6" stroke-width="1.3"/>
+<g stroke="#506d72" stroke-width="1.5"><path d="M274 39H282V32H304V46H282V39 M304 39H314V50M307 50H321M309 54H319M312 58H316 M47 89H40V82H15V96H40V89 M15 89H7V99M1 99H13M3 103H11M5 107H9 M274 89H307V93 M289 89V97 M280 97H298M280 102H298M289 102V113M307 109V113H289M303 93H311V109H303V93 M282 113H300M285 117H297M288 121H294"/></g></g>
+<g fill="#00776a"><circle cx="265" cy="89" r="4"/></g><text x="160" y="24" text-anchor="middle">1 V 入射 · 280 ps</text><text x="160" y="68" text-anchor="middle" id="cgap"></text><text x="160" y="112" text-anchor="middle">受扰线 · 50 mm</text><text x="278" y="22">50 Ω</text><text x="13" y="119">50 Ω</text><text x="272" y="78" text-anchor="end" id="ccap"></text>
+</svg>
+<p class="caption">0.40 mm 等宽微带线，连续地平面。近端 50 Ω，远端为并联 RC。输入电容越大，瞬态峰值可能越低，残余干扰也可能持续更久。</p>
+</section></div>
+<footer><p id="evidence"></p>
+<div class="nav"><a href="windows.json">复核记录 ↗</a><a href="windows.jsonl">逐行结果 ↗</a><a href="../../examples/sampling-windows.jsonl">六个输入 ↗</a><a href="../../docs/stream.md">Python 与 JSONL ↗</a></div>
+<p>两种时域算法使用同一组截面参数。此页只考虑单个边沿的串扰，不含 ADC 开关、采集电路或连续数据序列。</p>
+</footer>
+</main>
+<script>
+'use strict';
+const db=@@SAMPLE_DATA@@;
+const $=id=>document.getElementById(id);
+$("packageVersion").textContent="v"+db.project_version;
+const state={p:"10",g:"gap30",span:"zoom",time:2000,half:50};
+const preset={early:[400,50],instant:[2000,0],late:[2000,50],later:[2500,50]};
+const caps=['2','5','10'], gaps=['gap30','gap80'], gapName=g=>g==='gap30'?'0.30':'0.80';
+const statusName={within:'预算内',exceeded:'超出预算',uncertain:'未定'}, suffix='pF';
+const get=(g,p)=>db.curves[g+'-'+p+suffix], named=(g,p)=>db.peaks[g+'-'+p+suffix];
+const mv=v=>Math.abs(v*1000)>=10?(v*1000).toFixed(3):Math.abs(v*1000)>=.01?(v*1000).toFixed(4):(v*1000).toFixed(5);
+const micro=v=>v>=.00001?(v*1e6).toFixed(2)+' µV':(v*1e6).toPrecision(3)+' µV';
+const nearest=(v,a,b)=>Math.min(b,Math.max(a,v));
+function interp(x,y,t){
+ let i=0,j=x.length-1;
+ if(t<x[0]||t>x[j])throw new Error('Time outside simulated waveform');
+ while(i+1<j){let m=(i+j)>>1;if(x[m]>t)j=m;else i=m}
+ return y[i]+(t-x[i])*(y[j]-y[i])/(x[j]-x[i]);
+}
+function knots(x,a,b){return b>a?[a,...x.filter(t=>t>a&&t<b),b]:[a]}
+function peak(x,y,a,b){
+ let ts=knots(x,a,b),samples=ts.map(t=>interp(x,y,t)),i=0,area=0;
+ for(let j=1;j<ts.length;j++){
+  if(Math.abs(samples[j])>Math.abs(samples[i]))i=j;
+  area+=(ts[j]-ts[j-1])*(samples[j]+samples[j-1])/2;
+ }
+ return {ts,samples,val:Math.abs(samples[i]),time:ts[i],mean:a===b?samples[0]:area/(b-a)};
+}
+const down={};
+for(let [key,d] of Object.entries(db.curves)){
+ down[key]=[0,1].map(k=>{
+  const use=(_,i)=>i===0||i===d.t.length-1||i%2===k;
+  return [d.t.filter(use),d.main.filter(use)]
+ });
+}
+function read(g,p,a,b){
+ let d=get(g,p),main=peak(d.t,d.main,a,b),circuit=peak(d.spice_t,d.spice_v,a,b);
+ const diff=(x,v)=>Math.max(...main.ts.map((t,i)=>Math.abs(main.samples[i]-interp(x,v,t))));
+ const shift=diff(d.t,d.mesh)+diff(d.t,d.extent)+Math.max(...down[g+'-'+p+suffix].map(z=>diff(...z)))+d.period;
+ const limit=0.001;
+ const budget=main.val+shift<=limit?'within':main.val-shift>limit?'exceeded':'uncertain';
+ return {value:main.val,time:main.time,mean:main.mean,shift,budget,spice:circuit.val};
+}
+function press(id,v){$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)))}
+function bind(id,fn){$(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{fn(b.dataset.v);draw()}))}
+let chartMap;
+function chart(a,b,data){
+ const node=$('wave');
+ const wide=state.span==='wide';
+ const w=Math.max(260,Math.round(node.getBoundingClientRect().width)),h=w<445?237:w<600?252:274;
+ const l=w<380?43:53,r=w-19,top=26,bot=h-32;
+ const span=wide?[-100,3600]:[Math.max(-100,state.time-410),Math.min(3600,state.time+410)];
+ const tx=t=>l+(r-l)*(t-span[0])/(span[1]-span[0]);
+ chartMap={l,r,w,span,tx};
+ let lo=0,hi=0;
+ let points=gaps.map(g=>{
+  let d=get(g,state.p);
+  return knots(d.t,span[0],span[1]).map(t=>{
+   let v=interp(d.t,d.main,t)*1e3;
+   lo=Math.min(lo,v);hi=Math.max(hi,v);return [t,v]
+  })
+ });
+ let unit=(hi-lo)/4||.01, base=10**Math.floor(Math.log10(unit));
+ let step=[1,1.5,2,2.5,3,4,5,6,8,10].find(x=>x*base>=unit)*base;
+ let bottom=Math.floor(lo/step)*step,upper=Math.ceil(hi/step)*step;
+ if(bottom===upper)bottom-=step;
+ const ty=v=>top+6+(bot-top-6)*(upper-v)/(upper-bottom),xr=t=>nearest(tx(t),l,r);
+ let xStep=wide?(w<510?1000:500):(w<485?250:150);
+ let svg='<text x="'+(l-9)+'" y="15" text-anchor="end">mV</text>';
+ for(let i=0;i<=Math.round((upper-bottom)/step);i++){
+  let v=upper-i*step,y=ty(v);
+  svg+='<path stroke="'+(Math.abs(v)<1e-12?'#bacdcc':'#e1e9e9')+'" d="M'+l+' '+y+'H'+r+'"/>';
+  let label=Number(v.toFixed(Math.min(6,Math.max(0,1-Math.floor(Math.log10(step)))))).toString();
+  svg+='<text x="'+(l-7)+'" y="'+(y+4)+'" text-anchor="end">'+label+'</text>';
+ }
+ for(let t=Math.ceil(span[0]/xStep)*xStep;t<=span[1];t+=xStep){
+  svg+='<text x="'+tx(t)+'" y="'+(h-11)+'" text-anchor="middle">'+(t/1000).toFixed(2).replace(/0$/,'')+'</text>';
+ }
+ svg+='<text x="'+r+'" y="15" text-anchor="end">时间 / ns</text>';
+ const centre=tx(state.time);
+ svg+='<rect x="'+xr(a)+'" y="'+top+'" width="'+(xr(b)-xr(a))+'" height="'+(bot-top)+'" fill="#86ccbf" opacity=".23"/>';
+ for(let edge of new Set([a,b]))svg+='<path d="M'+xr(edge)+' '+top+'V'+bot+'" stroke="#258a7a" stroke-dasharray="4 3"/>';
+ if(b>a)svg+='<path d="M'+centre+' '+top+'V'+bot+'" stroke="#2f8377" opacity=".43"/>';
+ const markBudget=bottom<=-1&&upper>=-1&&-bottom<15;
+ $('budgetkey').style.display=markBudget?'inline-flex':'none';
+ if(markBudget){
+  svg+='<path stroke="#ae7d41" stroke-dasharray="3 4" d="M'+l+' '+ty(-1)+'H'+r+'"/>';
+ }
+ for(let j=0;j<2;j++){
+  let g=gaps[j],c=j?'#006d62':'#b34e17',p=points[j].map(([t,v])=>tx(t).toFixed(2)+','+ty(v).toFixed(2)).join(' ');
+  svg+='<polyline fill="none" points="'+p+'" stroke="'+c+'" stroke-width="'+(state.g===g?2.7:2.1)+'" stroke-linejoin="round"/>';
+  let t=data[g][state.p].time;
+  svg+='<circle cx="'+tx(t)+'" cy="'+ty(interp(get(g,state.p).t,get(g,state.p).main,t)*1e3)+'" r="'+(state.g===g?5:4)+'" fill="'+c+'" stroke="white" stroke-width="1.5"/>'
+ }
+ node.setAttribute('viewBox','0 0 '+w+' '+h);node.innerHTML=svg;
+}
+function draw(){
+ const s=state, a=s.time-s.half,b=s.time+s.half,d={};
+ for(let g of gaps){d[g]={};for(let p of caps)d[g][p]=read(g,p,a,b)}
+ const pick=d[s.g][s.p],name=gapName(s.g);
+ press('gap',s.g);press('scale',s.span);press('load',s.p);
+ press('preset',Object.keys(preset).find(k=>preset[k][0]===s.time&&preset[k][1]===s.half));
+ $('time').value=s.time;
+ $('timevalue').textContent=s.time+' ps'+(s.half?' ± 50 ps':' · 单点');
+ $('interval').textContent=(a===b?a+' ps 采样':a+'–'+b+' ps 内')+'，峰值时刻 '+Number(pick.time.toFixed(3))+' ps';
+ $('focuslabel').textContent=name+' mm · 窗内峰值';
+ $('verdict').textContent=statusName[pick.budget];
+ $('verdict').className='status '+(pick.budget==='exceeded'?'over':pick.budget==='uncertain'?'unknown':'');
+ $('worst').textContent=mv(pick.value);
+ $('mean').textContent=mv(pick.mean)+' mV';
+ $('shift').textContent=micro(pick.shift);
+ $('spice').textContent=mv(pick.spice)+' mV';
+ $('allpeak').textContent=mv(named(s.g,s.p))+' mV';
+ $('cgap').textContent='边距 '+name+' mm';$('ccap').textContent=s.p+' pF';
+ const alt=s.g===gaps[0]?gaps[1]:gaps[0];
+ const contrast=d[alt][s.p];
+ $('contrast').textContent='换为 '+gapName(alt)+' mm，窗内峰值为 '+mv(contrast.value)+' mV，'+statusName[contrast.budget]+'。当前线距与 ngspice 的峰值相差 '+micro(Math.abs(pick.spice-pick.value))+'。';
+ $('cases').innerHTML=caps.map(p=>'<tr class="'+(s.p===p?'active':'')+'"><td>'+p+' pF</td>'+gaps.map(g=>{
+  let item=d[g][p];
+  return '<td>'+mv(named(g,p))+'</td><td class="'+(item.budget==='exceeded'?'over':item.budget==='within'?'hit':'')+'">'+mv(item.value)+'</td>'
+ }).join('')+'</tr>').join('');
+ const summarize=g=>{
+  let q=caps.map(p=>d[g][p].budget),n=q.filter(t=>t==='within').length;
+  return gapName(g)+' mm 有 '+n+'/3 组在预算内'+(q.includes('uncertain')?'，含未定工况':'');
+ };
+ $('summary').textContent=summarize(gaps[0])+'。'+summarize(gaps[1])+'。';
+ $('evidence').textContent='ngspice '+db.version+' · 固定的 24 个窗口用 80 段和 160 段 LC 电路复核，'+db.summary.matching_budget_count+'/24 个预算判断一致。表内与曲线用快速模型，电路读数采用 160 段结果。';
+ chart(a,b,d);
+}
+bind('gap',v=>state.g=v);bind('load',v=>state.p=v);bind('scale',v=>state.span=v);
+bind('preset',v=>{[state.time,state.half]=preset[v]});
+$('time').addEventListener('input',e=>{state.time=Number(e.target.value);draw()});
+$('wave').addEventListener('click',e=>{
+ let box=$('wave').getBoundingClientRect(),x=(e.clientX-box.left)/box.width*chartMap.w;
+ if(x<chartMap.l||x>chartMap.r)return;
+ let f=(x-chartMap.l)/(chartMap.r-chartMap.l),[a,b]=chartMap.span;
+ state.time=nearest(Math.round((a+(b-a)*f)/5)*5,100,3400);draw()
+});
+window.addEventListener('resize',draw);
+draw();
+</script></body></html>

@@ -1,0 +1,4 @@
+{"id":"length-40","sections":[{"kind":"separate","lengths_mm":[5,20],"widths_mm":[0.4,0.24]},{"kind":"pair","length_mm":40,"widths_mm":[0.4,0.24],"gap_mm":0.15},{"kind":"separate","lengths_mm":[5,20],"widths_mm":[0.4,0.24]}]}
+{"id":"length-44","sections":[{"kind":"separate","lengths_mm":[3,18],"widths_mm":[0.4,0.24]},{"kind":"pair","length_mm":44,"widths_mm":[0.4,0.24],"gap_mm":0.15},{"kind":"separate","lengths_mm":[3,18],"widths_mm":[0.4,0.24]}]}
+{"id":"length-46","sections":[{"kind":"separate","lengths_mm":[2,17],"widths_mm":[0.4,0.24]},{"kind":"pair","length_mm":46,"widths_mm":[0.4,0.24],"gap_mm":0.15},{"kind":"separate","lengths_mm":[2,17],"widths_mm":[0.4,0.24]}]}
+{"id":"length-48","sections":[{"kind":"separate","lengths_mm":[1,16],"widths_mm":[0.4,0.24]},{"kind":"pair","length_mm":48,"widths_mm":[0.4,0.24],"gap_mm":0.15},{"kind":"separate","lengths_mm":[1,16],"widths_mm":[0.4,0.24]}]}

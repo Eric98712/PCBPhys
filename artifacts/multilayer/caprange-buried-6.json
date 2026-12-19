@@ -1,0 +1,301 @@
+{
+  "format": "pcbphys.caprange.result/1",
+  "hardware_validation": "not_established",
+  "metrics": {
+    "intervals": [
+      {
+        "chord_change_v": 8.148626130988908e-08,
+        "hi_pf": 2.09375,
+        "lo_pf": 2.0,
+        "screened_upper_v": 0.0005003259039573607,
+        "time_screen": 9.034424767103008e-07,
+        "upper_v": 0.0004991972072778184
+      },
+      {
+        "chord_change_v": 7.755387894948541e-08,
+        "hi_pf": 2.1875,
+        "lo_pf": 2.09375,
+        "screened_upper_v": 0.0004973403995357158,
+        "time_screen": 8.955705894087483e-07,
+        "upper_v": 0.0004962486247443989
+      },
+      {
+        "chord_change_v": 2.908945768181047e-07,
+        "hi_pf": 2.375,
+        "lo_pf": 2.1875,
+        "screened_upper_v": 0.0004963602488323472,
+        "time_screen": 1.3223345749889257e-06,
+        "upper_v": 0.0004935671134517504
+      },
+      {
+        "chord_change_v": 1.0289975655901573e-06,
+        "hi_pf": 2.75,
+        "lo_pf": 2.375,
+        "screened_upper_v": 0.0004973620163886629,
+        "time_screen": 2.798853428689862e-06,
+        "upper_v": 0.0004886743044293128
+      },
+      {
+        "chord_change_v": 8.662258174890473e-07,
+        "hi_pf": 3.125,
+        "lo_pf": 2.75,
+        "screened_upper_v": 0.00048551940322714456,
+        "time_screen": 2.473245147593975e-06,
+        "upper_v": 0.0004781541555405602
+      },
+      {
+        "chord_change_v": 7.388559029384682e-07,
+        "hi_pf": 3.5,
+        "lo_pf": 3.125,
+        "screened_upper_v": 0.00047573311814273913,
+        "time_screen": 2.218449601946303e-06,
+        "upper_v": 0.0004694057904023115
+      },
+      {
+        "chord_change_v": 2.434603186973013e-06,
+        "hi_pf": 4.25,
+        "lo_pf": 3.5,
+        "screened_upper_v": 0.0004833329918548279,
+        "time_screen": 5.6108096854392256e-06,
+        "upper_v": 0.0004634564423133434
+      },
+      {
+        "chord_change_v": 1.871279270258017e-06,
+        "hi_pf": 5.0,
+        "lo_pf": 4.25,
+        "screened_upper_v": 0.00046042628936173103,
+        "time_screen": 4.483915377182722e-06,
+        "upper_v": 0.00044508831170875294
+      },
+      {
+        "chord_change_v": 3.915281675730676e-06,
+        "hi_pf": 6.25,
+        "lo_pf": 5.0,
+        "screened_upper_v": 0.00045942316776881846,
+        "time_screen": 8.57311041008236e-06,
+        "upper_v": 0.00042775958784199513
+      },
+      {
+        "chord_change_v": 2.7813125191935053e-06,
+        "hi_pf": 7.5,
+        "lo_pf": 6.25,
+        "screened_upper_v": 0.0004168684972366533,
+        "time_screen": 6.3045902384387784e-06,
+        "upper_v": 0.0003943157213086883
+      },
+      {
+        "chord_change_v": 7.544188418171895e-06,
+        "hi_pf": 10.0,
+        "lo_pf": 7.5,
+        "screened_upper_v": 0.00042963420481224195,
+        "time_screen": 1.5833305773621554e-05,
+        "upper_v": 0.00036900652259124286
+      }
+    ],
+    "peak_at_ps": 525.0,
+    "peak_lower_v": 0.0004991157160165086,
+    "peak_upper_v": 0.0004991972072778184,
+    "peak_witness_pf": 2.0,
+    "points": [
+      {
+        "observed_change_v": 4.7677467770519026e-07,
+        "peak_at_ps": 525.0,
+        "peak_v": 0.0004991157210165086,
+        "pf": 2.0
+      },
+      {
+        "observed_change_v": 4.713127409853332e-07,
+        "peak_at_ps": 533.75,
+        "peak_v": 0.0004961710708654495,
+        "pf": 2.09375
+      },
+      {
+        "observed_change_v": 4.658593097792065e-07,
+        "peak_at_ps": 538.125,
+        "peak_v": 0.0004932762188749322,
+        "pf": 2.1875
+      },
+      {
+        "observed_change_v": 4.5528842114472313e-07,
+        "peak_at_ps": 551.25,
+        "peak_v": 0.00048764530686372273,
+        "pf": 2.375
+      },
+      {
+        "observed_change_v": 4.3504482877542187e-07,
+        "peak_at_ps": 586.25,
+        "peak_v": 0.00047728792972307117,
+        "pf": 2.75
+      },
+      {
+        "observed_change_v": 4.161252088092401e-07,
+        "peak_at_ps": 643.125,
+        "peak_v": 0.00046866693449937303,
+        "pf": 3.125
+      },
+      {
+        "observed_change_v": 3.984910889982753e-07,
+        "peak_at_ps": 650.0,
+        "peak_v": 0.0004610218391263704,
+        "pf": 3.5
+      },
+      {
+        "observed_change_v": 3.6673797742712254e-07,
+        "peak_at_ps": 650.0,
+        "peak_v": 0.0004432170324384949,
+        "pf": 4.25
+      },
+      {
+        "observed_change_v": 3.391177019721088e-07,
+        "peak_at_ps": 650.0,
+        "peak_v": 0.0004238443061662645,
+        "pf": 5.0
+      },
+      {
+        "observed_change_v": 3.00634013169663e-07,
+        "peak_at_ps": 650.0,
+        "peak_v": 0.0003915344087894948,
+        "pf": 6.25
+      },
+      {
+        "observed_change_v": 2.695592495288008e-07,
+        "peak_at_ps": 650.0,
+        "peak_v": 0.00036146233417307095,
+        "pf": 7.5
+      },
+      {
+        "observed_change_v": 2.2805807444772864e-07,
+        "peak_at_ps": 650.0,
+        "peak_v": 0.0003105208506229123,
+        "pf": 10.0
+      }
+    ],
+    "screened_ceiling_v": 0.0005003259039573607,
+    "screened_floor_v": 0.0004986389013388033,
+    "screened_witness_pf": 2.0,
+    "worst_case_budget": "within"
+  },
+  "provenance": {
+    "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
+    "code_sha256": "c951e7d5a60c346f85190c4675c09b3a075eb5aacca5c35315b45766c403f6a1",
+    "input_sha256": "fba55235e0d6fdf8ae5524ead74a1114f0ea29631f80456515b4f62096e398a9",
+    "version": "0.6.0"
+  },
+  "quality": {
+    "determinant_floor": 0.17870940484836617,
+    "dt_ps": 4.375,
+    "intervals": 11,
+    "passed": true,
+    "peak_replay_change_v": 5.421010862427522e-20,
+    "reasons": [],
+    "screen_limit": 0.01,
+    "si_at_max_pf": {
+      "extent_relative_change": 1.0965285346387077e-08,
+      "extent_s_change_abs": 1.0720440148244481e-08,
+      "frequency_step_times_flight": 0.006648978756445706,
+      "highest_model_frequency_hz": 7857142857.142858,
+      "interleaved_loss_change_db": 0.0,
+      "max_singular_value": 1.0000000000000009,
+      "max_transverse_wavelength_fraction": 0.06816979216926354,
+      "mesh_relative_change": 5.581255791253792e-05,
+      "mesh_s_change_abs": 5.333468211723116e-05,
+      "midpoint_interpolation_change_abs": 0.00022630605926163557,
+      "passed": true,
+      "reasons": [],
+      "reciprocity_max_abs": 0.0,
+      "shortest_uniform_run_h": 166.66666666666669,
+      "time": {
+        "dt_ps": 4.375,
+        "extent_step_change_abs": 5.422881824146408e-09,
+        "frequency_step_hz": 22045855.37918871,
+        "highest_bin_hz": 7848324514.991181,
+        "mesh_step_change_abs": 2.770716622009506e-05,
+        "peak_sampling_changes": {
+          "fext_peak_v": 4.887079942979397e-08,
+          "loaded_far_peak_v": 2.053508788246684e-08,
+          "loaded_near_peak_v": 2.7803638218788437e-08,
+          "max_differential_reflected_fraction": 1.3048585423558468e-06,
+          "max_reflected_fraction": 1.2928004890777611e-06,
+          "max_through_v": 8.751221969305334e-12,
+          "next_peak_v": 9.218691645121457e-09
+        },
+        "period_ps": 45360.00000000001,
+        "precursor_max_abs": 8.557767803641161e-09,
+        "samples_per_rise": 64,
+        "victim_rc_screen_ps": 881.0448678401267,
+        "victim_tail_abs": 1.989551498382373e-09,
+        "wrap_change_abs": 3.633766620936285e-10
+      },
+      "unitarity_max_abs": 8.881784197001252e-16
+    },
+    "time_screen_max": 1.5833305773621554e-05
+  },
+  "result_sha256": "06cbfdbe0e6a66fb8353c91d8a623c4f8efe0b984da2976dd44bf0b3805afd30",
+  "scope": "finite_fourier_grid_piecewise_linear_far_shunt_capacitance",
+  "specification": {
+    "format": "pcbphys.caprange/1",
+    "max_intervals": 1024,
+    "max_pf": 10.0,
+    "min_pf": 2.0,
+    "resolution_v": 1e-06,
+    "source": "Assumed 2 to 10 pF of total far-end shunt capacitance. Not a vendor tolerance.",
+    "task": {
+      "edge": {
+        "incident_v": 1.0,
+        "rise_ps": 280.0,
+        "window_ps": 9000.0
+      },
+      "format": "pcbphys.si/1",
+      "kicad": {
+        "clearance_mm": 2.0,
+        "nets": [
+          "AGG",
+          "VIC"
+        ],
+        "path": "boards/buried-6.kicad_pcb",
+        "port_inset_mm": 3.0,
+        "reference_net": "GND",
+        "side_er": 3.7,
+        "signal_layer": "In2.Cu"
+      },
+      "loss": {
+        "model": "lossless"
+      },
+      "name": "buried-6",
+      "reference_ohm": 50.0,
+      "segments": null,
+      "settings": {
+        "extent_h": 48.0,
+        "modal_rtol": 0.015,
+        "resolution": 12,
+        "scattering_atol": 0.02,
+        "step_atol": 0.01
+      },
+      "stackup": "from_board",
+      "sweep": {
+        "points": 301,
+        "start_hz": 0.0,
+        "stop_hz": 6000000000.0
+      },
+      "victim": {
+        "far": {
+          "capacitance_pf": 5.0,
+          "resistance_ohm": 1000000.0
+        },
+        "near": {
+          "capacitance_pf": 0.0,
+          "resistance_ohm": 50.0
+        },
+        "source": "Illustrative small-signal shunts, not an ADC device model"
+      }
+    },
+    "window": {
+      "id": "capture",
+      "limit_v": 0.001,
+      "port": "far",
+      "start_ps": 300.0,
+      "stop_ps": 650.0
+    }
+  },
+  "status": "ok"
+}

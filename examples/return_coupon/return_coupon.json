@@ -1,0 +1,44 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "Shared-return coupon C0, unbuilt design assumptions",
+  "temperature_c": 20,
+  "material": {
+    "rho20_ohm_m": 1.724e-8,
+    "alpha_per_k": 0.00393,
+    "source": "Nominal copper for a design-state comparison. No readings or fitted corrections."
+  },
+  "layers": [
+    {"id": "F.Cu", "z_mm": 0, "thickness_um": 35},
+    {"id": "B.Cu", "z_mm": 1.565, "thickness_um": 35}
+  ],
+  "kicad": {"path": "return_coupon.kicad_pcb", "plating_um": 25},
+  "contacts": [
+    {"id": "STAR", "pad": "TP1.1"},
+    {"id": "POWER", "pad": "TP2.1"},
+    {"id": "ANALOG", "pad": "TP3.1"}
+  ],
+  "probes": [
+    {"id": "REMOTE", "pad": "TP4.1"},
+    {"id": "ADC", "pad": "TP5.1"},
+    {"id": "LOCAL", "pad": "TP6.1"}
+  ],
+  "ports": [
+    {"id": "power", "positive": "POWER", "negative": "STAR"},
+    {"id": "analog", "positive": "ANALOG", "negative": "STAR"}
+  ],
+  "observations": [
+    {"id": "remote", "positive": "ADC", "negative": "REMOTE"},
+    {"id": "local", "positive": "ADC", "negative": "LOCAL"}
+  ],
+  "cases": [
+    {"id": "power_only", "currents_a": {"power": 0.1}},
+    {"id": "power_reversed", "currents_a": {"power": -0.1}},
+    {"id": "analog_only", "currents_a": {"analog": 0.1}},
+    {"id": "analog_reversed", "currents_a": {"analog": -0.1}},
+    {"id": "both", "currents_a": {"power": 0.1, "analog": 0.02}},
+    {"id": "both_reversed", "currents_a": {"power": -0.1, "analog": -0.02}},
+    {"id": "balanced", "currents_a": {"power": 0.1, "analog": 0.1}},
+    {"id": "opposed", "currents_a": {"power": 0.1, "analog": -0.1}}
+  ],
+  "settings": {"max_edge_mm": 0.65, "levels": 3}
+}

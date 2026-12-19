@@ -1,0 +1,19 @@
+{
+  "format": "pcbphys.loads/1",
+  "source": "Any passive receiver, other three ports matched",
+  "source_ohm": 50,
+  "far1": {
+    "r_ohm": 50,
+    "c_pf": 0
+  },
+  "receiver": "far2",
+  "other_victim": {
+    "r_ohm": 50,
+    "c_pf": 0
+  },
+  "unknown": {
+    "kind": "passive_disk",
+    "max_reflection": 1
+  },
+  "max_change_v_per_v": 0.001
+}

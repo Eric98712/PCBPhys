@@ -1,0 +1,13 @@
+{
+  "format":"pcbphys.dc.resistor-range/1",
+  "source":"Synthetic 0.9 to 1.1 mOhm interval on each upper arm. Independent engineering test, no probability distribution.",
+  "resistance_ohm": {"RA":[0.0009,0.0011],"RB":[0.0009,0.0011]},
+  "operating":{
+    "format":"pcbphys.dc.range/1",
+    "currents_a":{"drive":[0,2]},
+    "targets":[
+      {"kind":"observation","id":"differential","limit_v":0.000080},
+      {"kind":"kelvin_error","id":"arm_a","limit_v":0.000110}
+    ]
+  }
+}

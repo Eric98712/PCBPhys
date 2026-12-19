@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "RangeSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "currents_a": {
+          "maxProperties": 128,
+          "minProperties": 1,
+          "patternProperties": {
+            "^\\S(?:.*\\S)?$": {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Currents A",
+          "type": "object"
+        },
+        "format": {
+          "const": "pcbphys.dc.range/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/RangeTarget"
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "currents_a",
+        "targets"
+      ],
+      "title": "RangeSpec",
+      "type": "object"
+    },
+    "RangeTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "kelvin_error"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "limit_v": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit V"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "RangeTarget",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "pcbphys.dc.resistor-range/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "operating": {
+      "$ref": "#/$defs/RangeSpec"
+    },
+    "resistance_ohm": {
+      "maxProperties": 10,
+      "minProperties": 1,
+      "patternProperties": {
+        "^\\S(?:.*\\S)?$": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "title": "Resistance Ohm",
+      "type": "object"
+    },
+    "source": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "source",
+    "resistance_ohm",
+    "operating"
+  ],
+  "title": "ResistorSpec",
+  "type": "object"
+}

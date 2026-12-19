@@ -1,0 +1,738 @@
+{
+  "archive_sha256": "718e68b0f606654bd5a9f927a9de20368167486b47bd3c86c32d966d5a3d8bf9",
+  "cases": {
+    "contiguous-C0.5": {
+      "case": "contiguous",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 0.0007116152263101246,
+          "frequency_hz": 2030000000.0,
+          "peak_error_abs": 3.1349713868575324e-05,
+          "peak_v_per_v": 0.08171822187693176
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 0.00017790632025018244,
+          "frequency_hz": 2030000000.0,
+          "peak_error_abs": 8.197210444080283e-06,
+          "peak_v_per_v": 0.08169506937350726
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 4.4476521392696256e-05,
+          "frequency_hz": 2030000000.0,
+          "peak_error_abs": 2.0716986953578376e-06,
+          "peak_v_per_v": 0.08168894386175854
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.111912331107163e-05,
+          "frequency_hz": 2030000000.0,
+          "peak_error_abs": 5.193230112471303e-07,
+          "peak_v_per_v": 0.08168739148607441
+        }
+      ],
+      "model_peak_v_per_v": 0.08168687216306318,
+      "points": 61,
+      "receiver": 4
+    },
+    "contiguous-C1.1212442": {
+      "case": "contiguous",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 0.0006799782784986587,
+          "frequency_hz": 1925000000.0,
+          "peak_error_abs": 2.122609217287963e-05,
+          "peak_v_per_v": 0.0930253514615986
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 0.0001699677191637021,
+          "frequency_hz": 1925000000.0,
+          "peak_error_abs": 5.6729854466253116e-06,
+          "peak_v_per_v": 0.09300979835487233
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 4.249008329128803e-05,
+          "frequency_hz": 1925000000.0,
+          "peak_error_abs": 1.441093805107374e-06,
+          "peak_v_per_v": 0.09300556646323081
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.0622402789300712e-05,
+          "frequency_hz": 1925000000.0,
+          "peak_error_abs": 3.6170052557238375e-07,
+          "peak_v_per_v": 0.09300448706995129
+        }
+      ],
+      "model_peak_v_per_v": 0.0930041253694257,
+      "points": 61,
+      "receiver": 4
+    },
+    "contiguous-C2": {
+      "case": "contiguous",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 0.0005221870778429231,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 8.16105440590853e-05,
+          "peak_v_per_v": 0.08245234130741483
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 0.0001305763040955034,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 2.014543803301183e-05,
+          "peak_v_per_v": 0.08251380641344089
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 3.2645825681215785e-05,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 5.020261490129574e-06,
+          "peak_v_per_v": 0.08252893158998377
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 8.161564268176404e-06,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 1.254058890468035e-06,
+          "peak_v_per_v": 0.08253269779258343
+        }
+      ],
+      "model_peak_v_per_v": 0.0825339518514739,
+      "points": 61,
+      "receiver": 4
+    },
+    "contiguous-C5": {
+      "case": "contiguous",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 6.813222680663878e-05,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 5.790972278416073e-05,
+          "peak_v_per_v": 0.02094758772368952
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 1.70592540620163e-05,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 1.4496559746116772e-05,
+          "peak_v_per_v": 0.020991000886727566
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 4.2664534610043124e-06,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 3.625336978035909e-06,
+          "peak_v_per_v": 0.02100187210949565
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.066715902646325e-06,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 9.064090826516047e-07,
+          "peak_v_per_v": 0.02100459103739103
+        }
+      ],
+      "model_peak_v_per_v": 0.021005497446473682,
+      "points": 61,
+      "receiver": 4
+    },
+    "inner-6-near": {
+      "case": "inner-6",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 5.502570888813158e-06,
+          "frequency_hz": 912500000.0,
+          "peak_error_abs": 3.1515904740531814e-08,
+          "peak_v_per_v": 0.0036978469030918377
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 1.373036935737374e-06,
+          "frequency_hz": 912500000.0,
+          "peak_error_abs": 7.964062482841011e-09,
+          "peak_v_per_v": 0.0036978233512495796
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 3.4309655960261874e-07,
+          "frequency_hz": 912500000.0,
+          "peak_error_abs": 1.996331567069576e-09,
+          "peak_v_per_v": 0.003697817383518664
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 8.576397570240588e-08,
+          "frequency_hz": 912500000.0,
+          "peak_error_abs": 4.994151875901964e-10,
+          "peak_v_per_v": 0.0036978158866022843
+        }
+      ],
+      "model_peak_v_per_v": 0.0036978153871870968,
+      "points": 160,
+      "receiver": 2
+    },
+    "partial-4-C0.5": {
+      "case": "partial-4",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 6.485762414912029e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 5.0409759498732526e-05,
+          "peak_v_per_v": 0.025766219862568787
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 1.6201417236657824e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 1.2593081679918017e-05,
+          "peak_v_per_v": 0.025728403184749976
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 4.049543411424106e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 3.147686564466956e-06,
+          "peak_v_per_v": 0.02571895778963452
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.0123351858789168e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 7.868851661964327e-07,
+          "peak_v_per_v": 0.025716596988236255
+        }
+      ],
+      "model_peak_v_per_v": 0.025715810103070058,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-C1.1212442": {
+      "case": "partial-4",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 4.631014636223418e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 3.7379929135127055e-05,
+          "peak_v_per_v": 0.020417392997561682
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 1.1566860042374676e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 9.336229238023075e-06,
+          "peak_v_per_v": 0.02038934929766458
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 2.891048756718832e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 2.3335112367545152e-06,
+          "peak_v_per_v": 0.020382346579663313
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 7.227205644388533e-07,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 5.833436950916648e-07,
+          "peak_v_per_v": 0.020380596412121647
+        }
+      ],
+      "model_peak_v_per_v": 0.02038001306842656,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-C2": {
+      "case": "partial-4",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 3.21221271894803e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 2.7448941729471543e-05,
+          "peak_v_per_v": 0.015002072011713994
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 8.021752776285436e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 6.854789572611e-06,
+          "peak_v_per_v": 0.014981477859557134
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 2.004890388946924e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 1.7132328129516178e-06,
+          "peak_v_per_v": 0.014976336302797471
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 5.011883732295991e-07,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 4.282791792008245e-07,
+          "peak_v_per_v": 0.014975051349163724
+        }
+      ],
+      "model_peak_v_per_v": 0.014974623069984521,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-C5": {
+      "case": "partial-4",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 1.5792420159746486e-05,
+          "frequency_hz": 525000000.0,
+          "peak_error_abs": 8.874311067854496e-07,
+          "peak_v_per_v": 0.008929531479262788
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 3.943118159855819e-06,
+          "frequency_hz": 525000000.0,
+          "peak_error_abs": 2.2184829747383394e-07,
+          "peak_v_per_v": 0.008928865896453477
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 9.85468351704497e-07,
+          "frequency_hz": 525000000.0,
+          "peak_error_abs": 5.546148197643763e-08,
+          "peak_v_per_v": 0.00892869950963798
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 2.4634764633361485e-07,
+          "frequency_hz": 525000000.0,
+          "peak_error_abs": 1.386533346990626e-08,
+          "peak_v_per_v": 0.008928657913489473
+        }
+      ],
+      "model_peak_v_per_v": 0.008928644048156003,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-shuntL": {
+      "case": "partial-4",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 9.614291147422711e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 7.957312211539364e-05,
+          "peak_v_per_v": 0.03123279582021017
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 2.4011539932968484e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 1.9878434285060254e-05,
+          "peak_v_per_v": 0.031173101132379834
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 6.001373820553903e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 4.968680990820318e-06,
+          "peak_v_per_v": 0.031158191379085595
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.5002490166019871e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 1.242112278681401e-06,
+          "peak_v_per_v": 0.03115446481037346
+        }
+      ],
+      "model_peak_v_per_v": 0.031153222698094774,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-wide-C0.5": {
+      "case": "partial-4-wide",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 2.38949105995426e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 1.7610477302247574e-05,
+          "peak_v_per_v": 0.014050311328624688
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 5.969031403399682e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 4.398558841897313e-06,
+          "peak_v_per_v": 0.014037099410164337
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 1.4919648366206907e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 1.0993864629597894e-06,
+          "peak_v_per_v": 0.0140338002377854
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 3.729729035561477e-07,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 2.7483079601334226e-07,
+          "peak_v_per_v": 0.014032975682118453
+        }
+      ],
+      "model_peak_v_per_v": 0.01403270085132244,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-wide-C1.1212442": {
+      "case": "partial-4-wide",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 1.615293219479272e-05,
+          "frequency_hz": 1912500000.0,
+          "peak_error_abs": 1.0956295342440941e-05,
+          "peak_v_per_v": 0.011192031336178833
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 4.033968725115931e-06,
+          "frequency_hz": 1912500000.0,
+          "peak_error_abs": 2.736611896069982e-06,
+          "peak_v_per_v": 0.011183811652732462
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 1.0082262077013653e-06,
+          "frequency_hz": 1912500000.0,
+          "peak_error_abs": 6.839994208911182e-07,
+          "peak_v_per_v": 0.011181759040257285
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 2.520399370812241e-07,
+          "frequency_hz": 1912500000.0,
+          "peak_error_abs": 1.7099026308753373e-07,
+          "peak_v_per_v": 0.01118124603109948
+        }
+      ],
+      "model_peak_v_per_v": 0.011181075040836392,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-wide-C2": {
+      "case": "partial-4-wide",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 1.0804573596231036e-05,
+          "frequency_hz": 1750000000.0,
+          "peak_error_abs": 5.676144936078362e-06,
+          "peak_v_per_v": 0.008477149722953131
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 2.6973052437497335e-06,
+          "frequency_hz": 1750000000.0,
+          "peak_error_abs": 1.4184260210860222e-06,
+          "peak_v_per_v": 0.008472892004038137
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 6.740868628269993e-07,
+          "frequency_hz": 1750000000.0,
+          "peak_error_abs": 3.5456845975598283e-07,
+          "peak_v_per_v": 0.008471828146476805
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.685067569901952e-07,
+          "frequency_hz": 1750000000.0,
+          "peak_error_abs": 8.863973851615248e-08,
+          "peak_v_per_v": 0.008471562217755567
+        }
+      ],
+      "model_peak_v_per_v": 0.008471473578017051,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-wide-C5": {
+      "case": "partial-4-wide",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 5.360714528068862e-06,
+          "frequency_hz": 1537500000.0,
+          "peak_error_abs": 1.6363003196686113e-06,
+          "peak_v_per_v": 0.004519106985091306
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 1.3379191887264863e-06,
+          "frequency_hz": 1537500000.0,
+          "peak_error_abs": 4.0910205643084063e-07,
+          "peak_v_per_v": 0.004517879786828068
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 3.343388047653993e-07,
+          "frequency_hz": 1537500000.0,
+          "peak_error_abs": 1.0227720179546013e-07,
+          "peak_v_per_v": 0.004517572961973432
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 8.357589262784417e-08,
+          "frequency_hz": 1537500000.0,
+          "peak_error_abs": 2.5569405968407788e-08,
+          "peak_v_per_v": 0.004517496254177605
+        }
+      ],
+      "model_peak_v_per_v": 0.004517470684771637,
+      "points": 160,
+      "receiver": 4
+    },
+    "partial-4-wide-shuntL": {
+      "case": "partial-4-wide",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 3.786700350278353e-05,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 3.094697760079937e-05,
+          "peak_v_per_v": 0.016915544085388153
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 9.457791279475527e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 7.731360127227055e-06,
+          "peak_v_per_v": 0.01689232846791458
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 2.3638881214882822e-06,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 1.9325036740118484e-06,
+          "peak_v_per_v": 0.016886529611461365
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 5.909370535019159e-07,
+          "frequency_hz": 2000000000.0,
+          "peak_error_abs": 4.831048985402819e-07,
+          "peak_v_per_v": 0.016885080212685893
+        }
+      ],
+      "model_peak_v_per_v": 0.016884597107787353,
+      "points": 160,
+      "receiver": 4
+    },
+    "separated-C0.5": {
+      "case": "separated",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 0.000903396987489062,
+          "frequency_hz": 2060000000.0,
+          "peak_error_abs": 1.6549095004481096e-05,
+          "peak_v_per_v": 0.13004715574921985
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 0.00022582670378181222,
+          "frequency_hz": 2060000000.0,
+          "peak_error_abs": 4.7522799729859955e-06,
+          "peak_v_per_v": 0.13003535893418836
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 5.645499066161059e-05,
+          "frequency_hz": 2060000000.0,
+          "peak_error_abs": 1.2265773594866136e-06,
+          "peak_v_per_v": 0.13003183323157483
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.4113638021627144e-05,
+          "frequency_hz": 2060000000.0,
+          "peak_error_abs": 3.090521147885994e-07,
+          "peak_v_per_v": 0.13003091570633016
+        }
+      ],
+      "model_peak_v_per_v": 0.13003060665421537,
+      "points": 61,
+      "receiver": 4
+    },
+    "separated-C1.1212442": {
+      "case": "separated",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 0.0005307865399643299,
+          "frequency_hz": 1945000000.0,
+          "peak_error_abs": 6.4269221051183045e-06,
+          "peak_v_per_v": 0.08889736978937932
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 0.00013271663488125448,
+          "frequency_hz": 1945000000.0,
+          "peak_error_abs": 1.2550525848170624e-06,
+          "peak_v_per_v": 0.08890254165889962
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 3.3180273671986485e-05,
+          "frequency_hz": 1945000000.0,
+          "peak_error_abs": 2.9175291403615855e-07,
+          "peak_v_per_v": 0.0889035049585704
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 8.29513599105697e-06,
+          "frequency_hz": 1945000000.0,
+          "peak_error_abs": 7.156212404602069e-08,
+          "peak_v_per_v": 0.08890372514936039
+        }
+      ],
+      "model_peak_v_per_v": 0.08890379671148443,
+      "points": 61,
+      "receiver": 4
+    },
+    "separated-C2": {
+      "case": "separated",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 0.000302802117028886,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 1.2069793759568459e-05,
+          "peak_v_per_v": 0.06016892344901303
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 7.571915202118081e-05,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 2.835621087438067e-06,
+          "peak_v_per_v": 0.06017815762168516
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 1.8930894147710304e-05,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 6.975335528278115e-07,
+          "peak_v_per_v": 0.06018029570921977
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 4.732791766898133e-06,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 1.7367254335348692e-07,
+          "peak_v_per_v": 0.06018081957022924
+        }
+      ],
+      "model_peak_v_per_v": 0.060180993242772596,
+      "points": 61,
+      "receiver": 4
+    },
+    "separated-C5": {
+      "case": "separated",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 3.198331702793839e-05,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 3.139459888703601e-05,
+          "peak_v_per_v": 0.015189460383545529
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 8.011028726038719e-06,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 7.862129584240013e-06,
+          "peak_v_per_v": 0.015212992852848327
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 2.003708587649429e-06,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 1.9663757669478865e-06,
+          "peak_v_per_v": 0.015218888606665619
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 5.009866324081129e-07,
+          "frequency_hz": 1850000000.0,
+          "peak_error_abs": 4.916466662847896e-07,
+          "peak_v_per_v": 0.015220363335766283
+        }
+      ],
+      "model_peak_v_per_v": 0.015220854982432567,
+      "points": 61,
+      "receiver": 4
+    },
+    "stepped-4-near": {
+      "case": "stepped-4",
+      "levels": [
+        {
+          "cells_per_mm": 1,
+          "complex_max_abs": 6.429679716742461e-05,
+          "frequency_hz": 750000000.0,
+          "peak_error_abs": 2.8724859491152666e-06,
+          "peak_v_per_v": 0.09706011752216401
+        },
+        {
+          "cells_per_mm": 2,
+          "complex_max_abs": 1.607515746201494e-05,
+          "frequency_hz": 750000000.0,
+          "peak_error_abs": 7.18276518610339e-07,
+          "peak_v_per_v": 0.09705796331273348
+        },
+        {
+          "cells_per_mm": 4,
+          "complex_max_abs": 4.0188482984914596e-06,
+          "frequency_hz": 750000000.0,
+          "peak_error_abs": 1.7957881950914079e-07,
+          "peak_v_per_v": 0.09705742461503437
+        },
+        {
+          "cells_per_mm": 8,
+          "complex_max_abs": 1.0047157429813055e-06,
+          "frequency_hz": 750000000.0,
+          "peak_error_abs": 4.4895310066794814e-08,
+          "peak_v_per_v": 0.09705728993152495
+        }
+      ],
+      "model_peak_v_per_v": 0.09705724503621488,
+      "points": 160,
+      "receiver": 2
+    }
+  },
+  "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+  "format": "pcbphys.loads.ac/1",
+  "hardware_validation": "not_established",
+  "ngspice": "46",
+  "result_sha256": "865eaed6f4535fcea79bb420fc3c2247db9bb5491ef7456be7100c3ebe2a521f",
+  "scope": "Loaded voltage normalized to an open-circuit Thevenin source. Same distributed L,C, explicit LC ladders. Selected C and inductive witnesses are checked at their physical values. No measurement.",
+  "script_sha256": "88357c0d0e7f9c479e85774cc1c2f8bce9d6bd18bafc13c9607254db1f36a679",
+  "summary": {
+    "complex_max_abs": 1.4113638021627144e-05,
+    "peak_error_abs": 1.254058890468035e-06,
+    "runs": 80,
+    "trials": 20
+  }
+}

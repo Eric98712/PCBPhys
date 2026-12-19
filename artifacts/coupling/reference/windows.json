@@ -1,0 +1,2857 @@
+{
+  "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+  "controls": {
+    "partial-4": {
+      "accepted": 1,
+      "blocked_candidates": {
+        "short_overlap": 2
+      },
+      "blocked_examples": [
+        {
+          "layer": "F.Cu",
+          "nets": [
+            "AGG",
+            "VIC"
+          ],
+          "reason": "short_overlap",
+          "uuids": [
+            "b9fe8b67-c6a9-59bc-9c06-e604ead453e1",
+            "40ab8048-8598-59f4-9f03-4ca768c38738"
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "nets": [
+            "AGG",
+            "VIC"
+          ],
+          "reason": "short_overlap",
+          "uuids": [
+            "b9fe8b67-c6a9-59bc-9c06-e604ead453e1",
+            "489ce70d-1209-557a-a9ef-0c27b130ff9e"
+          ]
+        }
+      ],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 1,
+      "evaluated": 1,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "layer": "F.Cu",
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "nets": [
+          "AGG",
+          "VIC"
+        ],
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe"
+        },
+        "has_physical_text": false,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "91e8ef53458efc18351dd6d6ca36ae291cba27d3a3c02c1f564d988b73323d7f",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "78f7caf527d980dd6188e53b80008b644df19b32d5aec88202d7eba9a053a11c",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 6.0,
+          "coupling_sha256": "f758d69c7388cd94cfcb5d7df8cf5ef9b79dca0051e207a9bc4a8e3b94eefe5a",
+          "excluded_ends_mm": [
+            1.211062,
+            1.211
+          ],
+          "gap_mm": 0.27,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 3.577938,
+          "local_interval": {
+            "cm_pf_per_m": 7.539433805661111,
+            "fext": null,
+            "gap_mm": 0.27,
+            "index": 0,
+            "k_c": 0.07014538395044774,
+            "k_l": 0.15961960130544472,
+            "length_mm": 3.577938,
+            "lm_nh_per_m": 49.94525453432572,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.00795930355717811,
+              "k_c": 7.170528780046925e-05,
+              "k_l": 0.0003105559467923291,
+              "lm_nh_per_m": 0.11285056276760486
+            },
+            "sources": [],
+            "widths_mm": [
+              0.4,
+              0.24
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 3.577938,
+            "fext": null,
+            "integrated_cm_pf": 0.026975626711759505,
+            "integrated_lm_nh": 0.1787010241180363,
+            "line_lengths_mm": [
+              3.577938,
+              3.577938
+            ],
+            "max_k_c": 0.07014538395044774,
+            "max_k_l": 0.15961960130544472,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 2.8477894650762732e-05,
+              "integrated_lm_nh": 0.00040377231684759856,
+              "max_k_c": 7.170528780046925e-05,
+              "max_k_l": 0.0003105559467923291
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                129.789,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                126.211062,
+                76.0
+              ],
+              "uuid": "027e9874-d55b-5d37-8998-c7ef3cc1de64"
+            },
+            {
+              "end_mm": [
+                129.789,
+                76.59
+              ],
+              "net": "VIC",
+              "start_mm": [
+                126.211062,
+                76.59
+              ],
+              "uuid": "40ab8048-8598-59f4-9f03-4ca768c38738"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00030219165603093123,
+              "extent_matrix_change": 0.0004059488454578551,
+              "max_field_residual": 3.7620107373995165e-15,
+              "mesh_k_change": 1.0275017833724642e-05,
+              "mesh_matrix_change": 9.31695775149043e-05,
+              "shortest_run_h": 17.889689999999998
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 027e9874-d55b-5d37-8998-c7ef3cc1de64+40ab8048-8598-59f4-9f03-4ca768c38738",
+            "sections": [
+              {
+                "gap_mm": 0.27,
+                "kind": "pair",
+                "length_mm": 3.577938,
+                "widths_mm": [
+                  0.4,
+                  0.24
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.4,
+            0.24
+          ]
+        }
+      ]
+    },
+    "partial-4-slot": {
+      "accepted": 1,
+      "blocked_candidates": {
+        "short_overlap": 2
+      },
+      "blocked_examples": [
+        {
+          "layer": "F.Cu",
+          "nets": [
+            "AGG",
+            "VIC"
+          ],
+          "reason": "short_overlap",
+          "uuids": [
+            "b9fe8b67-c6a9-59bc-9c06-e604ead453e1",
+            "40ab8048-8598-59f4-9f03-4ca768c38738"
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "nets": [
+            "AGG",
+            "VIC"
+          ],
+          "reason": "short_overlap",
+          "uuids": [
+            "b9fe8b67-c6a9-59bc-9c06-e604ead453e1",
+            "489ce70d-1209-557a-a9ef-0c27b130ff9e"
+          ]
+        }
+      ],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 1,
+      "evaluated": 1,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "layer": "F.Cu",
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "nets": [
+          "AGG",
+          "VIC"
+        ],
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "606096103cd7cfd43df25182b76d4bb3a5b0cefa462e819d62dc05970fb4c732"
+        },
+        "has_physical_text": false,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "505a4667cbb71f8c9143b4d2ebe73b9856a256471994e9cafcd6bfdfe8c8cc0f",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "dd13653f00f1696de3bd5719df247b16e2054d549914eca1eee1088148e79956",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 6.0,
+          "coupling_sha256": "aae6b50f147da7881cc837ff964f088f3523e1814880b0cc5ceb30f295a5d6e7",
+          "excluded_ends_mm": [
+            2.011,
+            1.211
+          ],
+          "gap_mm": 0.27,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 2.778,
+          "local_interval": {
+            "cm_pf_per_m": 7.539433805661111,
+            "fext": null,
+            "gap_mm": 0.27,
+            "index": 0,
+            "k_c": 0.07014538395044774,
+            "k_l": 0.15961960130544472,
+            "length_mm": 2.778,
+            "lm_nh_per_m": 49.94525453432572,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.00795930355717811,
+              "k_c": 7.170528780046925e-05,
+              "k_l": 0.0003105559467923291,
+              "lm_nh_per_m": 0.11285056276760486
+            },
+            "sources": [],
+            "widths_mm": [
+              0.4,
+              0.24
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 2.778,
+            "fext": null,
+            "integrated_cm_pf": 0.02094454711212657,
+            "integrated_lm_nh": 0.13874791709635684,
+            "line_lengths_mm": [
+              2.778,
+              2.778
+            ],
+            "max_k_c": 0.07014538395044774,
+            "max_k_l": 0.15961960130544472,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 2.211094528184079e-05,
+              "integrated_lm_nh": 0.0003134988633684063,
+              "max_k_c": 7.170528780046925e-05,
+              "max_k_l": 0.0003105559467923291
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                129.789,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                127.011,
+                76.0
+              ],
+              "uuid": "027e9874-d55b-5d37-8998-c7ef3cc1de64"
+            },
+            {
+              "end_mm": [
+                129.789,
+                76.59
+              ],
+              "net": "VIC",
+              "start_mm": [
+                127.011,
+                76.59
+              ],
+              "uuid": "40ab8048-8598-59f4-9f03-4ca768c38738"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00030219165603093123,
+              "extent_matrix_change": 0.0004059488454578551,
+              "max_field_residual": 3.7620107373995165e-15,
+              "mesh_k_change": 1.0275017833724642e-05,
+              "mesh_matrix_change": 9.31695775149043e-05,
+              "shortest_run_h": 13.889999999999999
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 027e9874-d55b-5d37-8998-c7ef3cc1de64+40ab8048-8598-59f4-9f03-4ca768c38738",
+            "sections": [
+              {
+                "gap_mm": 0.27,
+                "kind": "pair",
+                "length_mm": 2.778,
+                "widths_mm": [
+                  0.4,
+                  0.24
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.4,
+            0.24
+          ]
+        }
+      ]
+    },
+    "partial-4-wide": {
+      "accepted": 1,
+      "blocked_candidates": {
+        "short_overlap": 2
+      },
+      "blocked_examples": [
+        {
+          "layer": "F.Cu",
+          "nets": [
+            "AGG",
+            "VIC"
+          ],
+          "reason": "short_overlap",
+          "uuids": [
+            "b9fe8b67-c6a9-59bc-9c06-e604ead453e1",
+            "40ab8048-8598-59f4-9f03-4ca768c38738"
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "nets": [
+            "AGG",
+            "VIC"
+          ],
+          "reason": "short_overlap",
+          "uuids": [
+            "b9fe8b67-c6a9-59bc-9c06-e604ead453e1",
+            "489ce70d-1209-557a-a9ef-0c27b130ff9e"
+          ]
+        }
+      ],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 1,
+      "evaluated": 1,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "layer": "F.Cu",
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "nets": [
+          "AGG",
+          "VIC"
+        ],
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f"
+        },
+        "has_physical_text": false,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "3363f53db8fcba228ec5f2c6542d4afee80482fcf5b6795220ebd7d8fa81e213",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "530f757dc268afbb2ff5a7a6be9d6450c51089b017dc9fa702b97e216c518618",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 6.0,
+          "coupling_sha256": "00dd8a216e580dc6332b87168c58cef36b7957bc86b86cefb085ad139d2fc018",
+          "excluded_ends_mm": [
+            1.211062,
+            1.211
+          ],
+          "gap_mm": 0.67,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 3.577938,
+          "local_interval": {
+            "cm_pf_per_m": 1.6198477124490684,
+            "fext": null,
+            "gap_mm": 0.67,
+            "index": 0,
+            "k_c": 0.015184575586810942,
+            "k_l": 0.05841197239272403,
+            "length_mm": 3.577938,
+            "lm_nh_per_m": 18.40533079671866,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.0070284974808603184,
+              "k_c": 6.536519812096013e-05,
+              "k_l": 0.00032816296708065157,
+              "lm_nh_per_m": 0.1092312811377738
+            },
+            "sources": [],
+            "widths_mm": [
+              0.4,
+              0.24
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 3.577938,
+            "fext": null,
+            "integrated_cm_pf": 0.005795714684584596,
+            "integrated_lm_nh": 0.06585313246014997,
+            "line_lengths_mm": [
+              3.577938,
+              3.577938
+            ],
+            "max_k_c": 0.015184575586810942,
+            "max_k_l": 0.05841197239272403,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 2.5147528219674406e-05,
+              "integrated_lm_nh": 0.0003908227515715241,
+              "max_k_c": 6.536519812096013e-05,
+              "max_k_l": 0.00032816296708065157
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                129.789,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                126.211062,
+                76.0
+              ],
+              "uuid": "027e9874-d55b-5d37-8998-c7ef3cc1de64"
+            },
+            {
+              "end_mm": [
+                129.789,
+                76.99
+              ],
+              "net": "VIC",
+              "start_mm": [
+                126.211062,
+                76.99
+              ],
+              "uuid": "40ab8048-8598-59f4-9f03-4ca768c38738"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00032538662832601317,
+              "extent_matrix_change": 0.00039305937699656544,
+              "max_field_residual": 3.006528811902038e-15,
+              "mesh_k_change": 2.7763387546383966e-06,
+              "mesh_matrix_change": 0.00010924556077248733,
+              "shortest_run_h": 17.889689999999998
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 027e9874-d55b-5d37-8998-c7ef3cc1de64+40ab8048-8598-59f4-9f03-4ca768c38738",
+            "sections": [
+              {
+                "gap_mm": 0.67,
+                "kind": "pair",
+                "length_mm": 3.577938,
+                "widths_mm": [
+                  0.4,
+                  0.24
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.4,
+            0.24
+          ]
+        }
+      ]
+    },
+    "stepped-4": {
+      "accepted": 5,
+      "blocked_candidates": {},
+      "blocked_examples": [],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 5,
+      "evaluated": 5,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "layer": "F.Cu",
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "nets": [
+          "AGG",
+          "VIC"
+        ],
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "f432130658fe327de4d48ec257eacc7d1ca6736ae25682eaf5162d95d41f4421"
+        },
+        "has_physical_text": false,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "50f1aaff54d2b5b42082653e4d2317123538ac0901cd5c4736a000f8b79e4f03",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "aa92e83586b421b2418fcde73bf612a64ef2170507e7f50f5d623fb4613a9e7e",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 11.0,
+          "coupling_sha256": "9553de363120d5b2cc53be0b50dbaca62204586405542af202a3b36061a25002",
+          "excluded_ends_mm": [
+            1.211,
+            1.111031
+          ],
+          "gap_mm": 0.36,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 8.677969,
+          "local_interval": {
+            "cm_pf_per_m": 4.901216340246013,
+            "fext": null,
+            "gap_mm": 0.36,
+            "index": 0,
+            "k_c": 0.04581078832916541,
+            "k_l": 0.12153361639523402,
+            "length_mm": 8.677969,
+            "lm_nh_per_m": 38.17311377907347,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.007812832712431828,
+              "k_c": 7.137341163944433e-05,
+              "k_l": 0.00032072638283429933,
+              "lm_nh_per_m": 0.11240062224081271
+            },
+            "sources": [],
+            "widths_mm": [
+              0.4,
+              0.24
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 8.677969,
+            "fext": null,
+            "integrated_cm_pf": 0.042532603462948355,
+            "integrated_lm_nh": 0.3312650980082724,
+            "line_lengths_mm": [
+              8.677969,
+              8.677969
+            ],
+            "max_k_c": 0.04581078832916541,
+            "max_k_l": 0.12153361639523402,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 6.77995200806693e-05,
+              "integrated_lm_nh": 0.0009754091153864831,
+              "max_k_c": 7.137341163944433e-05,
+              "max_k_l": 0.00032072638283429933
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                114.888969,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                106.211,
+                76.0
+              ],
+              "uuid": "743b643b-f30a-5bc5-818a-a81fb6af7d14"
+            },
+            {
+              "end_mm": [
+                114.888969,
+                76.68
+              ],
+              "net": "VIC",
+              "start_mm": [
+                106.211,
+                76.68
+              ],
+              "uuid": "9542cb48-d904-55ab-a33e-d0ba0ec1f856"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.000312669146889627,
+              "extent_matrix_change": 0.0004025034394504025,
+              "max_field_residual": 2.5899334129690106e-15,
+              "mesh_k_change": 8.622121269813432e-06,
+              "mesh_matrix_change": 0.00010458815870417412,
+              "shortest_run_h": 43.389844999999994
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 743b643b-f30a-5bc5-818a-a81fb6af7d14+9542cb48-d904-55ab-a33e-d0ba0ec1f856",
+            "sections": [
+              {
+                "gap_mm": 0.36,
+                "kind": "pair",
+                "length_mm": 8.677969,
+                "widths_mm": [
+                  0.4,
+                  0.24
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.4,
+            0.24
+          ]
+        },
+        {
+          "common_overlap_mm": 9.0,
+          "coupling_sha256": "76b409ce2eb48187be22ccc5b84edd8e97df2b77829a3fb7f41c3eec0641da10",
+          "excluded_ends_mm": [
+            1.111031,
+            1.1310372
+          ],
+          "gap_mm": 0.32,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 6.7579318,
+          "local_interval": {
+            "cm_pf_per_m": 6.116260499474033,
+            "fext": null,
+            "gap_mm": 0.32,
+            "index": 0,
+            "k_c": 0.05272583431834306,
+            "k_l": 0.1338269461934786,
+            "length_mm": 6.7579318,
+            "lm_nh_per_m": 39.32146452720194,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.00921933801268704,
+              "k_c": 7.7552512886922e-05,
+              "k_l": 0.00033708809625718206,
+              "lm_nh_per_m": 0.11175051949624759
+            },
+            "sources": [],
+            "widths_mm": [
+              0.4,
+              0.32
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 6.7579318,
+            "fext": null,
+            "integrated_cm_pf": 0.041333271326479445,
+            "integrated_lm_nh": 0.2657317755509499,
+            "line_lengths_mm": [
+              6.7579318,
+              6.7579318
+            ],
+            "max_k_c": 0.05272583431834306,
+            "max_k_l": 0.1338269461934786,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 6.230365753088654e-05,
+              "integrated_lm_nh": 0.0007552023893702116,
+              "max_k_c": 7.7552512886922e-05,
+              "max_k_l": 0.00033708809625718206
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                136.8689628,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                130.111031,
+                76.0
+              ],
+              "uuid": "027e9874-d55b-5d37-8998-c7ef3cc1de64"
+            },
+            {
+              "end_mm": [
+                136.8689628,
+                76.68
+              ],
+              "net": "VIC",
+              "start_mm": [
+                130.111031,
+                76.68
+              ],
+              "uuid": "489ce70d-1209-557a-a9ef-0c27b130ff9e"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.0003266742964023184,
+              "extent_matrix_change": 0.00040061416272901715,
+              "max_field_residual": 2.370927231601824e-15,
+              "mesh_k_change": 1.1115003930133038e-05,
+              "mesh_matrix_change": 0.00010029550114493447,
+              "shortest_run_h": 33.78965899999999
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 027e9874-d55b-5d37-8998-c7ef3cc1de64+489ce70d-1209-557a-a9ef-0c27b130ff9e",
+            "sections": [
+              {
+                "gap_mm": 0.32,
+                "kind": "pair",
+                "length_mm": 6.7579318,
+                "widths_mm": [
+                  0.4,
+                  0.32
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.4,
+            0.32
+          ]
+        },
+        {
+          "common_overlap_mm": 7.0,
+          "coupling_sha256": "c0cfaaa1de638e03a99143c4f62413e7706c593a966776db667f517539d9c3b6",
+          "excluded_ends_mm": [
+            1.1310372,
+            1.211062
+          ],
+          "gap_mm": 0.42,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 4.6579008,
+          "local_interval": {
+            "cm_pf_per_m": 3.5607245222967983,
+            "fext": null,
+            "gap_mm": 0.42,
+            "index": 0,
+            "k_c": 0.03733751539486798,
+            "k_l": 0.10574763743598974,
+            "length_mm": 4.6579008,
+            "lm_nh_per_m": 36.52067144135394,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.006097382342481694,
+              "k_c": 6.274071861348679e-05,
+              "k_l": 0.0002986258400922148,
+              "lm_nh_per_m": 0.11368123838751387
+            },
+            "sources": [],
+            "widths_mm": [
+              0.2,
+              0.32
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 4.6579008,
+            "fext": null,
+            "integrated_cm_pf": 0.016585501600985875,
+            "integrated_lm_nh": 0.17010966472321967,
+            "line_lengths_mm": [
+              4.6579008,
+              4.6579008
+            ],
+            "max_k_c": 0.03733751539486798,
+            "max_k_l": 0.10574763743598974,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 2.840100209095136e-05,
+              "integrated_lm_nh": 0.0005295159312301916,
+              "max_k_c": 6.274071861348679e-05,
+              "max_k_l": 0.0002986258400922148
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                127.788938,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                123.1310372,
+                76.0
+              ],
+              "uuid": "b9fe8b67-c6a9-59bc-9c06-e604ead453e1"
+            },
+            {
+              "end_mm": [
+                127.788938,
+                76.68
+              ],
+              "net": "VIC",
+              "start_mm": [
+                123.1310372,
+                76.68
+              ],
+              "uuid": "489ce70d-1209-557a-a9ef-0c27b130ff9e"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.0002936517386939036,
+              "extent_matrix_change": 0.00036480246574203403,
+              "max_field_residual": 2.8066763297837333e-15,
+              "mesh_k_change": 4.974101398311226e-06,
+              "mesh_matrix_change": 9.777760754829966e-05,
+              "shortest_run_h": 23.289504
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling b9fe8b67-c6a9-59bc-9c06-e604ead453e1+489ce70d-1209-557a-a9ef-0c27b130ff9e",
+            "sections": [
+              {
+                "gap_mm": 0.42,
+                "kind": "pair",
+                "length_mm": 4.6579008,
+                "widths_mm": [
+                  0.2,
+                  0.32
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.2,
+            0.32
+          ]
+        },
+        {
+          "common_overlap_mm": 7.0,
+          "coupling_sha256": "7b82f2ad1e6b9057cb0f6dffe6aecf9f39dba38fc43ea8c3b714189ad3ea71c0",
+          "excluded_ends_mm": [
+            1.1710496,
+            1.211
+          ],
+          "gap_mm": 0.36,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 4.6179504,
+          "local_interval": {
+            "cm_pf_per_m": 4.901216340246013,
+            "fext": null,
+            "gap_mm": 0.36,
+            "index": 0,
+            "k_c": 0.04581078832916541,
+            "k_l": 0.12153361639523402,
+            "length_mm": 4.6179504,
+            "lm_nh_per_m": 38.17311377907347,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.007812832712431828,
+              "k_c": 7.137341163944433e-05,
+              "k_l": 0.00032072638283429933,
+              "lm_nh_per_m": 0.11240062224081271
+            },
+            "sources": [],
+            "widths_mm": [
+              0.4,
+              0.24
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 4.6179504,
+            "fext": null,
+            "integrated_cm_pf": 0.022633573958925613,
+            "integrated_lm_nh": 0.17628154604531782,
+            "line_lengths_mm": [
+              4.6179504,
+              4.6179504
+            ],
+            "max_k_c": 0.04581078832916541,
+            "max_k_l": 0.12153361639523402,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 3.607927394950764e-05,
+              "integrated_lm_nh": 0.0005190604984372099,
+              "max_k_c": 7.137341163944433e-05,
+              "max_k_l": 0.00032072638283429933
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                143.789,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                139.1710496,
+                76.0
+              ],
+              "uuid": "027e9874-d55b-5d37-8998-c7ef3cc1de64"
+            },
+            {
+              "end_mm": [
+                143.789,
+                76.68
+              ],
+              "net": "VIC",
+              "start_mm": [
+                139.1710496,
+                76.68
+              ],
+              "uuid": "40ab8048-8598-59f4-9f03-4ca768c38738"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.000312669146889627,
+              "extent_matrix_change": 0.0004025034394504025,
+              "max_field_residual": 2.5899334129690106e-15,
+              "mesh_k_change": 8.622121269813432e-06,
+              "mesh_matrix_change": 0.00010458815870417412,
+              "shortest_run_h": 23.089751999999997
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 027e9874-d55b-5d37-8998-c7ef3cc1de64+40ab8048-8598-59f4-9f03-4ca768c38738",
+            "sections": [
+              {
+                "gap_mm": 0.36,
+                "kind": "pair",
+                "length_mm": 4.6179504,
+                "widths_mm": [
+                  0.4,
+                  0.24
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.4,
+            0.24
+          ]
+        },
+        {
+          "common_overlap_mm": 6.0,
+          "coupling_sha256": "d29f13f3df9011b7b99a1424ecabd29c7883e5d8682b7580ed17552f7c3eefde",
+          "excluded_ends_mm": [
+            1.211062,
+            1.1710496
+          ],
+          "gap_mm": 0.46,
+          "guard_mm": 1.01099,
+          "layer": "F.Cu",
+          "length_mm": 3.6178884,
+          "local_interval": {
+            "cm_pf_per_m": 2.8824545235390757,
+            "fext": null,
+            "gap_mm": 0.46,
+            "index": 0,
+            "k_c": 0.03274682820224508,
+            "k_l": 0.09656017613896194,
+            "length_mm": 3.6178884,
+            "lm_nh_per_m": 35.616381135231045,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.0051764207745268465,
+              "k_c": 5.78153976109122e-05,
+              "k_l": 0.000283760177103326,
+              "lm_nh_per_m": 0.11514401608170033
+            },
+            "sources": [],
+            "widths_mm": [
+              0.2,
+              0.24
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 3.6178884,
+            "fext": null,
+            "integrated_cm_pf": 0.01042839878423955,
+            "integrated_lm_nh": 0.12885609215913124,
+            "line_lengths_mm": [
+              3.6178884,
+              3.6178884
+            ],
+            "max_k_c": 0.03274682820224508,
+            "max_k_l": 0.09656017613896194,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 1.8727712673679692e-05,
+              "integrated_lm_nh": 0.0004165782001113971,
+              "max_k_c": 5.78153976109122e-05,
+              "max_k_l": 0.000283760177103326
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                120.8289504,
+                76.0
+              ],
+              "net": "AGG",
+              "start_mm": [
+                117.211062,
+                76.0
+              ],
+              "uuid": "b9fe8b67-c6a9-59bc-9c06-e604ead453e1"
+            },
+            {
+              "end_mm": [
+                120.8289504,
+                76.68
+              ],
+              "net": "VIC",
+              "start_mm": [
+                117.211062,
+                76.68
+              ],
+              "uuid": "9542cb48-d904-55ab-a33e-d0ba0ec1f856"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00028054806269817156,
+              "extent_matrix_change": 0.0003240977299571513,
+              "max_field_residual": 2.0102317707653635e-15,
+              "mesh_k_change": 3.3105006013514626e-06,
+              "mesh_matrix_change": 8.742541652028325e-05,
+              "shortest_run_h": 18.089442
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling b9fe8b67-c6a9-59bc-9c06-e604ead453e1+9542cb48-d904-55ab-a33e-d0ba0ec1f856",
+            "sections": [
+              {
+                "gap_mm": 0.46,
+                "kind": "pair",
+                "length_mm": 3.6178884,
+                "widths_mm": [
+                  0.2,
+                  0.24
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.2,
+              "height_mm": 0.2,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.2,
+                  "height_mm": 0.2
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.2,
+            0.24
+          ]
+        }
+      ]
+    }
+  },
+  "demos": {
+    "CM5_MINIMA_3": {
+      "accepted": 2,
+      "blocked_candidates": {
+        "obstacle": 215,
+        "outside_shape_limit": 80,
+        "saved_neighbour": 42,
+        "short_overlap": 104,
+        "unknown_side_dielectric": 81
+      },
+      "blocked_examples": [],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 2,
+      "evaluated": 2,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "af069126f4b955fb6f59ae98ce755aa970730dd3612925a9bc5bde1950a9f893",
+          ".kicad_pro": "13711c722ab1bc3a094ddec202bd3e5214f1a80e45184f2b9edf1a769f93def1"
+        },
+        "has_physical_text": false,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "5e1c40bb640577388bc48b2a33cc7d6d19d768409657303dd533c793a4bbeb16",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "467d8f4ecfc0516842e0cf928af70915c03de35eedaac1867931ee9184cbddc8",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 4.764064056,
+          "coupling_sha256": "91084ffb46961ebdc846ed4027cb56ea7b5e1d6de1bc28933689bcf8225cdb96",
+          "excluded_ends_mm": [
+            0.57302015,
+            0.766047306
+          ],
+          "gap_mm": 0.250002013,
+          "guard_mm": 0.50799,
+          "layer": "F.Cu",
+          "length_mm": 3.4249966,
+          "local_interval": {
+            "cm_pf_per_m": 3.154266852976483,
+            "fext": null,
+            "gap_mm": 0.250002013,
+            "index": 0,
+            "k_c": 0.030419142208414164,
+            "k_l": 0.09980958288793365,
+            "length_mm": 3.4249966,
+            "lm_nh_per_m": 32.46288914587784,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.007305769909318194,
+              "k_c": 6.989987627396138e-05,
+              "k_l": 0.0003489615426827408,
+              "lm_nh_per_m": 0.12612698404224432
+            },
+            "sources": [],
+            "widths_mm": [
+              0.13,
+              0.13
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 3.4249966,
+            "fext": null,
+            "integrated_cm_pf": 0.010803353246937155,
+            "integrated_lm_nh": 0.11118528495080851,
+            "line_lengths_mm": [
+              3.4249966,
+              3.4249966
+            ],
+            "max_k_c": 0.030419142208414164,
+            "max_k_l": 0.09980958288793365,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 2.502223709979712e-05,
+              "integrated_lm_nh": 0.0004319844915129411,
+              "max_k_c": 6.989987627396138e-05,
+              "max_k_l": 0.0003489615426827408
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                100.868322755,
+                64.317024755
+              ],
+              "net": "/CM5/HDMI_PI.D1_N",
+              "start_mm": [
+                98.446484434,
+                61.895186434
+              ],
+              "uuid": "66677eb6-667b-475a-9098-87d5878ffdf1"
+            },
+            {
+              "end_mm": [
+                101.137024755,
+                64.048322755
+              ],
+              "net": "/CM5/HDMI_PI.D1_P",
+              "start_mm": [
+                98.715186434,
+                61.626484434
+              ],
+              "uuid": "6960957d-b049-414d-aed8-a3f33e4fea25"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00034681941744460487,
+              "extent_matrix_change": 0.0003888098167796349,
+              "max_field_residual": 2.5024331067019545e-15,
+              "mesh_k_change": 2.3581508807081486e-06,
+              "mesh_matrix_change": 8.456261775590956e-05,
+              "shortest_run_h": 34.45670623742455
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.45,
+            "height_mm": 0.0994,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.45,
+                "height_mm": 0.0994
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 66677eb6-667b-475a-9098-87d5878ffdf1+6960957d-b049-414d-aed8-a3f33e4fea25",
+            "sections": [
+              {
+                "gap_mm": 0.250002013,
+                "kind": "pair",
+                "length_mm": 3.4249966,
+                "widths_mm": [
+                  0.13,
+                  0.13
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.45,
+              "height_mm": 0.0994,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.45,
+                  "height_mm": 0.0994
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.13,
+            0.13
+          ]
+        },
+        {
+          "common_overlap_mm": 4.619296,
+          "coupling_sha256": "8b149010db2500335952fbe6d99fbbb4ac307453c9a0e164f739c136cc595f5f",
+          "excluded_ends_mm": [
+            1.653195999,
+            0.57302015
+          ],
+          "gap_mm": 0.25,
+          "guard_mm": 0.50799,
+          "layer": "F.Cu",
+          "length_mm": 2.393079851,
+          "local_interval": {
+            "cm_pf_per_m": 3.1543133027582746,
+            "fext": null,
+            "gap_mm": 0.25,
+            "index": 0,
+            "k_c": 0.03041958882217759,
+            "k_l": 0.09981055586969574,
+            "length_mm": 2.393079851,
+            "lm_nh_per_m": 32.46320392965916,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.0073057717463638205,
+              "k_c": 6.98998815759043e-05,
+              "k_l": 0.00034896129565724354,
+              "lm_nh_per_m": 0.12612702679442833
+            },
+            "sources": [],
+            "widths_mm": [
+              0.13,
+              0.13
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 2.393079851,
+            "fext": null,
+            "integrated_cm_pf": 0.00754852360857209,
+            "integrated_lm_nh": 0.07768703922297135,
+            "line_lengths_mm": [
+              2.393079851,
+              2.393079851
+            ],
+            "max_k_c": 0.03041958882217759,
+            "max_k_l": 0.09981055586969574,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 1.7483295162228343e-05,
+              "integrated_lm_nh": 0.0003018320464882835,
+              "max_k_c": 6.98998815759043e-05,
+              "max_k_l": 0.00034896129565724354
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                97.46827785,
+                61.11
+              ],
+              "net": "/CM5/HDMI_PI.D1_P",
+              "start_mm": [
+                95.075197999,
+                61.11
+              ],
+              "uuid": "72eecd7f-448c-45a5-94bc-68a25e14853b"
+            },
+            {
+              "end_mm": [
+                97.46827785,
+                61.49
+              ],
+              "net": "/CM5/HDMI_PI.D1_N",
+              "start_mm": [
+                95.075197999,
+                61.49
+              ],
+              "uuid": "cadd6bae-8a61-4d69-a766-562a2c2be2bd"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00034681915634883487,
+              "extent_matrix_change": 0.0003888099077831422,
+              "max_field_residual": 2.2770439206343874e-15,
+              "mesh_k_change": 2.3581798399632814e-06,
+              "mesh_matrix_change": 8.456259424332785e-05,
+              "shortest_run_h": 24.075250010060362
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.45,
+            "height_mm": 0.0994,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.45,
+                "height_mm": 0.0994
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 72eecd7f-448c-45a5-94bc-68a25e14853b+cadd6bae-8a61-4d69-a766-562a2c2be2bd",
+            "sections": [
+              {
+                "gap_mm": 0.25,
+                "kind": "pair",
+                "length_mm": 2.393079851,
+                "widths_mm": [
+                  0.13,
+                  0.13
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.45,
+              "height_mm": 0.0994,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.45,
+                  "height_mm": 0.0994
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.13,
+            0.13
+          ]
+        }
+      ]
+    },
+    "One-Air-Max": {
+      "accepted": 2,
+      "blocked_candidates": {
+        "obstacle": 39,
+        "outside_shape_limit": 9,
+        "reference_obstructed": 35,
+        "saved_neighbour": 28,
+        "saved_reference_gap": 1,
+        "short_overlap": 100
+      },
+      "blocked_examples": [],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 2,
+      "evaluated": 2,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "121befecfb2f4273c5152023bd92777223229c7f962bb99c48a92d20aed45742",
+          ".kicad_pro": "9184ed654b0f3f983b341cd12f09fd28aae69c782e255eb6bb23a6a79e0c242f"
+        },
+        "has_physical_text": false,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "42c96820932bce0a28d221eb326bd4393d285fae38f4c4eb910e031062d3cdfe",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "197ff263a047a9d2215cde96e6343ccd1e5251aeb1376a7306bf822868702a18",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 6.87,
+          "coupling_sha256": "514ddb90ca4993fb218dd95ef36a32b4c4f338b9a7539b1c43d67e742ca50688",
+          "excluded_ends_mm": [
+            0.63603875,
+            0.63603875
+          ],
+          "gap_mm": 0.128,
+          "guard_mm": 0.51099,
+          "layer": "B.Cu",
+          "length_mm": 5.5979225,
+          "local_interval": {
+            "cm_pf_per_m": 10.455596700204833,
+            "fext": null,
+            "gap_mm": 0.128,
+            "index": 0,
+            "k_c": 0.06716675375199638,
+            "k_l": 0.17021078431160092,
+            "length_mm": 5.5979225,
+            "lm_nh_per_m": 40.12372014421096,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.014127941290313473,
+              "k_c": 9.088518025480996e-05,
+              "k_l": 0.00041409930399025074,
+              "lm_nh_per_m": 0.11640231997256478
+            },
+            "sources": [],
+            "widths_mm": [
+              0.25,
+              0.25
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 5.5979225,
+            "fext": null,
+            "integrated_cm_pf": 0.05852962001900239,
+            "integrated_lm_nh": 0.22460947577898177,
+            "line_lengths_mm": [
+              5.5979225,
+              5.5979225
+            ],
+            "max_k_c": 0.06716675375199638,
+            "max_k_l": 0.17021078431160092,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 7.908712042772482e-05,
+              "integrated_lm_nh": 0.0006516111660266198,
+              "max_k_c": 9.088518025480996e-05,
+              "max_k_l": 0.00041409930399025074
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                119.16,
+                75.38396125
+              ],
+              "net": "/TX_CE",
+              "start_mm": [
+                119.16,
+                69.78603875
+              ],
+              "uuid": "b27ca8e5-ce67-400a-90b4-1a7ad85949bb"
+            },
+            {
+              "end_mm": [
+                119.538,
+                75.38396125
+              ],
+              "net": "/EN_PM",
+              "start_mm": [
+                119.538,
+                69.78603875
+              ],
+              "uuid": "fa2a811f-6834-4356-81af-f2f6cb93c178"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00040812709986395856,
+              "extent_matrix_change": 0.0004962570822193198,
+              "max_field_residual": 2.3396441858604184e-15,
+              "mesh_k_change": 8.424794286171489e-06,
+              "mesh_matrix_change": 7.624056487579755e-05,
+              "shortest_run_h": 55.979225
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In2.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.5,
+            "height_mm": 0.1,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.5,
+                "height_mm": 0.1
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling b27ca8e5-ce67-400a-90b4-1a7ad85949bb+fa2a811f-6834-4356-81af-f2f6cb93c178",
+            "sections": [
+              {
+                "gap_mm": 0.128,
+                "kind": "pair",
+                "length_mm": 5.5979225,
+                "widths_mm": [
+                  0.25,
+                  0.25
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.5,
+              "height_mm": 0.1,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.5,
+                  "height_mm": 0.1
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.25,
+            0.25
+          ]
+        },
+        {
+          "common_overlap_mm": 3.891371,
+          "coupling_sha256": "ca282da59bc2801726fc84a52e22d5b939ae6caa56a117cf0ba99f6bcc5c9258",
+          "excluded_ends_mm": [
+            0.611031,
+            0.611031
+          ],
+          "gap_mm": 1.025,
+          "guard_mm": 0.51099,
+          "layer": "B.Cu",
+          "length_mm": 2.669309,
+          "local_interval": {
+            "cm_pf_per_m": 0.3534201513440616,
+            "fext": null,
+            "gap_mm": 1.025,
+            "index": 0,
+            "k_c": 0.0024636253249092034,
+            "k_l": 0.01288983654432416,
+            "length_mm": 2.669309,
+            "lm_nh_per_m": 3.268743693057652,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.010541245801312438,
+              "k_c": 7.343690699508892e-05,
+              "k_l": 0.0003910482306423088,
+              "lm_nh_per_m": 0.10044115326893488
+            },
+            "sources": [],
+            "widths_mm": [
+              0.2,
+              0.25
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 2.669309,
+            "fext": null,
+            "integrated_cm_pf": 0.0009433875907640658,
+            "integrated_lm_nh": 0.008725286958572028,
+            "line_lengths_mm": [
+              2.669309,
+              2.669309
+            ],
+            "max_k_c": 0.0024636253249092034,
+            "max_k_l": 0.01288983654432416,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 2.81378422886555e-05,
+              "integrated_lm_nh": 0.0002681084743911473,
+              "max_k_c": 7.343690699508892e-05,
+              "max_k_l": 0.0003910482306423088
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                136.79034,
+                120.17
+              ],
+              "net": "Net-(USB1-CC1)",
+              "start_mm": [
+                134.121031,
+                120.17
+              ],
+              "uuid": "3da393fb-c3d3-4d4a-9242-343be017e582"
+            },
+            {
+              "end_mm": [
+                136.79034,
+                121.42
+              ],
+              "net": "Net-(C1-Pad2)",
+              "start_mm": [
+                134.121031,
+                121.42
+              ],
+              "uuid": "8666d352-e953-4e7c-ae4d-2878acf3fe19"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00039001953322130405,
+              "extent_matrix_change": 0.00045183456440172926,
+              "max_field_residual": 1.7100446123120346e-15,
+              "mesh_k_change": 1.0286974210047678e-06,
+              "mesh_matrix_change": 0.0001068420793330821,
+              "shortest_run_h": 26.69309
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In2.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.5,
+            "height_mm": 0.1,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.5,
+                "height_mm": 0.1
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 3da393fb-c3d3-4d4a-9242-343be017e582+8666d352-e953-4e7c-ae4d-2878acf3fe19",
+            "sections": [
+              {
+                "gap_mm": 1.025,
+                "kind": "pair",
+                "length_mm": 2.669309,
+                "widths_mm": [
+                  0.2,
+                  0.25
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.5,
+              "height_mm": 0.1,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.5,
+                  "height_mm": 0.1
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.2,
+            0.25
+          ]
+        }
+      ]
+    },
+    "kit-dev-coldfire-xilinx_5213": {
+      "accepted": 0,
+      "blocked_candidates": {
+        "obstacle": 463,
+        "outside_shape_limit": 32,
+        "reference_obstructed": 696,
+        "saved_neighbour": 1,
+        "short_overlap": 2634
+      },
+      "blocked_examples": [],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 0,
+      "evaluated": 0,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "b675572c9c08ae16c3119d27fcf032bf03b7960d8d192b059a5c01e8b0f965dd",
+          ".kicad_pro": "5021b698c318134d96686bd7c31bb28086d23e6657cd1f21ec1f531599c5d8aa"
+        },
+        "has_physical_text": true,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "19a3f6849fc07fc3056d150e66fb301588cd86f7ff575f1b33bdc3679661aec8",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "4398f2537c069531e55fec578867ed00a6e0123c4e43ed7f7facf389522c705d",
+      "status": "abstain",
+      "whole_route_evaluated": false,
+      "windows": []
+    },
+    "tinytapeout-demo": {
+      "accepted": 2,
+      "blocked_candidates": {
+        "obstacle": 1256,
+        "outside_shape_limit": 18,
+        "refilled_neighbour": 1,
+        "saved_neighbour": 104,
+        "saved_reference_gap": 3,
+        "short_overlap": 493
+      },
+      "blocked_examples": [],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 2,
+      "evaluated": 2,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "63edcf81f28749e36b2aae075c57f12eb04176ce9b7486c8d51363682ee03031",
+          ".kicad_pro": "e4a9d6684018c976357c64517a1bbfe84cf5ac1139aa5907f227730a1e4f4f8a"
+        },
+        "has_physical_text": false,
+        "native": "10.0.8",
+        "native_messages": [
+          "Font 'FreeMono' not found; substituting 'Courier New Bold'.",
+          "Font 'Liberation Mono' not found; substituting 'Courier New Regular'."
+        ]
+      },
+      "result_sha256": "b37beb2582bf8985d1af135239414f7972b7a04ce511215528d57246a5f7d3b5",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "0370fd4e31302155fbc67046445f3c1e05c27a650f59e5f40e4cd527399bdd09",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 12.2225,
+          "coupling_sha256": "3d10f9d64060ac3994a597c231844af45ddac65b9086b697cf99d49c83e305e4",
+          "excluded_ends_mm": [
+            2.328536546,
+            4.9873
+          ],
+          "gap_mm": 0.2,
+          "guard_mm": 0.69229,
+          "layer": "F.Cu",
+          "length_mm": 4.906663454,
+          "local_interval": {
+            "cm_pf_per_m": 7.352808763270788,
+            "fext": null,
+            "gap_mm": 0.2,
+            "index": 0,
+            "k_c": 0.06498757665531084,
+            "k_l": 0.1581451441998629,
+            "length_mm": 4.906663454,
+            "lm_nh_per_m": 47.54829934510497,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.009032198551758519,
+              "k_c": 7.787913867393637e-05,
+              "k_l": 0.0003383734781994552,
+              "lm_nh_per_m": 0.118115181616119
+            },
+            "sources": [],
+            "widths_mm": [
+              0.245,
+              0.2
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 4.906663454,
+            "fext": null,
+            "integrated_cm_pf": 0.036077758042991716,
+            "integrated_lm_nh": 0.23330350269647873,
+            "line_lengths_mm": [
+              4.906663454,
+              4.906663454
+            ],
+            "max_k_c": 0.06498757665531084,
+            "max_k_l": 0.1581451441998629,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 4.431795854318526e-05,
+              "integrated_lm_nh": 0.0005795514449983838,
+              "max_k_c": 7.787913867393637e-05,
+              "max_k_l": 0.0003383734781994552
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                95.6277,
+                88.6925
+              ],
+              "net": "uio0",
+              "start_mm": [
+                90.721036546,
+                88.6925
+              ],
+              "uuid": "7fc77f40-c204-4ca2-a9d8-dde184077b83"
+            },
+            {
+              "end_mm": [
+                95.6277,
+                89.115
+              ],
+              "net": "HK_SDI",
+              "start_mm": [
+                90.721036546,
+                89.115
+              ],
+              "uuid": "d1bab390-6437-454b-aeb2-f63cc720442d"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.00032879945221059304,
+              "extent_matrix_change": 0.0004108681165173204,
+              "max_field_residual": 1.845244211462308e-15,
+              "mesh_k_change": 1.1193525990674247e-05,
+              "mesh_matrix_change": 9.403519163694078e-05,
+              "shortest_run_h": 36.00956593277558
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.3,
+            "height_mm": 0.13626,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.3,
+                "height_mm": 0.06813
+              },
+              {
+                "er": 4.3,
+                "height_mm": 0.06813
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 7fc77f40-c204-4ca2-a9d8-dde184077b83+d1bab390-6437-454b-aeb2-f63cc720442d",
+            "sections": [
+              {
+                "gap_mm": 0.2,
+                "kind": "pair",
+                "length_mm": 4.906663454,
+                "widths_mm": [
+                  0.245,
+                  0.2
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.3,
+              "height_mm": 0.13626,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.3,
+                  "height_mm": 0.06813
+                },
+                {
+                  "er": 4.3,
+                  "height_mm": 0.06813
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.245,
+            0.2
+          ]
+        },
+        {
+          "common_overlap_mm": 17.903556,
+          "coupling_sha256": "bf6c6a4a276f080f3faba16e701e8c5c1dd8b5307d7c5c72b6414b79297c6e3f",
+          "excluded_ends_mm": [
+            12.570400866,
+            0.821538
+          ],
+          "gap_mm": 0.213556,
+          "guard_mm": 0.69229,
+          "layer": "F.Cu",
+          "length_mm": 4.511617134,
+          "local_interval": {
+            "cm_pf_per_m": 6.684461973492277,
+            "fext": null,
+            "gap_mm": 0.213556,
+            "index": 0,
+            "k_c": 0.05915319364021097,
+            "k_l": 0.1488653669712806,
+            "length_mm": 4.511617134,
+            "lm_nh_per_m": 44.80732039559328,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.008956688062411011,
+              "k_c": 7.747612672821119e-05,
+              "k_l": 0.000340793273985035,
+              "lm_nh_per_m": 0.1179617340017387
+            },
+            "sources": [],
+            "widths_mm": [
+              0.2,
+              0.245
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 4.511617134,
+            "fext": null,
+            "integrated_cm_pf": 0.03015773317117921,
+            "integrated_lm_nh": 0.2021534744253863,
+            "line_lengths_mm": [
+              4.511617134,
+              4.511617134
+            ],
+            "max_k_c": 0.05915319364021097,
+            "max_k_l": 0.1488653669712806,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 4.040914732626678e-05,
+              "integrated_lm_nh": 0.0005321981802785947,
+              "max_k_c": 7.747612672821119e-05,
+              "max_k_l": 0.000340793273985035
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                121.902018,
+                96.276444
+              ],
+              "net": "usrclk2",
+              "start_mm": [
+                117.390400866,
+                96.276444
+              ],
+              "uuid": "cf71bb30-042d-4d5c-b500-eb5216efd0ac"
+            },
+            {
+              "end_mm": [
+                121.902018,
+                96.7125
+              ],
+              "net": "out2",
+              "start_mm": [
+                117.390400866,
+                96.7125
+              ],
+              "uuid": "d2a43e1d-56db-4489-8017-bf9b7d059ba6"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.0003316627002800665,
+              "extent_matrix_change": 0.000410088247705971,
+              "max_field_residual": 1.7444878181578081e-15,
+              "mesh_k_change": 1.0401106525344261e-05,
+              "mesh_matrix_change": 9.46215916041972e-05,
+              "shortest_run_h": 33.11035618670189
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.3,
+            "height_mm": 0.13626,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.3,
+                "height_mm": 0.06813
+              },
+              {
+                "er": 4.3,
+                "height_mm": 0.06813
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling cf71bb30-042d-4d5c-b500-eb5216efd0ac+d2a43e1d-56db-4489-8017-bf9b7d059ba6",
+            "sections": [
+              {
+                "gap_mm": 0.213556,
+                "kind": "pair",
+                "length_mm": 4.511617134,
+                "widths_mm": [
+                  0.2,
+                  0.245
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.3,
+              "height_mm": 0.13626,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.3,
+                  "height_mm": 0.06813
+                },
+                {
+                  "er": 4.3,
+                  "height_mm": 0.06813
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.2,
+            0.245
+          ]
+        }
+      ]
+    },
+    "video": {
+      "accepted": 1,
+      "blocked_candidates": {
+        "obstacle": 4687,
+        "outside_shape_limit": 99,
+        "reference_obstructed": 2580,
+        "saved_reference_gap": 2,
+        "short_overlap": 18577
+      },
+      "blocked_examples": [],
+      "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+      "eligible": 1,
+      "evaluated": 1,
+      "format": "pcbphys.native-coupling.result/1",
+      "hardware_validation": "not_established",
+      "input": {
+        "limit": 100,
+        "minimum": 2.0,
+        "mode": "coupling",
+        "reference": "GND",
+        "stop_hz": null
+      },
+      "layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "provenance": {
+        "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+        "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+        "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+        "files": {
+          ".kicad_pcb": "dda4b7eb8899e0bfd507646112c33281cafa194d5b9e211719f4261e90fd4dd7",
+          ".kicad_pro": "5a0732032ea014e4885511256e165f55191a4d13d00b77a47a590390f0c7b140"
+        },
+        "has_physical_text": true,
+        "native": "10.0.8",
+        "native_messages": []
+      },
+      "result_sha256": "4b949bfce1e848dfa0009aaa0870132428722bd987431a565d040c5e9008321d",
+      "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+      "selection": "longest_clear_subwindow",
+      "stackup_sha256": "0e6801526d8d7d0ba8923421ccb5ff75695f13212f9074bfe0dee8d8093a5ad4",
+      "status": "ok",
+      "whole_route_evaluated": false,
+      "windows": [
+        {
+          "common_overlap_mm": 17.018,
+          "coupling_sha256": "28086d548e947a34a49f25a619f7a9461da028d3aafc959896f093e5231a8382",
+          "excluded_ends_mm": [
+            3.77433,
+            4.89783
+          ],
+          "gap_mm": 0.308,
+          "guard_mm": 2.42132,
+          "layer": "F.Cu",
+          "length_mm": 8.34584,
+          "local_interval": {
+            "cm_pf_per_m": 13.073329368947068,
+            "fext": null,
+            "gap_mm": 0.308,
+            "index": 0,
+            "k_c": 0.2066894934077614,
+            "k_l": 0.3001300065399888,
+            "length_mm": 8.34584,
+            "lm_nh_per_m": 162.51247290523042,
+            "next": null,
+            "offsets_mm": [
+              0.0,
+              0.0
+            ],
+            "sensitivity_abs": {
+              "cm_pf_per_m": 0.0029667673985009912,
+              "k_c": 3.695653463720028e-05,
+              "k_l": 0.00015352424778120044,
+              "lm_nh_per_m": 0.11790948369969101
+            },
+            "sources": [],
+            "widths_mm": [
+              0.2,
+              0.2
+            ]
+          },
+          "metrics": {
+            "coupled_length_mm": 8.34584,
+            "fext": null,
+            "integrated_cm_pf": 0.10910791518053321,
+            "integrated_lm_nh": 1.3563030968713883,
+            "line_lengths_mm": [
+              8.34584,
+              8.34584
+            ],
+            "max_k_c": 0.2066894934077614,
+            "max_k_l": 0.3001300065399888,
+            "next": null,
+            "sensitivity_abs": {
+              "integrated_cm_pf": 2.4760166025105515e-05,
+              "integrated_lm_nh": 0.0009840536854402292,
+              "max_k_c": 3.695653463720028e-05,
+              "max_k_l": 0.00015352424778120044
+            }
+          },
+          "ports": [
+            {
+              "end_mm": [
+                335.407,
+                80.06517
+              ],
+              "net": "/F_PALIN",
+              "start_mm": [
+                335.407,
+                71.71933
+              ],
+              "uuid": "61535fc9-17c3-4e23-af2c-b844c938a625"
+            },
+            {
+              "end_mm": [
+                334.899,
+                80.06517
+              ],
+              "net": "/OE_PAL-",
+              "start_mm": [
+                334.899,
+                71.71933
+              ],
+              "uuid": "9b05e3a3-da39-498c-9206-e7c5228fb073"
+            }
+          ],
+          "quality": {
+            "coordinates_mm": null,
+            "detail": null,
+            "diagnostics": {
+              "extent_k_change": 0.0001479958806592241,
+              "extent_matrix_change": 0.00021167841945667304,
+              "max_field_residual": 4.1516114971137174e-15,
+              "mesh_k_change": 1.1225124109309759e-05,
+              "mesh_matrix_change": 6.948206194912993e-05,
+              "shortest_run_h": 17.384776259930927
+            },
+            "passed": true,
+            "reasons": [],
+            "section_index": null
+          },
+          "reference_layers": [
+            "In1.Cu"
+          ],
+          "reference_net": "GND",
+          "reference_via": null,
+          "stackup": {
+            "er": 4.5,
+            "height_mm": 0.480066,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.5,
+                "height_mm": 0.480066
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "status": "ok",
+          "task": {
+            "format": "pcbphys.coupling/1",
+            "name": "KiCad coupling 61535fc9-17c3-4e23-af2c-b844c938a625+9b05e3a3-da39-498c-9206-e7c5228fb073",
+            "sections": [
+              {
+                "gap_mm": 0.308,
+                "kind": "pair",
+                "length_mm": 8.34584,
+                "widths_mm": [
+                  0.2,
+                  0.2
+                ]
+              }
+            ],
+            "stackup": {
+              "er": 4.5,
+              "height_mm": 0.480066,
+              "kind": "microstrip",
+              "lower_plies": [
+                {
+                  "er": 4.5,
+                  "height_mm": 0.480066
+                }
+              ],
+              "side_er": null,
+              "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+              "thickness_mm": 0.035,
+              "upper_plies": null
+            }
+          },
+          "widths_mm": [
+            0.2,
+            0.2
+          ]
+        }
+      ]
+    }
+  },
+  "format": "pcbphys.coupling.native-windows/1",
+  "hardware_validation": "not_established",
+  "jsonl_sha256": "78f31aafeca4a51640b14c8dd7a34754ac6b57dc5fed23131782c3458d35edba",
+  "result_sha256": "960deb43c08b46c25272f6151193da6ec44b2dde193a3db18e240962df955df8",
+  "scope": "Single straight windows, both saved and refilled copper. No full-net or whole-board result. No assumed terminations.",
+  "script_sha256": "f4b42ab34fd7323de5922e56ae6fc78505fbd6cbb44b8733fcb447443968abf7",
+  "summary": {
+    "accepted": 7,
+    "boards": 5,
+    "eligible": 7,
+    "evaluated": 7,
+    "layers": {
+      "B.Cu": 2,
+      "F.Cu": 5
+    },
+    "unequal": 3,
+    "unique_sections": 7,
+    "with_solution": 4
+  }
+}

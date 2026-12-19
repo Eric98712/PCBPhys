@@ -1,0 +1,391 @@
+{
+  "solver": "scikit-fem",
+  "python": "3.13.9",
+  "version": "12.0.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scope": "Independent implementation, common isothermal conduction problem. No hardware data.",
+  "rho_ohm_m": 1.724e-08,
+  "thickness_m": 3.5e-05,
+  "drive_v": 0.001,
+  "fixtures": {
+    "strip": {
+      "series": [
+        {
+          "step_mm": 0.5,
+          "area_mm2": 120.0,
+          "elements": 5760,
+          "drive_ohm": 0.0016419047618501624,
+          "transfer_ohm": 0.0011493333332927053,
+          "source_a": 0.609048723918165,
+          "sink_a": -0.6090487238891058,
+          "loss_w": 0.0006090487238979117,
+          "current_error_rel": 4.7712438020062776e-11,
+          "power_error_rel": 3.3254066167387464e-11
+        },
+        {
+          "step_mm": 0.25,
+          "area_mm2": 120.0,
+          "elements": 23040,
+          "drive_ohm": 0.0016419047618222184,
+          "transfer_ohm": 0.0011493333332722848,
+          "source_a": 0.6090487239285306,
+          "sink_a": -0.6090487238789286,
+          "loss_w": 0.0006090487238979117,
+          "current_error_rel": 8.144174223491358e-11,
+          "power_error_rel": 5.02732300233788e-11
+        },
+        {
+          "step_mm": 0.125,
+          "area_mm2": 120.0,
+          "elements": 92160,
+          "drive_ohm": 0.0016419047616623892,
+          "transfer_ohm": 0.0011493333331528254,
+          "source_a": 0.6090487239878176,
+          "sink_a": -0.609048723851876,
+          "loss_w": 0.0006090487238979117,
+          "current_error_rel": 2.2320314609156596e-10,
+          "power_error_rel": 1.4761702971100021e-10
+        },
+        {
+          "step_mm": 0.0625,
+          "area_mm2": 120.00000000000004,
+          "elements": 368640,
+          "drive_ohm": 0.0016419047618319905,
+          "transfer_ohm": 0.0011493333332790706,
+          "source_a": 0.6090487239249057,
+          "sink_a": -0.6090487238887659,
+          "loss_w": 0.0006090487238979117,
+          "current_error_rel": 5.933822279833164e-11,
+          "power_error_rel": 4.4321657455270724e-11
+        }
+      ],
+      "vs_pcbphys_fine_pct": {
+        "drive_ohm": -4.582323409607625e-09,
+        "transfer_ohm": -4.894817884348868e-09
+      },
+      "pcbphys_fine": {
+        "max_edge_mm": 0.0625,
+        "drive_ohm": 0.0016419047619072279,
+        "transfer_ohm": 0.0011493333333353283
+      }
+    },
+    "constriction": {
+      "series": [
+        {
+          "step_mm": 0.5,
+          "area_mm2": 99.99999999999999,
+          "elements": 4800,
+          "drive_ohm": 0.0036389568398058642,
+          "transfer_ohm": 0.0031455511145732076,
+          "source_a": 0.27480402874284965,
+          "sink_a": -0.2748040287203926,
+          "loss_w": 0.00027480402872338795,
+          "current_error_rel": 8.172018559312946e-11,
+          "power_error_rel": 7.082023856241904e-11
+        },
+        {
+          "step_mm": 0.25,
+          "area_mm2": 100.0,
+          "elements": 19200,
+          "drive_ohm": 0.0036894162147009042,
+          "transfer_ohm": 0.003196050994809342,
+          "source_a": 0.2710455914448971,
+          "sink_a": -0.27104559140827406,
+          "loss_w": 0.00027104559141583604,
+          "current_error_rel": 1.3511762999125508e-10,
+          "power_error_rel": 1.0721834531324248e-10
+        },
+        {
+          "step_mm": 0.125,
+          "area_mm2": 100.00000000000001,
+          "elements": 76800,
+          "drive_ohm": 0.0037118495394974126,
+          "transfer_ohm": 0.003218492229033065,
+          "source_a": 0.26940747176282387,
+          "sink_a": -0.26940747165274326,
+          "loss_w": 0.00026940747167130574,
+          "current_error_rel": 4.086026663356219e-10,
+          "power_error_rel": 3.397016001827069e-10
+        },
+        {
+          "step_mm": 0.0625,
+          "area_mm2": 100.0,
+          "elements": 307200,
+          "drive_ohm": 0.003721180305815141,
+          "transfer_ohm": 0.0032278240580858987,
+          "source_a": 0.26873193928208366,
+          "sink_a": -0.26873193924911265,
+          "loss_w": 0.00026873193925249677,
+          "current_error_rel": 1.2269109096351263e-10,
+          "power_error_rel": 1.1009815281681767e-10
+        }
+      ],
+      "vs_pcbphys_fine_pct": {
+        "drive_ohm": -0.07018643027991711,
+        "transfer_ohm": -0.08089443996845969
+      },
+      "pcbphys_fine": {
+        "max_edge_mm": 0.0625,
+        "drive_ohm": 0.0037237939038272188,
+        "transfer_ohm": 0.003230437302250086
+      }
+    },
+    "side_notch": {
+      "series": [
+        {
+          "step_mm": 0.5,
+          "area_mm2": 108.00000000000001,
+          "elements": 5184,
+          "drive_ohm": 0.002574675583170408,
+          "transfer_ohm": 0.0020662555028970165,
+          "source_a": 0.3883984477642882,
+          "sink_a": -0.38839844774121646,
+          "loss_w": 0.0003883984477458201,
+          "current_error_rel": 5.94023144328891e-11,
+          "power_error_rel": 4.754940885476344e-11
+        },
+        {
+          "step_mm": 0.25,
+          "area_mm2": 108.00000000000001,
+          "elements": 20736,
+          "drive_ohm": 0.002592225415019541,
+          "transfer_ohm": 0.002083661132223826,
+          "source_a": 0.38576892048273576,
+          "sink_a": -0.38576892044391775,
+          "loss_w": 0.00038576892045619134,
+          "current_error_rel": 1.0062501747904515e-10,
+          "power_error_rel": 6.880906955331056e-11
+        },
+        {
+          "step_mm": 0.125,
+          "area_mm2": 108.00000000000001,
+          "elements": 82944,
+          "drive_ohm": 0.0025993472030927467,
+          "transfer_ohm": 0.002090719501722647,
+          "source_a": 0.3847119764570825,
+          "sink_a": -0.3847119763476542,
+          "loss_w": 0.0003847119763775801,
+          "current_error_rel": 2.844421449071202e-10,
+          "power_error_rel": 2.0665424926846754e-10
+        },
+        {
+          "step_mm": 0.0625,
+          "area_mm2": 108.00000000000001,
+          "elements": 331776,
+          "drive_ohm": 0.0026022056032474197,
+          "transfer_ohm": 0.0020935514440306277,
+          "source_a": 0.3842893884910751,
+          "sink_a": -0.3842893884551253,
+          "loss_w": 0.00038428938846309,
+          "current_error_rel": 9.354876759578991e-11,
+          "power_error_rel": 7.282296987654036e-11
+        }
+      ],
+      "vs_pcbphys_fine_pct": {
+        "drive_ohm": -0.03260330808951828,
+        "transfer_ohm": -0.0402124102451662
+      },
+      "pcbphys_fine": {
+        "max_edge_mm": 0.0625,
+        "drive_ohm": 0.002603054285055714,
+        "transfer_ohm": 0.0020943936501973937
+      }
+    },
+    "slot": {
+      "series": [
+        {
+          "step_mm": 0.5,
+          "area_mm2": 102.0,
+          "elements": 4896,
+          "drive_ohm": 0.0022467896599616347,
+          "transfer_ohm": 0.0017553763601258394,
+          "source_a": 0.4450794917834345,
+          "sink_a": -0.4450794917555132,
+          "loss_w": 0.0004450794917630179,
+          "current_error_rel": 6.273323511306622e-11,
+          "power_error_rel": 4.587175084225237e-11
+        },
+        {
+          "step_mm": 0.25,
+          "area_mm2": 102.0,
+          "elements": 19584,
+          "drive_ohm": 0.002257783168427266,
+          "transfer_ohm": 0.001766366922319108,
+          "source_a": 0.44291232833336397,
+          "sink_a": -0.44291232829409194,
+          "loss_w": 0.0004429123283065189,
+          "current_error_rel": 8.866772848736217e-11,
+          "power_error_rel": 6.061029456105871e-11
+        },
+        {
+          "step_mm": 0.125,
+          "area_mm2": 102.0,
+          "elements": 78336,
+          "drive_ohm": 0.002262361472232601,
+          "transfer_ohm": 0.0017709527786188787,
+          "source_a": 0.44201601391892276,
+          "sink_a": -0.4420160138052645,
+          "loss_w": 0.0004420160138348326,
+          "current_error_rel": 2.5713604462208425e-10,
+          "power_error_rel": 1.9024237740694616e-10
+        },
+        {
+          "step_mm": 0.0625,
+          "area_mm2": 102.00000000000003,
+          "elements": 313344,
+          "drive_ohm": 0.0022642187711953247,
+          "transfer_ohm": 0.0017728155286688841,
+          "source_a": 0.4416534359319355,
+          "sink_a": -0.4416534358963581,
+          "loss_w": 0.00044165343590326365,
+          "current_error_rel": 8.055508459013431e-11,
+          "power_error_rel": 6.491940318653633e-11
+        }
+      ],
+      "vs_pcbphys_fine_pct": {
+        "drive_ohm": -0.026620246309094764,
+        "transfer_ohm": -0.034120673046622585
+      },
+      "pcbphys_fine": {
+        "max_edge_mm": 0.0625,
+        "drive_ohm": 0.0022648216723029535,
+        "transfer_ohm": 0.001773420631724376
+      }
+    }
+  },
+  "surface_contacts": [
+    {
+      "gap_over_t": 2,
+      "gap_mm": 0.06999999999999999,
+      "thickness_intervals": 4,
+      "elements": 1920,
+      "sheet_ohm": 4.925714285714287e-05,
+      "body_ohm": 6.873405372916334e-05,
+      "body_minus_sheet_pct_of_sheet": 39.54129237359143,
+      "current_error_rel": 2.319827922388568e-15,
+      "power_error_rel": 3.3306690738754696e-15
+    },
+    {
+      "gap_over_t": 2,
+      "gap_mm": 0.06999999999999999,
+      "thickness_intervals": 8,
+      "elements": 7680,
+      "sheet_ohm": 4.925714285714287e-05,
+      "body_ohm": 7.025318932033539e-05,
+      "body_minus_sheet_pct_of_sheet": 42.62538435102889,
+      "current_error_rel": 1.5474546934018444e-13,
+      "power_error_rel": 1.5476508963274682e-13
+    },
+    {
+      "gap_over_t": 2,
+      "gap_mm": 0.06999999999999999,
+      "thickness_intervals": 16,
+      "elements": 30720,
+      "sheet_ohm": 4.925714285714287e-05,
+      "body_ohm": 7.076138095000817e-05,
+      "body_minus_sheet_pct_of_sheet": 43.657095896188245,
+      "current_error_rel": 2.1456556936823282e-13,
+      "power_error_rel": 1.8318679906315083e-13
+    },
+    {
+      "gap_over_t": 2,
+      "gap_mm": 0.06999999999999999,
+      "thickness_intervals": 32,
+      "elements": 122880,
+      "sheet_ohm": 4.925714285714287e-05,
+      "body_ohm": 7.091946494392104e-05,
+      "body_minus_sheet_pct_of_sheet": 43.978032078725974,
+      "current_error_rel": 5.496432208046676e-13,
+      "power_error_rel": 5.094813460004843e-13
+    },
+    {
+      "gap_over_t": 10,
+      "gap_mm": 0.3499999999999999,
+      "thickness_intervals": 4,
+      "elements": 3456,
+      "sheet_ohm": 0.00024628571428571435,
+      "body_ohm": 0.0002657944052526705,
+      "body_minus_sheet_pct_of_sheet": 7.921162225562228,
+      "current_error_rel": 3.06894711269187e-14,
+      "power_error_rel": 1.4432899320127035e-14
+    },
+    {
+      "gap_over_t": 10,
+      "gap_mm": 0.3499999999999999,
+      "thickness_intervals": 8,
+      "elements": 13824,
+      "sheet_ohm": 0.00024628571428571435,
+      "body_ohm": 0.00026729571357962504,
+      "body_minus_sheet_pct_of_sheet": 8.530742172701554,
+      "current_error_rel": 8.430297161876585e-13,
+      "power_error_rel": 8.333334022836425e-13
+    },
+    {
+      "gap_over_t": 10,
+      "gap_mm": 0.3499999999999999,
+      "thickness_intervals": 16,
+      "elements": 55296,
+      "sheet_ohm": 0.00024628571428571435,
+      "body_ohm": 0.00026779903723515115,
+      "body_minus_sheet_pct_of_sheet": 8.735107926105435,
+      "current_error_rel": 2.163513850464702e-12,
+      "power_error_rel": 1.5223378113660146e-12
+    },
+    {
+      "gap_over_t": 10,
+      "gap_mm": 0.3499999999999999,
+      "thickness_intervals": 32,
+      "elements": 221184,
+      "sheet_ohm": 0.00024628571428571435,
+      "body_ohm": 0.00026795582086707457,
+      "body_minus_sheet_pct_of_sheet": 8.79876717340613,
+      "current_error_rel": 9.932620223096362e-13,
+      "power_error_rel": 1.0774714453987144e-12
+    },
+    {
+      "gap_over_t": 40,
+      "gap_mm": 1.3999999999999997,
+      "thickness_intervals": 4,
+      "elements": 9216,
+      "sheet_ohm": 0.0009851428571428574,
+      "body_ohm": 0.0010046540618726218,
+      "body_minus_sheet_pct_of_sheet": 1.980545723728988,
+      "current_error_rel": 4.52179134894549e-13,
+      "power_error_rel": 3.3306690738754696e-14
+    },
+    {
+      "gap_over_t": 40,
+      "gap_mm": 1.3999999999999997,
+      "thickness_intervals": 8,
+      "elements": 36864,
+      "sheet_ohm": 0.0009851428571428574,
+      "body_ohm": 0.0010061535624885111,
+      "body_minus_sheet_pct_of_sheet": 2.1327572131609074,
+      "current_error_rel": 2.375975668892431e-12,
+      "power_error_rel": 1.160294083035751e-12
+    },
+    {
+      "gap_over_t": 40,
+      "gap_mm": 1.3999999999999997,
+      "thickness_intervals": 16,
+      "elements": 147456,
+      "sheet_ohm": 0.0009851428571428574,
+      "body_ohm": 0.0010066563663191695,
+      "body_minus_sheet_pct_of_sheet": 2.1837958850664974,
+      "current_error_rel": 1.3913947509451591e-11,
+      "power_error_rel": 1.2426282225419527e-11
+    },
+    {
+      "gap_over_t": 40,
+      "gap_mm": 1.3999999999999997,
+      "thickness_intervals": 32,
+      "elements": 589824,
+      "sheet_ohm": 0.0009851428571428574,
+      "body_ohm": 0.0010068130114752492,
+      "body_minus_sheet_pct_of_sheet": 2.1996966404689955,
+      "current_error_rel": 2.3794331588693075e-12,
+      "power_error_rel": 1.3097301021502972e-12
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CouponPads")(type "KiCad")(uri "${KIPRJMOD}/CouponPads.pretty")(options "")(descr "Four-wire contact pads"))
+)

@@ -1,0 +1,17 @@
+{
+  "format": "pcbphys.loop.trial/1",
+  "trial_id": "openems-uniform-01",
+  "provenance": "numerical",
+  "source": "openEMS 0.37.0, symmetric 18 mm uniform fixture. Dry run only.",
+  "reference_planes": "50 ohm lumped terminals at x = +9 and -9 mm.",
+  "calibration": "No de-embedding. Synthetic symmetric S matrix from U/I probes only.",
+  "left_specimen": "A01",
+  "right_specimen": "B01",
+  "repeats": 1,
+  "blank_repeats": 0,
+  "min_hz": 100000000,
+  "max_hz": 500000000,
+  "points": 21,
+  "extraction_tolerance_nh": 0.01,
+  "agreement_tolerance_nh": 0.1
+}

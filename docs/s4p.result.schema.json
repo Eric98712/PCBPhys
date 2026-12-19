@@ -1,0 +1,623 @@
+{
+  "$defs": {
+    "Capture": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_error": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Declared absolute amplitude uncertainty per sample. Use null if unknown.",
+          "title": "Absolute Error"
+        },
+        "path": {
+          "description": "Relative .s4p filename inside the manifest folder",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "port_order": {
+          "description": "Physical labels of file ports 1 through 4, in that order",
+          "items": {
+            "enum": [
+              "near1",
+              "near2",
+              "far1",
+              "far2"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Port Order",
+          "type": "array"
+        },
+        "prediction_sha256": {
+          "description": "result_sha256 from this exact coupling report",
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Prediction Sha256",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "prediction_sha256",
+        "port_order",
+        "absolute_error"
+      ],
+      "title": "Capture",
+      "type": "object"
+    },
+    "Checks": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/Side"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Side"
+        },
+        "max_delta_difference_abs": {
+          "minimum": 0,
+          "title": "Max Delta Difference Abs",
+          "type": "number"
+        },
+        "nominal_opposite_direction_samples": {
+          "title": "Nominal Opposite Direction Samples",
+          "type": "integer"
+        },
+        "nominal_same_direction_samples": {
+          "title": "Nominal Same Direction Samples",
+          "type": "integer"
+        },
+        "nominal_unresolved_samples": {
+          "title": "Nominal Unresolved Samples",
+          "type": "integer"
+        },
+        "observed_delta": {
+          "title": "Observed Delta",
+          "type": "number"
+        },
+        "observed_direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "lower",
+                "higher"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Direction"
+        },
+        "observed_interval": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed Interval"
+        },
+        "observed_minus_predicted_delta": {
+          "title": "Observed Minus Predicted Delta",
+          "type": "number"
+        },
+        "predicted_delta": {
+          "title": "Predicted Delta",
+          "type": "number"
+        },
+        "predicted_direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "lower",
+                "higher"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Predicted Direction"
+        },
+        "predicted_interval": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Predicted Interval",
+          "type": "array"
+        }
+      },
+      "required": [
+        "baseline",
+        "candidate",
+        "predicted_delta",
+        "observed_delta",
+        "observed_minus_predicted_delta",
+        "predicted_interval",
+        "observed_interval",
+        "predicted_direction",
+        "observed_direction",
+        "nominal_same_direction_samples",
+        "nominal_opposite_direction_samples",
+        "nominal_unresolved_samples",
+        "max_delta_difference_abs"
+      ],
+      "title": "Checks",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/Capture"
+        },
+        "calibration": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Calibration",
+          "type": "string"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Capture"
+        },
+        "format": {
+          "const": "pcbphys.s4p/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "max_hz": {
+          "minimum": 0,
+          "title": "Max Hz",
+          "type": "number"
+        },
+        "max_passivity_excess": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Passivity Excess",
+          "type": "number"
+        },
+        "max_reciprocity_abs": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Reciprocity Abs",
+          "type": "number"
+        },
+        "min_hz": {
+          "minimum": 0,
+          "title": "Min Hz",
+          "type": "number"
+        },
+        "provenance": {
+          "enum": [
+            "numerical",
+            "measured"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "reference_ohm": {
+          "maximum": 100000.0,
+          "minimum": 0.1,
+          "title": "Reference Ohm",
+          "type": "number"
+        },
+        "reference_planes": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Planes",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "uncertainty_source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Uncertainty Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "provenance",
+        "source",
+        "calibration",
+        "reference_planes",
+        "uncertainty_source",
+        "reference_ohm",
+        "min_hz",
+        "max_hz",
+        "max_reciprocity_abs",
+        "max_passivity_excess",
+        "baseline",
+        "candidate"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Peak": {
+      "additionalProperties": false,
+      "properties": {
+        "frequency_hz": {
+          "minimum": 0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "magnitude": {
+          "minimum": 0,
+          "title": "Magnitude",
+          "type": "number"
+        },
+        "response_ri": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Response Ri",
+          "type": "array"
+        }
+      },
+      "required": [
+        "magnitude",
+        "frequency_hz",
+        "response_ri"
+      ],
+      "title": "Peak",
+      "type": "object"
+    },
+    "Refused": {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/Checks"
+        },
+        "format": {
+          "const": "pcbphys.s4p.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "frequency_hz": {
+          "items": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minItems": 2,
+          "title": "Frequency Hz",
+          "type": "array"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "next",
+            "fext"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "metrics": {
+          "title": "Metrics",
+          "type": "null"
+        },
+        "provenance_verified": {
+          "const": false,
+          "title": "Provenance Verified",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "result_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/Observation"
+        },
+        "status": {
+          "const": "abstain",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "specification",
+        "metric",
+        "frequency_hz",
+        "hardware_validation",
+        "provenance_verified",
+        "scope",
+        "code_sha256",
+        "diagnostics",
+        "result_sha256",
+        "status",
+        "reasons",
+        "metrics"
+      ],
+      "title": "Refused",
+      "type": "object"
+    },
+    "Resolved": {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/Checks"
+        },
+        "format": {
+          "const": "pcbphys.s4p.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "frequency_hz": {
+          "items": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minItems": 2,
+          "title": "Frequency Hz",
+          "type": "array"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "next",
+            "fext"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "provenance_verified": {
+          "const": false,
+          "title": "Provenance Verified",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "result_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/Observation"
+        },
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "specification",
+        "metric",
+        "frequency_hz",
+        "hardware_validation",
+        "provenance_verified",
+        "scope",
+        "code_sha256",
+        "diagnostics",
+        "result_sha256",
+        "status",
+        "reasons",
+        "metrics"
+      ],
+      "title": "Resolved",
+      "type": "object"
+    },
+    "Side": {
+      "additionalProperties": false,
+      "properties": {
+        "matrix_max_complex_difference_abs": {
+          "minimum": 0,
+          "title": "Matrix Max Complex Difference Abs",
+          "type": "number"
+        },
+        "max_complex_difference_abs": {
+          "minimum": 0,
+          "title": "Max Complex Difference Abs",
+          "type": "number"
+        },
+        "max_magnitude_difference_abs": {
+          "minimum": 0,
+          "title": "Max Magnitude Difference Abs",
+          "type": "number"
+        },
+        "model_sensitivity_abs": {
+          "minimum": 0,
+          "title": "Model Sensitivity Abs",
+          "type": "number"
+        },
+        "observation_error_abs": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observation Error Abs"
+        },
+        "observed": {
+          "$ref": "#/$defs/Peak"
+        },
+        "passivity_excess": {
+          "minimum": 0,
+          "title": "Passivity Excess",
+          "type": "number"
+        },
+        "predicted": {
+          "$ref": "#/$defs/Peak"
+        },
+        "predicted_minus_observed_peak": {
+          "title": "Predicted Minus Observed Peak",
+          "type": "number"
+        },
+        "reciprocity_abs": {
+          "minimum": 0,
+          "title": "Reciprocity Abs",
+          "type": "number"
+        },
+        "sigma_max": {
+          "minimum": 0,
+          "title": "Sigma Max",
+          "type": "number"
+        },
+        "worst_complex_frequency_hz": {
+          "minimum": 0,
+          "title": "Worst Complex Frequency Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "predicted",
+        "observed",
+        "model_sensitivity_abs",
+        "observation_error_abs",
+        "predicted_minus_observed_peak",
+        "max_complex_difference_abs",
+        "max_magnitude_difference_abs",
+        "worst_complex_frequency_hz",
+        "matrix_max_complex_difference_abs",
+        "reciprocity_abs",
+        "sigma_max",
+        "passivity_excess"
+      ],
+      "title": "Side",
+      "type": "object"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "comparison": {
+          "enum": [
+            "consistent",
+            "contradicted"
+          ],
+          "title": "Comparison",
+          "type": "string"
+        },
+        "observed_direction": {
+          "enum": [
+            "lower",
+            "higher"
+          ],
+          "title": "Observed Direction",
+          "type": "string"
+        },
+        "predicted_direction": {
+          "enum": [
+            "lower",
+            "higher"
+          ],
+          "title": "Predicted Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "predicted_direction",
+        "observed_direction",
+        "comparison"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "abstain": "#/$defs/Refused",
+      "ok": "#/$defs/Resolved"
+    },
+    "propertyName": "status"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Resolved"
+    },
+    {
+      "$ref": "#/$defs/Refused"
+    }
+  ]
+}

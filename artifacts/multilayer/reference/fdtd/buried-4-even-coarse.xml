@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<openEMS>
+    <FDTD NumberOfTimesteps="400000" MaxTime="2.5e-09" endCriteria="1e-12" OverSampling="24" TimeStepMethod="3">
+        <Excitation Type="0" f0="0" fc="1e+10" />
+        <BoundaryCond xmin="PMC" xmax="PMC" ymin="PMC" ymax="PEC" zmin="PEC" zmax="PEC" />
+    </FDTD>
+    <ContinuousStructure CoordSystem="0">
+        <RectilinearGrid DeltaUnit="0.001" CoordSystem="0">
+            <XLines Qty="105">-15.6,-15.3,-15,-14.7,-14.4,-14.1,-13.8,-13.5,-13.2,-12.9,-12.6,-12.3,-12,-11.7,-11.4,-11.1,-10.8,-10.5,-10.2,-9.9,-9.6,-9.3,-9,-8.7,-8.4,-8.1,-7.8,-7.5,-7.2,-6.9,-6.6,-6.3,-6,-5.7,-5.4,-5.1,-4.8,-4.5,-4.2,-3.9,-3.6,-3.3,-3,-2.7,-2.4,-2.1,-1.8,-1.5,-1.2,-0.9,-0.6,-0.3,0,0.3,0.6,0.9,1.2,1.5,1.8,2.1,2.4,2.7,3,3.3,3.6,3.9,4.2,4.5,4.8,5.1,5.4,5.7,6,6.3,6.6,6.9,7.2,7.5,7.8,8.1,8.4,8.7,9,9.3,9.6,9.9,10.2,10.5,10.8,11.1,11.4,11.7,12,12.3,12.6,12.9,13.2,13.5,13.8,14.1,14.4,14.7,15,15.3,15.6</XLines>
+            <YLines Qty="32">0,0.038,0.076,0.114,0.152,0.19,0.228,0.266,0.304,0.342,0.38,0.42,0.46,0.5,0.54,0.58,0.62,0.66,0.709987050609576,0.776399774708256,0.864635625161944,0.981865650145067,1.1376172940277,1.3445487058024,1.5514801175771,1.7584115293518,1.9653429411265,2.1722743529012,2.3792057646759,2.5861371764506,2.7930685882253,3</YLines>
+            <ZLines Qty="12">0,0.04,0.08,0.12,0.16,0.2,0.235,0.275,0.315,0.355,0.395,0.435</ZLines>
+        </RectilinearGrid>
+        <BackgroundMaterial Epsilon="1" Mue="1" Kappa="0" Sigma="0" />
+        <ParameterSet />
+        <Properties>
+            <Material ID="0" Name="lower" Isotropy="1">
+                <FillColor R="184" G="174" B="253" a="123" />
+                <EdgeColor R="184" G="174" B="253" a="123" />
+                <Primitives>
+                    <Box Priority="1">
+                        <P1 X="-1.560000e+01" Y="0.000000e+00" Z="0.000000e+00" />
+                        <P2 X="1.560000e+01" Y="3.000000e+00" Z="2.000000e-01" />
+                    </Box>
+                </Primitives>
+                <Property Epsilon="4.200000e+00,1.000000e+00,1.000000e+00" Mue="1.000000e+00,1.000000e+00,1.000000e+00" Kappa="0.000000e+00,0.000000e+00,0.000000e+00" Sigma="0.000000e+00,0.000000e+00,0.000000e+00" Density="0.000000e+00" />
+                <Weight Epsilon="1.000000e+00,1.000000e+00,1.000000e+00" Mue="1.000000e+00,1.000000e+00,1.000000e+00" Kappa="1.000000e+00,1.000000e+00,1.000000e+00" Sigma="1.000000e+00,1.000000e+00,1.000000e+00" Density="1.000000e+00" />
+            </Material>
+            <Material ID="1" Name="side_and_upper" Isotropy="1">
+                <FillColor R="169" G="73" B="43" a="123" />
+                <EdgeColor R="169" G="73" B="43" a="123" />
+                <Primitives>
+                    <Box Priority="1">
+                        <P1 X="-1.560000e+01" Y="0.000000e+00" Z="2.000000e-01" />
+                        <P2 X="1.560000e+01" Y="3.000000e+00" Z="4.350000e-01" />
+                    </Box>
+                </Primitives>
+                <Property Epsilon="4.200000e+00,1.000000e+00,1.000000e+00" Mue="1.000000e+00,1.000000e+00,1.000000e+00" Kappa="0.000000e+00,0.000000e+00,0.000000e+00" Sigma="0.000000e+00,0.000000e+00,0.000000e+00" Density="0.000000e+00" />
+                <Weight Epsilon="1.000000e+00,1.000000e+00,1.000000e+00" Mue="1.000000e+00,1.000000e+00,1.000000e+00" Kappa="1.000000e+00,1.000000e+00,1.000000e+00" Sigma="1.000000e+00,1.000000e+00,1.000000e+00" Density="1.000000e+00" />
+            </Material>
+            <Metal ID="2" Name="strip">
+                <FillColor R="49" G="81" B="202" a="255" />
+                <EdgeColor R="49" G="81" B="202" a="255" />
+                <Primitives>
+                    <Box Priority="3">
+                        <P1 X="-1.500000e+01" Y="3.800000e-01" Z="2.000000e-01" />
+                        <P2 X="1.500000e+01" Y="6.200000e-01" Z="2.350000e-01" />
+                    </Box>
+                </Primitives>
+            </Metal>
+            <LumpedElement ID="3" Name="port_resist_1" Direction="2" Caps="1" R="5.000000e+01" LEtype="0.000000e+00">
+                <FillColor R="128" G="236" B="46" a="255" />
+                <EdgeColor R="128" G="236" B="46" a="255" />
+                <Primitives>
+                    <Box Priority="5">
+                        <P1 X="-1.500000e+01" Y="3.800000e-01" Z="0.000000e+00" />
+                        <P2 X="-1.500000e+01" Y="6.200000e-01" Z="2.000000e-01" />
+                    </Box>
+                </Primitives>
+            </LumpedElement>
+            <Excitation ID="4" Name="port_excite_1" Number="0" Enabled="1" Frequency="0.000000e+00" Delay="0.000000e+00" Type="0" Excite="0.000000e+00,0.000000e+00,-1.000000e+00" PropDir="0.000000e+00,0.000000e+00,0.000000e+00">
+                <FillColor R="69" G="26" B="57" a="255" />
+                <EdgeColor R="69" G="26" B="57" a="255" />
+                <Primitives>
+                    <Box Priority="5">
+                        <P1 X="-1.500000e+01" Y="3.800000e-01" Z="0.000000e+00" />
+                        <P2 X="-1.500000e+01" Y="6.200000e-01" Z="2.000000e-01" />
+                    </Box>
+                </Primitives>
+                <Weight X="1.000000e+00" Y="1.000000e+00" Z="1.000000e+00" />
+            </Excitation>
+            <ProbeBox ID="5" Name="port_ut_1" Visible="0" Number="0" Type="0" Weight="-1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="53" G="170" B="190" a="255" />
+                <EdgeColor R="53" G="170" B="190" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="-1.500000e+01" Y="5.000000e-01" Z="0.000000e+00" />
+                        <P2 X="-1.500000e+01" Y="5.000000e-01" Z="2.000000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="6" Name="port_it_1" Visible="0" Number="0" Type="1" Weight="1" NormDir="2" StartTime="0" StopTime="0">
+                <FillColor R="28" G="101" B="206" a="255" />
+                <EdgeColor R="28" G="101" B="206" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="-1.500000e+01" Y="3.800000e-01" Z="1.000000e-01" />
+                        <P2 X="-1.500000e+01" Y="6.200000e-01" Z="1.000000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <LumpedElement ID="7" Name="port_resist_2" Direction="2" Caps="1" R="5.000000e+01" LEtype="0.000000e+00">
+                <FillColor R="119" G="189" B="87" a="255" />
+                <EdgeColor R="119" G="189" B="87" a="255" />
+                <Primitives>
+                    <Box Priority="5">
+                        <P1 X="1.500000e+01" Y="3.800000e-01" Z="0.000000e+00" />
+                        <P2 X="1.500000e+01" Y="6.200000e-01" Z="2.000000e-01" />
+                    </Box>
+                </Primitives>
+            </LumpedElement>
+            <ProbeBox ID="8" Name="port_ut_2" Visible="0" Number="0" Type="0" Weight="-1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="179" G="211" B="201" a="255" />
+                <EdgeColor R="179" G="211" B="201" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="1.500000e+01" Y="5.000000e-01" Z="0.000000e+00" />
+                        <P2 X="1.500000e+01" Y="5.000000e-01" Z="2.000000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="9" Name="port_it_2" Visible="0" Number="0" Type="1" Weight="1" NormDir="2" StartTime="0" StopTime="0">
+                <FillColor R="23" G="10" B="78" a="255" />
+                <EdgeColor R="23" G="10" B="78" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="1.500000e+01" Y="3.800000e-01" Z="1.000000e-01" />
+                        <P2 X="1.500000e+01" Y="6.200000e-01" Z="1.000000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="10" Name="u_b_ll" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="22" G="50" B="246" a="255" />
+                <EdgeColor R="22" G="50" B="246" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="-6.000000e+00" Y="5.000000e-01" Z="2.000000e-01" />
+                        <P2 X="-6.000000e+00" Y="5.000000e-01" Z="0.000000e+00" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="11" Name="u_t_ll" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="15" G="134" B="16" a="255" />
+                <EdgeColor R="15" G="134" B="16" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="-6.000000e+00" Y="5.000000e-01" Z="2.350000e-01" />
+                        <P2 X="-6.000000e+00" Y="5.000000e-01" Z="4.350000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="12" Name="u_b_l" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="19" G="210" B="45" a="255" />
+                <EdgeColor R="19" G="210" B="45" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="-3.000000e+00" Y="5.000000e-01" Z="2.000000e-01" />
+                        <P2 X="-3.000000e+00" Y="5.000000e-01" Z="0.000000e+00" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="13" Name="u_t_l" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="132" G="183" B="38" a="255" />
+                <EdgeColor R="132" G="183" B="38" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="-3.000000e+00" Y="5.000000e-01" Z="2.350000e-01" />
+                        <P2 X="-3.000000e+00" Y="5.000000e-01" Z="4.350000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="14" Name="u_b_c" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="182" G="162" B="120" a="255" />
+                <EdgeColor R="182" G="162" B="120" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="0.000000e+00" Y="5.000000e-01" Z="2.000000e-01" />
+                        <P2 X="0.000000e+00" Y="5.000000e-01" Z="0.000000e+00" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="15" Name="u_t_c" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="216" G="2" B="209" a="255" />
+                <EdgeColor R="216" G="2" B="209" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="0.000000e+00" Y="5.000000e-01" Z="2.350000e-01" />
+                        <P2 X="0.000000e+00" Y="5.000000e-01" Z="4.350000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="16" Name="u_b_r" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="238" G="175" B="19" a="255" />
+                <EdgeColor R="238" G="175" B="19" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="3.000000e+00" Y="5.000000e-01" Z="2.000000e-01" />
+                        <P2 X="3.000000e+00" Y="5.000000e-01" Z="0.000000e+00" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="17" Name="u_t_r" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="33" G="186" B="89" a="255" />
+                <EdgeColor R="33" G="186" B="89" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="3.000000e+00" Y="5.000000e-01" Z="2.350000e-01" />
+                        <P2 X="3.000000e+00" Y="5.000000e-01" Z="4.350000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="18" Name="u_b_rr" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="41" G="222" B="198" a="255" />
+                <EdgeColor R="41" G="222" B="198" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="6.000000e+00" Y="5.000000e-01" Z="2.000000e-01" />
+                        <P2 X="6.000000e+00" Y="5.000000e-01" Z="0.000000e+00" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="19" Name="u_t_rr" Visible="0" Number="0" Type="0" Weight="1" NormDir="-1" StartTime="0" StopTime="0">
+                <FillColor R="166" G="42" B="101" a="255" />
+                <EdgeColor R="166" G="42" B="101" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="6.000000e+00" Y="5.000000e-01" Z="2.350000e-01" />
+                        <P2 X="6.000000e+00" Y="5.000000e-01" Z="4.350000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="20" Name="i_l" Visible="0" Number="0" Type="1" Weight="1" NormDir="0" StartTime="0" StopTime="0">
+                <FillColor R="207" G="244" B="71" a="255" />
+                <EdgeColor R="207" G="244" B="71" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="-1.500000e-01" Y="3.610000e-01" Z="1.800000e-01" />
+                        <P2 X="-1.500000e-01" Y="6.400000e-01" Z="2.550000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+            <ProbeBox ID="21" Name="i_r" Visible="0" Number="0" Type="1" Weight="1" NormDir="0" StartTime="0" StopTime="0">
+                <FillColor R="54" G="33" B="235" a="255" />
+                <EdgeColor R="54" G="33" B="235" a="255" />
+                <Primitives>
+                    <Box Priority="0">
+                        <P1 X="1.500000e-01" Y="3.610000e-01" Z="1.800000e-01" />
+                        <P2 X="1.500000e-01" Y="6.400000e-01" Z="2.550000e-01" />
+                    </Box>
+                </Primitives>
+            </ProbeBox>
+        </Properties>
+    </ContinuousStructure>
+</openEMS>

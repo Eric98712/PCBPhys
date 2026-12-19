@@ -1,0 +1,87 @@
+{
+  "format": "pcbphys.coupling/1",
+  "name": "varying",
+  "stackup": {
+    "kind": "microstrip",
+    "height_mm": 0.2,
+    "thickness_mm": 0.035,
+    "er": 4.2
+  },
+  "sections": [
+    {
+      "kind": "separate",
+      "lengths_mm": [
+        7,
+        11
+      ],
+      "widths_mm": [
+        0.4,
+        0.24
+      ]
+    },
+    {
+      "kind": "pair",
+      "length_mm": 11,
+      "widths_mm": [
+        0.4,
+        0.24
+      ],
+      "gap_mm": 0.44
+    },
+    {
+      "kind": "pair",
+      "length_mm": 8,
+      "widths_mm": [
+        0.28,
+        0.2
+      ],
+      "gap_mm": 0.23
+    },
+    {
+      "kind": "pair",
+      "length_mm": 19,
+      "widths_mm": [
+        0.3,
+        0.3
+      ],
+      "gap_mm": 0.54
+    },
+    {
+      "kind": "separate",
+      "lengths_mm": [
+        20,
+        9
+      ],
+      "widths_mm": [
+        0.4,
+        0.24
+      ]
+    },
+    {
+      "kind": "pair",
+      "length_mm": 12,
+      "widths_mm": [
+        0.4,
+        0.24
+      ],
+      "gap_mm": 0.27
+    },
+    {
+      "kind": "separate",
+      "lengths_mm": [
+        3,
+        21
+      ],
+      "widths_mm": [
+        0.4,
+        0.24
+      ]
+    }
+  ],
+  "reference_ohm": 50,
+  "sweep": {
+    "start_hz": 0,
+    "stop_hz": 2000000000.0,
+    "points": 161
+  }
+}

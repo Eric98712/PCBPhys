@@ -1,0 +1,15 @@
+{"id":"supply-4","path":"supply-4.json"}
+{"id":"supply-6","path":"supply-6.json"}
+{"id":"surface-4","path":"surface-4.json"}
+{"id":"surface-6","path":"surface-6.json"}
+{"id":"buried-4","path":"buried-4.json"}
+{"id":"buried-6","path":"buried-6.json","sampling_windows":[{"id":"capture","port":"far","start_ps":300,"stop_ps":650,"limit_v":0.001}]}
+{"id":"buried-6-wide","path":"buried-6-wide.json","sampling_windows":[{"id":"capture","port":"far","start_ps":300,"stop_ps":650,"limit_v":0.001}]}
+{"id":"buried-6-gap","path":"buried-6-gap.json"}
+{"id":"buried-6-mixed","path":"buried-6-mixed.json"}
+{"id":"barrel-6-far-2","path":"barrel-6-far-2.json"}
+{"id":"barrel-6-near-2","path":"barrel-6-near-2.json"}
+{"id":"barrel-6-double-2","path":"barrel-6-double-2.json"}
+{"id":"transition-hop-6","path":"transition-hop-6.json"}
+{"id":"transition-hop-6-mixed","path":"transition-hop-6-mixed.json"}
+{"id":"transition-buried-6","path":"transition-buried-6.json"}

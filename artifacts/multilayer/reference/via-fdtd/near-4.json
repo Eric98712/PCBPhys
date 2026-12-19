@@ -1,0 +1,88 @@
+{
+  "actual_time_s": 2.499998360532827e-09,
+  "case": "near-4",
+  "csxcad": "0.7.0",
+  "end_criteria": 1e-12,
+  "format": "pcbphys.multilayer.via-fdtd/1",
+  "geometry": {
+    "antipad_radius_mm": 0.5,
+    "cells": [
+      105,
+      137,
+      73
+    ],
+    "copper_mm": 0.035,
+    "er": [
+      4.1,
+      3.7,
+      4.4,
+      4.2,
+      4.1
+    ],
+    "height_mm": [
+      0.16,
+      0.18,
+      0.3,
+      0.59,
+      0.16
+    ],
+    "land_radius_mm": 0.3,
+    "layers": [
+      [
+        0.0,
+        0.035
+      ],
+      [
+        0.195,
+        0.23
+      ],
+      [
+        0.41,
+        0.445
+      ],
+      [
+        0.745,
+        0.78
+      ],
+      [
+        1.37,
+        1.405
+      ],
+      [
+        1.565,
+        1.6
+      ]
+    ],
+    "n": 4,
+    "port_drive": [
+      1,
+      -1
+    ],
+    "port_x_mm": [
+      -4.0,
+      4.0
+    ],
+    "post_radius_mm": 0.17,
+    "return_y_mm": [
+      1.0
+    ],
+    "trace_width_mm": 0.4,
+    "x_mm": [
+      -5.0,
+      5.0
+    ],
+    "xy_pitch_mm": 0.05,
+    "y_mm": [
+      -6.0,
+      7.0
+    ]
+  },
+  "iterations": 58790,
+  "npz_sha256": "5d907e4e3c377eaf787344093b82cf539b2245b65877866a94a5a404a000ee07",
+  "openems": "0.37.0",
+  "reached_time_limit": true,
+  "script_sha256": "504d83a47adc71a2b6cf2ab5a0d293ecfa2fea783ff857035aa03d792bb86002",
+  "time_limit_s": 2.5e-09,
+  "time_step_s": 4.252421092928776e-14,
+  "xml_sha256": "f2a233a3314d6c6f26c988bb4f26fb48e1b46e050ffbdbea9b3b72add92932c4"
+}

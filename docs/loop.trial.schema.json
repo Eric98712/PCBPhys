@@ -1,0 +1,128 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "agreement_tolerance_nh": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000.0,
+      "title": "Agreement Tolerance Nh",
+      "type": "number"
+    },
+    "blank_repeats": {
+      "default": 0,
+      "maximum": 50,
+      "minimum": 0,
+      "title": "Blank Repeats",
+      "type": "integer"
+    },
+    "blank_specimen": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Blank Specimen"
+    },
+    "calibration": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Calibration",
+      "type": "string"
+    },
+    "extraction_tolerance_nh": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000.0,
+      "title": "Extraction Tolerance Nh",
+      "type": "number"
+    },
+    "format": {
+      "const": "pcbphys.loop.trial/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "left_specimen": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$",
+      "title": "Left Specimen",
+      "type": "string"
+    },
+    "max_hz": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000000000000.0,
+      "title": "Max Hz",
+      "type": "number"
+    },
+    "min_hz": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000000000000.0,
+      "title": "Min Hz",
+      "type": "number"
+    },
+    "points": {
+      "maximum": 100001,
+      "minimum": 9,
+      "title": "Points",
+      "type": "integer"
+    },
+    "provenance": {
+      "enum": [
+        "measured",
+        "numerical"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "reference_planes": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Reference Planes",
+      "type": "string"
+    },
+    "repeats": {
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Repeats",
+      "type": "integer"
+    },
+    "right_specimen": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$",
+      "title": "Right Specimen",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Source",
+      "type": "string"
+    },
+    "trial_id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$",
+      "title": "Trial Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "trial_id",
+    "provenance",
+    "source",
+    "reference_planes",
+    "calibration",
+    "left_specimen",
+    "right_specimen",
+    "repeats",
+    "min_hz",
+    "max_hz",
+    "points",
+    "extraction_tolerance_nh",
+    "agreement_tolerance_nh"
+  ],
+  "title": "Trial",
+  "type": "object"
+}

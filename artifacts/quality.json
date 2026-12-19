@@ -1,0 +1,446 @@
+{
+  "status": "ok",
+  "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+  "si_code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+  "loop_code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+  "stream_code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+  "caprange_code_sha256": "c951e7d5a60c346f85190c4675c09b3a075eb5aacca5c35315b45766c403f6a1",
+  "coupling_code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+  "feedback_code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+  "candidate_code_sha256": "fd45f8d9d597b3732655ff843e4c913d27adc308600bbe8eb8f696276581b4a3",
+  "loads_code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+  "s4p_code_sha256": "b5d732bf7107abe041598d37006876ae7ca19d4725b83c69f837150bcfbf99b1",
+  "python": "3.13.9",
+  "tools": {
+    "pytest": "9.2.0",
+    "ruff": "0.17.8",
+    "pydantic": "2.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "jsonschema": "4.26.0"
+  },
+  "pytest_passed": 1818,
+  "ruff_lint": true,
+  "ruff_format": true,
+  "requirements": true,
+  "kicad_drc": {
+    "partial-4-slot.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "606096103cd7cfd43df25182b76d4bb3a5b0cefa462e819d62dc05970fb4c732",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "partial-4-wide.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "partial-4.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "stepped-4.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "f432130658fe327de4d48ec257eacc7d1ca6736ae25682eaf5162d95d41f4421",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "four_wire.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "8e68ee8098da97d4e983f14f933b3a374f95345f32aa954c74439e4a594d60a1",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "dc_via.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "e6e1f4e8b8d1d743f016e526903ce711297dbfa776a4188cd0cee900a7048c36",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "slot-short.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "cc2c76a8ba27a2d169c0e78683f70c3ff3979158a4374cc4ddc16e209745ac4d",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "via-double.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "39c4ac25ef934354dc1e95f0538a4d8050318bd07946449c09a5da7e8dc48d52",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "via-far.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "86e93726d0cf760511413f128a7577e2e5ae79affff03c1399e4c20d8a29a88f",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "via-near.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "0cc8ef9296b1f5d00968eaafc56bd43b2638c4e148323af7b1e6e04c04a775b7",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "via-skew.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "c10fa50ca7ded1df9a3f854d2f27069c8c2b8b8cc036ef0a0e9a37616ecb86d8",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "barrel-6-double.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "b629ce7c1c2db993d5ef45b811df7d837f74a948a688c9638d731caf9997aac0",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "barrel-6-far.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "9b97036fad8f5a326f926a864110c98af166713d0fa97cab1057eba35418fac4",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "barrel-6-near.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "1f0a824e97ebc350e9729c64016be7bd196dc563e33f2dc222c033f0ac490d74",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "buried-4.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "0b0686d1aa994cef916da49583d64245d9421688e6b575753df8ddf5dd8f80a9",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "buried-6-gap.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "5b6b8108359a18102b1f3cb766a6e52cfd41226bbb671e120fa3cce18c3ee402",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "buried-6-mixed.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "aec7607c01a0a0eeb607e5bb45b25dfa3a45bf90184c7d86a20d0837c8783584",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "buried-6-wide.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "0bfb6e81503075c01db33e446d7c88f36a725d1d57b7647afadcc9d435f167af",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "buried-6.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "hop-6-mixed.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "2d5c1b93a25026caf933d7c87d74c1f6da4449f666da73a665fcc58ff207babc",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "hop-6.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "fd29631db9617fc90bc9ad36b1136e69fa26a3e2f0dc69f1d9b6df49d78b9d04",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "supply-4.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "f2381ba113ce27a2410d2e31379e7cd2377c97bed8a07e43ca01fbfcedc011ce",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "supply-6.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "c4d593ede645ff1776cae1ea5e49dffe4ca04ae59fc780b5b40685b4e418c6b7",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "surface-4-gap.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "2af9bdbd4637e689c957af13e1454e64215fe14dc6e2249cea9ca1a0984c8263",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "surface-4.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "65fc008e652c0de5483cf92b2e55d8ff75034f7a71ff9c087b0a873196e20c9d",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "surface-6.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "c50e52900955b8c204c2090ed605fd5c7509babace6dde54afe50e000f90421d",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "return_coupon.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "94d697ed0cb397372f9b1d901751eb0d9cef417409e3e103d18f96efb4c67c57",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "control.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "2b2af52a7aa4cf3e0b25340e493f97942a9c975dba9ff0bfcb5fb10f2a5962a8",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "pair.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "973b8335520b29b5256fe897ce449f75bc4f925e68663c52e57a82b9b26528d7",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "split.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "step.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    },
+    "wide.kicad_pcb": {
+      "version": "10.0.8",
+      "pcb_sha256": "e70c04edf0a3154d9d423d9b1ab6d05d71b44127666b7475ff67eb6de4c466e3",
+      "violations": 0,
+      "unconnected": 0,
+      "ignored_checks": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "footprint_type_mismatch"
+      ]
+    }
+  },
+  "scope": "Software tests and any listed native DRC checks. No hardware approval."
+}

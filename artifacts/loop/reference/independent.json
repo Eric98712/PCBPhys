@@ -1,0 +1,620 @@
+{
+  "assumption": "The panel reference holds the signal distribution fixed. No bounds.",
+  "barrels": {
+    "via-double": {
+      "collocation": [
+        {
+          "n": 16,
+          "return_fractions": [
+            0.5000000000000001,
+            0.5
+          ],
+          "section_nh": 0.4556918408856081,
+          "surface_relative": 0.00033143824053838693
+        },
+        {
+          "n": 32,
+          "return_fractions": [
+            0.5,
+            0.5
+          ],
+          "section_nh": 0.4555881710750513,
+          "surface_relative": 8.656008128076242e-07
+        },
+        {
+          "n": 64,
+          "return_fractions": [
+            0.5,
+            0.5
+          ],
+          "section_nh": 0.4555879009702771,
+          "surface_relative": 1.1765557357007607e-11
+        }
+      ],
+      "fourier": {
+        "balance_abs": 1.1102230246251565e-16,
+        "energy_work_relative": 1.9495215252609796e-16,
+        "order": 10,
+        "pair_exact_nh": null,
+        "pair_exact_relative": null,
+        "residual": 3.3306690738754696e-16,
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5000000000000001,
+          "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5
+        },
+        "section_nh": 0.45558790096660123,
+        "section_nh_per_mm": 0.45558790096660123,
+        "surface_relative": 1.707143849970239e-10,
+        "wrong_sign_peak": 0.0
+      },
+      "max_fraction_difference": 1.1102230246251565e-16,
+      "relative_difference": -8.068434809160863e-12
+    },
+    "via-far": {
+      "collocation": [
+        {
+          "n": 16,
+          "return_fractions": [
+            0.9999999999999999
+          ],
+          "section_nh": 1.1470674912619416,
+          "surface_relative": 0.00013337468334546172
+        },
+        {
+          "n": 32,
+          "return_fractions": [
+            0.9999999999999996
+          ],
+          "section_nh": 1.1469373158569427,
+          "surface_relative": 3.476980837551169e-07
+        },
+        {
+          "n": 64,
+          "return_fractions": [
+            1.0
+          ],
+          "section_nh": 1.146936976385037,
+          "surface_relative": 4.733623849582391e-12
+        }
+      ],
+      "fourier": {
+        "balance_abs": 4.440892098500626e-16,
+        "energy_work_relative": 1.5487833034833933e-16,
+        "order": 10,
+        "pair_exact_nh": 1.1469369763804147,
+        "pair_exact_relative": 0.0,
+        "residual": 8.881784197001252e-16,
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0000000000000002
+        },
+        "section_nh": 1.1469369763804147,
+        "section_nh_per_mm": 1.1469369763804147,
+        "surface_relative": 7.743916517416967e-16,
+        "wrong_sign_peak": 0.0
+      },
+      "max_fraction_difference": 2.220446049250313e-16,
+      "relative_difference": -4.030109579389318e-12
+    },
+    "via-near": {
+      "collocation": [
+        {
+          "n": 16,
+          "return_fractions": [
+            1.0
+          ],
+          "section_nh": 0.6968285697961824,
+          "surface_relative": 0.000321553641919343
+        },
+        {
+          "n": 32,
+          "return_fractions": [
+            0.9999999999999997
+          ],
+          "section_nh": 0.6966871312142944,
+          "surface_relative": 8.396177986391041e-07
+        },
+        {
+          "n": 64,
+          "return_fractions": [
+            1.0
+          ],
+          "section_nh": 0.6966867627638947,
+          "surface_relative": 1.1395595357128724e-11
+        }
+      ],
+      "fourier": {
+        "balance_abs": 1.1102230246251565e-16,
+        "energy_work_relative": 1.274860478281041e-16,
+        "order": 10,
+        "pair_exact_nh": 0.6966867627588808,
+        "pair_exact_relative": 4.440892098500626e-16,
+        "residual": 4.440892098500626e-16,
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999998
+        },
+        "section_nh": 0.6966867627588804,
+        "section_nh_per_mm": 0.6966867627588804,
+        "surface_relative": 1.4729451122451537e-10,
+        "wrong_sign_peak": 0.0
+      },
+      "max_fraction_difference": 2.220446049250313e-16,
+      "relative_difference": -7.197353824039965e-12
+    },
+    "via-ring": {
+      "collocation": [
+        {
+          "n": 16,
+          "return_fractions": [
+            0.25000000000000006,
+            0.25000000000000006,
+            0.25000000000000006,
+            0.25000000000000006
+          ],
+          "section_nh": 0.36476041647150215,
+          "surface_relative": 0.00035931694705424784
+        },
+        {
+          "n": 32,
+          "return_fractions": [
+            0.25,
+            0.25000000000000006,
+            0.25,
+            0.24999999999999997
+          ],
+          "section_nh": 0.36467073102071684,
+          "surface_relative": 9.387232066608149e-07
+        },
+        {
+          "n": 64,
+          "return_fractions": [
+            0.24999999999999994,
+            0.24999999999999983,
+            0.2499999999999999,
+            0.24999999999999994
+          ],
+          "section_nh": 0.36467049747658925,
+          "surface_relative": 1.2762478346178597e-11
+        }
+      ],
+      "fourier": {
+        "balance_abs": 3.3306690738754696e-16,
+        "energy_work_relative": 0.0,
+        "order": 10,
+        "pair_exact_nh": null,
+        "pair_exact_relative": null,
+        "residual": 8.881784197001252e-16,
+        "return_fractions": {
+          "G1": 0.24999999999999994,
+          "G2": 0.25,
+          "G3": 0.24999999999999986,
+          "G4": 0.25
+        },
+        "section_nh": 0.36467049747341496,
+        "section_nh_per_mm": 0.36467049747341496,
+        "surface_relative": 2.023591585407147e-10,
+        "wrong_sign_peak": 0.0
+      },
+      "max_fraction_difference": 1.6653345369377348e-16,
+      "relative_difference": -8.704592602271077e-12
+    },
+    "via-skew": {
+      "collocation": [
+        {
+          "n": 16,
+          "return_fractions": [
+            0.6252668816159768,
+            0.37473311838402257
+          ],
+          "section_nh": 0.537472956938973,
+          "surface_relative": 0.0003322180357208559
+        },
+        {
+          "n": 32,
+          "return_fractions": [
+            0.6252859446577961,
+            0.3747140553422039
+          ],
+          "section_nh": 0.5373677264187082,
+          "surface_relative": 8.67492304751716e-07
+        },
+        {
+          "n": 64,
+          "return_fractions": [
+            0.6252859942192807,
+            0.37471400578071923
+          ],
+          "section_nh": 0.5373674522028651,
+          "surface_relative": 1.1786348957462185e-11
+        }
+      ],
+      "fourier": {
+        "balance_abs": 3.3306690738754696e-16,
+        "energy_work_relative": 4.958497668297876e-16,
+        "order": 10,
+        "pair_exact_nh": null,
+        "pair_exact_relative": null,
+        "residual": 4.440892098500626e-16,
+        "return_fractions": {
+          "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.6252859942199542,
+          "f5a8612c-cc32-5659-8323-e367b16f058c": 0.37471400578004554
+        },
+        "section_nh": 0.5373674521991326,
+        "section_nh_per_mm": 0.5373674521991326,
+        "surface_relative": 1.6327299801357345e-10,
+        "wrong_sign_peak": 0.0
+      },
+      "max_fraction_difference": 6.73683331342545e-13,
+      "relative_difference": -6.945777286659904e-12
+    }
+  },
+  "bipolar": [
+    {
+      "exact_nh": 0.6966867627588808,
+      "geometry": {
+        "antipad_radius_mm": null,
+        "height_mm": 1.0,
+        "kind": "via",
+        "returns": [
+          {
+            "id": "return",
+            "radius_mm": 0.17,
+            "x_mm": 0.6,
+            "y_mm": 0.8
+          }
+        ],
+        "signal": {
+          "id": "signal",
+          "radius_mm": 0.17,
+          "x_mm": 0.0,
+          "y_mm": 0.0
+        }
+      },
+      "orders": [
+        6,
+        10,
+        18
+      ],
+      "relative_differences": [
+        2.1675994332781556e-12,
+        -1.1102230246251565e-16,
+        -3.3306690738754696e-16
+      ],
+      "section_nh": [
+        0.6966867627603909,
+        0.6966867627588806,
+        0.6966867627588805
+      ]
+    },
+    {
+      "exact_nh": 0.6764503588094031,
+      "geometry": {
+        "antipad_radius_mm": null,
+        "height_mm": 1.3,
+        "kind": "via",
+        "returns": [
+          {
+            "id": "return",
+            "radius_mm": 0.21,
+            "x_mm": 0.40800000000000003,
+            "y_mm": 0.544
+          }
+        ],
+        "signal": {
+          "id": "signal",
+          "radius_mm": 0.14,
+          "x_mm": 0.0,
+          "y_mm": 0.0
+        }
+      },
+      "orders": [
+        6,
+        10,
+        18
+      ],
+      "relative_differences": [
+        8.590385736084727e-09,
+        6.643574579356937e-13,
+        -1.1102230246251565e-16
+      ],
+      "section_nh": [
+        0.6764503646203726,
+        0.6764503588098525,
+        0.676450358809403
+      ]
+    },
+    {
+      "exact_nh": 0.3391171060882109,
+      "geometry": {
+        "antipad_radius_mm": null,
+        "height_mm": 0.72,
+        "kind": "via",
+        "returns": [
+          {
+            "id": "return",
+            "radius_mm": 0.16,
+            "x_mm": 0.24599999999999997,
+            "y_mm": 0.328
+          }
+        ],
+        "signal": {
+          "id": "signal",
+          "radius_mm": 0.08,
+          "x_mm": 0.0,
+          "y_mm": 0.0
+        }
+      },
+      "orders": [
+        6,
+        10,
+        18
+      ],
+      "relative_differences": [
+        2.584957203843885e-07,
+        1.2918910385906202e-10,
+        4.440892098500626e-16
+      ],
+      "section_nh": [
+        0.3391171937485315,
+        0.3391171061320211,
+        0.33911710608821105
+      ]
+    },
+    {
+      "exact_nh": 0.22180709774989676,
+      "geometry": {
+        "antipad_radius_mm": null,
+        "height_mm": 0.8,
+        "kind": "via",
+        "returns": [
+          {
+            "id": "return",
+            "radius_mm": 0.18,
+            "x_mm": 0.27,
+            "y_mm": 0.36000000000000004
+          }
+        ],
+        "signal": {
+          "id": "signal",
+          "radius_mm": 0.18,
+          "x_mm": 0.0,
+          "y_mm": 0.0
+        }
+      },
+      "orders": [
+        6,
+        10,
+        18
+      ],
+      "relative_differences": [
+        1.5979511355013187e-05,
+        4.054167157541144e-08,
+        3.6215475063272606e-13
+      ],
+      "section_nh": [
+        0.2218106421189339,
+        0.2218071067423273,
+        0.2218070977499771
+      ]
+    },
+    {
+      "exact_nh": 0.3989615936280865,
+      "geometry": {
+        "antipad_radius_mm": null,
+        "height_mm": 0.6,
+        "kind": "via",
+        "returns": [
+          {
+            "id": "return",
+            "radius_mm": 0.16,
+            "x_mm": 0.63,
+            "y_mm": 0.8400000000000001
+          }
+        ],
+        "signal": {
+          "id": "signal",
+          "radius_mm": 0.23,
+          "x_mm": 0.0,
+          "y_mm": 0.0
+        }
+      },
+      "orders": [
+        6,
+        10,
+        18
+      ],
+      "relative_differences": [
+        3.753086730284849e-11,
+        8.881784197001252e-16,
+        2.220446049250313e-16
+      ],
+      "section_nh": [
+        0.3989615936430599,
+        0.3989615936280868,
+        0.39896159362808653
+      ]
+    }
+  ],
+  "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+  "format": "pcbphys.loop.independent/1",
+  "hardware_validation": "not_established",
+  "processor_sha256": "656971ef0b24fa27f907dc2de00e4e3c67b33c6c8c1a281d3a2b8d531f13a006",
+  "slots": {
+    "slot": {
+      "collocation": [
+        {
+          "frozen_trace_nh": 1.9072559011716244,
+          "n": 6,
+          "negative_fraction": 0.49702094875854147,
+          "panels": 216,
+          "residual": 5.551115123125783e-16
+        },
+        {
+          "frozen_trace_nh": 1.9127395094253061,
+          "n": 10,
+          "negative_fraction": 0.49678962016555894,
+          "panels": 600,
+          "residual": 1.17354043149831e-15
+        },
+        {
+          "frozen_trace_nh": 1.914599410007924,
+          "n": 16,
+          "negative_fraction": 0.4967080075303973,
+          "panels": 1536,
+          "residual": 1.5543122344752192e-15
+        }
+      ],
+      "fraction_difference_frozen": -4.825546332520858e-06,
+      "relative_difference_frozen": 0.0010679259651702466,
+      "straight": {
+        "charge_tail": 2.5212160718579444e-14,
+        "max_fraction_difference": 5.362321584867491e-05,
+        "pulse_nh_per_mm": 0.4218094478018289,
+        "spectral_nh_per_mm": 0.4218004064724625
+      },
+      "stream": [
+        {
+          "energy_decrease_nh": 8.229567268869253e-05,
+          "frozen_trace_nh": 1.9225218445444574,
+          "mobile_negative_fraction": 0.49669258880196726,
+          "mobile_trace_nh": 1.9224395488717687,
+          "negative_fraction": 0.49669307605143226,
+          "order": 6
+        },
+        {
+          "energy_decrease_nh": 9.013317956108047e-05,
+          "frozen_trace_nh": 1.9178391107350552,
+          "mobile_negative_fraction": 0.4967004188310421,
+          "mobile_trace_nh": 1.9177489775554941,
+          "negative_fraction": 0.4967009265923836,
+          "order": 12
+        },
+        {
+          "energy_decrease_nh": 9.200188113855923e-05,
+          "frozen_trace_nh": 1.916644060430771,
+          "mobile_negative_fraction": 0.49670266947296215,
+          "mobile_trace_nh": 1.9165520585496325,
+          "negative_fraction": 0.49670318198406477,
+          "order": 20
+        }
+      ]
+    },
+    "slot-offset": {
+      "collocation": [
+        {
+          "frozen_trace_nh": 1.309285102578411,
+          "n": 6,
+          "negative_fraction": 0.7711472883395336,
+          "panels": 216,
+          "residual": 1.788499903732088e-15
+        },
+        {
+          "frozen_trace_nh": 1.3129521465884268,
+          "n": 10,
+          "negative_fraction": 0.7715603603016241,
+          "panels": 600,
+          "residual": 1.0755285551056204e-15
+        },
+        {
+          "frozen_trace_nh": 1.3142759937980917,
+          "n": 16,
+          "negative_fraction": 0.7717137331917291,
+          "panels": 1536,
+          "residual": 1.8457457784393227e-15
+        }
+      ],
+      "fraction_difference_frozen": 3.417539351402432e-06,
+      "relative_difference_frozen": 0.001236959615030342,
+      "straight": {
+        "charge_tail": 2.5212160718579444e-14,
+        "max_fraction_difference": 5.362321584867491e-05,
+        "pulse_nh_per_mm": 0.4218094478018289,
+        "spectral_nh_per_mm": 0.4218004064724625
+      },
+      "stream": [
+        {
+          "energy_decrease_nh": 0.0010598539196964296,
+          "frozen_trace_nh": 1.3212951372741886,
+          "mobile_negative_fraction": 0.7717372092585497,
+          "mobile_trace_nh": 1.3202352833544921,
+          "negative_fraction": 0.7713513239817054,
+          "order": 6
+        },
+        {
+          "energy_decrease_nh": 0.0011089493608016365,
+          "frozen_trace_nh": 1.3169579476533195,
+          "mobile_negative_fraction": 0.7720452242169462,
+          "mobile_trace_nh": 1.315848998292518,
+          "negative_fraction": 0.771642016816851,
+          "order": 12
+        },
+        {
+          "energy_decrease_nh": 0.0011209434677947883,
+          "frozen_trace_nh": 1.3159017001254238,
+          "mobile_negative_fraction": 0.77212462295166,
+          "mobile_trace_nh": 1.314780756657629,
+          "negative_fraction": 0.7717171507310805,
+          "order": 20
+        }
+      ]
+    },
+    "slot-short": {
+      "collocation": [
+        {
+          "frozen_trace_nh": 1.1563745616035157,
+          "n": 6,
+          "negative_fraction": 0.49856295428782127,
+          "panels": 216,
+          "residual": 6.661338147750939e-16
+        },
+        {
+          "frozen_trace_nh": 1.1599589351759645,
+          "n": 10,
+          "negative_fraction": 0.49849717913282815,
+          "panels": 600,
+          "residual": 1.1102230246251565e-15
+        },
+        {
+          "frozen_trace_nh": 1.1612486964546966,
+          "n": 16,
+          "negative_fraction": 0.49847630849828023,
+          "panels": 1536,
+          "residual": 1.4432899320127035e-15
+        }
+      ],
+      "fraction_difference_frozen": 0.00010329277778919899,
+      "relative_difference_frozen": 0.0013100336859186434,
+      "straight": {
+        "charge_tail": 2.5212160718579444e-14,
+        "max_fraction_difference": 5.362321584867491e-05,
+        "pulse_nh_per_mm": 0.4218094478018289,
+        "spectral_nh_per_mm": 0.4218004064724625
+      },
+      "stream": [
+        {
+          "energy_decrease_nh": 8.672606949988726e-05,
+          "frozen_trace_nh": 1.1669923849033683,
+          "mobile_negative_fraction": 0.4985931235867483,
+          "mobile_trace_nh": 1.1669056588338684,
+          "negative_fraction": 0.498593228671465,
+          "order": 6
+        },
+        {
+          "energy_decrease_nh": 9.496346194071137e-05,
+          "frozen_trace_nh": 1.163644670926662,
+          "mobile_negative_fraction": 0.49858016704488584,
+          "mobile_trace_nh": 1.1635497074647212,
+          "negative_fraction": 0.4985803021239798,
+          "order": 12
+        },
+        {
+          "energy_decrease_nh": 9.692748746314983e-05,
+          "frozen_trace_nh": 1.1627699713647814,
+          "mobile_negative_fraction": 0.49857946303743994,
+          "mobile_trace_nh": 1.1626730438773183,
+          "negative_fraction": 0.49857960127606943,
+          "order": 20
+        }
+      ]
+    }
+  }
+}

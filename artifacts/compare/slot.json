@@ -1,0 +1,355 @@
+{
+  "cases": [
+    {
+      "currents_a": {
+        "drive": 1.0
+      },
+      "dissipated_w": 0.0022625807765703347,
+      "id": "drive",
+      "input_power_w": 0.0022625807765698563,
+      "interface_loss_w": {},
+      "kelvin": {},
+      "layer_loss_w": {
+        "Cu": 0.0022625807765703347
+      },
+      "links": [],
+      "mesh_check": {
+        "observation_change_v": {
+          "sense": 4.637499741259703e-06
+        },
+        "passed": true,
+        "violations": []
+      },
+      "observation_sign_resolved": {
+        "sense": true
+      },
+      "observation_v": {
+        "sense": 0.0017711788616449325
+      },
+      "port_v": {
+        "drive": 0.0022625807765698563
+      },
+      "power_interval_w": [
+        0.0022625807763431197,
+        0.0022684497610992085
+      ],
+      "power_residual_w": -4.783499985006046e-16
+    }
+  ],
+  "format": "pcbphys.dc.result/1",
+  "h_ohm": [
+    [
+      0.0017711788616449325
+    ]
+  ],
+  "hardware_validation": "not_established",
+  "kelvin_error_ohm_per_drive": {},
+  "links": [],
+  "mesh_delta": {
+    "h_ohm": [
+      [
+        4.637499741259703e-06
+      ]
+    ],
+    "kelvin_error_ohm_per_drive": {},
+    "z_ohm": [
+      [
+        4.646262796805228e-06
+      ]
+    ]
+  },
+  "name": "slot",
+  "observations": [
+    {
+      "id": "sense",
+      "kelvin": null,
+      "negative": "S-",
+      "positive": "S+"
+    }
+  ],
+  "ports": [
+    {
+      "id": "drive",
+      "negative": "F-",
+      "positive": "F+"
+    }
+  ],
+  "provenance": {
+    "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+    "geometry_sha256": "2a33594d014eb056473b9a4d2ec426bdcbfe81953de00d869581db0b7da67eee",
+    "geos": "3.14.1",
+    "input_sha256": "25eccbde363848ce34f8cf22dc3ab94fb803304470b1d9042a11049dc9c15227",
+    "numpy": "2.3.5",
+    "protocol_sha256": "d2cd2601b8af994a5af3e899af036b8ab69a08804d1897d6a12e275f9bd5726a",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "version": "0.6.0"
+  },
+  "quality": {
+    "flux_indicator": {
+      "limit": 0.1,
+      "max": 0.01614363791108223,
+      "passed": true,
+      "per_port": [
+        0.01614363791108223
+      ],
+      "worst_edge": {
+        "contribution": 0.0008487689344954361,
+        "endpoints_mm": [
+          [
+            13.0,
+            4.0
+          ],
+          [
+            12.97887323943662,
+            4.125
+          ]
+        ],
+        "layer_index": 0,
+        "net": "plate",
+        "port_index": 0
+      }
+    },
+    "levels": [
+      {
+        "changes": {},
+        "checks": {
+          "initial_matrix_residual_a": 9.792167077193881e-14,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 9.792167077193881e-14,
+          "max_power_mismatch_normalized": 1.1293700034837307e-13,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_driving_resistance_ohm": 0.002257934513773051,
+          "min_symmetric_eigenvalue_ohm": 0.002257934513773051,
+          "passed": true
+        },
+        "copper_area_mm2": 101.99999999999999,
+        "driven_components": 1,
+        "interfaces": {},
+        "matrix_nnz": 7138,
+        "max_edge_mm": 0.4,
+        "mesh_nodes": 1486,
+        "physical_components": 1,
+        "triangles": 2714,
+        "unit_drives": 1,
+        "unknowns": 1441,
+        "wall_internal_nodes": 0,
+        "wall_triangles": 0
+      },
+      {
+        "changes": {
+          "h_ohm": {
+            "absolute_tolerance": 1e-07,
+            "change_at_index": 4.637499741259703e-06,
+            "limit_at_index": 1.7811788616449324e-05,
+            "max_abs_change": 4.637499741259703e-06,
+            "passed": true,
+            "worst_margin_index": [
+              0,
+              0
+            ]
+          },
+          "layer_loss_w_per_a2": {
+            "absolute_tolerance": 1e-07,
+            "change_at_index": 4.646262797028573e-06,
+            "limit_at_index": 2.2725807765703345e-05,
+            "max_abs_change": 4.646262797028573e-06,
+            "passed": true,
+            "worst_margin_index": [
+              0,
+              0,
+              0
+            ]
+          },
+          "z_ohm": {
+            "absolute_tolerance": 1e-07,
+            "change_at_index": 4.646262796805228e-06,
+            "limit_at_index": 2.272580776569856e-05,
+            "max_abs_change": 4.646262796805228e-06,
+            "passed": true,
+            "worst_margin_index": [
+              0,
+              0
+            ]
+          }
+        },
+        "checks": {
+          "initial_matrix_residual_a": 2.844391389089651e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 2.844391389089651e-13,
+          "max_power_mismatch_normalized": 2.1141786558701265e-13,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_driving_resistance_ohm": 0.0022625807765698563,
+          "min_normalized_power_increment": 0.0020535235006500447,
+          "min_symmetric_eigenvalue_ohm": 0.0022625807765698563,
+          "passed": true
+        },
+        "copper_area_mm2": 102.0,
+        "driven_components": 1,
+        "interfaces": {},
+        "matrix_nnz": 28074,
+        "max_edge_mm": 0.2,
+        "mesh_nodes": 5686,
+        "physical_components": 1,
+        "triangles": 10856,
+        "unit_drives": 1,
+        "unknowns": 5597,
+        "wall_internal_nodes": 0,
+        "wall_triangles": 0
+      }
+    ],
+    "passed": true,
+    "reasons": [],
+    "resolution_screen": {
+      "findings": [],
+      "passed": true
+    },
+    "surface_gap_screen": {
+      "abstain_at_or_below": 10,
+      "findings": [],
+      "passed": true,
+      "warn_at_or_below": 40
+    },
+    "variational_bounds": {
+      "available": true,
+      "diagonal_gap_ohm": [
+        5.868984756088758e-06
+      ],
+      "diagonal_gap_relative": [
+        0.002593933801995049
+      ],
+      "lower_power_matrix_ohm": [
+        [
+          0.0022625807763431197
+        ]
+      ],
+      "method": "potential_stream_p1",
+      "passed": true,
+      "roundoff_padding_ohm": [
+        2.2625807765698565e-13
+      ],
+      "scope": "terminal_power_and_z_only",
+      "upper_power_matrix_ohm": [
+        [
+          0.0022684497610992085
+        ]
+      ],
+      "z_entry_lower_ohm": [
+        [
+          0.00226258077634312
+        ]
+      ],
+      "z_entry_upper_ohm": [
+        [
+          0.0022684497610992085
+        ]
+      ]
+    }
+  },
+  "result_sha256": "17b73327496eed1b294095ef72990bba39142fe9c5937091ec4e0608009826bc",
+  "scope": "isothermal_ohmic_dc",
+  "specification": {
+    "cases": [],
+    "contacts": [
+      {
+        "contact_ohm_mm2": null,
+        "edge_mm": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.0
+          ]
+        ],
+        "holes_mm": [],
+        "id": "F+",
+        "layer": "Cu",
+        "mode": "ideal",
+        "net": "plate",
+        "outline_mm": null,
+        "pad": null
+      },
+      {
+        "contact_ohm_mm2": null,
+        "edge_mm": [
+          [
+            20.0,
+            0.0
+          ],
+          [
+            20.0,
+            6.0
+          ]
+        ],
+        "holes_mm": [],
+        "id": "F-",
+        "layer": "Cu",
+        "mode": "ideal",
+        "net": "plate",
+        "outline_mm": null,
+        "pad": null
+      }
+    ],
+    "format": "pcbphys.dc/1",
+    "layers": [
+      {
+        "id": "Cu",
+        "material": null,
+        "thickness_um": 35.0,
+        "z_mm": 0.0
+      }
+    ],
+    "material": {
+      "alpha_per_k": 0.0,
+      "rho20_ohm_m": 1.724e-08,
+      "source": "Fixed reference sheet"
+    },
+    "probes": [
+      {
+        "at_mm": [
+          3.0,
+          2.0
+        ],
+        "holes_mm": [],
+        "id": "S+",
+        "layer": "Cu",
+        "net": "plate",
+        "outline_mm": null,
+        "pad": null
+      },
+      {
+        "at_mm": [
+          17.0,
+          4.0
+        ],
+        "holes_mm": [],
+        "id": "S-",
+        "layer": "Cu",
+        "net": "plate",
+        "outline_mm": null,
+        "pad": null
+      }
+    ],
+    "resistors": [],
+    "settings": {
+      "absolute_tolerance_ohm": 1e-07,
+      "levels": 2,
+      "max_edge_mm": 0.4,
+      "max_nodes": 250000,
+      "relative_tolerance": 0.01,
+      "via_sides": 48
+    },
+    "temperature_c": 20.0,
+    "vias": []
+  },
+  "status": "ok",
+  "warnings": [],
+  "z_ohm": [
+    [
+      0.0022625807765698563
+    ]
+  ]
+}

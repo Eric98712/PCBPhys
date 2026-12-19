@@ -1,0 +1,188 @@
+{
+  "$defs": {
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "incident_v": {
+          "description": "Incident wave amplitude, not open-circuit EMF",
+          "maximum": 10000.0,
+          "minimum": 1e-09,
+          "title": "Incident V",
+          "type": "number"
+        },
+        "rise_ps": {
+          "description": "Incident Gaussian step 10 to 90 percent",
+          "maximum": 10000000.0,
+          "minimum": 2.5,
+          "title": "Rise Ps",
+          "type": "number"
+        },
+        "window_ps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "End time after incident midpoint",
+          "title": "Window Ps"
+        }
+      },
+      "required": [
+        "rise_ps",
+        "incident_v"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Shunt": {
+      "additionalProperties": false,
+      "properties": {
+        "capacitance_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Capacitance Pf",
+          "type": "number"
+        },
+        "resistance_ohm": {
+          "maximum": 10000000000.0,
+          "minimum": 0.01,
+          "title": "Resistance Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "resistance_ohm",
+        "capacitance_pf"
+      ],
+      "title": "Shunt",
+      "type": "object"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "edge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Edge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "lengths_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "maximum": 100000,
+                "minimum": 1e-05,
+                "type": "number"
+              },
+              "maxItems": 128,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lengths Mm"
+        },
+        "reference_ohm": {
+          "anyOf": [
+            {
+              "maximum": 100000.0,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Ohm"
+        },
+        "victim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Victim"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Variant",
+      "type": "object"
+    },
+    "Victim": {
+      "additionalProperties": false,
+      "description": "Passive small-signal endpoints, with all independent victim sources turned off.",
+      "properties": {
+        "far": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "near": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "near",
+        "far",
+        "source"
+      ],
+      "title": "Victim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "pcbphys.si.batch/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "variants": {
+      "items": {
+        "$ref": "#/$defs/Variant"
+      },
+      "maxItems": 4096,
+      "minItems": 1,
+      "title": "Variants",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "variants"
+  ],
+  "title": "BatchSpec",
+  "type": "object"
+}

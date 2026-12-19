@@ -1,0 +1,1162 @@
+{
+  "$defs": {
+    "Abstained": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "pcbphys.caprange.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "metrics": {
+          "title": "Metrics",
+          "type": "null"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality": {
+          "$ref": "#/$defs/Refusal"
+        },
+        "result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "finite_fourier_grid_piecewise_linear_far_shunt_capacitance",
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/Request"
+        },
+        "status": {
+          "const": "abstain",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "scope",
+        "hardware_validation",
+        "provenance",
+        "specification",
+        "result_sha256",
+        "status",
+        "quality",
+        "metrics"
+      ],
+      "title": "Abstained",
+      "type": "object"
+    },
+    "Accepted": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "pcbphys.caprange.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/Metrics"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality": {
+          "$ref": "#/$defs/Quality"
+        },
+        "result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "finite_fourier_grid_piecewise_linear_far_shunt_capacitance",
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/Request"
+        },
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "scope",
+        "hardware_validation",
+        "provenance",
+        "specification",
+        "result_sha256",
+        "status",
+        "quality",
+        "metrics"
+      ],
+      "title": "Accepted",
+      "type": "object"
+    },
+    "BoardSource": {
+      "additionalProperties": false,
+      "properties": {
+        "clearance_mm": {
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Clearance Mm",
+          "type": "number"
+        },
+        "nets": {
+          "description": "First net is the aggressor",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Nets",
+          "type": "array"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "port_inset_mm": {
+          "default": 0.0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Port Inset Mm",
+          "type": "number"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        },
+        "side_er": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side Er"
+        },
+        "signal_layer": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signal Layer"
+        }
+      },
+      "required": [
+        "path",
+        "nets",
+        "reference_net",
+        "clearance_mm"
+      ],
+      "title": "BoardSource",
+      "type": "object"
+    },
+    "Broadband": {
+      "additionalProperties": false,
+      "description": "Uniform slab diffusion and a finite, log-uniform distribution of relaxations.",
+      "properties": {
+        "faces": {
+          "description": "Assumed effective current-carrying broad faces",
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Faces",
+          "type": "integer"
+        },
+        "high_hz": {
+          "default": 1000000000000.0,
+          "maximum": 1000000000000000.0,
+          "minimum": 1000000.0,
+          "title": "High Hz",
+          "type": "number"
+        },
+        "low_hz": {
+          "default": 100000.0,
+          "maximum": 1000000000000.0,
+          "minimum": 1,
+          "title": "Low Hz",
+          "type": "number"
+        },
+        "model": {
+          "const": "broadband",
+          "title": "Model",
+          "type": "string"
+        },
+        "reference_hz": {
+          "description": "Frequency of er and loss tangent",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000000000.0,
+          "title": "Reference Hz",
+          "type": "number"
+        },
+        "return_factor": {
+          "description": "Effective return contribution divided by trace impedance",
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Return Factor",
+          "type": "number"
+        },
+        "rho_ohm_m": {
+          "description": "Conductor resistivity at operating temperature",
+          "maximum": 0.0001,
+          "minimum": 1e-10,
+          "title": "Rho Ohm M",
+          "type": "number"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "tan_delta": {
+          "maximum": 0.1,
+          "minimum": 0,
+          "title": "Tan Delta",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "rho_ohm_m",
+        "faces",
+        "return_factor",
+        "tan_delta",
+        "reference_hz",
+        "source"
+      ],
+      "title": "Broadband",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "incident_v": {
+          "description": "Incident wave amplitude, not open-circuit EMF",
+          "maximum": 10000.0,
+          "minimum": 1e-09,
+          "title": "Incident V",
+          "type": "number"
+        },
+        "rise_ps": {
+          "description": "Incident Gaussian step 10 to 90 percent",
+          "maximum": 10000000.0,
+          "minimum": 2.5,
+          "title": "Rise Ps",
+          "type": "number"
+        },
+        "window_ps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "End time after incident midpoint",
+          "title": "Window Ps"
+        }
+      },
+      "required": [
+        "rise_ps",
+        "incident_v"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Interval": {
+      "additionalProperties": false,
+      "properties": {
+        "chord_change_v": {
+          "minimum": 0,
+          "title": "Chord Change V",
+          "type": "number"
+        },
+        "hi_pf": {
+          "minimum": 0,
+          "title": "Hi Pf",
+          "type": "number"
+        },
+        "lo_pf": {
+          "minimum": 0,
+          "title": "Lo Pf",
+          "type": "number"
+        },
+        "screened_upper_v": {
+          "minimum": 0,
+          "title": "Screened Upper V",
+          "type": "number"
+        },
+        "time_screen": {
+          "minimum": 0,
+          "title": "Time Screen",
+          "type": "number"
+        },
+        "upper_v": {
+          "minimum": 0,
+          "title": "Upper V",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lo_pf",
+        "hi_pf",
+        "chord_change_v",
+        "upper_v",
+        "screened_upper_v",
+        "time_screen"
+      ],
+      "title": "Interval",
+      "type": "object"
+    },
+    "Lossless": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "lossless",
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "Lossless",
+      "type": "object"
+    },
+    "Metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "intervals": {
+          "items": {
+            "$ref": "#/$defs/Interval"
+          },
+          "maxItems": 4096,
+          "minItems": 1,
+          "title": "Intervals",
+          "type": "array"
+        },
+        "peak_at_ps": {
+          "title": "Peak At Ps",
+          "type": "number"
+        },
+        "peak_lower_v": {
+          "minimum": 0,
+          "title": "Peak Lower V",
+          "type": "number"
+        },
+        "peak_upper_v": {
+          "minimum": 0,
+          "title": "Peak Upper V",
+          "type": "number"
+        },
+        "peak_witness_pf": {
+          "minimum": 0,
+          "title": "Peak Witness Pf",
+          "type": "number"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "maxItems": 4097,
+          "minItems": 2,
+          "title": "Points",
+          "type": "array"
+        },
+        "screened_ceiling_v": {
+          "minimum": 0,
+          "title": "Screened Ceiling V",
+          "type": "number"
+        },
+        "screened_floor_v": {
+          "minimum": 0,
+          "title": "Screened Floor V",
+          "type": "number"
+        },
+        "screened_witness_pf": {
+          "minimum": 0,
+          "title": "Screened Witness Pf",
+          "type": "number"
+        },
+        "worst_case_budget": {
+          "enum": [
+            "within",
+            "exceeded",
+            "uncertain",
+            "not_requested"
+          ],
+          "title": "Worst Case Budget",
+          "type": "string"
+        }
+      },
+      "required": [
+        "peak_lower_v",
+        "peak_upper_v",
+        "peak_witness_pf",
+        "peak_at_ps",
+        "screened_witness_pf",
+        "screened_floor_v",
+        "screened_ceiling_v",
+        "worst_case_budget",
+        "points",
+        "intervals"
+      ],
+      "title": "Metrics",
+      "type": "object"
+    },
+    "Ply": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Height Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "height_mm",
+        "er"
+      ],
+      "title": "Ply",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "observed_change_v": {
+          "minimum": 0,
+          "title": "Observed Change V",
+          "type": "number"
+        },
+        "peak_at_ps": {
+          "title": "Peak At Ps",
+          "type": "number"
+        },
+        "peak_v": {
+          "minimum": 0,
+          "title": "Peak V",
+          "type": "number"
+        },
+        "pf": {
+          "minimum": 0,
+          "title": "Pf",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pf",
+        "peak_v",
+        "observed_change_v",
+        "peak_at_ps"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "board_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Board Sha256"
+        },
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "code_sha256",
+        "input_sha256",
+        "board_sha256"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Quality": {
+      "additionalProperties": false,
+      "properties": {
+        "determinant_floor": {
+          "minimum": 1e-07,
+          "title": "Determinant Floor",
+          "type": "number"
+        },
+        "dt_ps": {
+          "exclusiveMinimum": 0,
+          "title": "Dt Ps",
+          "type": "number"
+        },
+        "intervals": {
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Intervals",
+          "type": "integer"
+        },
+        "passed": {
+          "const": true,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "peak_replay_change_v": {
+          "minimum": 0,
+          "title": "Peak Replay Change V",
+          "type": "number"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "screen_limit": {
+          "exclusiveMinimum": 0,
+          "title": "Screen Limit",
+          "type": "number"
+        },
+        "si_at_max_pf": {
+          "additionalProperties": true,
+          "title": "Si At Max Pf",
+          "type": "object"
+        },
+        "time_screen_max": {
+          "minimum": 0,
+          "title": "Time Screen Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "passed",
+        "reasons",
+        "si_at_max_pf",
+        "determinant_floor",
+        "peak_replay_change_v",
+        "time_screen_max",
+        "screen_limit",
+        "dt_ps",
+        "intervals"
+      ],
+      "title": "Quality",
+      "type": "object"
+    },
+    "Refusal": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinates Mm"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "passed": {
+          "const": false,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "reasons",
+        "detail",
+        "coordinates_mm"
+      ],
+      "title": "Refusal",
+      "type": "object"
+    },
+    "Request": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "pcbphys.caprange/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "max_intervals": {
+          "default": 1024,
+          "maximum": 4096,
+          "minimum": 2,
+          "title": "Max Intervals",
+          "type": "integer"
+        },
+        "max_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Max Pf",
+          "type": "number"
+        },
+        "min_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Min Pf",
+          "type": "number"
+        },
+        "resolution_v": {
+          "default": 1e-06,
+          "exclusiveMinimum": 0,
+          "title": "Resolution V",
+          "type": "number"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/SiTask"
+        },
+        "window": {
+          "$ref": "#/$defs/Window"
+        }
+      },
+      "required": [
+        "format",
+        "task",
+        "min_pf",
+        "max_pf",
+        "source",
+        "window"
+      ],
+      "title": "Request",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "gap_mm": {
+          "anyOf": [
+            {
+              "maximum": 300,
+              "minimum": 1e-05,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Edge-to-edge. Omit for a single trace.",
+          "title": "Gap Mm"
+        },
+        "length_mm": {
+          "maximum": 100000,
+          "minimum": 1e-05,
+          "title": "Length Mm",
+          "type": "number"
+        },
+        "width_mm": {
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Width Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "length_mm",
+        "width_mm"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "properties": {
+        "extent_h": {
+          "default": 48.0,
+          "maximum": 96,
+          "minimum": 12,
+          "title": "Extent H",
+          "type": "number"
+        },
+        "modal_rtol": {
+          "default": 0.015,
+          "exclusiveMinimum": 0,
+          "maximum": 0.1,
+          "title": "Modal Rtol",
+          "type": "number"
+        },
+        "resolution": {
+          "default": 12,
+          "maximum": 48,
+          "minimum": 8,
+          "multipleOf": 2,
+          "title": "Resolution",
+          "type": "integer"
+        },
+        "scattering_atol": {
+          "default": 0.02,
+          "exclusiveMinimum": 0,
+          "maximum": 0.1,
+          "title": "Scattering Atol",
+          "type": "number"
+        },
+        "step_atol": {
+          "default": 0.01,
+          "description": "Fraction of incident voltage",
+          "exclusiveMinimum": 0,
+          "maximum": 0.1,
+          "title": "Step Atol",
+          "type": "number"
+        }
+      },
+      "title": "Settings",
+      "type": "object"
+    },
+    "Shunt": {
+      "additionalProperties": false,
+      "properties": {
+        "capacitance_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Capacitance Pf",
+          "type": "number"
+        },
+        "resistance_ohm": {
+          "maximum": 10000000000.0,
+          "minimum": 0.01,
+          "title": "Resistance Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "resistance_ohm",
+        "capacitance_pf"
+      ],
+      "title": "Shunt",
+      "type": "object"
+    },
+    "SiTask": {
+      "additionalProperties": false,
+      "properties": {
+        "edge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Edge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "format": {
+          "const": "pcbphys.si/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "kicad": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoardSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "loss": {
+          "discriminator": {
+            "mapping": {
+              "broadband": "#/$defs/Broadband",
+              "lossless": "#/$defs/Lossless"
+            },
+            "propertyName": "model"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Lossless"
+            },
+            {
+              "$ref": "#/$defs/Broadband"
+            }
+          ],
+          "title": "Loss"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "reference_ohm": {
+          "maximum": 100000.0,
+          "minimum": 0.1,
+          "title": "Reference Ohm",
+          "type": "number"
+        },
+        "segments": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Segment"
+              },
+              "maxItems": 128,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segments"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        },
+        "stackup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stackup"
+            },
+            {
+              "const": "from_board",
+              "type": "string"
+            }
+          ],
+          "title": "Stackup"
+        },
+        "sweep": {
+          "$ref": "#/$defs/Sweep"
+        },
+        "victim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Victim"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "stackup",
+        "loss",
+        "reference_ohm",
+        "sweep"
+      ],
+      "title": "SiTask",
+      "type": "object"
+    },
+    "Stackup": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "height_mm": {
+          "description": "Total dielectric below copper. Mirrored for stripline unless upper_plies are provided.",
+          "maximum": 10,
+          "minimum": 0.001,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "microstrip",
+            "stripline"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lower_plies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Ply"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Plies"
+        },
+        "side_er": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dielectric in the copper thickness beside an internal trace",
+          "title": "Side Er"
+        },
+        "source": {
+          "default": "user_specified_nominal",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "thickness_mm": {
+          "description": "Zero for an ideal sheet",
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Thickness Mm",
+          "type": "number"
+        },
+        "upper_plies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Ply"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Plies"
+        }
+      },
+      "required": [
+        "kind",
+        "height_mm",
+        "thickness_mm",
+        "er"
+      ],
+      "title": "Stackup",
+      "type": "object"
+    },
+    "Sweep": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "maximum": 16385,
+          "minimum": 2,
+          "title": "Points",
+          "type": "integer"
+        },
+        "start_hz": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Start Hz",
+          "type": "number"
+        },
+        "stop_hz": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000.0,
+          "title": "Stop Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stop_hz",
+        "points"
+      ],
+      "title": "Sweep",
+      "type": "object"
+    },
+    "Victim": {
+      "additionalProperties": false,
+      "description": "Passive small-signal endpoints, with all independent victim sources turned off.",
+      "properties": {
+        "far": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "near": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "near",
+        "far",
+        "source"
+      ],
+      "title": "Victim",
+      "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "limit_v": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional absolute voltage budget for the worst instant in the interval",
+          "title": "Limit V"
+        },
+        "port": {
+          "enum": [
+            "near",
+            "far"
+          ],
+          "title": "Port",
+          "type": "string"
+        },
+        "start_ps": {
+          "description": "Time relative to the incident 50% crossing",
+          "maximum": 1000000000.0,
+          "minimum": -1000000000.0,
+          "title": "Start Ps",
+          "type": "number"
+        },
+        "stop_ps": {
+          "description": "Inclusive. Use start_ps for a single instant",
+          "maximum": 1000000000.0,
+          "minimum": -1000000000.0,
+          "title": "Stop Ps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "port",
+        "start_ps",
+        "stop_ps"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Accepted"
+    },
+    {
+      "$ref": "#/$defs/Abstained"
+    }
+  ]
+}

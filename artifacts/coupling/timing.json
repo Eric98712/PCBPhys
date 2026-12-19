@@ -1,0 +1,500 @@
+{
+  "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+  "environment": {
+    "numpy": "2.3.5",
+    "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "python": "3.13.9",
+    "system": "Windows",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "format": "pcbphys.coupling.timing/1",
+  "hardware_validation": "not_established",
+  "measurements": {
+    "board_four_port": {
+      "distinct_tasks": 40,
+      "field_cache": {
+        "asymmetric": {
+          "hits": 120,
+          "misses": 0
+        },
+        "coated": {
+          "hits": 0,
+          "misses": 0
+        },
+        "symmetric": {
+          "hits": 480,
+          "misses": 0
+        }
+      },
+      "median_ms": 14.00625,
+      "metrics_sha256": "76132afd1d71c5a4c93517b0da217b321846adeb9f00e5f7710118b8451bb7d5",
+      "p95_ms": 16.956014999999997,
+      "requests_sha256": "e562bf4dc5ad85ab27a4da7533508df21964fff73a615a258ad69ae5fbb4b1e3",
+      "results_reused": 0,
+      "samples_ms": [
+        17.3002,
+        15.2931,
+        16.2144,
+        14.9952,
+        15.5799,
+        14.6778,
+        16.4571,
+        15.2921,
+        15.1666,
+        13.5718,
+        15.9765,
+        13.7478,
+        13.8408,
+        13.8672,
+        13.5235,
+        13.8618,
+        13.4103,
+        15.7834,
+        16.9379,
+        14.7362,
+        14.6397,
+        17.5629,
+        15.2352,
+        14.0865,
+        13.9531,
+        14.6651,
+        13.0258,
+        13.1227,
+        13.3082,
+        13.9659,
+        13.6743,
+        13.167,
+        13.3394,
+        13.5341,
+        12.8443,
+        13.3569,
+        14.0466,
+        13.5864,
+        14.107,
+        13.7673
+      ]
+    },
+    "change_overlap": {
+      "distinct_tasks": 40,
+      "field_cache": {
+        "asymmetric": {
+          "hits": 120,
+          "misses": 0
+        },
+        "coated": {
+          "hits": 0,
+          "misses": 0
+        },
+        "symmetric": {
+          "hits": 480,
+          "misses": 0
+        }
+      },
+      "median_ms": 0.9177500000000001,
+      "metrics_sha256": "4b5a38c5a5c0e4451371a1889c4d28bddd330bd9dae95a609c43d7cf29a27015",
+      "p95_ms": 1.0234949999999996,
+      "requests_sha256": "de6be056956e5ff183715621e044e8722280cd78df84bd7f4c069b4619e4d1dc",
+      "results_reused": 0,
+      "samples_ms": [
+        0.9936,
+        0.9451,
+        0.9248,
+        0.9298,
+        0.9039,
+        0.9342,
+        0.9018,
+        0.9244,
+        0.914,
+        0.925,
+        0.909,
+        0.9762,
+        1.4826,
+        0.9871,
+        0.9545,
+        0.9689,
+        0.9353,
+        0.8929,
+        0.9306,
+        0.9179,
+        0.9176,
+        0.8908,
+        0.9107,
+        0.902,
+        0.9095,
+        0.9183,
+        0.896,
+        1.1469,
+        1.017,
+        0.9408,
+        0.9012,
+        0.8934,
+        0.8966,
+        0.9179,
+        0.884,
+        0.9163,
+        0.8996,
+        0.8758,
+        0.914,
+        0.9107
+      ]
+    },
+    "change_overlap_coated_four_port": {
+      "distinct_tasks": 40,
+      "field_cache": {
+        "asymmetric": {
+          "hits": 120,
+          "misses": 0
+        },
+        "coated": {
+          "hits": 600,
+          "misses": 0
+        },
+        "symmetric": {
+          "hits": 480,
+          "misses": 0
+        }
+      },
+      "median_ms": 6.65715,
+      "metrics_sha256": "fad79ab79a8b4934b663a1502e8a4ad37ec021adb3662c5d325a53ed95ebda66",
+      "p95_ms": 7.564399999999999,
+      "requests_sha256": "68606ce142399d945b37dd077e5ca46590e4616a87a23074ed6332520c07786c",
+      "results_reused": 0,
+      "samples_ms": [
+        7.0191,
+        6.4942,
+        6.4087,
+        7.5564,
+        6.4927,
+        6.932,
+        6.4816,
+        7.0347,
+        6.5738,
+        6.9686,
+        6.735,
+        6.4748,
+        7.7164,
+        6.9859,
+        7.798,
+        6.5178,
+        7.0509,
+        6.7822,
+        7.057,
+        6.2901,
+        6.9992,
+        6.7318,
+        6.4514,
+        6.8991,
+        6.4368,
+        7.119,
+        6.5433,
+        6.8863,
+        6.3115,
+        6.4149,
+        6.8761,
+        6.1731,
+        6.5037,
+        6.1968,
+        6.3714,
+        6.5825,
+        6.4423,
+        7.4052,
+        6.5123,
+        6.9114
+      ]
+    },
+    "change_overlap_four_port": {
+      "distinct_tasks": 40,
+      "field_cache": {
+        "asymmetric": {
+          "hits": 120,
+          "misses": 0
+        },
+        "coated": {
+          "hits": 0,
+          "misses": 0
+        },
+        "symmetric": {
+          "hits": 480,
+          "misses": 0
+        }
+      },
+      "median_ms": 6.5649,
+      "metrics_sha256": "c3a3be319d96fbd7023c69a0b582eb6161f078be5af2369990e3f6a86e4e5b43",
+      "p95_ms": 7.0071,
+      "requests_sha256": "d2960c953ba3e760583358fa5e7370a04856244d2582648d830b7874e263a401",
+      "results_reused": 0,
+      "samples_ms": [
+        6.4346,
+        6.3764,
+        6.7565,
+        6.3696,
+        7.2708,
+        6.4773,
+        6.925,
+        6.538,
+        6.6125,
+        6.8006,
+        6.4092,
+        6.961,
+        6.1471,
+        7.0489,
+        6.5476,
+        6.2789,
+        7.0049,
+        6.4211,
+        6.6907,
+        6.5822,
+        6.9444,
+        6.1605,
+        6.6722,
+        6.6779,
+        6.38,
+        6.8336,
+        6.1451,
+        6.7439,
+        6.197,
+        6.1676,
+        6.8054,
+        6.1499,
+        6.8748,
+        6.3068,
+        6.2195,
+        6.6435,
+        6.2885,
+        6.7319,
+        6.3452,
+        6.7302
+      ]
+    },
+    "new_section": {
+      "distinct_tasks": 40,
+      "field_cache": {
+        "asymmetric": {
+          "hits": 0,
+          "misses": 120
+        },
+        "coated": {
+          "hits": 0,
+          "misses": 0
+        },
+        "symmetric": {
+          "hits": 474,
+          "misses": 6
+        }
+      },
+      "median_ms": 54.77945,
+      "metrics_sha256": "cd7d9a6d19fb9aa0ae28716d3a34d10e2abdaa66d591036e461857cbd6b10506",
+      "p95_ms": 60.269445,
+      "requests_sha256": "a7df7782bccc97745b72af743d3b8e842b19269346cc8ddd41dd717035698537",
+      "results_reused": 0,
+      "samples_ms": [
+        63.5281,
+        49.7915,
+        51.2311,
+        54.9697,
+        52.4591,
+        51.2639,
+        50.3535,
+        53.4724,
+        47.4813,
+        49.7792,
+        47.9026,
+        49.8591,
+        50.7391,
+        53.2774,
+        50.9032,
+        52.4917,
+        54.506,
+        52.9647,
+        52.4991,
+        53.4198,
+        56.243,
+        52.9586,
+        55.2584,
+        54.6367,
+        54.9222,
+        55.9055,
+        56.2047,
+        59.1521,
+        59.4456,
+        60.6636,
+        57.6959,
+        58.8639,
+        60.2487,
+        56.9427,
+        58.0863,
+        56.3554,
+        58.1824,
+        59.0424,
+        58.7925,
+        58.6669
+      ]
+    },
+    "new_section_coated_four_port": {
+      "distinct_tasks": 40,
+      "field_cache": {
+        "asymmetric": {
+          "hits": 0,
+          "misses": 120
+        },
+        "coated": {
+          "hits": 474,
+          "misses": 126
+        },
+        "symmetric": {
+          "hits": 474,
+          "misses": 6
+        }
+      },
+      "median_ms": 189.02429999999998,
+      "metrics_sha256": "ade4487ced9c29f8e4e458e1fc65bc3c668289b9029e503aebefa8ee83233954",
+      "p95_ms": 244.26845,
+      "requests_sha256": "a8e41466df53720bb72ab5ea0637b373b837392b18dad3694f6368438d534e28",
+      "results_reused": 0,
+      "samples_ms": [
+        345.7746,
+        174.5128,
+        178.5246,
+        183.6403,
+        177.6523,
+        178.5506,
+        175.3222,
+        176.7708,
+        179.5488,
+        175.5689,
+        178.7983,
+        175.2248,
+        179.5113,
+        179.2612,
+        183.1539,
+        185.5867,
+        204.7363,
+        202.7663,
+        202.6471,
+        193.8252,
+        185.889,
+        189.8515,
+        182.8927,
+        192.7736,
+        190.2259,
+        188.1852,
+        186.2459,
+        188.3212,
+        190.8221,
+        189.7274,
+        194.2756,
+        195.712,
+        195.0971,
+        207.814,
+        233.099,
+        222.0754,
+        231.0289,
+        244.0021,
+        235.3728,
+        249.3291
+      ]
+    },
+    "new_section_four_port": {
+      "distinct_tasks": 40,
+      "field_cache": {
+        "asymmetric": {
+          "hits": 0,
+          "misses": 120
+        },
+        "coated": {
+          "hits": 0,
+          "misses": 0
+        },
+        "symmetric": {
+          "hits": 474,
+          "misses": 6
+        }
+      },
+      "median_ms": 59.68705,
+      "metrics_sha256": "6ffd809bed17d9acdc540c5527d3c646f48643b47d6932b49d9d74925f111486",
+      "p95_ms": 64.96262999999999,
+      "requests_sha256": "308c9799d2910f030de0cb3f46e9e5999f81e0f5403bb07c066dd83cc87c82ad",
+      "results_reused": 0,
+      "samples_ms": [
+        70.4925,
+        55.1423,
+        56.6794,
+        58.4325,
+        56.6279,
+        56.0911,
+        56.6839,
+        56.8484,
+        56.607,
+        59.2966,
+        58.2092,
+        55.0175,
+        59.2498,
+        59.1299,
+        59.6598,
+        58.0221,
+        56.1023,
+        57.2732,
+        57.8922,
+        57.9414,
+        58.5469,
+        59.7143,
+        61.0252,
+        60.0993,
+        60.2612,
+        61.178,
+        62.8221,
+        62.8797,
+        63.6148,
+        63.2226,
+        61.5713,
+        62.1733,
+        62.4628,
+        62.3903,
+        61.688,
+        62.3777,
+        61.0987,
+        63.6704,
+        64.9575,
+        65.0601
+      ]
+    }
+  },
+  "result_sha256": "52f56299f0880f1ff134081ec420963f59b69cca8388bc297eedda6205d9535b",
+  "scope": "Resident evaluator. Includes parsing, validation, solving and response encoding, excluding process start, experiment creation and transport. Complete-response cache disabled. All tasks within each workload are distinct.",
+  "script_sha256": "e77574d945f2e30ea7c3a63f08440adf43e29f5262a82c6af5b6c1519daeda37",
+  "stream_code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+  "summary": {
+    "board_four_port": {
+      "median_ms": 14.00625,
+      "p95_ms": 16.956014999999997
+    },
+    "change_overlap": {
+      "median_ms": 0.9177500000000001,
+      "p95_ms": 1.0234949999999996
+    },
+    "change_overlap_coated_four_port": {
+      "median_ms": 6.65715,
+      "p95_ms": 7.564399999999999
+    },
+    "change_overlap_four_port": {
+      "median_ms": 6.5649,
+      "p95_ms": 7.0071
+    },
+    "new_section": {
+      "median_ms": 54.77945,
+      "p95_ms": 60.269445
+    },
+    "new_section_coated_four_port": {
+      "median_ms": 189.02429999999998,
+      "p95_ms": 244.26845
+    },
+    "new_section_four_port": {
+      "median_ms": 59.68705,
+      "p95_ms": 64.96262999999999
+    }
+  }
+}

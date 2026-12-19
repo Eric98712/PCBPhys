@@ -1,0 +1,206 @@
+{
+  "format": "pcbphys.transition.result/1",
+  "hardware_validation": "not_established",
+  "markers": [
+    {
+      "at_mm": [
+        125.0,
+        76.0
+      ],
+      "direct_returns": [
+        {
+          "at_mm": [
+            125.0,
+            75.0
+          ],
+          "distance_mm": 1.0,
+          "id": "a6c109b2-7c8d-53fd-bdaf-e7863efddc7a"
+        },
+        {
+          "at_mm": [
+            125.0,
+            77.0
+          ],
+          "distance_mm": 1.0,
+          "id": "b05be094-dd62-5405-bbb2-15fe7e9ea523"
+        }
+      ],
+      "id": "96e456d1-2e23-52d4-9439-7ddbeb3c6194",
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "reasons": [],
+      "reference_probes": [
+        {
+          "at_mm": [
+            124.15,
+            76.0
+          ],
+          "nets": [
+            "GND"
+          ],
+          "reference_layer": "In1.Cu",
+          "signal_layer": "F.Cu",
+          "width_mm": 0.4
+        },
+        {
+          "at_mm": [
+            125.85,
+            76.0
+          ],
+          "nets": [
+            "GND"
+          ],
+          "reference_layer": "In4.Cu",
+          "signal_layer": "B.Cu",
+          "width_mm": 0.4
+        }
+      ],
+      "stubs": []
+    }
+  ],
+  "metrics": {
+    "count": 1,
+    "longest_stub_mm": 0.0,
+    "max_nearest_return_mm": 1.0,
+    "stub_count": 0
+  },
+  "name": "transition-barrel-6-double",
+  "provenance": {
+    "board_sha256": "b629ce7c1c2db993d5ef45b811df7d837f74a948a688c9638d731caf9997aac0",
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "input_sha256": "19f595d12515254ccba6e93faf4027e3bf458bda18bf5620579ef22faeef705c"
+  },
+  "quality": {
+    "coordinates_mm": null,
+    "detail": null,
+    "passed": true,
+    "reasons": []
+  },
+  "result_sha256": "6d75083d114728bf70b78e1b08f4b220f1637e9109130fa38d042df01685b951",
+  "scope": "local_through_via_geometry",
+  "specification": {
+    "format": "pcbphys.transition/1",
+    "kicad": {
+      "net": "SIG",
+      "path": "boards/barrel-6-double.kicad_pcb",
+      "probe_offset_mm": 0.85,
+      "reference_net": "GND"
+    },
+    "name": "transition-barrel-6-double"
+  },
+  "stackup": {
+    "copper_count": 6,
+    "face_to_face_mm": 1.6,
+    "gaps": [
+      {
+        "above": "F.Cu",
+        "below": "In1.Cu",
+        "height_mm": 0.16,
+        "plies": [
+          {
+            "er": 4.1,
+            "height_mm": 0.16,
+            "material": "FR4",
+            "type": "prepreg"
+          }
+        ]
+      },
+      {
+        "above": "In1.Cu",
+        "below": "In2.Cu",
+        "height_mm": 0.18,
+        "plies": [
+          {
+            "er": 3.7,
+            "height_mm": 0.18,
+            "material": "FR4",
+            "type": "core"
+          }
+        ]
+      },
+      {
+        "above": "In2.Cu",
+        "below": "In3.Cu",
+        "height_mm": 0.3,
+        "plies": [
+          {
+            "er": 4.4,
+            "height_mm": 0.3,
+            "material": "FR4",
+            "type": "prepreg"
+          }
+        ]
+      },
+      {
+        "above": "In3.Cu",
+        "below": "In4.Cu",
+        "height_mm": 0.59,
+        "plies": [
+          {
+            "er": 4.2,
+            "height_mm": 0.59,
+            "material": "FR4",
+            "type": "core"
+          }
+        ]
+      },
+      {
+        "above": "In4.Cu",
+        "below": "B.Cu",
+        "height_mm": 0.16,
+        "plies": [
+          {
+            "er": 4.1,
+            "height_mm": 0.16,
+            "material": "FR4",
+            "type": "prepreg"
+          }
+        ]
+      }
+    ],
+    "layers": [
+      {
+        "id": "F.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.0
+      },
+      {
+        "id": "In1.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.195
+      },
+      {
+        "id": "In2.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.41
+      },
+      {
+        "id": "In3.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.745
+      },
+      {
+        "id": "In4.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 1.37
+      },
+      {
+        "id": "B.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 1.565
+      }
+    ],
+    "nominal_mm": 1.6,
+    "warnings": []
+  },
+  "status": "ok",
+  "warnings": [
+    "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+    "Reference metal is sampled only under each arm, not along the complete route.",
+    "Direct returns are same-net through conductors touching all sampled plane regions. Distance is centre to centre, not a pass threshold.",
+    "Stub length runs from the tap midplane to the outer copper face. Quarter-wave cases use uniform extreme gap permittivities; no pad, end or loading corrections.",
+    "No backdrill, capacitor path, launch impedance, resonance prediction or via S-parameters."
+  ]
+}

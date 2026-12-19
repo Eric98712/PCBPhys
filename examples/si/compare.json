@@ -1,0 +1,30 @@
+{
+  "format": "pcbphys.si.compare/1",
+  "metric": "fext_peak_v",
+  "margin": 0.002,
+  "scenarios": [
+    {
+      "id": "low-Dk",
+      "er": 3.9
+    },
+    {
+      "id": "high-Dk",
+      "er": 4.5
+    },
+    {
+      "id": "thin",
+      "height_mm": 0.18
+    },
+    {
+      "id": "thick",
+      "height_mm": 0.22
+    },
+    {
+      "id": "slow",
+      "edge": {
+        "rise_ps": 450,
+        "incident_v": 1
+      }
+    }
+  ]
+}

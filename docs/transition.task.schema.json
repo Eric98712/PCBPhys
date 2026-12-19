@@ -1,0 +1,70 @@
+{
+  "$defs": {
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "probe_offset_mm": {
+          "description": "Distance along each arm to test the reference under a trace-width disk",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Probe Offset Mm",
+          "type": "number"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "net",
+        "reference_net",
+        "probe_offset_mm"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "pcbphys.transition/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "kicad": {
+      "$ref": "#/$defs/Source"
+    },
+    "name": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "name",
+    "kicad"
+  ],
+  "title": "TransitionTask",
+  "type": "object"
+}

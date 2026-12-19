@@ -1,0 +1,15 @@
+{
+  "format": "pcbphys.si.compare/1",
+  "metric": "max_s11_abs",
+  "margin": 0.002,
+  "scenarios": [
+    {
+      "id": "Dk5",
+      "er": 5
+    },
+    {
+      "id": "Dk3.5",
+      "er": 3.5
+    }
+  ]
+}

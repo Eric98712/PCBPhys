@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCBPhys · 信号完整性实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#162733;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;--warm:#bb531f;--green:#00776a;--rule:#d8e0e5;--muted:#506673}main{max-width:1280px;padding:26px 40px 42px;margin:auto}
+a{color:#00665e;text-underline-offset:3px}nav{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:.1px;font-size:19px}nav small{font:12px Consolas,monospace;color:#5a7079;padding:4px 8px;border:1px solid #cedade;border-radius:5px}
+nav .links{display:flex;gap:7px 18px;flex-wrap:wrap;font-size:13px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+header{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0 22px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,32px);line-height:1.45;letter-spacing:.4px}header p{color:var(--muted);font-size:14px;margin-top:5px}
+button{color:inherit;background:transparent;border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:7px;transition:background .12s}button:hover{background:#e3ecee}button:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid #4583bc;outline-offset:2px}
+#tabs{display:flex;gap:3px;flex-wrap:wrap;padding:4px;background:#e8edf1;border-radius:10px}
+#tabs button{padding:8px 14px;color:#3f5461;font-size:14px}
+#tabs button[aria-pressed=true]{background:#193543;color:white;box-shadow:0 1px 3px #0b273820}
+article,figure,aside{margin:0;background:white;border:1px solid var(--rule);border-radius:14px}
+article{padding:22px 24px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h2{font-size:20px;line-height:1.5}#sub{margin-top:4px;font-size:14px;color:var(--muted)}
+#params,.seg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.seg{gap:3px;border:1px solid var(--rule);padding:3px;border-radius:9px}
+.seg button{padding:5px 11px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.seg button[aria-pressed=true]{background:#dff3ee;color:#005d53}
+#summary{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:28px;padding:18px 0}
+#layout{background:#f6f9fa;border:1px solid #e3e9eb;border-radius:10px;min-width:0;padding:6px 12px}
+#layout svg{width:100%;display:block}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:15px 16px}
+.metric{padding-left:13px;border-left:3px solid var(--rule);font-variant-numeric:tabular-nums;min-width:0}
+.metric span{font-size:13px;color:var(--muted)}.metric strong{display:block;font:600 clamp(22px,2.4vw,32px)/1.42 "Segoe UI",sans-serif;letter-spacing:-.5px}
+.metric i{font-weight:500;font-size:14px;font-style:normal;margin-left:5px;color:var(--muted)}
+#callout{grid-column:1/-1;background:#eff6f5;padding:10px 12px;font-size:14px;border-radius:8px;color:#214f4b}
+#details{border-top:1px solid var(--rule);padding:13px 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:600}.legend span:before{content:"";display:inline-block;vertical-align:middle;width:22px;height:3px;border-radius:4px;background:currentColor;margin-right:7px}
+.legend span:nth-child(2):before{background:repeating-linear-gradient(to right,currentColor 0 7px,transparent 7px 10px)}
+#plots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+figure{min-width:0;padding:17px 18px 12px;position:relative;overflow:hidden}
+figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-weight:650;font-size:16px}
+figcaption small{font:12px "Segoe UI","Microsoft YaHei",sans-serif;color:#49616c}
+.chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+.grid{stroke:#e2e9ed;stroke-width:1}.zero{stroke:#9bacb6;stroke-width:1}.label{font:12px "Segoe UI","Microsoft YaHei",sans-serif;fill:#526977}
+.readout{display:flex;align-items:center;min-height:29px;flex-wrap:wrap;gap:5px 15px;color:#506673;font:13px Consolas,"Microsoft YaHei",monospace;font-variant-numeric:tabular-nums;padding:7px 4px 0;border-top:1px solid #edf1f3}
+aside{padding:15px 20px;margin-top:18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px}
+aside p{color:#405663;font-size:14px}aside strong{font-size:15px;display:block;margin-bottom:4px}#files{display:flex;flex-direction:column;gap:4px;font-size:13px;min-width:95px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#536975;font-size:12px;margin-top:16px}
+@media(max-width:950px){main{padding:20px}#summary{grid-template-columns:1fr;gap:16px}#stats{grid-template-columns:1fr 1fr 1.8fr;align-items:center}#callout{grid-column:auto;font-size:13px}#layout svg{max-height:150px}#plots{gap:12px}figure{padding:14px 10px}.readout{font-size:12px}.metric strong{font-size:24px}}
+@media(max-width:760px){#plots{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr}#callout{grid-column:1/-1}main{padding:14px 12px}article{padding:16px 14px 0}#layout{padding:4px}.row{gap:12px}h2{font-size:18px}aside{grid-template-columns:1fr;padding:14px;gap:12px}#files{flex-direction:row;flex-wrap:wrap;gap:14px}#tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}#tabs button{padding:7px 5px}.seg button{padding:5px 8px;font-size:13px}.metric strong{font-size:22px}.metric i{font-size:12px}nav{padding-bottom:8px}header{padding-bottom:14px}.legend{font-size:12px}.metric{padding-left:8px}#summary{gap:13px}figcaption{padding:0 4px}aside p{font-size:13px}}
+@media(max-width:760px){#tabs button:nth-child(5){grid-column:1/-1}.seg{max-width:100%}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#00776a"/><path d="M6 21H11L16 8L21 21H26 M5 25H27" stroke="white" fill="none" stroke-width="2"/><circle cx="16" cy="8" r="2.3" fill="white"/></svg>PCBPhys <small id="packageVersion"></small></div>
+<div class="links"><a href="../coupling/index.html">双线耦合 ↗</a><a href="../stream/index.html">采样窗口 ↗</a><a href="../loop/index.html">回流探针 ↗</a><a href="../multilayer/index.html">多层板 ↗</a><a href="../../docs/si.md">方法与边界 ↗</a><a href="../index.html">直流评测 ↗</a></div>
+</nav>
+<header><div><h1>信号完整性实验台</h1><p>在相同激励下比较两份版图，查看反射、串扰和采样端干扰。</p></div>
+<div id="tabs" role="group" aria-label="选择实验"></div></header>
+<article>
+<div class="row"><div><h2 id="title"></h2><p id="sub"></p></div>
+<div id="params"><span id="parameter"></span><div class="seg" id="choice" role="group" aria-label="切换计算条件"></div></div></div>
+<div id="summary"><div id="layout"></div><div id="stats" aria-live="polite"></div></div>
+<div id="details"><div class="legend" id="legend"></div><span id="condition"></span></div>
+</article>
+<div id="plots"></div>
+<aside><div><strong id="caution"></strong><p id="notes"></p></div><div id="files"></div></aside>
+<footer><span>曲线来自已保存的计算结果。可移动指针、触摸或用方向键查值。</span><span>准静态传输线模型 · 研究原型 · 不用于硬件签核</span></footer>
+</main>
+<script>
+"use strict";
+const data=@@SI_DATA@@;
+const $=id=>document.getElementById(id),A="#bb531f",B="#00776a";
+$("packageVersion").textContent="v"+data.project_version;
+const labels={step:"线宽突变",pair:"平行串扰",sampling:"采样端干扰",vna:"实测对照"};
+if(data.circuit)labels.circuit="电路复核";
+const settings={step:70,pair:280,sampling:5,vna:0,circuit:"sampling"};
+let mode="step";
+const fmt=(v,d)=>Number(v).toFixed(d).replace(/^-/,"−");
+const peak=ys=>Math.max(...ys.map(x=>Math.abs(x)));
+function buttons(parent,values,active,act){
+  parent.replaceChildren();
+  for(const [key,name] of values){
+    const b=document.createElement("button");b.textContent=name;b.type="button";
+    b.setAttribute("aria-pressed",String(active===key));b.addEventListener("click",()=>{
+      act(key);const activeButton=document.getElementById(parent.id).querySelector('[aria-pressed=true]');
+      if(activeButton) activeButton.focus({preventScroll:true});
+    });parent.appendChild(b);
+  }
+}
+function stats(title,sub,pairs,note,legend,condition){
+  $("title").textContent=title;$("sub").textContent=sub;
+  $("stats").innerHTML=pairs.map(([caption,value,unit],i)=>'<div class="metric" style="border-color:'+[A,B][i]+'"><span>'+caption+'</span><strong style="color:'+[A,B][i]+'">'+value+'<i>'+unit+'</i></strong></div>').join("")+'<div id="callout">'+note+'</div>';
+  $("legend").innerHTML=legend.map((s,i)=>'<span style="color:'+[A,B][i]+'">'+s+'</span>').join("");
+  $("condition").textContent=condition;
+}
+function foot(title,txt,links){
+  $("caution").textContent=title;$("notes").textContent=txt;
+  $("files").innerHTML=links.map(([url,text])=>'<a href="'+url+'">'+text+' ↗</a>').join("");
+}
+function pcb(kind){
+  const single=kind==="step",vna=kind==="vna",sampling=kind==="sampling";
+  const term=(x,y,col)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="white" stroke="'+col+'" stroke-width="3"/>';
+  const line=(x1,y1,x2,y2,col,thick)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+col+'" stroke-width="'+thick+'" fill="none"/>';
+  const txt=(x,y,s,align="middle",color="#435d68")=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="13" text-anchor="'+align+'">'+s+'</text>';
+  let s="";
+  if(single){
+    s=txt(9,49,"原方案","start",A)+txt(9,105,"对照","start",B);
+    s+=line(90,44,205,44,A,13)+line(205,44,359,44,A,6.5)+line(359,44,474,44,A,13)+line(90,100,474,100,B,13);
+    s+=txt(144,24,"0.40 mm")+txt(282,24,"0.20 mm")+txt(419,24,"0.40 mm")+txt(282,82,"0.40 mm");
+    for(const x of [90,474])s+=term(x,44,A)+term(x,100,B);
+    s+=txt(282,136,"总长 50 mm  ·  中间 20 mm 改变线宽");
+  }else if(kind==="circuit"){
+    const record=data.circuit[settings.circuit];
+    s+=txt(12,21,"逐点电压差的最大绝对值（µV）","start");
+    for(const [i,m] of record.max_error_v.entries()){
+      const y=48+36*i,color=["#9aabb5","#597987",B][i],x=78+303*m/record.max_error_v[0];
+      s+=txt(12,y+5,[40,80,160][i]+" 段","start")+line(78,y,381,y,"#e1e8ec",14);
+      s+=line(78,y,x,y,color,14)+txt(495,y+5,fmt(m*1e6,2),"end",i===2?B:"#445a66");
+    }
+  }else if(vna){
+    s+=txt(12,20,"校准线","start")+txt(12,98,"阶跃线","start");
+    for(let i=0;i<5;i++){
+      const x=110+i*80;
+      s+=line(x-22,24,x+22,24,"#77919e",7)+term(x-22,24,"#77919e")+term(x+22,24,"#77919e");
+      s+=txt(x,51,["直通","+2.5","+10","+15","+50"][i]);
+    }
+    s+=line(86,94,178,94,B,15)+line(178,94,385,94,A,5)+line(385,94,482,94,B,15);
+    s+=term(86,94,B)+term(482,94,B)+txt(280,80,"0.88 mm × 20 mm");
+    s+=txt(278,133,"参考线宽 2.94 mm  ·  校准线标注相对长度（mm）");
+  }else{
+    for(const [x,col,delta,gap] of [[36,A,24,0.3],[293,B,44,0.8]]){
+      s+=txt(x+85,20,"边距 "+gap.toFixed(1)+" mm","middle",col);
+      s+=line(x,47,x+170,47,col,10)+line(x,47+delta,x+170,47+delta,col,10);
+      for(const t of [x,x+170])s+=term(t,47,col)+term(t,47+delta,col);
+      s+=txt(x+85,40,"激励 →")+txt(x,70+delta,"近端");
+      s+=txt(x+170,70+delta,sampling?"高阻端":"远端");
+    }
+    s+=txt(252,137,"平行长度 50 mm  ·  两根线宽均为 0.40 mm");
+  }
+  const desc=kind==="circuit"?"三种电路分段数对应的电压差":"铜线和参考结构示意，横纵比例不同";
+  $("layout").innerHTML='<svg viewBox="0 0 510 150" role="img" aria-label="'+desc+'">'+s+'</svg>';
+}
+
+let resizeHandle,renderedWidth;
+const cursorPositions=[];
+function plot(title,unit,series,lo,hi,ytop,ybot,xunit,precision,markers=[],shade=false){
+  const cursor=$("plots").children.length;
+  const panel=document.createElement("figure");$("plots").appendChild(panel);
+  const w=Math.min(650,Math.max(260,panel.clientWidth-28)),h=w<420?214:239;
+  const pad={l:47,r:18,t:20,b:35},inner=w-pad.l-pad.r,v=h-pad.t-pad.b;
+  const X=x=>pad.l+(x-lo)/(hi-lo)*inner,Y=y=>pad.t+(ytop-y)/(ytop-ybot)*v;
+  const label=(x,y,s,anchor="middle")=>'<text class="label" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+  const line=(x,y,a,b,cls="grid")=>'<line class="'+cls+'" x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'"/>';
+  let svg="";
+  if(shade) svg+='<rect x="'+X(6)+'" y="'+pad.t+'" width="'+(X(hi)-X(6))+'" height="'+v+'" fill="#fff3e4"/>';
+  for(let k=0;k<=4;k++){
+    const b=ybot+k*(ytop-ybot)/4;
+    svg+=line(X(lo),Y(b),X(hi),Y(b),Math.abs(b)<1e-10?"zero":"grid");
+    svg+=label(pad.l-7,Y(b)+4,fmt(b,ytop-ybot<2?2:(ytop-ybot<10?1:0)),"end");
+  }
+  const ticks=hi===6&&w>380?6:hi===14&&w>380?7:4;
+  for(let k=0;k<=ticks;k++){
+    const b=lo+k*(hi-lo)/ticks;
+    svg+=line(X(b),Y(ytop),X(b),Y(ybot))+label(X(b),h-12,fmt(b,hi<=3?2:(Number.isInteger(b)?0:1)));
+  }
+  for(const [b,s] of markers){
+    svg+='<path d="M'+X(b)+' '+pad.t+'v'+v+'" stroke="#82949f" stroke-dasharray="3,4"/>'+label(X(b),13,s);
+  }
+  for(const [i,[x,y]] of series.entries()){
+    const points=x.flatMap((t,j)=>t>=lo&&t<=hi?[[X(t).toFixed(2),Y(y[j]).toFixed(2)].join(",")]:[]);
+    svg+='<polyline points="'+points.join(" ")+'" stroke="'+[A,B][i]+'" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round" fill="none" '+(i?'stroke-dasharray="7,5"':'')+'/>';
+  }
+  panel.innerHTML='<figcaption>'+title+'<small>'+unit+' &nbsp; · &nbsp; '+xunit+'</small></figcaption><svg class="chart" viewBox="0 0 '+w+' '+h+'" tabindex="0" aria-label="'+title+'，用左右方向键查看数据">'+svg+'<g class="markers"></g></svg><div class="readout"></div>';
+  const chart=panel.querySelector(".chart"),markersGroup=panel.querySelector(".markers"),read=panel.querySelector(".readout");
+  const nearest=(values,t)=>values.reduce((best,a,i)=>Math.abs(a-t)<Math.abs(values[best]-t)?i:best,0);
+  let idx=0;
+  function show(x){
+    x=Math.max(lo,Math.min(hi,x));idx=nearest(series[0][0],x);
+    const position=series[0][0][idx];
+    cursorPositions[cursor]=position;
+    let info='<span>'+fmt(position,xunit==="ns"?3:2)+' '+xunit+'</span>';
+    let highlight='<path d="M'+X(position)+' '+pad.t+'v'+v+'" stroke="#758c98" stroke-width="1" opacity=".7"/>';
+    for(const [i,[xs,ys]] of series.entries()){
+      const id=nearest(xs,position),col=[A,B][i];
+      highlight+='<circle cx="'+X(xs[id])+'" cy="'+Y(ys[id])+'" r="4" fill="white" stroke-width="2.5" stroke="'+col+'"/>';
+      info+='<span style="color:'+col+'">'+fmt(ys[id],precision)+(unit==="幅度"?"":" "+unit)+'</span>';
+    }
+    read.innerHTML=info;markersGroup.innerHTML=highlight;
+  }
+  chart.addEventListener("pointermove",e=>{const r=chart.getBoundingClientRect();show(lo+((e.clientX-r.left)*w/r.width-pad.l)/inner*(hi-lo))});
+  chart.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault();show(series[0][0][idx+(e.key==="ArrowRight"?1:-1)]??series[0][0][idx]);
+    }
+  });
+  const [xs,ys]=series[0];
+  const initial=mode==="vna"?data.vna.features[settings.vna?"transfer":"model"].peak_GHz:
+    xs[ys.reduce((p,y,i)=>xs[i]>=lo&&xs[i]<=hi&&Math.abs(y)>Math.abs(ys[p])?i:p,nearest(xs,lo))];
+  show(cursorPositions[cursor]??initial);
+}
+function update(keepCursors=false){
+  clearTimeout(resizeHandle);
+  renderedWidth=window.innerWidth;
+  if(!keepCursors)cursorPositions.length=0;
+  $("plots").replaceChildren();pcb(mode);
+  buttons($("tabs"),Object.entries(labels),mode,key=>{mode=key;update()});
+  const v=settings[mode];
+  const opts=mode==="circuit"?[["step","反射"],["pair","远端串扰"],["sampling","采样端"]]:mode==="vna"?[[0,"名义叠层"],[1,"借用参考线"]]:Object.keys(data[mode]).map(n=>[+n,n+(mode==="sampling"?" pF":" ps")]);
+  $("parameter").textContent=mode==="circuit"?"对照信号":mode==="vna"?"预测依据":mode==="sampling"?"远端并联电容":"上升时间";
+  buttons($("choice"),opts,v,value=>{settings[mode]=value;update()});
+  if(mode==="circuit"){
+    const rec=data.circuit[v],t=rec.time_ps.map(x=>x/1000);
+    const [a,b]=[rec.si_v,rec.spice_v].map(xs=>xs.map(x=>x*1000)),diff=rec.si_v.map((x,i)=>(x-rec.spice_v[i])*1e6);
+    const lab={step:"收窄段反射电压",pair:"匹配远端串扰",sampling:"高阻端瞬态干扰"}[v];
+    stats("换成离散电路求解，波形相差多少？",lab+" · 1 V 入射 · "+(v==="step"?"70 ps 上升时间":"280 ps 上升时间 · 边距 0.30 mm"),
+      [["PCBPhys 绝对峰值",fmt(Math.abs(rec.si_peak.voltage_v)*1000,3),"mV"],["ngspice 绝对峰值",fmt(Math.abs(rec.raw_peak.voltage_v)*1000,3),"mV"]],
+      "160 段 LC 电路与传输线模型的最大逐点差为 <b>"+fmt(peak(diff),2)+" µV</b>。两者峰值分别取自各自的时间网格。",
+      ["PCBPhys","ngspice "+rec.version],"共用截面 L、C · 电路网格与时间步同步加密");
+    const lim=v==="step"?[-.2,1.2]:[-.5,2.5],amp=v==="step"?180:60,d=v==="step"?220:Math.ceil(peak(diff)*1.1);
+    plot(lab,"mV",[[t,a],[t,b]],...lim,amp,-amp,"ns",4);
+    plot("电压差 · PCBPhys − ngspice","µV",[[t,diff]],...lim,d,-d,"ns",3);
+    foot("电路对照能检验时域求解，无法验证实板寄生参数",
+      "同一组截面电感、电容分别用于传输线级联和分段电路。ngspice 的自适应时间点经线性插值与传输线波形对齐。电压差图放大两种算法的差值。横轴仅展示主要瞬态，峰值和误差按全记录计算。",
+      [["spice/"+v+".cir","160 段网表"],["reference/ngspice.json","复核数据"],["../../docs/si-validation.md","对照方法"]]);
+    return;
+  }
+  if(mode==="vna"){
+    const r=data.vna, band=r.bands,ref=v?"tug4":"tug",pred=v?"transfer":"model";
+    const err=v?"transfer_vs_four_standard_cal":"model_vs_tug";
+    const fa=r.features[pred],fb=r.features[ref];
+    const low=band["0.1-6GHz"][err].s11_mag_mae,high=band["above6-14GHz"][err].s11_mag_mae;
+    stats("模型和实测的反射峰差多少？","同一件公开微带试件 · 多线 TRL 校准 · 50 MHz 步进",
+      [["预测首峰",fmt(fa.peak_GHz,2),"GHz"],["实测首峰",fmt(fb.peak_GHz,2),"GHz"]],
+      "反射幅度平均绝对误差在 0.1–6 GHz 为 <b>"+fmt(low,4)+"</b>，在 6 GHz 以上至 14 GHz 为 <b>"+fmt(high,4)+"</b>。",
+      [v?"参考线迁移":"名义模型","VNA 实测"],v?"4 条校准线 · 探索性对照":"5 条校准线 · 未拟合阶跃线");
+    const f=r.frequency_hz.map(x=>x*1e-9);
+    for(const [key,name,top,bottom] of [["s11_abs","反射 |S₁₁|",.6,0],["s21_abs","传输 |S₂₁|",1.05,.55]]){
+      plot(name,"幅度",[pred,ref].map(k=>[f,r.curves[k][key]]),0,14,top,bottom,"GHz",4,[[6,"6 GHz"]],true);
+    }
+    foot("全频段仅供诊断",v?"用同套件 4 条参考线估计传播常数，按截面时延比修正相位。校准也改用这 4 条线。单件试验无法证明跨板型精度。":"浅橙色标出误差统计的第二频段。6 GHz 是分段点。14 GHz 全扫频超过本模型的横向尺寸筛选条件，评测器拒绝给整段打分。",
+      [["reference/vna.json","复算数据"],["../../validation/README.md","测量来源"]]);
+    return;
+  }
+  const rows=data[mode][v];
+  if(mode==="step"){
+    const [a,b]=rows,z=a.z;
+    stats("中间 20 mm 的走线变窄，反射有多大？","单端微带 · 1 V 入射 · 两端参考阻抗 50 Ω",
+      [["含窄段 |S₁₁| 峰值",fmt(a.metrics.max_s11_abs,3),""],["等宽线 |S₁₁| 峰值",fmt(b.metrics.max_s11_abs,3),""]],
+      "窄段准静态阻抗为 <b>"+fmt(z[1],2)+" Ω</b>。当前上升沿下，TDR 的最高读数为 <b>"+fmt(peak(a.tdr),2)+" Ω</b>。",
+      ["0.40 → 0.20 → 0.40 mm","全程 0.40 mm"],"介质厚 0.20 mm · 铜厚 35 µm · εᵣ = 4.2");
+    plot("表观 TDR 阻抗","Ω",rows.map(r=>[r.t_ns,r.tdr]),-.2,1,72,40,"ns",2,[[a.echo[1],"进入"],[a.echo[2],"离开"]]);
+    plot("反射 |S₁₁|","幅度",rows.map(r=>[r.ghz,r.s11]),0,6,.4,0,"GHz",4);
+    const xy=data.split.coordinates_mm;
+    foot("开槽对照板通过设计规则检查，评测器仍拒绝计算",
+      "B.Cu 在 ("+xy[0]+", "+xy[1]+") mm 附近缺少连续参考铜。原模型不能估计回流绕行。上图虚线标出进入和离开窄段的理想往返时刻，不含局部台阶寄生。",
+      [["step.json","70 ps 报告"],["../loop/index.html","开槽回流"],["step.s2p","二端口文件"]]);
+  }else{
+    const load=mode==="sampling";
+    const [a,b]=rows.map(r=>peak(r.far)),pct=100*(1-b/a);
+    stats(load?"高阻采样端会出现多大的瞬态干扰？":"拉开平行线，远端串扰能降低多少？",
+      load?"1 V 入射 · 上升时间 280 ps · 受扰线近端 50 Ω，远端 1 MΩ 并联电容":"1 V 入射 · 近端和远端均为 50 Ω 匹配端接",
+      [["0.30 mm 远端峰值",fmt(a,2),"mV"],["0.80 mm 远端峰值",fmt(b,2),"mV"]],
+      "将边距增至 0.80 mm 后，远端干扰的绝对峰值降低 <b>"+fmt(pct,1)+"%</b>。波形保留极性。",
+      ["边距 0.30 mm","边距 0.80 mm"],"介质厚 0.20 mm · 铜厚 35 µm · εᵣ = 4.2");
+    for(const [key,title] of [["near",load?"受扰线近端":"近端串扰 NEXT"],["far",load?"采样端瞬态":"远端串扰 FEXT"]]){
+      const span=Math.ceil(Math.max(...rows.map(r=>peak(r[key])))*1.1/10)*10;
+      plot(title,"mV",rows.map(r=>[r.t_ns,r[key]]),-.5,load?2.5:2,span,-span,"ns",2);
+    }
+    if(load) foot("采样时刻和输入电路会改变误差","这里计算受扰线的瞬态电压。外部电路用两个无源 RC 端接表示，未模拟 ADC 采样开关、放大器或量化过程。电容是示例值。",
+      [["sampling.json","5 pF 报告"],["sampling-compare.json","端接对照"]]);
+    else foot("先核对端口与激励","近端按驱动端定义。四端口按激励线近端、受扰线近端、激励线远端、受扰线远端排列。端接或上升沿改变时，串扰峰值也会改变。",
+      [["pair.json","280 ps 报告"],["compare.json","多工况对照"],["pair.s4p","四端口文件"]]);
+  }
+}
+window.addEventListener("resize",()=>{
+  clearTimeout(resizeHandle);
+  if(renderedWidth===window.innerWidth)return;
+  resizeHandle=setTimeout(()=>{
+    const controls="#tabs button, #choice button, svg.chart";
+    const focused=Array.from(document.querySelectorAll(controls)).indexOf(document.activeElement);
+    update(true);
+    if(focused>=0)document.querySelectorAll(controls)[focused]?.focus({preventScroll:true});
+  },70);
+});
+update();
+</script>
+</body></html>

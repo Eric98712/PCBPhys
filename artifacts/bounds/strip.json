@@ -1,0 +1,200 @@
+{
+  "available": true,
+  "base_reasons": [],
+  "cases": {
+    "load": {
+      "currents_a": {
+        "drive": 2.0
+      },
+      "kelvin_error_interval_v": {},
+      "kelvin_error_sign": {},
+      "kelvin_width_within_tolerance": {},
+      "observation_interval_v": {},
+      "observation_sign": {},
+      "observation_width_within_tolerance": {},
+      "power_interval_w": [
+        0.006567619046962241,
+        0.006567619048275858
+      ],
+      "power_width_within_tolerance": true
+    }
+  },
+  "checks": {
+    "column_component": [
+      0
+    ],
+    "direct_gap_diagonal_ohm": [
+      3.2018209033802104e-28
+    ],
+    "face_unknowns_including_gauges": 4804,
+    "hypercircle_mismatch_normalized": 1.142902538367252e-12,
+    "lower_roundoff_fraction_of_p1_loss": 1e-10,
+    "max_integrated_flux_residual_a": 8.562109354848246e-13,
+    "max_primal_residual_a": 2.4802382370125997e-13,
+    "p1_unknowns_including_gauges": 1635,
+    "triangles_including_walls": 3168,
+    "upper_roundoff_padding_ohm": [
+      1.6606701331061447e-13
+    ]
+  },
+  "columns": [
+    {
+      "id": "drive",
+      "kind": "port"
+    }
+  ],
+  "enclosure_sha256": "a26690501992881adf68a6fcee14ab90ebbb4b3b1fb9a1a0016494c2036bca39",
+  "extra_levels": 0,
+  "format": "pcbphys.dc.enclosure/1",
+  "hardware_validation": "not_established",
+  "lower_ohm": [
+    [
+      0.001641904761740572
+    ]
+  ],
+  "method": "p1_hybrid_rt0",
+  "protocol": {
+    "cases": [
+      {
+        "currents_a": {
+          "drive": 2.0
+        },
+        "id": "load"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_ohm_mm2": null,
+        "edge_mm": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.0
+          ]
+        ],
+        "holes_mm": [],
+        "id": "F+",
+        "layer": "F.Cu",
+        "mode": "ideal",
+        "net": "PWR",
+        "outline_mm": null,
+        "pad": null
+      },
+      {
+        "contact_ohm_mm2": null,
+        "edge_mm": [
+          [
+            20.0,
+            0.0
+          ],
+          [
+            20.0,
+            6.0
+          ]
+        ],
+        "holes_mm": [],
+        "id": "F-",
+        "layer": "F.Cu",
+        "mode": "ideal",
+        "net": "PWR",
+        "outline_mm": null,
+        "pad": null
+      }
+    ],
+    "format": "pcbphys.dc/1",
+    "layers": [
+      {
+        "id": "F.Cu",
+        "material": null,
+        "thickness_um": 35.0,
+        "z_mm": 0.0
+      }
+    ],
+    "material": {
+      "alpha_per_k": 0.00393,
+      "rho20_ohm_m": 1.724e-08,
+      "source": "Nominal copper, linear temperature coefficient"
+    },
+    "observations": [
+      {
+        "id": "sense",
+        "kelvin": null,
+        "negative": "S-",
+        "positive": "S+"
+      }
+    ],
+    "ports": [
+      {
+        "id": "drive",
+        "negative": "F-",
+        "positive": "F+"
+      }
+    ],
+    "probes": [
+      {
+        "at_mm": [
+          3.0,
+          2.0
+        ],
+        "holes_mm": [],
+        "id": "S+",
+        "layer": "F.Cu",
+        "net": "PWR",
+        "outline_mm": null,
+        "pad": null
+      },
+      {
+        "at_mm": [
+          17.0,
+          4.0
+        ],
+        "holes_mm": [],
+        "id": "S-",
+        "layer": "F.Cu",
+        "net": "PWR",
+        "outline_mm": null,
+        "pad": null
+      }
+    ],
+    "resistors": [],
+    "settings": {
+      "absolute_tolerance_ohm": 1e-07,
+      "levels": 2,
+      "max_edge_mm": 0.8,
+      "max_nodes": 250000,
+      "relative_tolerance": 0.01,
+      "via_sides": 48
+    },
+    "temperature_c": 20.0,
+    "vias": []
+  },
+  "provenance": {
+    "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+    "geometry_sha256": "ed691b02aeeb0ecabc1e1e5e6d8b0ba0649e84c8718567a6a87ec6a839ab7b7f",
+    "geos": "3.14.1",
+    "input_sha256": "2b75f3c133a3a42eb010edddb7ddb5d3d396d4d499e0c56e543dec5758eecbf0",
+    "numpy": "2.3.5",
+    "protocol_sha256": "277ffe4e0ac547ed139a23ae3cbed6953c212bd57654f5b210f4dc6330ef4b01",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "version": "0.6.0"
+  },
+  "reasons": [],
+  "result_sha256": "3e407753fa874a747df24facd0db062d3351777a78932bc7365362519af1d454",
+  "scope": "specified_continuum_sheet_and_shell_model_floating_point",
+  "status": "ok",
+  "unavailable_point_observations": [],
+  "upper_ohm": [
+    [
+      0.0016419047620689529
+    ]
+  ],
+  "warnings": [
+    "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+    "Check each interval width and sign before use. A valid interval may be too wide for a decision."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "format": "pcbphys.loop/1",
+  "er": 4.2,
+  "test_frequency_hz": 100000000,
+  "reference_ohm": 50,
+  "name": "四个等距回流孔",
+  "geometry": {
+    "kind": "via",
+    "height_mm": 1,
+    "signal": {
+      "id": "SIG",
+      "x_mm": 0,
+      "y_mm": 0,
+      "radius_mm": 0.17
+    },
+    "returns": [
+      {
+        "id": "G1",
+        "x_mm": 1,
+        "y_mm": 0,
+        "radius_mm": 0.17
+      },
+      {
+        "id": "G2",
+        "x_mm": 0,
+        "y_mm": 1,
+        "radius_mm": 0.17
+      },
+      {
+        "id": "G3",
+        "x_mm": -1,
+        "y_mm": 0,
+        "radius_mm": 0.17
+      },
+      {
+        "id": "G4",
+        "x_mm": 0,
+        "y_mm": -1,
+        "radius_mm": 0.17
+      }
+    ],
+    "antipad_radius_mm": 0.5
+  },
+  "source": "等径对称理想圆柱，圆形反焊盘半径 0.50 mm 仅用于另一种源边界对照。"
+}

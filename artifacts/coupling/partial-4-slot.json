@@ -1,0 +1,114 @@
+{
+  "context": {
+    "affected_reference": "In1.Cu",
+    "coating": null,
+    "net_names": [
+      "AGG",
+      "VIC"
+    ],
+    "reference_layers": [
+      "In1.Cu"
+    ],
+    "reference_net": "GND",
+    "signal_layer": "F.Cu",
+    "type": "kicad"
+  },
+  "family": "coupling",
+  "format": "pcbphys.coupling.result/1",
+  "hardware_validation": "not_established",
+  "intervals": [],
+  "metrics": null,
+  "port_order": [
+    "near1",
+    "near2",
+    "far1",
+    "far2"
+  ],
+  "provenance": {
+    "board_sha256": "606096103cd7cfd43df25182b76d4bb3a5b0cefa462e819d62dc05970fb4c732",
+    "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+    "input_sha256": "235d64c5f15a3812e04c108072fb06a426052e5ecf7da599f02ac112b5e3e142",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "version": "0.6.0"
+  },
+  "quality": {
+    "coordinates_mm": [
+      125.0,
+      76.0
+    ],
+    "detail": "In1.Cu / GND does not cover the selected traces and margin",
+    "diagnostics": {},
+    "passed": false,
+    "reasons": [
+      "reference_gap"
+    ],
+    "section_index": null
+  },
+  "reference_ohm": 50.0,
+  "resolved_stackup": {
+    "er": 4.2,
+    "height_mm": 0.2,
+    "kind": "microstrip",
+    "lower_plies": [
+      {
+        "er": 4.2,
+        "height_mm": 0.2
+      }
+    ],
+    "side_er": null,
+    "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+    "thickness_mm": 0.035,
+    "upper_plies": null
+  },
+  "result_sha256": "ddd6f5b08933230c9cb5c6c6fa8b474c95472ae4d10b177ae331b5a79b172973",
+  "scope": "lossless_four_port",
+  "sections": [],
+  "specification": {
+    "coating": null,
+    "format": "pcbphys.coupling/1",
+    "kicad": {
+      "clearance_mm": 1.5,
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "path": "boards/partial-4-slot.kicad_pcb",
+      "port_inset_mm": 0.0,
+      "reference_net": "GND",
+      "side_er": null,
+      "signal_layer": "F.Cu"
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "partial-4-slot",
+    "reference_ohm": 50.0,
+    "sections": null,
+    "settings": {
+      "coupling_atol": 0.001,
+      "extent_h": 96.0,
+      "matrix_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.01
+    },
+    "stackup": "from_board",
+    "sweep": {
+      "points": 161,
+      "start_hz": 0.0,
+      "stop_hz": 2000000000.0
+    }
+  },
+  "status": "abstain",
+  "sweep": null,
+  "warnings": [
+    "Ideal continuous reference, quasi-static fields. No conductor loss, end fringing, bends, vias, pads or active devices.",
+    "Bare conductors. Solder mask is omitted unless explicitly specified.",
+    "Integrated mutual terms are distributed geometry indicators, not lumped circuit elements.",
+    "Sensitivity reports changes under numerical checks. It excludes model error and material tolerances.",
+    "Matched equal real ports, incident wave on near1. Sampled maxima, not continuous bounds.",
+    "Signed projections are coherent contributions at the stated frequency, not the effect of deleting a section."
+  ]
+}

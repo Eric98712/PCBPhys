@@ -1,0 +1,40 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "Passive bridge with two copper legs and independent milliohm tolerances",
+  "material": {"rho20_ohm_m": 1.724e-8, "source": "Synthetic rectangular bridge, 20 C reference"},
+  "layers": [{"id":"F.Cu", "z_mm":0, "thickness_um":35}],
+  "copper": [
+    {"layer":"F.Cu","net":"SUPPLY","outline_mm":[[0,0],[1,0],[1,6],[0,6]]},
+    {"layer":"F.Cu","net":"A","outline_mm":[[2,0],[12,0],[12,2],[2,2]]},
+    {"layer":"F.Cu","net":"B","outline_mm":[[2,4],[12,4],[12,6],[2,6]]},
+    {"layer":"F.Cu","net":"RETURN","outline_mm":[[13,0],[14,0],[14,6],[13,6]]}
+  ],
+  "contacts":[
+    {"id":"P","layer":"F.Cu","net":"SUPPLY","outline_mm":[[0,0],[1,0],[1,6],[0,6]]},
+    {"id":"N","layer":"F.Cu","net":"RETURN","outline_mm":[[13,0],[14,0],[14,6],[13,6]]},
+    {"id":"A+","layer":"F.Cu","net":"A","edge_mm":[[2,0],[2,2]]},
+    {"id":"A-","layer":"F.Cu","net":"A","edge_mm":[[12,0],[12,2]]},
+    {"id":"B+","layer":"F.Cu","net":"B","edge_mm":[[2,4],[2,6]]},
+    {"id":"B-","layer":"F.Cu","net":"B","edge_mm":[[12,4],[12,6]]}
+  ],
+  "resistors":[
+    {"id":"RA","positive":"P","negative":"A+","resistance_ohm":0.001,"source":"Synthetic upper arm A"},
+    {"id":"RB","positive":"P","negative":"B+","resistance_ohm":0.001,"source":"Synthetic upper arm B"},
+    {"id":"DA","positive":"A-","negative":"N","resistance_ohm":0.001,"source":"Synthetic fixed lower arm A"},
+    {"id":"DB","positive":"B-","negative":"N","resistance_ohm":0.001,"source":"Synthetic fixed lower arm B"}
+  ],
+  "probes":[
+    {"id":"SA","layer":"F.Cu","net":"A","outline_mm":[[6.5,0],[7.5,0],[7.5,2],[6.5,2]]},
+    {"id":"SB","layer":"F.Cu","net":"B","outline_mm":[[6.5,4],[7.5,4],[7.5,6],[6.5,6]]}
+  ],
+  "ports":[{"id":"drive","positive":"P","negative":"N"}],
+  "observations":[
+    {"id":"differential","positive":"SA","negative":"SB"},
+    {"id":"arm_a","positive":"P","negative":"A+","kelvin":{"resistor":"RA","reference_ohm":0.001}}
+  ],
+  "cases":[
+    {"id":"drive","currents_a":{"drive":2}},
+    {"id":"reverse","currents_a":{"drive":-2}}
+  ],
+  "settings":{"max_edge_mm":0.5,"levels":2}
+}

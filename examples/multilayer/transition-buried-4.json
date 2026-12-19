@@ -1,0 +1,10 @@
+{
+  "name": "transition-buried-4",
+  "format": "pcbphys.transition/1",
+  "kicad": {
+    "path": "boards/buried-4.kicad_pcb",
+    "net": "AGG",
+    "reference_net": "GND",
+    "probe_offset_mm": 0.85
+  }
+}

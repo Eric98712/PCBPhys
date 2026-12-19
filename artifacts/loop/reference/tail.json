@@ -1,0 +1,300 @@
+{
+  "change_from_current_normalization_nh": -5.284949665942604e-05,
+  "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+  "common_end_ns": 29.999995601389877,
+  "components": {
+    "base2_slot": {
+      "current_centroid_ns": 1.6841253079152123,
+      "early_voltage_nh": 9.252724599603766,
+      "full_nh": 9.259276700246689,
+      "late_peak_relative_to_peak": 2.452550307457245e-05,
+      "late_voltage_nh": 0.006552100642920899
+    },
+    "base2_solid": {
+      "current_centroid_ns": 1.6650827268510988,
+      "early_voltage_nh": 7.353689320296941,
+      "full_nh": 7.355020584623553,
+      "late_peak_relative_to_peak": 4.181067866048345e-06,
+      "late_voltage_nh": 0.0013312643266113337
+    }
+  },
+  "extended_moment_nh": 1.904256115623137,
+  "fixtures": {
+    "base2_slot": {
+      "actual_time_s": 2.999999560138988e-08,
+      "case": "base2_slot",
+      "csxcad": "0.7.0",
+      "cutoff_hz": 900000000.0,
+      "end_criteria": 1e-09,
+      "format": "pcbphys.loop.long-tail/1",
+      "geometry": {
+        "box_extra_mm": 0,
+        "cells": [
+          43,
+          73,
+          39
+        ],
+        "dielectric_cells": 2,
+        "er": 4.2,
+        "half_slot_mm": [
+          1.0,
+          3
+        ],
+        "height_mm": 0.2,
+        "plane_y_mm": [
+          -6,
+          7
+        ],
+        "port_offset_mm": 9,
+        "voltage_odd_symmetry": true,
+        "width_mm": 0.2
+      },
+      "iterations": 170356,
+      "json_sha256": "d82cc5d69e72e2c43717e4999a4abd76a5c7c468555e80bdd79f2869741f631b",
+      "openems": "0.37.0",
+      "parent_json_sha256": "aff090268d61d5f6d18a93d17e56a203a21224f8ba7e30ceb550c5e631298cdf",
+      "parent_script_sha256": "a6529b850c86b9eedd81ff4c699044fbcf078c72eea3a6602dea18affd473786",
+      "prefix_max_change_relative_to_peak": {
+        "port_it_1": 0.0,
+        "port_ut_1": 0.0
+      },
+      "probe_samples": {
+        "port_it_1": 11358,
+        "port_ut_1": 11358
+      },
+      "script_sha256": "1ff0fd3af4ec4ddee96e8bfcf4ca5f808bc0d77e80bc8bf803d37fd68934130a",
+      "stop": "time_cap",
+      "time_limit_s": 3e-08,
+      "time_step_s": 1.761017845065033e-13,
+      "xml_sha256": "67c0c10bea4940833e8bf75959df22d057f06f6b32d956dcc0ce11bf75c9734c"
+    },
+    "base2_solid": {
+      "actual_time_s": 2.999999560138988e-08,
+      "case": "base2_solid",
+      "csxcad": "0.7.0",
+      "cutoff_hz": 900000000.0,
+      "end_criteria": 1e-09,
+      "format": "pcbphys.loop.long-tail/1",
+      "geometry": {
+        "box_extra_mm": 0,
+        "cells": [
+          43,
+          73,
+          39
+        ],
+        "dielectric_cells": 2,
+        "er": 4.2,
+        "half_slot_mm": null,
+        "height_mm": 0.2,
+        "plane_y_mm": [
+          -6,
+          7
+        ],
+        "port_offset_mm": 9,
+        "voltage_odd_symmetry": true,
+        "width_mm": 0.2
+      },
+      "iterations": 170356,
+      "json_sha256": "29b50706f3c965a6f1a5d81e78d6b2327929c81aa78a9f34e187c08afd4a2239",
+      "openems": "0.37.0",
+      "parent_json_sha256": "9a03d0d885d21090b1c1e7cb58e5bea951ba9c9f288d263ac5371565d238a78e",
+      "parent_script_sha256": "a6529b850c86b9eedd81ff4c699044fbcf078c72eea3a6602dea18affd473786",
+      "prefix_max_change_relative_to_peak": {
+        "port_it_1": 0.0,
+        "port_ut_1": 0.0
+      },
+      "probe_samples": {
+        "port_it_1": 11358,
+        "port_ut_1": 11358
+      },
+      "script_sha256": "1ff0fd3af4ec4ddee96e8bfcf4ca5f808bc0d77e80bc8bf803d37fd68934130a",
+      "stop": "time_cap",
+      "time_limit_s": 3e-08,
+      "time_step_s": 1.761017845065033e-13,
+      "xml_sha256": "741bf239b5adfe54c5ad2c4886c370212e59bc2b8c804d91e8052cc8a9b26e1c"
+    }
+  },
+  "format": "pcbphys.loop.tail-check/1",
+  "frequency_drift_nh": -0.0002940687659869212,
+  "fullwave_processor_sha256": "22c48f821c2c172ad737eecb160e1cb15dfc8b00cc8f9096b57f305180ec1c9f",
+  "hardware_validation": "not_established",
+  "late_voltage_delta_nh": 0.005220836316309565,
+  "limits": [
+    "Repeated numerical run on the same two-cell grid and with the same boundary conditions.",
+    "Cut and stop share the same clocks within the longer record. Initial samples compared separately.",
+    "The tail split is an algebraic diagnostic. It does not identify its physical or numerical origin.",
+    "Do not replace a failed cross-pulse check with the most favorable stop time."
+  ],
+  "moment_drift_nh": 0.005167986819650139,
+  "parent_moment_nh": 1.8990881288044026,
+  "prefix_minus_parent_nh": -9.157119507108291e-13,
+  "prefix_moment_nh": 1.8990881288034869,
+  "processor_sha256": "ce8dc7c767a9978b1fb38178f5fe0d1814d3cabd4f94e3441ae13273933b7e31",
+  "pulse_processor_sha256": "c04badce39112ca14883662184ec4a2fc658db6be58bf53833a5777f4d07b9e0",
+  "scope": "exploratory_window_extension_after_uniform_moment_check_failed",
+  "short_pulse_nh": 1.8875304838969715,
+  "trace": [
+    {
+      "end_ns": 4.0,
+      "frequency_nh": 1.8876241717052755,
+      "moment_nh": 1.8876461185348807,
+      "residual_dc_difference_ohm": 0.0025573955013511074
+    },
+    {
+      "end_ns": 5.0,
+      "frequency_nh": 1.8879853119416588,
+      "moment_nh": 1.8883891443456777,
+      "residual_dc_difference_ohm": 0.0022793473738976972
+    },
+    {
+      "end_ns": 6.000000000000001,
+      "frequency_nh": 1.8880542227502408,
+      "moment_nh": 1.8888592656377874,
+      "residual_dc_difference_ohm": 0.002153079733993621
+    },
+    {
+      "end_ns": 7.000000000000001,
+      "frequency_nh": 1.8881054266248736,
+      "moment_nh": 1.8902205338848743,
+      "residual_dc_difference_ohm": 0.0018688971062348274
+    },
+    {
+      "end_ns": 8.0,
+      "frequency_nh": 1.8878871284163452,
+      "moment_nh": 1.8928748406075862,
+      "residual_dc_difference_ohm": 0.0014062956466058705
+    },
+    {
+      "end_ns": 9.000000000000002,
+      "frequency_nh": 1.8875454484314345,
+      "moment_nh": 1.8960948560821311,
+      "residual_dc_difference_ohm": 0.0009264752451592627
+    },
+    {
+      "end_ns": 10.0,
+      "frequency_nh": 1.8869266496068517,
+      "moment_nh": 1.8990881288034869,
+      "residual_dc_difference_ohm": 0.0005374338841827685
+    },
+    {
+      "end_ns": 11.000000000000002,
+      "frequency_nh": 1.886575258121172,
+      "moment_nh": 1.9014210329890968,
+      "residual_dc_difference_ohm": 0.00026867706658300277
+    },
+    {
+      "end_ns": 12.000000000000002,
+      "frequency_nh": 1.886522087909806,
+      "moment_nh": 1.9029670054055963,
+      "residual_dc_difference_ohm": 0.0001087526665025327
+    },
+    {
+      "end_ns": 13.0,
+      "frequency_nh": 1.8865746001565613,
+      "moment_nh": 1.9038276729331889,
+      "residual_dc_difference_ohm": 2.7929447075579563e-05
+    },
+    {
+      "end_ns": 14.000000000000002,
+      "frequency_nh": 1.8866246068179766,
+      "moment_nh": 1.9042042179212615,
+      "residual_dc_difference_ohm": -4.475156412943572e-06
+    },
+    {
+      "end_ns": 15.000000000000002,
+      "frequency_nh": 1.8866357365521047,
+      "moment_nh": 1.9043002200975607,
+      "residual_dc_difference_ohm": -1.2138220419759252e-05
+    },
+    {
+      "end_ns": 16.0,
+      "frequency_nh": 1.8866347940901989,
+      "moment_nh": 1.9042744337672213,
+      "residual_dc_difference_ohm": -1.029271147874664e-05
+    },
+    {
+      "end_ns": 17.0,
+      "frequency_nh": 1.886634072194263,
+      "moment_nh": 1.9042289441119582,
+      "residual_dc_difference_ohm": -7.2035759714370784e-06
+    },
+    {
+      "end_ns": 18.000000000000004,
+      "frequency_nh": 1.886634840186324,
+      "moment_nh": 1.9042024225559588,
+      "residual_dc_difference_ohm": -5.509108065423376e-06
+    },
+    {
+      "end_ns": 19.0,
+      "frequency_nh": 1.8866346688440654,
+      "moment_nh": 1.904204944942391,
+      "residual_dc_difference_ohm": -5.653803425238298e-06
+    },
+    {
+      "end_ns": 20.0,
+      "frequency_nh": 1.8866327112338528,
+      "moment_nh": 1.9042264374504336,
+      "residual_dc_difference_ohm": -6.865753051138568e-06
+    },
+    {
+      "end_ns": 21.000000000000004,
+      "frequency_nh": 1.8866307036874774,
+      "moment_nh": 1.9042554234840097,
+      "residual_dc_difference_ohm": -8.416272219776679e-06
+    },
+    {
+      "end_ns": 22.000000000000004,
+      "frequency_nh": 1.8866303056429263,
+      "moment_nh": 1.9042802063840387,
+      "residual_dc_difference_ohm": -9.675379176772542e-06
+    },
+    {
+      "end_ns": 23.0,
+      "frequency_nh": 1.886630918867314,
+      "moment_nh": 1.9043003933804075,
+      "residual_dc_difference_ohm": -1.0654122764736541e-05
+    },
+    {
+      "end_ns": 24.000000000000004,
+      "frequency_nh": 1.8866314038733645,
+      "moment_nh": 1.9043074921674101,
+      "residual_dc_difference_ohm": -1.0984594810898278e-05
+    },
+    {
+      "end_ns": 25.000000000000004,
+      "frequency_nh": 1.8866315816338055,
+      "moment_nh": 1.9043101787481271,
+      "residual_dc_difference_ohm": -1.1103981192427948e-05
+    },
+    {
+      "end_ns": 26.0,
+      "frequency_nh": 1.886631366967391,
+      "moment_nh": 1.9043003916939076,
+      "residual_dc_difference_ohm": -1.0693090993389433e-05
+    },
+    {
+      "end_ns": 27.0,
+      "frequency_nh": 1.8866313109333426,
+      "moment_nh": 1.9042915236402287,
+      "residual_dc_difference_ohm": -1.0335689666657039e-05
+    },
+    {
+      "end_ns": 28.000000000000004,
+      "frequency_nh": 1.88663154625005,
+      "moment_nh": 1.9042791404613242,
+      "residual_dc_difference_ohm": -9.85591392391282e-06
+    },
+    {
+      "end_ns": 29.0,
+      "frequency_nh": 1.8866317779899822,
+      "moment_nh": 1.904269796682569,
+      "residual_dc_difference_ohm": -9.505207301249229e-06
+    },
+    {
+      "end_ns": 29.999995601389877,
+      "frequency_nh": 1.8866325808408648,
+      "moment_nh": 1.904256115623137,
+      "residual_dc_difference_ohm": -9.01231054804242e-06
+    }
+  ]
+}

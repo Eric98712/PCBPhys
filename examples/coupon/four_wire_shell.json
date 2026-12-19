@@ -1,0 +1,49 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "Periodic shell | Four-wire copper coupon D0, unbuilt design assumptions",
+  "temperature_c": 20,
+  "material": {
+    "rho20_ohm_m": 1.724e-8,
+    "alpha_per_k": 0.00393,
+    "source": "Nominal copper for a design-state prediction. No coupon data fitted."
+  },
+  "layers": [
+    {"id": "F.Cu", "z_mm": 0, "thickness_um": 35},
+    {"id": "B.Cu", "z_mm": 1.565, "thickness_um": 35}
+  ],
+  "kicad": {"path": "four_wire.kicad_pcb", "plating_um": 25, "via_model": "shell"},
+  "contacts": [
+    {"id": "CAL_F+", "pad": "TP1.1"},
+    {"id": "CAL_F-", "pad": "TP4.1"},
+    {"id": "A_F+", "pad": "TP5.1"},
+    {"id": "A_F-", "pad": "TP8.1"},
+    {"id": "B_F+", "pad": "TP9.1"},
+    {"id": "B_F-", "pad": "TP12.1"}
+  ],
+  "probes": [
+    {"id": "CAL_S+", "pad": "TP2.1"},
+    {"id": "CAL_S-", "pad": "TP3.1"},
+    {"id": "A_S+", "pad": "TP6.1"},
+    {"id": "A_S-", "pad": "TP7.1"},
+    {"id": "B_S+", "pad": "TP10.1"},
+    {"id": "B_S-", "pad": "TP11.1"}
+  ],
+  "ports": [
+    {"id": "CAL", "positive": "CAL_F+", "negative": "CAL_F-"},
+    {"id": "A", "positive": "A_F+", "negative": "A_F-"},
+    {"id": "B", "positive": "B_F+", "negative": "B_F-"}
+  ],
+  "observations": [
+    {"id": "CAL", "positive": "CAL_S+", "negative": "CAL_S-"},
+    {"id": "A", "positive": "A_S+", "negative": "A_S-"},
+    {"id": "B", "positive": "B_S+", "negative": "B_S-"}
+  ],
+  "cases": [
+    {"id": "cal_only", "currents_a": {"CAL": 0.1}},
+    {"id": "neck_only", "currents_a": {"A": 0.1}},
+    {"id": "vias_only", "currents_a": {"B": 0.1}},
+    {"id": "all_forward", "currents_a": {"CAL": 0.1, "A": 0.1, "B": 0.1}},
+    {"id": "all_reverse", "currents_a": {"CAL": -0.1, "A": -0.1, "B": -0.1}}
+  ],
+  "settings": {"max_edge_mm": 0.5, "levels": 3, "relative_tolerance": 0.003}
+}

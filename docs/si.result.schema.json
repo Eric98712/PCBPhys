@@ -1,0 +1,1082 @@
+{
+  "$defs": {
+    "BoardSource": {
+      "additionalProperties": false,
+      "properties": {
+        "clearance_mm": {
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Clearance Mm",
+          "type": "number"
+        },
+        "nets": {
+          "description": "First net is the aggressor",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Nets",
+          "type": "array"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "port_inset_mm": {
+          "default": 0.0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Port Inset Mm",
+          "type": "number"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        },
+        "side_er": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Side Er"
+        },
+        "signal_layer": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signal Layer"
+        }
+      },
+      "required": [
+        "path",
+        "nets",
+        "reference_net",
+        "clearance_mm"
+      ],
+      "title": "BoardSource",
+      "type": "object"
+    },
+    "Broadband": {
+      "additionalProperties": false,
+      "description": "Uniform slab diffusion and a finite, log-uniform distribution of relaxations.",
+      "properties": {
+        "faces": {
+          "description": "Assumed effective current-carrying broad faces",
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Faces",
+          "type": "integer"
+        },
+        "high_hz": {
+          "default": 1000000000000.0,
+          "maximum": 1000000000000000.0,
+          "minimum": 1000000.0,
+          "title": "High Hz",
+          "type": "number"
+        },
+        "low_hz": {
+          "default": 100000.0,
+          "maximum": 1000000000000.0,
+          "minimum": 1,
+          "title": "Low Hz",
+          "type": "number"
+        },
+        "model": {
+          "const": "broadband",
+          "title": "Model",
+          "type": "string"
+        },
+        "reference_hz": {
+          "description": "Frequency of er and loss tangent",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000000000.0,
+          "title": "Reference Hz",
+          "type": "number"
+        },
+        "return_factor": {
+          "description": "Effective return contribution divided by trace impedance",
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Return Factor",
+          "type": "number"
+        },
+        "rho_ohm_m": {
+          "description": "Conductor resistivity at operating temperature",
+          "maximum": 0.0001,
+          "minimum": 1e-10,
+          "title": "Rho Ohm M",
+          "type": "number"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "tan_delta": {
+          "maximum": 0.1,
+          "minimum": 0,
+          "title": "Tan Delta",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "rho_ohm_m",
+        "faces",
+        "return_factor",
+        "tan_delta",
+        "reference_hz",
+        "source"
+      ],
+      "title": "Broadband",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "incident_v": {
+          "description": "Incident wave amplitude, not open-circuit EMF",
+          "maximum": 10000.0,
+          "minimum": 1e-09,
+          "title": "Incident V",
+          "type": "number"
+        },
+        "rise_ps": {
+          "description": "Incident Gaussian step 10 to 90 percent",
+          "maximum": 10000000.0,
+          "minimum": 2.5,
+          "title": "Rise Ps",
+          "type": "number"
+        },
+        "window_ps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "End time after incident midpoint",
+          "title": "Window Ps"
+        }
+      },
+      "required": [
+        "rise_ps",
+        "incident_v"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Lossless": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "lossless",
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "Lossless",
+      "type": "object"
+    },
+    "Ply": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Height Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "height_mm",
+        "er"
+      ],
+      "title": "Ply",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "gap_mm": {
+          "anyOf": [
+            {
+              "maximum": 300,
+              "minimum": 1e-05,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Edge-to-edge. Omit for a single trace.",
+          "title": "Gap Mm"
+        },
+        "length_mm": {
+          "maximum": 100000,
+          "minimum": 1e-05,
+          "title": "Length Mm",
+          "type": "number"
+        },
+        "width_mm": {
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Width Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "length_mm",
+        "width_mm"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "properties": {
+        "extent_h": {
+          "default": 48.0,
+          "maximum": 96,
+          "minimum": 12,
+          "title": "Extent H",
+          "type": "number"
+        },
+        "modal_rtol": {
+          "default": 0.015,
+          "exclusiveMinimum": 0,
+          "maximum": 0.1,
+          "title": "Modal Rtol",
+          "type": "number"
+        },
+        "resolution": {
+          "default": 12,
+          "maximum": 48,
+          "minimum": 8,
+          "multipleOf": 2,
+          "title": "Resolution",
+          "type": "integer"
+        },
+        "scattering_atol": {
+          "default": 0.02,
+          "exclusiveMinimum": 0,
+          "maximum": 0.1,
+          "title": "Scattering Atol",
+          "type": "number"
+        },
+        "step_atol": {
+          "default": 0.01,
+          "description": "Fraction of incident voltage",
+          "exclusiveMinimum": 0,
+          "maximum": 0.1,
+          "title": "Step Atol",
+          "type": "number"
+        }
+      },
+      "title": "Settings",
+      "type": "object"
+    },
+    "Shunt": {
+      "additionalProperties": false,
+      "properties": {
+        "capacitance_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Capacitance Pf",
+          "type": "number"
+        },
+        "resistance_ohm": {
+          "maximum": 10000000000.0,
+          "minimum": 0.01,
+          "title": "Resistance Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "resistance_ohm",
+        "capacitance_pf"
+      ],
+      "title": "Shunt",
+      "type": "object"
+    },
+    "Stackup": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "height_mm": {
+          "description": "Total dielectric below copper. Mirrored for stripline unless upper_plies are provided.",
+          "maximum": 10,
+          "minimum": 0.001,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "microstrip",
+            "stripline"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lower_plies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Ply"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Plies"
+        },
+        "side_er": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dielectric in the copper thickness beside an internal trace",
+          "title": "Side Er"
+        },
+        "source": {
+          "default": "user_specified_nominal",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "thickness_mm": {
+          "description": "Zero for an ideal sheet",
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Thickness Mm",
+          "type": "number"
+        },
+        "upper_plies": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Ply"
+              },
+              "maxItems": 64,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Plies"
+        }
+      },
+      "required": [
+        "kind",
+        "height_mm",
+        "thickness_mm",
+        "er"
+      ],
+      "title": "Stackup",
+      "type": "object"
+    },
+    "Sweep": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "maximum": 16385,
+          "minimum": 2,
+          "title": "Points",
+          "type": "integer"
+        },
+        "start_hz": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Start Hz",
+          "type": "number"
+        },
+        "stop_hz": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000.0,
+          "title": "Stop Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stop_hz",
+        "points"
+      ],
+      "title": "Sweep",
+      "type": "object"
+    },
+    "Victim": {
+      "additionalProperties": false,
+      "description": "Passive small-signal endpoints, with all independent victim sources turned off.",
+      "properties": {
+        "far": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "near": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "near",
+        "far",
+        "source"
+      ],
+      "title": "Victim",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "else": {
+    "properties": {
+      "quality": {
+        "properties": {
+          "passed": {
+            "const": false
+          },
+          "reasons": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "ok"
+      }
+    }
+  },
+  "properties": {
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "format": {
+      "const": "pcbphys.si.result/1"
+    },
+    "geometry": {
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "hardware_validation": {
+      "const": "not_established"
+    },
+    "metric_changes": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "metrics": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "mode_order": {
+      "enum": [
+        [
+          "single"
+        ],
+        [
+          "even",
+          "odd"
+        ]
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "nominal_modal_flight_ps": {
+      "items": {
+        "type": "number"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "port_order": {
+      "enum": [
+        [
+          "near1",
+          "far1"
+        ],
+        [
+          "near1",
+          "near2",
+          "far1",
+          "far2"
+        ]
+      ]
+    },
+    "provenance": {
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code_sha256",
+        "input_sha256",
+        "version",
+        "python",
+        "numpy",
+        "scipy"
+      ],
+      "type": "object"
+    },
+    "quality": {
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "reasons"
+      ],
+      "type": "object"
+    },
+    "reference_ohm": {
+      "type": "number"
+    },
+    "result_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "scope": {
+      "const": "quasi_tem_passive_symmetric"
+    },
+    "sections": {
+      "items": {
+        "properties": {
+          "c_f_m": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "c_substrate_f_m": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "c_vacuum_f_m": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "effective_er": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "field_quality": {
+            "type": "object"
+          },
+          "flight_ps": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "gap_mm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "length_mm": {
+            "type": "number"
+          },
+          "offset_mm": {
+            "type": "number"
+          },
+          "rlgc": {
+            "items": {
+              "properties": {
+                "c_f_m": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "frequency_hz": {
+                  "type": "number"
+                },
+                "g_s_m": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "l_h_m": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "r_ohm_m": {
+                  "items": {
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "frequency_hz",
+                "r_ohm_m",
+                "l_h_m",
+                "g_s_m",
+                "c_f_m"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "width_mm": {
+            "type": "number"
+          },
+          "z_quasistatic_ohm": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "index",
+          "offset_mm",
+          "width_mm",
+          "length_mm",
+          "gap_mm",
+          "z_quasistatic_ohm",
+          "effective_er",
+          "flight_ps",
+          "c_vacuum_f_m",
+          "c_f_m",
+          "c_substrate_f_m",
+          "field_quality",
+          "rlgc"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "specification": {
+      "additionalProperties": false,
+      "properties": {
+        "edge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Edge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "format": {
+          "const": "pcbphys.si/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "kicad": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BoardSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "loss": {
+          "discriminator": {
+            "mapping": {
+              "broadband": "#/$defs/Broadband",
+              "lossless": "#/$defs/Lossless"
+            },
+            "propertyName": "model"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Lossless"
+            },
+            {
+              "$ref": "#/$defs/Broadband"
+            }
+          ],
+          "title": "Loss"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "reference_ohm": {
+          "maximum": 100000.0,
+          "minimum": 0.1,
+          "title": "Reference Ohm",
+          "type": "number"
+        },
+        "segments": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Segment"
+              },
+              "maxItems": 128,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segments"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        },
+        "stackup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stackup"
+            },
+            {
+              "const": "from_board",
+              "type": "string"
+            }
+          ],
+          "title": "Stackup"
+        },
+        "sweep": {
+          "$ref": "#/$defs/Sweep"
+        },
+        "victim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Victim"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "stackup",
+        "loss",
+        "reference_ohm",
+        "sweep"
+      ],
+      "title": "SiTask",
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "abstain"
+      ]
+    },
+    "sweep": {
+      "properties": {
+        "frequency_hz": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "s_imag": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "s_real": {
+          "items": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "frequency_hz",
+        "s_real",
+        "s_imag"
+      ],
+      "type": "object"
+    },
+    "time": {
+      "properties": {
+        "incident_v": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "reflected_v": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "tdr_ohm": {
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "type": "array"
+        },
+        "through_v": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "time_ps": {
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "time_ps",
+        "incident_v",
+        "reflected_v",
+        "through_v",
+        "tdr_ohm"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "format",
+    "status",
+    "quality",
+    "scope",
+    "hardware_validation",
+    "specification",
+    "provenance",
+    "reference_ohm",
+    "port_order",
+    "geometry",
+    "assumptions",
+    "metrics",
+    "metric_changes",
+    "result_sha256"
+  ],
+  "then": {
+    "properties": {
+      "metric_changes": {
+        "type": "object"
+      },
+      "metrics": {
+        "required": [
+          "max_s11_abs",
+          "max_insertion_loss_db",
+          "max_flight_ps"
+        ],
+        "type": "object"
+      },
+      "quality": {
+        "properties": {
+          "passed": {
+            "const": true
+          },
+          "reasons": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    "required": [
+      "sections",
+      "sweep",
+      "mode_order",
+      "time",
+      "nominal_modal_flight_ps"
+    ]
+  },
+  "title": "PCBPhys SI result v1",
+  "type": "object"
+}

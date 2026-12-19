@@ -1,0 +1,225 @@
+{
+  "$defs": {
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "incident_v": {
+          "description": "Incident wave amplitude, not open-circuit EMF",
+          "maximum": 10000.0,
+          "minimum": 1e-09,
+          "title": "Incident V",
+          "type": "number"
+        },
+        "rise_ps": {
+          "description": "Incident Gaussian step 10 to 90 percent",
+          "maximum": 10000000.0,
+          "minimum": 2.5,
+          "title": "Rise Ps",
+          "type": "number"
+        },
+        "window_ps": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "End time after incident midpoint",
+          "title": "Window Ps"
+        }
+      },
+      "required": [
+        "rise_ps",
+        "incident_v"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "edge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Edge"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "er": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Er"
+        },
+        "height_mm": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0.001,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height Mm"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "thickness_mm": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thickness Mm"
+        },
+        "victim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Victim"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "Shunt": {
+      "additionalProperties": false,
+      "properties": {
+        "capacitance_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Capacitance Pf",
+          "type": "number"
+        },
+        "resistance_ohm": {
+          "maximum": 10000000000.0,
+          "minimum": 0.01,
+          "title": "Resistance Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "resistance_ohm",
+        "capacitance_pf"
+      ],
+      "title": "Shunt",
+      "type": "object"
+    },
+    "Victim": {
+      "additionalProperties": false,
+      "description": "Passive small-signal endpoints, with all independent victim sources turned off.",
+      "properties": {
+        "far": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "near": {
+          "$ref": "#/$defs/Shunt"
+        },
+        "source": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "near",
+        "far",
+        "source"
+      ],
+      "title": "Victim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "pcbphys.si.compare/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "margin": {
+      "description": "Practical equivalence margin in the metric's native units",
+      "maximum": 1000000000000.0,
+      "minimum": 0,
+      "title": "Margin",
+      "type": "number"
+    },
+    "metric": {
+      "enum": [
+        "max_s11_abs",
+        "max_insertion_loss_db",
+        "max_next_abs",
+        "max_fext_abs",
+        "max_sdd11_abs",
+        "max_differential_insertion_loss_db",
+        "max_flight_ps",
+        "mode_skew_ps",
+        "max_z_deviation_ohm",
+        "max_reflected_fraction",
+        "next_peak_v",
+        "fext_peak_v",
+        "max_differential_reflected_fraction",
+        "loaded_near_peak_v",
+        "loaded_far_peak_v"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "maxItems": 64,
+      "title": "Scenarios",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "metric",
+    "margin"
+  ],
+  "title": "CompareSpec",
+  "type": "object"
+}

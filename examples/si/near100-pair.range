@@ -1,0 +1,60 @@
+{
+  "format": "pcbphys.caprange/1",
+  "task": {
+    "format": "pcbphys.si/1",
+    "stackup": {
+      "kind": "microstrip",
+      "height_mm": 0.2,
+      "thickness_mm": 0.035,
+      "er": 4.2,
+      "source": "Nominal SI test coupon, no mask or dielectric tolerance included"
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "reference_ohm": 50,
+    "sweep": {
+      "start_hz": 0,
+      "stop_hz": 6000000000,
+      "points": 301
+    },
+    "edge": {
+      "rise_ps": 280,
+      "incident_v": 1,
+      "window_ps": 9000
+    },
+    "name": "Parallel sensing line, 100 ohm near termination, 0.30 mm edge gap",
+    "kicad": {
+      "path": "boards/pair.kicad_pcb",
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "reference_net": "GND",
+      "clearance_mm": 2
+    },
+    "victim": {
+      "near": {
+        "resistance_ohm": 100,
+        "capacitance_pf": 0
+      },
+      "far": {
+        "resistance_ohm": 1000000,
+        "capacitance_pf": 5
+      },
+      "source": "Exploratory passive front end, fixed 100 ohm near shunt, 1 Mohm far shunt"
+    }
+  },
+  "min_pf": 2,
+  "max_pf": 10,
+  "source": "Assumed 2 to 10 pF of total far-end shunt capacitance. Not a vendor tolerance.",
+  "window": {
+    "id": "capture",
+    "port": "far",
+    "start_ps": 3150,
+    "stop_ps": 3250,
+    "limit_v": 0.001
+  },
+  "resolution_v": 1e-06,
+  "max_intervals": 1024
+}

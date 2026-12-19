@@ -1,0 +1,74 @@
+{
+  "board_sha256": "0b0686d1aa994cef916da49583d64245d9421688e6b575753df8ddf5dd8f80a9",
+  "copper_count": 4,
+  "face_to_face_mm": 1.6,
+  "format": "pcbphys.stackup/1",
+  "gaps": [
+    {
+      "above": "F.Cu",
+      "below": "In1.Cu",
+      "height_mm": 0.2,
+      "plies": [
+        {
+          "er": 4.2,
+          "height_mm": 0.2,
+          "material": "FR4",
+          "type": "prepreg"
+        }
+      ]
+    },
+    {
+      "above": "In1.Cu",
+      "below": "In2.Cu",
+      "height_mm": 0.2,
+      "plies": [
+        {
+          "er": 4.2,
+          "height_mm": 0.2,
+          "material": "FR4",
+          "type": "core"
+        }
+      ]
+    },
+    {
+      "above": "In2.Cu",
+      "below": "B.Cu",
+      "height_mm": 1.06,
+      "plies": [
+        {
+          "er": 4.2,
+          "height_mm": 1.06,
+          "material": "FR4",
+          "type": "prepreg"
+        }
+      ]
+    }
+  ],
+  "hardware_validation": "not_established",
+  "layers": [
+    {
+      "id": "F.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 0.0
+    },
+    {
+      "id": "In1.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 0.235
+    },
+    {
+      "id": "In2.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 0.47
+    },
+    {
+      "id": "B.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 1.565
+    }
+  ],
+  "nominal_mm": 1.6,
+  "result_sha256": "b1ffa3d6afb64be33ca7d328700094104a67a80b8eed4b4251d38c2f107eba2d",
+  "status": "ok",
+  "warnings": []
+}

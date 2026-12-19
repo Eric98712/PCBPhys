@@ -1,0 +1,51 @@
+{
+  "accepted": 0,
+  "blocked_candidates": {
+    "unknown_side_dielectric": 17
+  },
+  "blocked_examples": [],
+  "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+  "eligible": 0,
+  "evaluated": 0,
+  "format": "pcbphys.native-windows.result/1",
+  "hardware_validation": "not_established",
+  "input": {
+    "inset": null,
+    "layer": "In3.Cu",
+    "limit": 100,
+    "minimum": 2.0,
+    "mode": "both",
+    "nets": [],
+    "reference": "GND",
+    "side_er": null,
+    "stop_hz": 1000000000.0,
+    "uuids": []
+  },
+  "layers": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "B.Cu"
+  ],
+  "provenance": {
+    "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+    "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "files": {
+      ".kicad_pcb": "af069126f4b955fb6f59ae98ce755aa970730dd3612925a9bc5bde1950a9f893",
+      ".kicad_pro": "13711c722ab1bc3a094ddec202bd3e5214f1a80e45184f2b9edf1a769f93def1"
+    },
+    "has_physical_text": false,
+    "native": "10.0.8",
+    "native_messages": []
+  },
+  "result_sha256": "60f8e73b26f1f79475658206c5afaba0ded7082d4cba49d400fad92ac0175c17",
+  "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
+  "selection": "longest_clear_subwindow",
+  "stackup_sha256": "467d8f4ecfc0516842e0cf928af70915c03de35eedaac1867931ee9184cbddc8",
+  "status": "abstain",
+  "whole_route_evaluated": false,
+  "windows": []
+}

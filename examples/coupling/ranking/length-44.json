@@ -1,0 +1,49 @@
+{
+  "format": "pcbphys.coupling/1",
+  "name": "length-44",
+  "stackup": {
+    "kind": "microstrip",
+    "height_mm": 0.2,
+    "thickness_mm": 0.035,
+    "er": 4.2
+  },
+  "sections": [
+    {
+      "kind": "separate",
+      "lengths_mm": [
+        3,
+        18
+      ],
+      "widths_mm": [
+        0.4,
+        0.24
+      ]
+    },
+    {
+      "kind": "pair",
+      "length_mm": 44,
+      "widths_mm": [
+        0.4,
+        0.24
+      ],
+      "gap_mm": 0.15
+    },
+    {
+      "kind": "separate",
+      "lengths_mm": [
+        3,
+        18
+      ],
+      "widths_mm": [
+        0.4,
+        0.24
+      ]
+    }
+  ],
+  "reference_ohm": 50,
+  "sweep": {
+    "start_hz": 1850000000,
+    "stop_hz": 2150000000,
+    "points": 61
+  }
+}

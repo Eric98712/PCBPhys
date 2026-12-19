@@ -1,0 +1,49 @@
+{
+  "format": "pcbphys.si.compare/1",
+  "metric": "loaded_far_peak_v",
+  "margin": 0.002,
+  "scenarios": [
+    {
+      "id": "far-2pF",
+      "victim": {
+        "near": {
+          "resistance_ohm": 50,
+          "capacitance_pf": 0
+        },
+        "far": {
+          "resistance_ohm": 1000000,
+          "capacitance_pf": 2
+        },
+        "source": "Illustrative small-signal shunts, not an ADC device model"
+      }
+    },
+    {
+      "id": "far-10pF",
+      "victim": {
+        "near": {
+          "resistance_ohm": 50,
+          "capacitance_pf": 0
+        },
+        "far": {
+          "resistance_ohm": 1000000,
+          "capacitance_pf": 10
+        },
+        "source": "Illustrative small-signal shunts, not an ADC device model"
+      }
+    },
+    {
+      "id": "near-100ohm",
+      "victim": {
+        "near": {
+          "resistance_ohm": 100,
+          "capacitance_pf": 0
+        },
+        "far": {
+          "resistance_ohm": 1000000,
+          "capacitance_pf": 5
+        },
+        "source": "Illustrative small-signal shunts, not an ADC device model"
+      }
+    }
+  ]
+}

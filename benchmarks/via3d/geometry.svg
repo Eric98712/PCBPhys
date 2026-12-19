@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 370" width="1050" height="370" role="img" aria-labelledby="heading description">
+<title id="heading">过孔试件的子午剖面与同侧和对侧扇区</title>
+<desc id="description">截面为两张以同一片铜壁相连的环形落盘，顶层右侧注流，底层从右侧或左侧出流。弧线颜色分别表示上层流入和下层流出。长度示意不按比例。</desc>
+<defs>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;fill:#203e48}
+.caption{font-size:18px;font-weight:bold}.minor{font-size:13px;fill:#51666e}.axis{stroke:#65838b;stroke-width:1.25;fill:none}.in{stroke:#b45309;fill:none}.out{stroke:#087e82;fill:none}
+</style>
+<marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#65838b"/></marker>
+<g id="ring">
+<circle r="86" fill="#fce3c0" stroke="#bf8659" stroke-width="1.5"/>
+<circle r="38" fill="#c69159" stroke="#bf8659"/>
+<circle r="32" fill="#fff" stroke="#996630"/>
+<line x1="-100" y1="0" x2="100" y2="0" stroke="#657b86" stroke-dasharray="3 4"/>
+<path d="M0 0 L72 -72 M0 0 L72 72" stroke="#aa8262" stroke-dasharray="3 3" fill="none"/>
+<path d="M60.811 -60.811 A86 86 0 0 1 60.811 60.811" class="in" stroke-width="7"/>
+<text x="47" y="5" text-anchor="middle" class="minor">90°</text>
+</g>
+</defs>
+<rect width="1050" height="370" fill="#fff"/>
+<path d="M405 20V344" stroke="#d3dedc"/>
+<text x="24" y="34" class="caption">孔轴一侧的 r–z 剖面</text>
+<path d="M56 302V58M56 302H371" class="axis" marker-end="url(#arrow)"/>
+<text x="40" y="67">z</text><text x="368" y="324">r</text>
+<path d="M141 79 H351V102H163V257H351V280H141Z" fill="#f6cb94" stroke="#a36935" stroke-width="1.5"/>
+<path d="M163 80V102M163 257V279M141 90.5H351M141 268.5H351" stroke="#8c5a2d" stroke-dasharray="4 3"/>
+<path d="M351 79v23" stroke-width="5" class="in"/><path d="M351 257v23" stroke-width="5" class="out"/>
+<text x="100" y="184" text-anchor="middle">孔内</text>
+<path d="M205 94V265" class="axis" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect x="193" y="166" width="25" height="25" fill="white"/><text x="205" y="184" text-anchor="middle">h</text>
+<path d="M141 280V306M163 280V306M351 280V306" class="axis"/>
+<text x="138" y="323">b</text><text x="160" y="323">a</text><text x="346" y="323">R</text>
+<text x="265" y="144" text-anchor="middle">铜厚 35 µm</text>
+<text x="265" y="189" text-anchor="middle">绝缘间隙</text>
+<text x="265" y="228" text-anchor="middle">孔铜 25 µm</text>
+<path d="M220 219L155 207" class="axis" marker-end="url(#arrow)"/>
+<text x="24" y="354" class="minor">截面不按比例，h 取两张铜箔中心距。</text>
+<text x="433" y="34" class="caption">俯视图 · 两层叠放</text>
+<path d="M645 30h27" class="in" stroke-width="5"/><text x="680" y="35">上层流入</text>
+<path d="M811 30h27" class="out" stroke-width="5"/><text x="846" y="35">下层流出</text>
+<g transform="translate(575 172)">
+<use href="#ring"/>
+<path d="M67.18 -67.18 A95 95 0 0 1 67.18 67.18" class="out" stroke-width="7"/>
+</g>
+<g transform="translate(875 172)">
+<use href="#ring"/>
+<path d="M-60.811 -60.811 A86 86 0 0 0 -60.811 60.811" class="out" stroke-width="7"/>
+</g>
+<text x="575" y="297" class="caption" text-anchor="middle">同侧</text>
+<text x="875" y="297" class="caption" text-anchor="middle">对侧</text>
+<text x="575" y="321" class="minor" text-anchor="middle">上下弧中心均为 0°</text>
+<text x="875" y="321" class="minor" text-anchor="middle">上下弧中心相差 180°</text>
+<text x="433" y="354" class="minor">侧壁实际半径均为 R。同侧弧错开显示，仅为区别上下层。</text>
+</svg>

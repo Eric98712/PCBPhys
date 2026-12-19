@@ -1,0 +1,924 @@
+{
+  "decision": "right_lower",
+  "format": "pcbphys.si.comparison/1",
+  "geometry": {
+    "left": {
+      "board_sha256": "973b8335520b29b5256fe897ce449f75bc4f925e68663c52e57a82b9b26528d7",
+      "clearance_mm": 2.0,
+      "net_names": [
+        "AGG",
+        "VIC"
+      ],
+      "reference_net": "GND",
+      "slices": [
+        [
+          {
+            "end_mm": [
+              150.0,
+              76.0
+            ],
+            "start_mm": [
+              100.0,
+              76.0
+            ],
+            "uuid": "945219af-1e0a-512d-b584-bbaa41692296"
+          },
+          {
+            "end_mm": [
+              150.0,
+              76.7
+            ],
+            "start_mm": [
+              100.0,
+              76.7
+            ],
+            "uuid": "0b52b9b7-3b23-5c78-a97a-15abc00e05b5"
+          }
+        ]
+      ],
+      "stackup_hint": {
+        "er": 4.2,
+        "height_mm": 0.2,
+        "thickness_mm": 0.035
+      },
+      "type": "kicad",
+      "warnings": [
+        "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+        "Port planes are endpoint centres. End caps, mask and local step fringing are excluded."
+      ]
+    },
+    "right": {
+      "board_sha256": "e70c04edf0a3154d9d423d9b1ab6d05d71b44127666b7475ff67eb6de4c466e3",
+      "clearance_mm": 2.0,
+      "net_names": [
+        "AGG",
+        "VIC"
+      ],
+      "reference_net": "GND",
+      "slices": [
+        [
+          {
+            "end_mm": [
+              150.0,
+              76.0
+            ],
+            "start_mm": [
+              100.0,
+              76.0
+            ],
+            "uuid": "945219af-1e0a-512d-b584-bbaa41692296"
+          },
+          {
+            "end_mm": [
+              150.0,
+              77.2
+            ],
+            "start_mm": [
+              100.0,
+              77.2
+            ],
+            "uuid": "0b52b9b7-3b23-5c78-a97a-15abc00e05b5"
+          }
+        ]
+      ],
+      "stackup_hint": {
+        "er": 4.2,
+        "height_mm": 0.2,
+        "thickness_mm": 0.035
+      },
+      "type": "kicad",
+      "warnings": [
+        "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+        "Port planes are endpoint centres. End caps, mask and local step fringing are excluded."
+      ]
+    }
+  },
+  "hardware_validation": "not_established",
+  "left_specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 280.0,
+      "window_ps": 9000.0
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "path": "boards/pair.kicad_pcb",
+      "port_inset_mm": 0.0,
+      "reference_net": "GND",
+      "side_er": null,
+      "signal_layer": null
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "High-impedance sensing trace adjacent to a matched aggressor",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": {
+      "er": 4.2,
+      "height_mm": 0.2,
+      "kind": "microstrip",
+      "lower_plies": null,
+      "side_er": null,
+      "source": "Nominal SI test coupon, no mask or dielectric tolerance included",
+      "thickness_mm": 0.035,
+      "upper_plies": null
+    },
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": {
+      "far": {
+        "capacitance_pf": 5.0,
+        "resistance_ohm": 1000000.0
+      },
+      "near": {
+        "capacitance_pf": 0.0,
+        "resistance_ohm": 50.0
+      },
+      "source": "Illustrative small-signal shunts, not an ADC device model"
+    }
+  },
+  "margin": 0.002,
+  "metric": "loaded_far_peak_v",
+  "name": "High-impedance sensing trace adjacent to a matched aggressor",
+  "provenance": {
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "input_sha256": "6788f53475779d6722a3bdc5d4d992347b3adcc08dcecf4da2341d695d8067af",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "result_sha256": "f04005c05ee533b252a14c0686bacbaddd835d11fddfbb53ba06344f513858ad",
+  "right_input_sha256": "68dfec69f0f589022a47c7c34828cf205b4cd9e0b2bb026205946feffaed673f",
+  "right_name": "KiCad high-impedance sampling control",
+  "right_specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 280.0,
+      "window_ps": 9000.0
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "path": "boards/wide.kicad_pcb",
+      "port_inset_mm": 0.0,
+      "reference_net": "GND",
+      "side_er": null,
+      "signal_layer": null
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "KiCad high-impedance sampling control",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": {
+      "er": 4.2,
+      "height_mm": 0.2,
+      "kind": "microstrip",
+      "lower_plies": null,
+      "side_er": null,
+      "source": "Nominal SI test coupon, no mask or dielectric tolerance included",
+      "thickness_mm": 0.035,
+      "upper_plies": null
+    },
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": {
+      "far": {
+        "capacitance_pf": 5.0,
+        "resistance_ohm": 1000000.0
+      },
+      "near": {
+        "capacitance_pf": 0.0,
+        "resistance_ohm": 50.0
+      },
+      "source": "Illustrative small-signal shunts, not an ADC device model"
+    }
+  },
+  "rows": [
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005714886283990014,
+          "loaded_far_peak_v": 0.0006255809725014341,
+          "loaded_near_peak_v": 0.00047986059308593315,
+          "max_differential_insertion_loss_db": 0.0001497674745398747,
+          "max_differential_reflected_fraction": 5.8869028587538175e-05,
+          "max_fext_abs": 0.004970307378186267,
+          "max_flight_ps": 0.30790047986852187,
+          "max_insertion_loss_db": 0.02462456675011837,
+          "max_next_abs": 0.0007300450036428902,
+          "max_reflected_fraction": 0.00041756323525166117,
+          "max_s11_abs": 0.00023543017754514006,
+          "max_sdd11_abs": 0.00010724082478244523,
+          "max_through_v": 3.42064820912924e-10,
+          "max_z_deviation_ohm": 0.004693297321132661,
+          "mode_skew_ps": 0.29801408910088867,
+          "next_peak_v": 0.0003729916061436661
+        },
+        "metrics": {
+          "fext_peak_v": 0.04332812186430477,
+          "loaded_far_peak_v": 0.04792175301527953,
+          "loaded_near_peak_v": 0.05411219892701221,
+          "max_differential_insertion_loss_db": 0.10810930752001263,
+          "max_differential_reflected_fraction": 0.07806916279681231,
+          "max_fext_abs": 0.4435927789259027,
+          "max_flight_ps": 304.55415257804515,
+          "max_insertion_loss_db": 1.0094729312422315,
+          "max_next_abs": 0.09695557487667875,
+          "max_reflected_fraction": 0.02967595512004564,
+          "max_s11_abs": 0.06860057596518516,
+          "max_sdd11_abs": 0.1567986289970149,
+          "max_through_v": 0.9999999993719847,
+          "max_z_deviation_ohm": 7.3119070376070425,
+          "mode_skew_ps": 24.65783238872035,
+          "next_peak_v": 0.048396431257454846
+        },
+        "quality": {
+          "extent_relative_change": 0.0014997344469296348,
+          "extent_s_change_abs": 0.005724819627172304,
+          "frequency_step_times_flight": 0.006091083051560903,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000007,
+          "max_transverse_wavelength_fraction": 0.0590828283078952,
+          "mesh_relative_change": 8.664909326128178e-05,
+          "mesh_s_change_abs": 0.00019485078018337062,
+          "midpoint_interpolation_change_abs": 0.000173013383872759,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0006171726151253387,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.27498503955126e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 2.5528539856135846e-05,
+              "loaded_far_peak_v": 1.3303854360317835e-05,
+              "loaded_near_peak_v": 1.0689972255208124e-05,
+              "max_differential_reflected_fraction": 4.777023933907887e-06,
+              "max_reflected_fraction": 1.9657841740863824e-06,
+              "max_through_v": 2.1385115900329765e-11,
+              "next_peak_v": 1.2577965140952996e-06
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 9.434698911882367e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 560.5358102641885,
+            "victim_tail_abs": 9.110814565348006e-10,
+            "wrap_change_abs": 3.146418681154728e-10
+          },
+          "unitarity_max_abs": 6.661338147750939e-16
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.0272891790885031,
+      "observed_change_sum": 0.00121030396621254,
+      "right": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005293247521629789,
+          "loaded_far_peak_v": 0.0005847229937111058,
+          "loaded_near_peak_v": 0.0004665986245249096,
+          "max_differential_insertion_loss_db": 0.00010214768258632462,
+          "max_differential_reflected_fraction": 7.502464219857896e-05,
+          "max_fext_abs": 0.0053284111367482845,
+          "max_flight_ps": 0.3066017275341437,
+          "max_insertion_loss_db": 0.009396274321812809,
+          "max_next_abs": 0.0006892776782405075,
+          "max_reflected_fraction": 0.00042907673055089107,
+          "max_s11_abs": 0.0008629586518594801,
+          "max_sdd11_abs": 0.00014703442871775996,
+          "max_through_v": 4.033083866872289e-10,
+          "max_z_deviation_ohm": 0.0068320319751151715,
+          "mode_skew_ps": 0.2884885022056096,
+          "next_peak_v": 0.00035817941523385265
+        },
+        "metrics": {
+          "fext_peak_v": 0.018611661530285196,
+          "loaded_far_peak_v": 0.02063257392677643,
+          "loaded_near_peak_v": 0.01762496820113475,
+          "max_differential_insertion_loss_db": 0.027510306181798512,
+          "max_differential_reflected_fraction": 0.03946555294979499,
+          "max_fext_abs": 0.19433412122208743,
+          "max_flight_ps": 298.862361252544,
+          "max_insertion_loss_db": 0.1823022324674914,
+          "max_next_abs": 0.02980376454029412,
+          "max_reflected_fraction": 0.025269396113665583,
+          "max_s11_abs": 0.05084803584162168,
+          "max_sdd11_abs": 0.07946358635031071,
+          "max_through_v": 0.999999999552749,
+          "max_z_deviation_ohm": 3.8271701887940566,
+          "mode_skew_ps": 10.40485625597978,
+          "next_peak_v": 0.01419656292372143
+        },
+        "quality": {
+          "extent_relative_change": 0.0014979306214124577,
+          "extent_s_change_abs": 0.00584842879769854,
+          "frequency_step_times_flight": 0.0059772472250508805,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000009,
+          "max_transverse_wavelength_fraction": 0.08593865935693845,
+          "mesh_relative_change": 8.779680357384745e-05,
+          "mesh_s_change_abs": 0.0002506992897652833,
+          "midpoint_interpolation_change_abs": 0.0001714021148270244,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0005805005541021716,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.353050363672256e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 7.273379378901906e-06,
+              "loaded_far_peak_v": 4.662964095385885e-06,
+              "loaded_near_peak_v": 3.3233766727099046e-06,
+              "max_differential_reflected_fraction": 1.8136051807560172e-06,
+              "max_reflected_fraction": 3.0990183283105543e-07,
+              "max_through_v": 1.500810586918533e-11,
+              "next_peak_v": 4.060875920270518e-07
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 4.722892668965195e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 558.955192334767,
+            "victim_tail_abs": 4.575570801830216e-10,
+            "wrap_change_abs": 3.8359670995191664e-10
+          },
+          "unitarity_max_abs": 8.881784197001252e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "id": "nominal"
+      }
+    },
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005714886283990014,
+          "loaded_far_peak_v": 0.0009063107062683984,
+          "loaded_near_peak_v": 0.00038635154185709397,
+          "max_differential_insertion_loss_db": 0.0001497674745398747,
+          "max_differential_reflected_fraction": 5.8869028587538175e-05,
+          "max_fext_abs": 0.004970307378186267,
+          "max_flight_ps": 0.30790047986852187,
+          "max_insertion_loss_db": 0.02462456675011837,
+          "max_next_abs": 0.0007300450036428902,
+          "max_reflected_fraction": 0.00041756323525166117,
+          "max_s11_abs": 0.00023543017754514006,
+          "max_sdd11_abs": 0.00010724082478244523,
+          "max_through_v": 3.42064820912924e-10,
+          "max_z_deviation_ohm": 0.004693297321132661,
+          "mode_skew_ps": 0.29801408910088867,
+          "next_peak_v": 0.0003729916061436661
+        },
+        "metrics": {
+          "fext_peak_v": 0.04332812186430477,
+          "loaded_far_peak_v": 0.06858171535562406,
+          "loaded_near_peak_v": 0.04937892719742057,
+          "max_differential_insertion_loss_db": 0.10810930752001263,
+          "max_differential_reflected_fraction": 0.07806916279681231,
+          "max_fext_abs": 0.4435927789259027,
+          "max_flight_ps": 304.55415257804515,
+          "max_insertion_loss_db": 1.0094729312422315,
+          "max_next_abs": 0.09695557487667875,
+          "max_reflected_fraction": 0.02967595512004564,
+          "max_s11_abs": 0.06860057596518516,
+          "max_sdd11_abs": 0.1567986289970149,
+          "max_through_v": 0.9999999993719847,
+          "max_z_deviation_ohm": 7.3119070376070425,
+          "mode_skew_ps": 24.65783238872035,
+          "next_peak_v": 0.048396431257454846
+        },
+        "quality": {
+          "extent_relative_change": 0.0014997344469296348,
+          "extent_s_change_abs": 0.005724819627172304,
+          "frequency_step_times_flight": 0.006091083051560903,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000007,
+          "max_transverse_wavelength_fraction": 0.0590828283078952,
+          "mesh_relative_change": 8.664909326128178e-05,
+          "mesh_s_change_abs": 0.00019485078018337062,
+          "midpoint_interpolation_change_abs": 0.000173013383872759,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0008912645060440288,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.27498503955126e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 2.5528539856135846e-05,
+              "loaded_far_peak_v": 2.1825866356545154e-05,
+              "loaded_near_peak_v": 9.4685148921414e-07,
+              "max_differential_reflected_fraction": 4.777023933907887e-06,
+              "max_reflected_fraction": 1.9657841740863824e-06,
+              "max_through_v": 2.1385115900329765e-11,
+              "next_peak_v": 1.2577965140952996e-06
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 9.434698911882367e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 410.5433098892073,
+            "victim_tail_abs": 9.59033224525157e-10,
+            "wrap_change_abs": 3.146418681154728e-10
+          },
+          "unitarity_max_abs": 6.661338147750939e-16
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.03903322200097341,
+      "observed_change_sum": 0.0017425528480452535,
+      "right": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005293247521629789,
+          "loaded_far_peak_v": 0.0008362421417768551,
+          "loaded_near_peak_v": 0.00047742263731134077,
+          "max_differential_insertion_loss_db": 0.00010214768258632462,
+          "max_differential_reflected_fraction": 7.502464219857896e-05,
+          "max_fext_abs": 0.0053284111367482845,
+          "max_flight_ps": 0.3066017275341437,
+          "max_insertion_loss_db": 0.009396274321812809,
+          "max_next_abs": 0.0006892776782405075,
+          "max_reflected_fraction": 0.00042907673055089107,
+          "max_s11_abs": 0.0008629586518594801,
+          "max_sdd11_abs": 0.00014703442871775996,
+          "max_through_v": 4.033083866872289e-10,
+          "max_z_deviation_ohm": 0.0068320319751151715,
+          "mode_skew_ps": 0.2884885022056096,
+          "next_peak_v": 0.00035817941523385265
+        },
+        "metrics": {
+          "fext_peak_v": 0.018611661530285196,
+          "loaded_far_peak_v": 0.029548493354650648,
+          "loaded_near_peak_v": 0.01692317910203203,
+          "max_differential_insertion_loss_db": 0.027510306181798512,
+          "max_differential_reflected_fraction": 0.03946555294979499,
+          "max_fext_abs": 0.19433412122208743,
+          "max_flight_ps": 298.862361252544,
+          "max_insertion_loss_db": 0.1823022324674914,
+          "max_next_abs": 0.02980376454029412,
+          "max_reflected_fraction": 0.025269396113665583,
+          "max_s11_abs": 0.05084803584162168,
+          "max_sdd11_abs": 0.07946358635031071,
+          "max_through_v": 0.999999999552749,
+          "max_z_deviation_ohm": 3.8271701887940566,
+          "mode_skew_ps": 10.40485625597978,
+          "next_peak_v": 0.01419656292372143
+        },
+        "quality": {
+          "extent_relative_change": 0.0014979306214124577,
+          "extent_s_change_abs": 0.00584842879769854,
+          "frequency_step_times_flight": 0.0059772472250508805,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000009,
+          "max_transverse_wavelength_fraction": 0.08593865935693845,
+          "mesh_relative_change": 8.779680357384745e-05,
+          "mesh_s_change_abs": 0.0002506992897652833,
+          "midpoint_interpolation_change_abs": 0.0001714021148270244,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0008358768749917866,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.353050363672256e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 7.273379378901906e-06,
+              "loaded_far_peak_v": 1.1997070397812282e-06,
+              "loaded_near_peak_v": 3.3214823490883283e-06,
+              "max_differential_reflected_fraction": 1.8136051807560172e-06,
+              "max_reflected_fraction": 3.0990183283105543e-07,
+              "max_through_v": 1.500810586918533e-11,
+              "next_peak_v": 4.060875920270518e-07
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 4.722892668965195e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 408.96269195978584,
+            "victim_tail_abs": 5.050389756329791e-10,
+            "wrap_change_abs": 3.8359670995191664e-10
+          },
+          "unitarity_max_abs": 8.881784197001252e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "id": "far-2pF",
+        "victim": {
+          "far": {
+            "capacitance_pf": 2.0,
+            "resistance_ohm": 1000000.0
+          },
+          "near": {
+            "capacitance_pf": 0.0,
+            "resistance_ohm": 50.0
+          },
+          "source": "Illustrative small-signal shunts, not an ADC device model"
+        }
+      }
+    },
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005714886283990014,
+          "loaded_far_peak_v": 0.0004045841582779111,
+          "loaded_near_peak_v": 0.0005586945487147735,
+          "max_differential_insertion_loss_db": 0.0001497674745398747,
+          "max_differential_reflected_fraction": 5.8869028587538175e-05,
+          "max_fext_abs": 0.004970307378186267,
+          "max_flight_ps": 0.30790047986852187,
+          "max_insertion_loss_db": 0.02462456675011837,
+          "max_next_abs": 0.0007300450036428902,
+          "max_reflected_fraction": 0.00041756323525166117,
+          "max_s11_abs": 0.00023543017754514006,
+          "max_sdd11_abs": 0.00010724082478244523,
+          "max_through_v": 3.42064820912924e-10,
+          "max_z_deviation_ohm": 0.004693297321132661,
+          "mode_skew_ps": 0.29801408910088867,
+          "next_peak_v": 0.0003729916061436661
+        },
+        "metrics": {
+          "fext_peak_v": 0.04332812186430477,
+          "loaded_far_peak_v": 0.031546364973700385,
+          "loaded_near_peak_v": 0.059526538607400904,
+          "max_differential_insertion_loss_db": 0.10810930752001263,
+          "max_differential_reflected_fraction": 0.07806916279681231,
+          "max_fext_abs": 0.4435927789259027,
+          "max_flight_ps": 304.55415257804515,
+          "max_insertion_loss_db": 1.0094729312422315,
+          "max_next_abs": 0.09695557487667875,
+          "max_reflected_fraction": 0.02967595512004564,
+          "max_s11_abs": 0.06860057596518516,
+          "max_sdd11_abs": 0.1567986289970149,
+          "max_through_v": 0.9999999993719847,
+          "max_z_deviation_ohm": 7.3119070376070425,
+          "mode_skew_ps": 24.65783238872035,
+          "next_peak_v": 0.048396431257454846
+        },
+        "quality": {
+          "extent_relative_change": 0.0014997344469296348,
+          "extent_s_change_abs": 0.005724819627172304,
+          "frequency_step_times_flight": 0.006091083051560903,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000007,
+          "max_transverse_wavelength_fraction": 0.0590828283078952,
+          "mesh_relative_change": 8.664909326128178e-05,
+          "mesh_s_change_abs": 0.00019485078018337062,
+          "midpoint_interpolation_change_abs": 0.000173013383872759,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0006014703219336393,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.27498503955126e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 2.5528539856135846e-05,
+              "loaded_far_peak_v": 2.924855168472129e-06,
+              "loaded_near_peak_v": 4.550283613034833e-06,
+              "max_differential_reflected_fraction": 4.777023933907887e-06,
+              "max_reflected_fraction": 1.9657841740863824e-06,
+              "max_through_v": 2.1385115900329765e-11,
+              "next_peak_v": 1.2577965140952996e-06
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 9.434698911882367e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 810.5233108891573,
+            "victim_tail_abs": 9.4620895067744e-09,
+            "wrap_change_abs": 3.146418681154728e-10
+          },
+          "unitarity_max_abs": 6.661338147750939e-16
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.017963009823362113,
+      "observed_change_sum": 0.0007880074676378263,
+      "right": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005293247521629789,
+          "loaded_far_peak_v": 0.0003834233093599152,
+          "loaded_near_peak_v": 0.0005537555787304069,
+          "max_differential_insertion_loss_db": 0.00010214768258632462,
+          "max_differential_reflected_fraction": 7.502464219857896e-05,
+          "max_fext_abs": 0.0053284111367482845,
+          "max_flight_ps": 0.3066017275341437,
+          "max_insertion_loss_db": 0.009396274321812809,
+          "max_next_abs": 0.0006892776782405075,
+          "max_reflected_fraction": 0.00042907673055089107,
+          "max_s11_abs": 0.0008629586518594801,
+          "max_sdd11_abs": 0.00014703442871775996,
+          "max_through_v": 4.033083866872289e-10,
+          "max_z_deviation_ohm": 0.0068320319751151715,
+          "mode_skew_ps": 0.2884885022056096,
+          "next_peak_v": 0.00035817941523385265
+        },
+        "metrics": {
+          "fext_peak_v": 0.018611661530285196,
+          "loaded_far_peak_v": 0.013583355150338271,
+          "loaded_near_peak_v": 0.020526919746123123,
+          "max_differential_insertion_loss_db": 0.027510306181798512,
+          "max_differential_reflected_fraction": 0.03946555294979499,
+          "max_fext_abs": 0.19433412122208743,
+          "max_flight_ps": 298.862361252544,
+          "max_insertion_loss_db": 0.1823022324674914,
+          "max_next_abs": 0.02980376454029412,
+          "max_reflected_fraction": 0.025269396113665583,
+          "max_s11_abs": 0.05084803584162168,
+          "max_sdd11_abs": 0.07946358635031071,
+          "max_through_v": 0.999999999552749,
+          "max_z_deviation_ohm": 3.8271701887940566,
+          "mode_skew_ps": 10.40485625597978,
+          "next_peak_v": 0.01419656292372143
+        },
+        "quality": {
+          "extent_relative_change": 0.0014979306214124577,
+          "extent_s_change_abs": 0.00584842879769854,
+          "frequency_step_times_flight": 0.0059772472250508805,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000009,
+          "max_transverse_wavelength_fraction": 0.08593865935693845,
+          "mesh_relative_change": 8.779680357384745e-05,
+          "mesh_s_change_abs": 0.0002506992897652833,
+          "midpoint_interpolation_change_abs": 0.0001714021148270244,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0005633074203165167,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.353050363672256e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 7.273379378901906e-06,
+              "loaded_far_peak_v": 2.5719478672567297e-06,
+              "loaded_near_peak_v": 5.123582799023557e-06,
+              "max_differential_reflected_fraction": 1.8136051807560172e-06,
+              "max_reflected_fraction": 3.0990183283105543e-07,
+              "max_through_v": 1.500810586918533e-11,
+              "next_peak_v": 4.060875920270518e-07
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 4.722892668965195e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 808.9426929597358,
+            "victim_tail_abs": 4.116228761541583e-09,
+            "wrap_change_abs": 3.8359670995191664e-10
+          },
+          "unitarity_max_abs": 8.881784197001252e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "id": "far-10pF",
+        "victim": {
+          "far": {
+            "capacitance_pf": 10.0,
+            "resistance_ohm": 1000000.0
+          },
+          "near": {
+            "capacitance_pf": 0.0,
+            "resistance_ohm": 50.0
+          },
+          "source": "Illustrative small-signal shunts, not an ADC device model"
+        }
+      }
+    },
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005714886283990014,
+          "loaded_far_peak_v": 0.00053760757333772,
+          "loaded_near_peak_v": 0.0006137513315404158,
+          "max_differential_insertion_loss_db": 0.0001497674745398747,
+          "max_differential_reflected_fraction": 5.8869028587538175e-05,
+          "max_fext_abs": 0.004970307378186267,
+          "max_flight_ps": 0.30790047986852187,
+          "max_insertion_loss_db": 0.02462456675011837,
+          "max_next_abs": 0.0007300450036428902,
+          "max_reflected_fraction": 0.00041756323525166117,
+          "max_s11_abs": 0.00023543017754514006,
+          "max_sdd11_abs": 0.00010724082478244523,
+          "max_through_v": 3.42064820912924e-10,
+          "max_z_deviation_ohm": 0.004693297321132661,
+          "mode_skew_ps": 0.29801408910088867,
+          "next_peak_v": 0.0003729916061436661
+        },
+        "metrics": {
+          "fext_peak_v": 0.04332812186430477,
+          "loaded_far_peak_v": 0.037990243071542536,
+          "loaded_near_peak_v": 0.07009879431663406,
+          "max_differential_insertion_loss_db": 0.10810930752001263,
+          "max_differential_reflected_fraction": 0.07806916279681231,
+          "max_fext_abs": 0.4435927789259027,
+          "max_flight_ps": 304.55415257804515,
+          "max_insertion_loss_db": 1.0094729312422315,
+          "max_next_abs": 0.09695557487667875,
+          "max_reflected_fraction": 0.02967595512004564,
+          "max_s11_abs": 0.06860057596518516,
+          "max_sdd11_abs": 0.1567986289970149,
+          "max_through_v": 0.9999999993719847,
+          "max_z_deviation_ohm": 7.3119070376070425,
+          "mode_skew_ps": 24.65783238872035,
+          "next_peak_v": 0.048396431257454846
+        },
+        "quality": {
+          "extent_relative_change": 0.0014997344469296348,
+          "extent_s_change_abs": 0.005724819627172304,
+          "frequency_step_times_flight": 0.006091083051560903,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000007,
+          "max_transverse_wavelength_fraction": 0.0590828283078952,
+          "mesh_relative_change": 8.664909326128178e-05,
+          "mesh_s_change_abs": 0.00019485078018337062,
+          "midpoint_interpolation_change_abs": 0.000173013383872759,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0006620242833863532,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.27498503955126e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 2.5528539856135846e-05,
+              "loaded_far_peak_v": 1.3275621067058985e-05,
+              "loaded_near_peak_v": 1.6175971229576147e-06,
+              "max_differential_reflected_fraction": 4.777023933907887e-06,
+              "max_reflected_fraction": 1.9657841740863824e-06,
+              "max_through_v": 2.1385115900329765e-11,
+              "next_peak_v": 1.2577965140952996e-06
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 9.434698911882367e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 1121.0155725521483,
+            "victim_tail_abs": 1.5112745766331787e-06,
+            "wrap_change_abs": 3.146418681154728e-10
+          },
+          "unitarity_max_abs": 6.661338147750939e-16
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.020406233732337842,
+      "observed_change_sum": 0.0010475138727405395,
+      "right": {
+        "metric_changes": {
+          "fext_peak_v": 0.0005293247521629789,
+          "loaded_far_peak_v": 0.0005099062994028195,
+          "loaded_near_peak_v": 0.0006061450715199347,
+          "max_differential_insertion_loss_db": 0.00010214768258632462,
+          "max_differential_reflected_fraction": 7.502464219857896e-05,
+          "max_fext_abs": 0.0053284111367482845,
+          "max_flight_ps": 0.3066017275341437,
+          "max_insertion_loss_db": 0.009396274321812809,
+          "max_next_abs": 0.0006892776782405075,
+          "max_reflected_fraction": 0.00042907673055089107,
+          "max_s11_abs": 0.0008629586518594801,
+          "max_sdd11_abs": 0.00014703442871775996,
+          "max_through_v": 4.033083866872289e-10,
+          "max_z_deviation_ohm": 0.0068320319751151715,
+          "mode_skew_ps": 0.2884885022056096,
+          "next_peak_v": 0.00035817941523385265
+        },
+        "metrics": {
+          "fext_peak_v": 0.018611661530285196,
+          "loaded_far_peak_v": 0.017584009339204693,
+          "loaded_near_peak_v": 0.02275985212840366,
+          "max_differential_insertion_loss_db": 0.027510306181798512,
+          "max_differential_reflected_fraction": 0.03946555294979499,
+          "max_fext_abs": 0.19433412122208743,
+          "max_flight_ps": 298.862361252544,
+          "max_insertion_loss_db": 0.1823022324674914,
+          "max_next_abs": 0.02980376454029412,
+          "max_reflected_fraction": 0.025269396113665583,
+          "max_s11_abs": 0.05084803584162168,
+          "max_sdd11_abs": 0.07946358635031071,
+          "max_through_v": 0.999999999552749,
+          "max_z_deviation_ohm": 3.8271701887940566,
+          "mode_skew_ps": 10.40485625597978,
+          "next_peak_v": 0.01419656292372143
+        },
+        "quality": {
+          "extent_relative_change": 0.0014979306214124577,
+          "extent_s_change_abs": 0.00584842879769854,
+          "frequency_step_times_flight": 0.0059772472250508805,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000009,
+          "max_transverse_wavelength_fraction": 0.08593865935693845,
+          "mesh_relative_change": 8.779680357384745e-05,
+          "mesh_s_change_abs": 0.0002506992897652833,
+          "midpoint_interpolation_change_abs": 0.0001714021148270244,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 0.0006063806456310245,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 4.353050363672256e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 7.273379378901906e-06,
+              "loaded_far_peak_v": 8.888158237060906e-06,
+              "loaded_near_peak_v": 4.927219754310291e-06,
+              "max_differential_reflected_fraction": 1.8136051807560172e-06,
+              "max_reflected_fraction": 3.0990183283105543e-07,
+              "max_through_v": 1.500810586918533e-11,
+              "next_peak_v": 4.060875920270518e-07
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 4.722892668965195e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 1117.8544947392938,
+            "victim_tail_abs": 6.660943089974842e-07,
+            "wrap_change_abs": 3.8359670995191664e-10
+          },
+          "unitarity_max_abs": 8.881784197001252e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "id": "near-100ohm",
+        "victim": {
+          "far": {
+            "capacitance_pf": 5.0,
+            "resistance_ohm": 1000000.0
+          },
+          "near": {
+            "capacitance_pf": 0.0,
+            "resistance_ohm": 100.0
+          },
+          "source": "Illustrative small-signal shunts, not an ADC device model"
+        }
+      }
+    }
+  ],
+  "scope": "quasi_tem_passive_symmetric",
+  "scope_note": "Lower is preferred. Nominal and finite paired scenarios only. Observed changes are not error bounds.",
+  "spec_sha256": "bcc414e39b5e61816ebb98b54116721f97831394ee09fc6d0835f6ba81a055b1",
+  "status": "ok"
+}

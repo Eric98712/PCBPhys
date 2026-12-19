@@ -1,0 +1,737 @@
+"""Package the curated local work product and check all archived file hashes."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import tempfile
+import tomllib
+import zipfile
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+BASE = f"PCBPhys-{VERSION}"
+WHEEL = f"dist/pcbphys-{VERSION}-py3-none-any.whl"
+PUBLIC_FILES = {
+    "LICENSE",
+    "THIRD_PARTY.md",
+    "CONTRIBUTING.md",
+    "GUIDE.md",
+    "README.en.md",
+    ".gitattributes",
+    "examples/compare_routes.py",
+    "tests/test_public_example.py",
+    "docs/spacing.svg",
+    "tools/readme_figure.py",
+}
+ALLOWED = {
+    "src/pcbphys": {".py"},
+    "tests": {".py"},
+    "docs": {".md", ".json", ".png", ".svg", ".txt"},
+    "examples": {
+        ".py",
+        ".json",
+        ".range",
+        ".resistance",
+        ".md",
+        ".kicad_mod",
+        ".kicad_pcb",
+        ".drc-report",
+        ".png",
+    },
+    "benchmarks": {".py", ".csv", ".json", ".svg"},
+    "tools": {".py", ".html"},
+    "validation": {".md", ".txt", ".s1p", ".s2p", ".json", ".png", ".csv", ".py"},
+}
+# Artifacts and fixtures not belonging to the public examples can include
+# real project reports, measurements or frozen predictions. Use a whitelist.
+COUPLING_EVIDENCE = {
+    "coupling/index.html",
+    "coupling/preview.png",
+    "coupling/mobile.png",
+    "coupling/summary.json",
+    "coupling/evaluations.jsonl",
+    "coupling/coating.jsonl",
+    "coupling/native-tasks.jsonl",
+    "coupling/variations.json",
+    "coupling/timing.json",
+    "coupling/loads.json",
+    "coupling/loads.jsonl",
+    "coupling/loads.png",
+    "coupling/loads-timing.json",
+    "coupling/candidates-timing.json",
+    *(
+        f"coupling/candidates/{name}.jsonl"
+        for name in ("boards", "boards-rc", "boards-passive", "lengths", "sections")
+    ),
+    "coupling/reference/loads.npz",
+    "coupling/reference/loads-ac.json",
+    "coupling/reference/loads-dominance.json",
+    "coupling/reference/loads-direct.json",
+    "coupling/reference/loads-wave.json",
+    "coupling/reference/termination-plan.json",
+    "coupling/reference/termination-results.json",
+    "coupling/reference/termination-frequency.json",
+    *(
+        f"coupling/reference/{item}.json"
+        for item in (
+            "native",
+            "windows",
+            "p2",
+            "direct",
+            "ngspice",
+            "touchstone",
+            "fullwave",
+            "multiport",
+            "public-fields",
+            "ranking-fields",
+            "ranking",
+        )
+    ),
+    "coupling/reference/ngspice.npz",
+    *(
+        f"coupling/{name}.s4p"
+        for name in (
+            "partial-4",
+            "partial-4-wide",
+            "stepped-4",
+            "inner-6",
+            "contiguous",
+            "separated",
+            "varying",
+        )
+    ),
+    *(
+        f"coupling/reference/fdtd/{name}-{level}{port}.{ext}"
+        for name in ("partial-4", "partial-4-wide")
+        for level in ("coarse", "medium", "fine")
+        for port in ("", "-p2", "-p3", "-p4")
+        for ext in ("json", "xml", "npz")
+    ),
+    "coupling/reference/partial-4-fdtd.s4p",
+    "coupling/reference/partial-4-wide-fdtd.s4p",
+    "coupling/reference/spacing.capture",
+    "coupling/reference/spacing-next.json",
+    "coupling/reference/spacing-fext.json",
+    "coupling/reference/survey-plan.json",
+    "coupling/reference/survey-fields.json",
+    "coupling/reference/survey-results.json",
+    "coupling/reference/survey-refinement.json",
+    "coupling/reference/extent-fields.json",
+    "coupling/reference/extent-results.json",
+}
+MULTILAYER_EVIDENCE = {
+    "multilayer/index.html",
+    "multilayer/preview.png",
+    "multilayer/mobile.png",
+    "multilayer/windows.png",
+    "multilayer/summary.json",
+    "multilayer/evaluations.jsonl",
+    "multilayer/native-tasks.jsonl",
+    "multilayer/timing.json",
+    "multilayer/compare.json",
+    "multilayer/caprange-buried-6.json",
+    "multilayer/caprange-buried-6-wide.json",
+    "multilayer/stackup-4.json",
+    "multilayer/stackup-6.json",
+    "multilayer/reference/native.json",
+    "multilayer/reference/windows.json",
+    "multilayer/reference/window-fields.json",
+    "multilayer/reference/window-timing.json",
+    *(
+        f"multilayer/reference/inner/cm5-in{n}-{label}.json"
+        for n in (2, 3)
+        for label in ("unknown", "4.45", "4.60")
+    ),
+    "multilayer/reference/dc.json",
+    "multilayer/reference/triangles.json",
+    "multilayer/reference/sampling.json",
+    "multilayer/reference/ngspice.npz",
+    "multilayer/reference/ngspice.json",
+    "multilayer/reference/fullwave.json",
+    "multilayer/reference/launch.json",
+    "multilayer/reference/modes.json",
+    "multilayer/reference/via.json",
+    *(
+        f"multilayer/{name}.s4p"
+        for name in ("buried-4", "buried-6", "buried-6-wide", "surface-4", "surface-6")
+    ),
+    *(
+        f"multilayer/reference/fdtd/buried-{n}-{mode}-{mesh}.{ext}"
+        for n in (4, 6)
+        for mode in ("even", "odd")
+        for mesh in ("coarse", "middle", "fine", "dense", "wider", "longer")
+        for ext in ("json", "xml", "npz")
+    ),
+    *(
+        f"multilayer/reference/launch-fdtd/buried-{n}-{mode}-{grid}.{ext}"
+        for n, grid in (
+            (4, "middle-x30"),
+            (6, "middle-x24"),
+            (6, "middle-x30"),
+            (6, "middle-x42"),
+            (6, "fine-x30"),
+            (6, "dense-x30"),
+        )
+        for mode in ("even", "odd")
+        for ext in ("json", "xml", "npz")
+    ),
+    *(
+        f"multilayer/reference/via-fdtd/{topology}-{n}.{ext}"
+        for topology in ("near", "far", "double")
+        for n in (2, 4, 6)
+        for ext in ("json", "xml", "npz")
+    ),
+}
+EVIDENCE = {
+    *COUPLING_EVIDENCE,
+    *MULTILAYER_EVIDENCE,
+    "stream/caprange-pair.json",
+    "stream/caprange-wide.json",
+    "stream/caprange-check.json",
+    "stream/caprange-timing.json",
+    "stream/ngspice-caprange.npz",
+    "stream/caprange.html",
+    "stream/caprange.png",
+    "stream/examples.jsonl",
+    "stream/windows.jsonl",
+    "stream/windows.json",
+    "stream/ngspice-windows.npz",
+    "stream/index.html",
+    "stream/preview.png",
+    "stream/timing.json",
+    "loop/timing.json",
+    "loop/reference/tail.json",
+    *(
+        f"loop/reference/tail-fdtd/base2_{side}.{ext}"
+        for side in ("slot", "solid")
+        for ext in ("json", "xml")
+    ),
+    "loop/index.html",
+    "loop/preview.png",
+    "loop/reports/slot-offset.html",
+    "loop/reports/via-skew.html",
+    "loop/reports/via-missing.html",
+    "loop/reference/independent.json",
+    "loop/reference/fullwave.json",
+    "loop/reference/pulse.json",
+    *(
+        f"loop/reference/slow-fdtd/{name}.{ext}"
+        for name in (
+            "near2",
+            "far2",
+            "double2",
+            "skew2",
+            "base2_slot",
+            "base2_solid",
+            "thick2_slot",
+            "thick2_solid",
+        )
+        for ext in ("xml", "json")
+    ),
+    "loop/reference/vna-lines.json",
+    "loop/reference/survey.json",
+    "loop/observation/two_port_slot.s2p",
+    "loop/observation/two_port_solid.s2p",
+    "loop/observation/manifest.json",
+    "loop/observation/result.json",
+    *(
+        f"loop/reference/coupon-fdtd/{name}_{plane}.{ext}"
+        for name in ("thick2", "thick4", "sheet4", "thick8", "sheet8")
+        for plane in ("solid", "slot")
+        for ext in ("xml", "json")
+    ),
+    *(
+        f"loop/reference/fdtd/{name}_{plane}.{ext}"
+        for name in ("base2", "base4", "base6", "larger_box", "longer", "short_slot", "two_port")
+        for plane in ("solid", "slot")
+        for ext in ("xml", "json")
+    ),
+    *(
+        f"loop/reference/via-fdtd/{name}{n}.{ext}"
+        for name in ("near", "far", "skew", "double")
+        for n in (2, 4, 6)
+        for ext in ("xml", "json")
+    ),
+    "si/timing.json",
+    "si/index.html",
+    "si/preview.png",
+    "si/reference/coupled.json",
+    "si/reference/rectangular.json",
+    "si/reference/touchstone.json",
+    "si/reference/vna.json",
+    "si/reference/ngspice.json",
+    "si/spice/step.cir",
+    "si/spice/control.cir",
+    "si/spice/pair.cir",
+    "si/spice/wide.cir",
+    "si/spice/sampling.cir",
+    "si/spice/sampling-control.cir",
+    *(
+        f"si/spice/{key}-{n}.cir"
+        for key in ("step", "control", "pair", "wide", "sampling", "sampling-control")
+        for n in (40, 80)
+    ),
+    "si/step.s2p",
+    "si/control.s2p",
+    "si/lossy.s2p",
+    "si/pair.s4p",
+    "si/wide.s4p",
+    "si/stripline.s4p",
+    "batch.json",
+    "coil_replay.json",
+    "coupon_sweep.json",
+    "return_sweep.json",
+    "crosscheck.json",
+    "dc-via-drc.json",
+    "shell.json",
+    "windings.json",
+    "analog.json",
+    "throughput.json",
+    "strip.npz",
+    "shared-return.html",
+    "shared-return.png",
+    "mobile-preview.png",
+    "density-preview.png",
+    "installed.json",
+    "index.html",
+    "overview.png",
+    "checks.json",
+    "quality.json",
+    "compare/strip.json",
+    "compare/constriction.json",
+    "compare/side_notch.json",
+    "compare/slot.json",
+    "compare/result_abstain.json",
+    "compare/result_equivalent.json",
+    "compare/result_left_lower.json",
+    "bounds/c0_scenarios.json",
+    "bounds/c0_adaptive.json",
+    "bounds/adaptive_summary.json",
+    "bounds/c0_refinements.json",
+    "bounds/c0_width_1.json",
+    "bounds/c0_width_2.json",
+    "bounds/c0_width_3.json",
+    "bounds/compare_1uv.json",
+    "bounds/compare_5uv.json",
+    "bounds/strip.json",
+    "bounds/kelvin_terminal.json",
+    "bounds/four_wire.json",
+    "bounds/four_wire_shell.json",
+    "bounds/return_coupon.json",
+    "bounds/return_coupon_fine.json",
+    "bounds/return_power.json",
+    "bounds/return_analog.json",
+    "bounds/return_opposed.json",
+    "bounds/return_power_adaptive.json",
+    "bounds/return_analog_adaptive.json",
+    "bounds/return_opposed_adaptive.json",
+    "bounds/return_coupon_adaptive.json",
+    "bounds/return_limits_adaptive.json",
+    "bounds/return_limits_6uv_adaptive.json",
+    "bounds/return_limits.json",
+    "bounds/return_limits_fine.json",
+    "bounds/return_limits_6uv.json",
+    "bounds/batch.json",
+    "bounds/bridge_basis.json",
+    "bounds/bridge_limits.json",
+    "bounds/resistor_check.json",
+}
+EXAMPLE_DIRS = {"kicad", "coupon", "ranges", "return_coupon", "si", "loop", "multilayer", "coupling"}
+
+
+def checksum(blob):
+    return hashlib.sha256(blob).hexdigest()
+
+
+def payload():
+    paths = {
+        *PUBLIC_FILES,
+        "README.md",
+        "pyproject.toml",
+        ".gitignore",
+        WHEEL,
+        "validation/measurements/mtrl/LICENSE",
+        "validation/.gitattributes",
+        "validation/.gitignore",
+        "examples/evaluations.jsonl",
+        "examples/sampling-windows.jsonl",
+        "examples/multilayer/evaluations.jsonl",
+        "examples/coupling/tasks.jsonl",
+        "examples/coupling/coating.jsonl",
+        "examples/coupling/loads/passive.load",
+        "examples/coupling/loads/band.load",
+        "examples/coupling/loads/spacing.load",
+        "examples/coupling/loads/requests.jsonl",
+        "examples/coupling/candidates/boards.jsonl",
+        "examples/coupling/candidates/sections.jsonl",
+        "examples/coupling/candidates/lengths.jsonl",
+    }
+    for folder, suffixes in ALLOWED.items():
+        for path in (ROOT / folder).rglob("*"):
+            rel = path.relative_to(ROOT)
+            if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(ROOT):
+                continue
+            if any(x.startswith((".", "~", "_autosave-")) or x == "__pycache__" for x in rel.parts):
+                continue
+            if folder == "examples" and len(rel.parts) > 2 and rel.parts[1] not in EXAMPLE_DIRS:
+                continue
+            if path.suffix.lower() in suffixes or path.name == "fp-lib-table":
+                paths.add(rel.as_posix())
+    evidence = set(EVIDENCE)
+    for name in paths:
+        p = PurePosixPath(name)
+        if name.startswith("examples/") and p.suffix == ".json":
+            family = p.parts[1]
+            evidence.add(
+                family + "/" + p.name if family in {"si", "loop", "multilayer", "coupling"} else p.name
+            )
+        elif name.startswith("examples/ranges/") and p.suffix == ".range":
+            evidence.add("ranges/" + p.stem + ".json")
+    paths.update("artifacts/" + k for k in evidence)
+    blobs = {name: (ROOT / name).read_bytes() for name in sorted(paths)}
+    # Wheels and checkout must ship exactly the same modules.
+    with zipfile.ZipFile(io.BytesIO(blobs[WHEEL])) as wheel:
+        modules = {
+            k: v.replace(b"\r\n", b"\n") for k, v in blobs.items() if k.startswith("src/pcbphys/")
+        }
+        installed = {
+            "src/" + file: wheel.read(file).replace(b"\r\n", b"\n")
+            for file in wheel.namelist()
+            if file.endswith(".py")
+        }
+        if installed != modules:
+            raise ValueError("Wheel sources differ from src. Rebuild the wheel")
+        metadata = wheel.read(f"pcbphys-{VERSION}.dist-info/METADATA").replace(b"\r\n", b"\n")
+        license_path = f"pcbphys-{VERSION}.dist-info/licenses/LICENSE"
+        if (
+            wheel.read(license_path) != blobs["LICENSE"]
+            or b"License-Expression: GPL-3.0-only" not in metadata.partition(b"\n\n")[0].splitlines()
+        ):
+            raise ValueError("Wheel must include the GPL-3.0-only license and metadata")
+        if metadata.partition(b"\n\n")[2] != blobs["README.md"].replace(b"\r\n", b"\n"):
+            raise ValueError("Wheel project description differs from README. Rebuild the wheel")
+    return blobs
+
+
+def verify(archive):
+    with zipfile.ZipFile(archive) as z:
+        if z.testzip() is not None:
+            raise ValueError("Corrupt archive member")
+        names = z.namelist()
+        if len({n.casefold() for n in names}) != len(names):
+            raise ValueError("Duplicate member name")
+        manifest_name = BASE + "/SHA256SUMS"
+        sums = z.read(manifest_name).decode("utf-8").splitlines()
+        expected = {}
+        for row in sums:
+            value, name = row.split("  ", 1)
+            expected[BASE + "/" + name] = value
+        if len(expected) != len(sums) or set(names) != set(expected) | {manifest_name}:
+            raise ValueError("Archive manifest does not match file list")
+        for name, digest in expected.items():
+            relative = PurePosixPath(name)
+            if relative.parts[0] != BASE or ".." in relative.parts or "\\" in name or ":" in name:
+                raise ValueError("Invalid member name")
+            if checksum(z.read(name)) != digest:
+                raise ValueError(f"Hash check failed for {name}")
+        for key in (
+            *sorted(PUBLIC_FILES),
+            "README.md",
+            WHEEL,
+            "src/pcbphys/coupling/field.py",
+            "src/pcbphys/coupling/network.py",
+            "src/pcbphys/coupling/solve.py",
+            "src/pcbphys/feedback/__init__.py",
+            "src/pcbphys/feedback/__main__.py",
+            "src/pcbphys/loads/__init__.py",
+            "src/pcbphys/loads/__main__.py",
+            "src/pcbphys/loads/network.py",
+            "src/pcbphys/loads/dominance.py",
+            "src/pcbphys/loads/paired.py",
+            "src/pcbphys/loads/report.py",
+            "src/pcbphys/loads/schema.py",
+            "src/pcbphys/loads/stream.py",
+            "src/pcbphys/s4p/__init__.py",
+            "src/pcbphys/s4p/__main__.py",
+            "src/pcbphys/s4p/schema.py",
+            "src/pcbphys/s4p/reader.py",
+            "tools/s4p_replay.py",
+            "tests/test_s4p.py",
+            "docs/s4p.md",
+            "docs/s4p.request.schema.json",
+            "docs/s4p.result.schema.json",
+            "examples/coupling/loads/passive.load",
+            "examples/coupling/loads/band.load",
+            "examples/coupling/loads/spacing.load",
+            "examples/coupling/loads/requests.jsonl",
+            "examples/coupling/candidates/boards.jsonl",
+            "examples/coupling/candidates/sections.jsonl",
+            "examples/coupling/candidates/lengths.jsonl",
+            "src/pcbphys/feedback/stream/__init__.py",
+            "src/pcbphys/feedback/stream/__main__.py",
+            "src/pcbphys/feedback/stream/schema.py",
+            "tests/test_candidate_stream.py",
+            "benchmarks/candidate_feedback.py",
+            "tools/candidate_replay.py",
+            "docs/candidates.md",
+            "docs/feedback.stream.request.schema.json",
+            "docs/feedback.stream.result.schema.json",
+            "benchmarks/loads_direct.py",
+            "benchmarks/loads_dominance.py",
+            "benchmarks/loads_circuit.py",
+            "benchmarks/loads_feedback.py",
+            "benchmarks/loads_wave.py",
+            "benchmarks/loads_terminations.py",
+            "benchmarks/loads_frequency.py",
+            "tests/test_loads_terminations.py",
+            "tests/test_loads_frequency.py",
+            "tests/test_loads_wave.py",
+            "benchmarks/external/coupling_loads.py",
+            "tools/loads_replay.py",
+            "tools/loads_audit.py",
+            "docs/loads.md",
+            "docs/loads.task.schema.json",
+            "docs/loads.result.schema.json",
+            "docs/loads.stream.request.schema.json",
+            "docs/loads.stream.result.schema.json",
+            "tests/test_loads_stream.py",
+            "tests/test_loads.py",
+            "tests/test_load_dominance.py",
+            "examples/coupling/ranking/length-44.json",
+            "examples/coupling/ranking/length-46.json",
+            "docs/coupling.md",
+            "docs/coupling-validation.md",
+            "docs/coupling.task.schema.json",
+            "docs/coupling.result.schema.json",
+            "examples/coupling/tasks.jsonl",
+            "examples/coupling/coating.jsonl",
+            "examples/coupling/intrinsic.json",
+            "examples/coupling/boards/generate.py",
+            "examples/coupling/boards/partial-4.kicad_pcb",
+            "examples/coupling/boards/fp-lib-table",
+            "examples/coupling/boards/SIPorts.pretty/End_0.4.kicad_mod",
+            "benchmarks/coupling_native.py",
+            "benchmarks/coupling_windows.py",
+            "benchmarks/coupling_feedback.py",
+            "benchmarks/coupling_ranking.py",
+            "benchmarks/coupling_survey.py",
+            "benchmarks/coupling_survey_fields.py",
+            "benchmarks/coupling_refinement.py",
+            "benchmarks/coupling_extent_fields.py",
+            "benchmarks/coupling_extent.py",
+            "tests/test_coupling_survey.py",
+            "benchmarks/coupling_reference.py",
+            "benchmarks/coupling_wave.py",
+            "benchmarks/coupling_multiport.py",
+            "benchmarks/external/coupling_fdtd.py",
+            "benchmarks/external/coupling_extra.py",
+            "benchmarks/external/coupling_spice.py",
+            "tests/test_coupling.py",
+            "tests/test_coupling_contract.py",
+            "tests/test_coupling_multiport.py",
+            "tools/coupling_replay.py",
+            "tools/coupling_repeat.py",
+            "tools/coupling_view.py",
+            "tools/coupling_viewer.template.html",
+            "tools/coupling_browser_check.py",
+            "tools/coupling_audit.py",
+            *("artifacts/" + key for key in sorted(COUPLING_EVIDENCE)),
+            "src/pcbphys/stackup.py",
+            "src/pcbphys/si/multilayer.py",
+            "src/pcbphys/transition.py",
+            "docs/transition.task.schema.json",
+            "docs/transition.result.schema.json",
+            "docs/multilayer.md",
+            "docs/multilayer-validation.md",
+            "docs/native-windows.md",
+            "benchmarks/external/multilayer_fdtd.py",
+            "benchmarks/external/multilayer_launch_fdtd.py",
+            "benchmarks/external/multilayer_via_fdtd.py",
+            "benchmarks/external/multilayer_spice.py",
+            "benchmarks/multilayer_reference.py",
+            "benchmarks/multilayer_dc.py",
+            "benchmarks/multilayer_sampling.py",
+            "benchmarks/multilayer_wave.py",
+            "benchmarks/multilayer_launch.py",
+            "benchmarks/multilayer_modes.py",
+            "benchmarks/multilayer_via.py",
+            "benchmarks/multilayer_native.py",
+            "benchmarks/multilayer_native_timing.py",
+            "benchmarks/multilayer_window_fields.py",
+            "tools/line_windows.py",
+            "tools/kicad_window_capture.py",
+            "tests/test_native_windows.py",
+            "tests/test_multilayer_maxwell.py",
+            "tools/multilayer_replay.py",
+            "tools/multilayer_view.py",
+            "tools/multilayer_viewer.template.html",
+            "tools/multilayer_browser_check.py",
+            "tools/multilayer_audit.py",
+            "examples/multilayer/evaluations.jsonl",
+            "examples/multilayer/boards/generate.py",
+            "examples/multilayer/boards/fp-lib-table",
+            "examples/multilayer/boards/SIPorts.pretty/End_0.4.kicad_mod",
+            "examples/multilayer/boards/buried-6.kicad_pcb",
+            "examples/multilayer/boards/supply-4.kicad_pcb",
+            "examples/multilayer/boards/hop-6.kicad_pcb",
+            "examples/multilayer/buried-6.range",
+            "examples/multilayer/buried-6-wide.range",
+            "artifacts/multilayer/buried-6-gap.json",
+            "artifacts/multilayer/supply-6-shell.json",
+            "artifacts/multilayer/transition-hop-6.json",
+            "artifacts/multilayer/barrel-6-near-2.json",
+            *("artifacts/" + key for key in sorted(MULTILAYER_EVIDENCE)),
+            "examples/coupon/fp-lib-table",
+            "examples/si/boards/fp-lib-table",
+            "examples/si/boards/split.kicad_pcb",
+            "examples/loop/boards/fp-lib-table",
+            "examples/loop/boards/via-near.kicad_pcb",
+            "docs/loop.md",
+            "src/pcbphys/caprange/__init__.py",
+            "src/pcbphys/caprange/__main__.py",
+            "src/pcbphys/caprange/transfer.py",
+            "src/pcbphys/caprange/search.py",
+            "src/pcbphys/caprange/schema.py",
+            "examples/si/near100-pair.range",
+            "examples/si/near100-wide.range",
+            "artifacts/stream/caprange.html",
+            "artifacts/stream/caprange.png",
+            "artifacts/stream/caprange-pair.json",
+            "artifacts/stream/caprange-wide.json",
+            "artifacts/stream/caprange-timing.json",
+            "artifacts/stream/caprange-check.json",
+            "artifacts/stream/ngspice-caprange.npz",
+            "docs/caprange.md",
+            "docs/caprange.request.schema.json",
+            "docs/caprange.result.schema.json",
+            "benchmarks/external/caprange_spice.py",
+            "benchmarks/caprange_check.py",
+            "tools/caprange_viewer.template.html",
+            "tools/caprange_replay.py",
+            "tools/caprange_audit.py",
+            "src/pcbphys/stream/__main__.py",
+            "src/pcbphys/stream/result.py",
+            "src/pcbphys/stream/sampling.py",
+            "tools/sampling_viewer.template.html",
+            "tools/sampling_browser_check.py",
+            "benchmarks/external/sampling_spice.py",
+            "benchmarks/stream_windows.py",
+            "docs/sampling.md",
+            "examples/sampling-windows.jsonl",
+            "artifacts/stream/windows.jsonl",
+            "artifacts/stream/windows.json",
+            "artifacts/stream/ngspice-windows.npz",
+            "artifacts/stream/index.html",
+            "artifacts/stream/preview.png",
+            "src/pcbphys/stream/__init__.py",
+            "tools/stream_replay.py",
+            "tools/stream_audit.py",
+            "benchmarks/stream_throughput.py",
+            "docs/stream.md",
+            "docs/stream.request.schema.json",
+            "docs/stream.result.schema.json",
+            "examples/evaluations.jsonl",
+            "artifacts/stream/examples.jsonl",
+            "artifacts/stream/timing.json",
+            "docs/loop-validation.md",
+            "docs/loop-physics.md",
+            "docs/loop-lab.md",
+            "docs/loop-trial.example.json",
+            "docs/loop.trial.schema.json",
+            "tools/loop_lab.py",
+            "artifacts/loop/index.html",
+            "tools/loop_report.py",
+            "tools/loop_report.template.html",
+            "artifacts/loop/reports/slot-offset.html",
+            "artifacts/loop/reports/via-skew.html",
+            "artifacts/loop/reports/via-missing.html",
+            "artifacts/loop/reference/fullwave.json",
+            "artifacts/loop/reference/pulse.json",
+            "artifacts/loop/reference/tail.json",
+            "artifacts/loop/reference/tail-fdtd/base2_solid.json",
+            "artifacts/loop/reference/tail-fdtd/base2_slot.xml",
+            "benchmarks/external/long_tail_fdtd.py",
+            "benchmarks/loop_tail.py",
+            "artifacts/loop/reference/slow-fdtd/thick2_slot.xml",
+            "artifacts/loop/reference/slow-fdtd/near2.json",
+            "benchmarks/external/slow_pulse_fdtd.py",
+            "benchmarks/loop_pulse.py",
+            "artifacts/loop/reference/vna-lines.json",
+            "artifacts/loop/reference/survey.json",
+            "artifacts/loop/reference/via-fdtd/skew4.xml",
+            "artifacts/loop/reference/via-fdtd/skew6.xml",
+            "artifacts/loop/reference/coupon-fdtd/thick8_slot.xml",
+            "artifacts/loop/reference/coupon-fdtd/sheet8_slot.json",
+            "artifacts/loop/reference/fdtd/base6_slot.json",
+            "artifacts/loop/observation/two_port_solid.s2p",
+            "docs/si.md",
+            "docs/si-validation.md",
+            "artifacts/si/index.html",
+            "artifacts/si/reference/vna.json",
+            "artifacts/si/reference/ngspice.json",
+            "artifacts/si/spice/sampling.cir",
+            "artifacts/si/step.s2p",
+            "artifacts/si/pair.s4p",
+            "validation/measurements/mtrl/LICENSE",
+        ):
+            if BASE + "/" + key not in expected:
+                raise ValueError(f"Missing {key}")
+        return len(expected)
+
+
+def build():
+    from pcbphys.contract import decode
+    from tools.audit import audit
+
+    checks = audit()
+    for kind in ("installed", "checks", "quality"):
+        entry = decode((ROOT / f"artifacts/{kind}.json").read_bytes())
+        if entry.get("status") != "ok" or any(
+            entry.get(key) != checks[key]
+            for key in [
+                "code_sha256",
+                "si_code_sha256",
+                "loop_code_sha256",
+                "stream_code_sha256",
+                "caprange_code_sha256",
+                "coupling_code_sha256",
+                "feedback_code_sha256",
+                "candidate_code_sha256",
+                "loads_code_sha256",
+                "s4p_code_sha256",
+            ]
+        ):
+            raise ValueError(f"Refresh {kind} for this source version")
+        if kind == "checks" and entry != checks:
+            raise ValueError("Stale saved audit results")
+    blobs = payload()
+    blobs["SHA256SUMS"] = "".join(f"{checksum(b)}  {k}\n" for k, b in blobs.items()).encode()
+    target = ROOT / (BASE + ".zip")
+    with tempfile.TemporaryDirectory(dir=ROOT) as scratch:
+        stage = Path(scratch) / target.name
+        with zipfile.ZipFile(stage, "w") as archive:
+            for name, content in blobs.items():
+                info = zipfile.ZipInfo(BASE + "/" + name, date_time=(2026, 12, 19, 0, 0, 0))
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+        verify(stage)
+        stage.replace(target)
+    digest = checksum(target.read_bytes())
+    target.with_suffix(".zip.sha256").write_text(f"{digest}  {target.name}\n", encoding="ascii")
+    return target
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check", type=Path, help="Only check an existing archive, standard library only"
+    )
+    args = parser.parse_args()
+    target = args.check or build()
+    print(
+        f"{target.name}: {verify(target)} files, {target.stat().st_size:,} bytes, SHA256 {checksum(target.read_bytes())}"
+    )

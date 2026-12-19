@@ -1,0 +1,19 @@
+{
+  "format": "pcbphys.loop/1",
+  "er": 4.2,
+  "test_frequency_hz": 100000000,
+  "reference_ohm": 50,
+  "name": "没有回流孔",
+  "geometry": {
+    "kind": "via",
+    "height_mm": 1,
+    "signal": {
+      "id": "SIG",
+      "x_mm": 0,
+      "y_mm": 0,
+      "radius_mm": 0.17
+    },
+    "returns": []
+  },
+  "source": "没有可识别的回流柱，必须弃权。"
+}

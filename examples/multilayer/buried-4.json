@@ -1,0 +1,41 @@
+{
+  "format": "pcbphys.si/1",
+  "stackup": "from_board",
+  "loss": {
+    "model": "lossless"
+  },
+  "reference_ohm": 50,
+  "sweep": {
+    "start_hz": 0,
+    "stop_hz": 6000000000,
+    "points": 301
+  },
+  "edge": {
+    "rise_ps": 280,
+    "incident_v": 1,
+    "window_ps": 9000
+  },
+  "name": "buried-4",
+  "kicad": {
+    "path": "boards/buried-4.kicad_pcb",
+    "nets": [
+      "AGG",
+      "VIC"
+    ],
+    "reference_net": "GND",
+    "clearance_mm": 2,
+    "signal_layer": "In1.Cu",
+    "port_inset_mm": 3.0
+  },
+  "victim": {
+    "near": {
+      "resistance_ohm": 50,
+      "capacitance_pf": 0
+    },
+    "far": {
+      "resistance_ohm": 1000000,
+      "capacitance_pf": 5
+    },
+    "source": "Illustrative small-signal shunts, not an ADC device model"
+  }
+}

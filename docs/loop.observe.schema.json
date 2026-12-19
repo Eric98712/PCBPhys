@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "Capture": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "Capture",
+      "type": "object"
+    },
+    "Pair": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "left": {
+          "$ref": "#/$defs/Capture"
+        },
+        "right": {
+          "$ref": "#/$defs/Capture"
+        }
+      },
+      "required": [
+        "id",
+        "left",
+        "right"
+      ],
+      "title": "Pair",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agreement_tolerance_nh": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000.0,
+      "title": "Agreement Tolerance Nh",
+      "type": "number"
+    },
+    "calibration": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Calibration",
+      "type": "string"
+    },
+    "extraction_tolerance_nh": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000.0,
+      "title": "Extraction Tolerance Nh",
+      "type": "number"
+    },
+    "format": {
+      "const": "pcbphys.loop.observe/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "max_hz": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000000000000.0,
+      "title": "Max Hz",
+      "type": "number"
+    },
+    "min_hz": {
+      "exclusiveMinimum": 0,
+      "maximum": 1000000000000.0,
+      "title": "Min Hz",
+      "type": "number"
+    },
+    "pairs": {
+      "items": {
+        "$ref": "#/$defs/Pair"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Pairs",
+      "type": "array"
+    },
+    "prediction_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prediction Sha256",
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "numerical",
+        "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "reference_planes": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Reference Planes",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Source",
+      "type": "string"
+    },
+    "zero_controls": {
+      "description": "Independent pairs of nominally identical fixtures. Expected difference is zero.",
+      "items": {
+        "$ref": "#/$defs/Pair"
+      },
+      "maxItems": 50,
+      "title": "Zero Controls",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "provenance",
+    "source",
+    "reference_planes",
+    "calibration",
+    "prediction_sha256",
+    "min_hz",
+    "max_hz",
+    "extraction_tolerance_nh",
+    "agreement_tolerance_nh",
+    "pairs"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

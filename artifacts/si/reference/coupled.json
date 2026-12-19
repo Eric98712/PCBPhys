@@ -1,0 +1,452 @@
+{
+  "benchmark_sha256": "0743361e313eebb3a7a2d9f45c03f0703b9cd50f6cd82b83783c7312d33cd423",
+  "cases": [
+    {
+      "eeff": [
+        4.0,
+        4.0
+      ],
+      "geometry": {
+        "er": 4.0,
+        "gap_mm": 0.05,
+        "height_mm": 0.2,
+        "kind": "stripline",
+        "width_mm": 0.2
+      },
+      "peak_fext": 0.014537947891209727,
+      "peak_next": 0.2473179335654709,
+      "reference": "elliptic",
+      "section_comparisons": [
+        {
+          "difference": {
+            "eeff_max_rel": 0.0,
+            "fext_max_abs": 2.331818039616088e-06,
+            "next_max_abs": 9.917092158846728e-07,
+            "s_max_abs": 8.842651480185109e-06,
+            "z_max_rel": 1.0835299255607111e-05
+          },
+          "eeff": [
+            4.0,
+            4.0
+          ],
+          "extent_h": 18.0,
+          "peak_fext": 0.014540279709212301,
+          "peak_next": 0.24731892242134995,
+          "resolution": 12,
+          "z_ohm": [
+            60.635112575141726,
+            36.52020407042699
+          ]
+        },
+        {
+          "difference": {
+            "eeff_max_rel": 0.0,
+            "fext_max_abs": 1.8080371483844475e-07,
+            "next_max_abs": 7.791472402484701e-08,
+            "s_max_abs": 6.853834086798184e-07,
+            "z_max_rel": 8.410310287088052e-07
+          },
+          "eeff": [
+            4.0,
+            4.0
+          ],
+          "extent_h": 36.0,
+          "peak_fext": 0.014538128694921673,
+          "peak_next": 0.24731801129772388,
+          "resolution": 24,
+          "z_ohm": [
+            60.635568555939045,
+            36.52056906709702
+          ]
+        }
+      ],
+      "spectral_order_40_difference": {
+        "eeff_max_rel": 0.0,
+        "fext_max_abs": 2.220462989844635e-16,
+        "next_max_abs": 5.551115123125783e-17,
+        "s_max_abs": 2.306595211858756e-16,
+        "z_max_rel": 2.220446049250313e-16
+      },
+      "z_ohm": [
+        60.63560679404192,
+        36.520599782054624
+      ]
+    },
+    {
+      "eeff": [
+        4.0,
+        4.0
+      ],
+      "geometry": {
+        "er": 4.0,
+        "gap_mm": 0.2,
+        "height_mm": 0.2,
+        "kind": "stripline",
+        "width_mm": 0.2
+      },
+      "peak_fext": 3.946081133028452e-05,
+      "peak_next": 0.06954582072200957,
+      "reference": "elliptic",
+      "section_comparisons": [
+        {
+          "difference": {
+            "eeff_max_rel": 0.0,
+            "fext_max_abs": 9.001859087953639e-07,
+            "next_max_abs": 1.8875611357132658e-06,
+            "s_max_abs": 1.2894636407201749e-05,
+            "z_max_rel": 1.4857440641558028e-05
+          },
+          "eeff": [
+            4.0,
+            4.0
+          ],
+          "extent_h": 18.0,
+          "peak_fext": 4.036099723907987e-05,
+          "peak_next": 0.06954770828313578,
+          "resolution": 12,
+          "z_ohm": [
+            53.57659660103568,
+            46.6079058757925
+          ]
+        },
+        {
+          "difference": {
+            "eeff_max_rel": 0.0,
+            "fext_max_abs": 7.014138978501725e-08,
+            "next_max_abs": 1.4613188129165205e-07,
+            "s_max_abs": 1.004767381999447e-06,
+            "z_max_rel": 1.1567642872467587e-06
+          },
+          "eeff": [
+            4.0,
+            4.0
+          ],
+          "extent_h": 36.0,
+          "peak_fext": 3.953095272006954e-05,
+          "peak_next": 0.06954596685389013,
+          "resolution": 24,
+          "z_ohm": [
+            53.577143006883844,
+            46.60854444511396
+          ]
+        }
+      ],
+      "spectral_order_40_difference": {
+        "eeff_max_rel": 0.0,
+        "fext_max_abs": 1.2412670766236366e-16,
+        "next_max_abs": 2.2887833992611187e-16,
+        "s_max_abs": 2.2887833992611187e-16,
+        "z_max_rel": 2.220446049250313e-16
+      },
+      "z_ohm": [
+        53.57718923728204,
+        46.60859836027602
+      ]
+    },
+    {
+      "eeff": [
+        4.0,
+        4.0
+      ],
+      "geometry": {
+        "er": 4.0,
+        "gap_mm": 0.6,
+        "height_mm": 0.2,
+        "kind": "stripline",
+        "width_mm": 0.2
+      },
+      "peak_fext": 1.2842524593833185e-05,
+      "peak_next": 0.002982311867297569,
+      "reference": "elliptic",
+      "section_comparisons": [
+        {
+          "difference": {
+            "eeff_max_rel": 0.0,
+            "fext_max_abs": 3.722771711445474e-08,
+            "next_max_abs": 2.1200321744513272e-07,
+            "s_max_abs": 1.2785635027735603e-05,
+            "z_max_rel": 1.299961167378072e-05
+          },
+          "eeff": [
+            4.0,
+            4.0
+          ],
+          "extent_h": 18.0,
+          "peak_fext": 1.2805296876718738e-05,
+          "peak_next": 0.0029825238705148364,
+          "resolution": 12,
+          "z_ohm": [
+            50.36515209739102,
+            50.06556266727223
+          ]
+        },
+        {
+          "difference": {
+            "eeff_max_rel": 0.0,
+            "fext_max_abs": 2.9006141220808015e-09,
+            "next_max_abs": 1.4618581745702515e-08,
+            "s_max_abs": 9.93521616809766e-07,
+            "z_max_rel": 1.0082993255888795e-06
+          },
+          "eeff": [
+            4.0,
+            4.0
+          ],
+          "extent_h": 36.0,
+          "peak_fext": 1.2839623979711105e-05,
+          "peak_next": 0.002982326485879299,
+          "resolution": 24,
+          "z_ohm": [
+            50.36573619346414,
+            50.0661630268765
+          ]
+        }
+      ],
+      "spectral_order_40_difference": {
+        "eeff_max_rel": 0.0,
+        "fext_max_abs": 7.850462293418876e-17,
+        "next_max_abs": 2.121434387271873e-16,
+        "s_max_abs": 2.1255505738760818e-16,
+        "z_max_rel": 4.440892098500626e-16
+      },
+      "z_ohm": [
+        50.365785506999416,
+        50.06621350860582
+      ]
+    },
+    {
+      "eeff": [
+        3.0969966687778814,
+        2.5786551932703934
+      ],
+      "geometry": {
+        "er": 4.0,
+        "gap_mm": 0.05,
+        "height_mm": 0.2,
+        "kind": "microstrip",
+        "width_mm": 0.2
+      },
+      "peak_fext": 0.33595613664513846,
+      "peak_next": 0.305489034468119,
+      "reference": "spectral_order_24",
+      "section_comparisons": [
+        {
+          "difference": {
+            "eeff_max_rel": 0.0027126303204838553,
+            "fext_max_abs": 0.005323791345289306,
+            "next_max_abs": 0.00332428076535794,
+            "s_max_abs": 0.005345155414314135,
+            "z_max_rel": 0.0020107746480708677
+          },
+          "eeff": [
+            3.1053976758440456,
+            2.578679581832032
+          ],
+          "extent_h": 18.0,
+          "peak_fext": 0.33993144260104213,
+          "peak_next": 0.30617538731038585,
+          "resolution": 12,
+          "z_ohm": [
+            95.25006063347546,
+            47.77671633894131
+          ]
+        },
+        {
+          "difference": {
+            "eeff_max_rel": 0.0007204997786720568,
+            "fext_max_abs": 0.0014169384539939362,
+            "next_max_abs": 0.0008828371022644224,
+            "s_max_abs": 0.0014184580487671286,
+            "z_max_rel": 0.0005339416057146273
+          },
+          "eeff": [
+            3.099228054192284,
+            2.578656920858053
+          ],
+          "extent_h": 36.0,
+          "peak_fext": 0.3370186151621466,
+          "peak_next": 0.3056713204098334,
+          "resolution": 24,
+          "z_ohm": [
+            95.1096744815607,
+            47.77688613684097
+          ]
+        }
+      ],
+      "spectral_order_40_difference": {
+        "eeff_max_rel": 4.440892098500626e-16,
+        "fext_max_abs": 2.4126604949548913e-15,
+        "next_max_abs": 8.237215284729273e-16,
+        "s_max_abs": 2.4126604949548913e-15,
+        "z_max_rel": 6.661338147750939e-16
+      },
+      "z_ohm": [
+        95.05891856994198,
+        47.7769031655945
+      ]
+    },
+    {
+      "eeff": [
+        3.1129160890767804,
+        2.662578310888802
+      ],
+      "geometry": {
+        "er": 4.0,
+        "gap_mm": 0.2,
+        "height_mm": 0.2,
+        "kind": "microstrip",
+        "width_mm": 0.2
+      },
+      "peak_fext": 0.28249667697978276,
+      "peak_next": 0.17218234712794006,
+      "reference": "spectral_order_24",
+      "section_comparisons": [
+        {
+          "difference": {
+            "eeff_max_rel": 0.0029518754032757943,
+            "fext_max_abs": 0.005471518403647128,
+            "next_max_abs": 0.003075050729110374,
+            "s_max_abs": 0.00552931534489939,
+            "z_max_rel": 0.002191561885257487
+          },
+          "eeff": [
+            3.1221050295125874,
+            2.662639817189206
+          ],
+          "extent_h": 18.0,
+          "peak_fext": 0.28719797037339895,
+          "peak_next": 0.17435008729291715,
+          "resolution": 12,
+          "z_ohm": [
+            84.41864830962179,
+            63.09749700942777
+          ]
+        },
+        {
+          "difference": {
+            "eeff_max_rel": 0.0007962745242784397,
+            "fext_max_abs": 0.001482750309563589,
+            "next_max_abs": 0.0008304348333534418,
+            "s_max_abs": 0.0014869322774752316,
+            "z_max_rel": 0.0005912434088746199
+          },
+          "eeff": [
+            3.1153948248547287,
+            2.662582740821251
+          ],
+          "extent_h": 36.0,
+          "peak_fext": 0.2837634646357934,
+          "peak_next": 0.17277113558878593,
+          "resolution": 24,
+          "z_ohm": [
+            84.28384701236578,
+            63.09737039027229
+          ]
+        }
+      ],
+      "spectral_order_40_difference": {
+        "eeff_max_rel": 2.220446049250313e-16,
+        "fext_max_abs": 0.0,
+        "next_max_abs": 0.0,
+        "s_max_abs": 0.0,
+        "z_max_rel": 0.0
+      },
+      "z_ohm": [
+        84.23404418893622,
+        63.09736759677548
+      ]
+    },
+    {
+      "eeff": [
+        3.0266329250951927,
+        2.801711352709463
+      ],
+      "geometry": {
+        "er": 4.0,
+        "gap_mm": 0.6,
+        "height_mm": 0.2,
+        "kind": "microstrip",
+        "width_mm": 0.2
+      },
+      "peak_fext": 0.13878695119625625,
+      "peak_next": 0.0696031352923229,
+      "reference": "spectral_order_24",
+      "section_comparisons": [
+        {
+          "difference": {
+            "eeff_max_rel": 0.003053283287409725,
+            "fext_max_abs": 0.005392535668920301,
+            "next_max_abs": 0.0027227741505056963,
+            "s_max_abs": 0.0056413345990321525,
+            "z_max_rel": 0.0022415472363763733
+          },
+          "eeff": [
+            3.03587409282251,
+            2.8019258527637385
+          ],
+          "extent_h": 18.0,
+          "peak_fext": 0.14403269196085153,
+          "peak_next": 0.07215621819397836,
+          "resolution": 12,
+          "z_ohm": [
+            76.81737066633205,
+            71.37376110570227
+          ]
+        },
+        {
+          "difference": {
+            "eeff_max_rel": 0.0008550870850700942,
+            "fext_max_abs": 0.0015369923848811374,
+            "next_max_abs": 0.0007725023657878343,
+            "s_max_abs": 0.0015557759361683203,
+            "z_max_rel": 0.000627878752411215
+          },
+          "eeff": [
+            3.0292209598206896,
+            2.801727523598014
+          ],
+          "extent_h": 36.0,
+          "peak_fext": 0.14028594174055173,
+          "peak_next": 0.07033081267678096,
+          "resolution": 24,
+          "z_ohm": [
+            76.69369013202659,
+            71.37087014599817
+          ]
+        }
+      ],
+      "spectral_order_40_difference": {
+        "eeff_max_rel": 4.440892098500626e-16,
+        "fext_max_abs": 1.4571016336180838e-15,
+        "next_max_abs": 4.778903432984066e-16,
+        "s_max_abs": 1.4946834900704542e-15,
+        "z_max_rel": 4.440892098500626e-16
+      },
+      "z_ohm": [
+        76.64556600966259,
+        71.37064165384938
+      ]
+    }
+  ],
+  "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+  "evidence": "Analytic or spectral ideal quasi-TEM references only. No measurements.",
+  "format": "pcbphys.si.coupled-reference/1",
+  "length_mm": 50.0,
+  "mode_order": [
+    "even",
+    "odd"
+  ],
+  "port_order": [
+    "near1",
+    "near2",
+    "far1",
+    "far2"
+  ],
+  "reference_ohm": 50.0,
+  "scope": "Zero-thickness PEC, lossless, uniform, infinite planes, no end discontinuities",
+  "sweep_hz": {
+    "points": 101,
+    "start": 0.0,
+    "stop": 4000000000.0
+  }
+}

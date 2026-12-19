@@ -1,0 +1,740 @@
+{
+  "scope": "Independent numerical comparison only. No physical measurements.",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "geometry": {
+    "rho_ohm_m": 1.724e-08,
+    "bore_radius_mm": 0.25,
+    "wall_mm": 0.025,
+    "foil_mm": 0.035,
+    "land_radius_mm": 0.6,
+    "rim_sample_offset_from_foil_inner_face_mm": 0.00875
+  },
+  "analytic": [
+    {
+      "refine": 1,
+      "barrel_ohm": 0.00065433841639477,
+      "barrel_rel_error": 1.2785328351583303e-12,
+      "radial_ohm": 6.114300318007032e-05,
+      "radial_rel_error": -0.0002888385671604432,
+      "mode3_ohm": 5.127058519001416e-05,
+      "mode3_rel_error": -0.0006389921477417682,
+      "max_relative_current_imbalance": 3.163494909086238e-12,
+      "max_relative_power_imbalance": 1.2790559061945345e-12
+    },
+    {
+      "refine": 2,
+      "barrel_ohm": 0.000654338416389985,
+      "barrel_rel_error": -6.034284183442651e-12,
+      "radial_ohm": 6.115624637993332e-05,
+      "radial_rel_error": -7.230725486728762e-05,
+      "mode3_ohm": 5.129513879116118e-05,
+      "mode3_rel_error": -0.00016039586299598785,
+      "max_relative_current_imbalance": 8.243565156439281e-12,
+      "max_relative_power_imbalance": 6.0337457572804485e-12
+    },
+    {
+      "refine": 4,
+      "barrel_ohm": 0.0006543384164058353,
+      "barrel_rel_error": 1.818922790164379e-11,
+      "radial_ohm": 6.115956277107546e-05,
+      "radial_rel_error": -1.808300895145276e-05,
+      "mode3_ohm": 5.130130736299908e-05,
+      "mode3_rel_error": -4.0158691017255777e-05,
+      "max_relative_current_imbalance": 8.957854723434808e-12,
+      "max_relative_power_imbalance": 1.818946341539791e-11
+    },
+    {
+      "refine": 8,
+      "barrel_ohm": 0.0006543384166091002,
+      "barrel_rel_error": 3.2883096245939214e-10,
+      "radial_ohm": 6.116039222389882e-05,
+      "radial_rel_error": -4.521142470070849e-06,
+      "mode3_ohm": 5.130285228325662e-05,
+      "mode3_rel_error": -1.0045263212576927e-05,
+      "max_relative_current_imbalance": 4.56928253847753e-10,
+      "max_relative_power_imbalance": 3.2883118418770517e-10
+    }
+  ],
+  "convergence": [
+    {
+      "height_mm": 1.565,
+      "max_final_mesh_change_rel": 9.003063512702525e-05,
+      "max_final_mode_change_rel": 6.784880610588573e-05
+    },
+    {
+      "height_mm": 0.165,
+      "max_final_mesh_change_rel": 0.0002051277104939686,
+      "max_final_mode_change_rel": 0.000132661300890069
+    }
+  ],
+  "cases": [
+    {
+      "height_mm": 1.565,
+      "refine": 1,
+      "nodes_per_mode": 285,
+      "cut_z_mm": 1.54,
+      "cut_downward_a": 1.0011949391654844,
+      "triangles_per_mode": 448,
+      "max_mode": 128,
+      "max_modal_residual_a": 5.5920918289660484e-12,
+      "max_energy_relative_error": 4.135312959948618e-12,
+      "ideal_total_current_imbalance_rel": 5.5329622878755024e-12,
+      "axis_ideal_ohm": 0.0007728094984203778,
+      "axis_uniform_ohm": 0.0007728095540347591,
+      "axis_thin_ohm": 0.000776659753873925,
+      "axis_ideal_relative_increase": -0.00495745457948904,
+      "axis_uniform_relative_increase": -0.004957382972352153,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.0011210101731944102,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.10222430944354,
+          "axial_current_cosine_moment": 0.29200272861790016,
+          "angular_sequence_ohm": {
+            "8": 0.0011191856569466988,
+            "16": 0.0011205834172387339,
+            "32": 0.001120925047506645,
+            "64": 0.0011209976338493299,
+            "128": 0.0011210101731944102
+          },
+          "rim_near_minus_far_v_per_a": 0.00015130062305106164
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.001121519454439015,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.1027250561642834,
+          "axial_current_cosine_moment": 0.2900007794846446,
+          "angular_sequence_ohm": {
+            "8": 0.0011196949381913034,
+            "16": 0.0011210926984833386,
+            "32": 0.0011214343287512497,
+            "64": 0.0011215069150939346,
+            "128": 0.001121519454439015
+          },
+          "rim_near_minus_far_v_per_a": 0.000152052528614529
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0013367916470993025,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.10599803308590294,
+          "axial_current_cosine_moment": 0.3160614759201117,
+          "angular_sequence_ohm": {
+            "8": 0.0013300829577696089,
+            "16": 0.001335132897562085,
+            "32": 0.0013364542930563667,
+            "64": 0.0013367416490363253,
+            "128": 0.0013367916470993025
+          },
+          "rim_near_minus_far_v_per_a": 0.0001694407058675935
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.0013373883071930417,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.10649168136050746,
+          "axial_current_cosine_moment": 0.31389458179289376,
+          "angular_sequence_ohm": {
+            "8": 0.0013306796178633484,
+            "16": 0.0013357295576558242,
+            "32": 0.0013370509531501062,
+            "64": 0.0013373383091300648,
+            "128": 0.0013373883071930417
+          },
+          "rim_near_minus_far_v_per_a": 0.0001702545625931156
+        }
+      ]
+    },
+    {
+      "height_mm": 0.165,
+      "refine": 1,
+      "nodes_per_mode": 285,
+      "cut_z_mm": 0.14,
+      "cut_downward_a": 0.9911453695547712,
+      "triangles_per_mode": 448,
+      "max_mode": 128,
+      "max_modal_residual_a": 1.1915192997485747e-13,
+      "max_energy_relative_error": 2.4372184397133175e-13,
+      "ideal_total_current_imbalance_rel": 1.7591695815730323e-13,
+      "axis_ideal_ohm": 0.00018778906894848443,
+      "axis_uniform_ohm": 0.00018778912456220446,
+      "axis_thin_ohm": 0.00019130909384101327,
+      "axis_ideal_relative_increase": -0.018399673647788717,
+      "axis_uniform_relative_increase": -0.018399382946918674,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.0004785671003142843,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.10858219473722364,
+          "axial_current_cosine_moment": 0.5138402644183218,
+          "angular_sequence_ohm": {
+            "8": 0.0004767425840628371,
+            "16": 0.00047814034435860787,
+            "32": 0.0004784819746265189,
+            "64": 0.0004785545609692041,
+            "128": 0.0004785671003142843
+          },
+          "rim_near_minus_far_v_per_a": 6.836732644029513e-05
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.0005914259665635911,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.3700153972286757,
+          "axial_current_cosine_moment": 0.08499920597781473,
+          "angular_sequence_ohm": {
+            "8": 0.0005896014503096056,
+            "16": 0.0005909992106079146,
+            "32": 0.0005913408408758257,
+            "64": 0.0005914134272185108,
+            "128": 0.0005914259665635911
+          },
+          "rim_near_minus_far_v_per_a": 0.00023575987193072778
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0006830969774065459,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.09589415067975526,
+          "axial_current_cosine_moment": 0.5561766944025727,
+          "angular_sequence_ohm": {
+            "8": 0.0006763882880711071,
+            "16": 0.0006814382278693284,
+            "32": 0.0006827596233636102,
+            "64": 0.000683046979343569,
+            "128": 0.0006830969774065459
+          },
+          "rim_near_minus_far_v_per_a": 7.900075277597946e-05
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.000815582139601554,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.30844042024838525,
+          "axial_current_cosine_moment": 0.09200247758143328,
+          "angular_sequence_ohm": {
+            "8": 0.0008088734502630578,
+            "16": 0.0008139233900643364,
+            "32": 0.0008152447855586183,
+            "64": 0.0008155321415385771,
+            "128": 0.000815582139601554
+          },
+          "rim_near_minus_far_v_per_a": 0.00026153670848247607
+        }
+      ]
+    },
+    {
+      "height_mm": 1.565,
+      "refine": 2,
+      "nodes_per_mode": 1017,
+      "cut_z_mm": 1.54,
+      "cut_downward_a": 0.9960482201591261,
+      "triangles_per_mode": 1792,
+      "max_mode": 128,
+      "max_modal_residual_a": 1.1711699725027955e-11,
+      "max_energy_relative_error": 1.8052122334041722e-11,
+      "ideal_total_current_imbalance_rel": 2.3566113868904812e-11,
+      "axis_ideal_ohm": 0.0007735499595585836,
+      "axis_uniform_ohm": 0.0007735499652605387,
+      "axis_thin_ohm": 0.000776659753873925,
+      "axis_ideal_relative_increase": -0.004004062653987006,
+      "axis_uniform_relative_increase": -0.004004055312348598,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.0011221529162816094,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.10334790246729497,
+          "axial_current_cosine_moment": 0.3023299784987733,
+          "angular_sequence_ohm": {
+            "8": 0.0011202709759912145,
+            "16": 0.0011216883835176148,
+            "32": 0.0011220489767584177,
+            "64": 0.00112213486148331,
+            "128": 0.0011221529162816094
+          },
+          "rim_near_minus_far_v_per_a": 0.00015163671430868075
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.001122686813939789,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.10387285308029748,
+          "axial_current_cosine_moment": 0.30031256374275955,
+          "angular_sequence_ohm": {
+            "8": 0.0011208048736493941,
+            "16": 0.0011222222811757944,
+            "32": 0.0011225828744165973,
+            "64": 0.0011226687591414895,
+            "128": 0.001122686813939789
+          },
+          "rim_near_minus_far_v_per_a": 0.00015242562426428326
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0013383030712382938,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.10724851376365852,
+          "axial_current_cosine_moment": 0.32723961064163937,
+          "angular_sequence_ohm": {
+            "8": 0.0013313661442251505,
+            "16": 0.0013364937642790181,
+            "32": 0.0013378906300278359,
+            "64": 0.0013382310440023034,
+            "128": 0.0013383030712382938
+          },
+          "rim_near_minus_far_v_per_a": 0.00016985287806903278
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.0013389285712709208,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.10776602283643122,
+          "axial_current_cosine_moment": 0.3250559766449753,
+          "angular_sequence_ohm": {
+            "8": 0.0013319916442577776,
+            "16": 0.0013371192643116452,
+            "32": 0.001338516130060463,
+            "64": 0.0013388565440349304,
+            "128": 0.0013389285712709208
+          },
+          "rim_near_minus_far_v_per_a": 0.0001707067881408904
+        }
+      ]
+    },
+    {
+      "height_mm": 0.165,
+      "refine": 2,
+      "nodes_per_mode": 1017,
+      "cut_z_mm": 0.14,
+      "cut_downward_a": 0.9971355585540141,
+      "triangles_per_mode": 1792,
+      "max_mode": 128,
+      "max_modal_residual_a": 2.4092996629447436e-13,
+      "max_energy_relative_error": 3.3360643723317376e-13,
+      "ideal_total_current_imbalance_rel": 2.8770986373292196e-13,
+      "axis_ideal_ohm": 0.00018829782178583104,
+      "axis_uniform_ohm": 0.00018829782748013295,
+      "axis_thin_ohm": 0.00019130909384101327,
+      "axis_ideal_relative_increase": -0.01574034979061023,
+      "axis_uniform_relative_increase": -0.0157403200256796,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.0004794552678038845,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.11063960040566312,
+          "axial_current_cosine_moment": 0.5123734453830344,
+          "angular_sequence_ohm": {
+            "8": 0.0004775733275135547,
+            "16": 0.0004789907350398901,
+            "32": 0.00047935132828069303,
+            "64": 0.0004794372130055854,
+            "128": 0.0004794552678038845
+          },
+          "rim_near_minus_far_v_per_a": 6.862024676573787e-05
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.0005920743076859366,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.3715172543849159,
+          "axial_current_cosine_moment": 0.08127643387523034,
+          "angular_sequence_ohm": {
+            "8": 0.0005901923673927213,
+            "16": 0.0005916097749219421,
+            "32": 0.000591970368162745,
+            "64": 0.0005920562528876374,
+            "128": 0.0005920743076859366
+          },
+          "rim_near_minus_far_v_per_a": 0.00023578649750855612
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0006843390867012152,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.09788686965752191,
+          "axial_current_cosine_moment": 0.5545890209195373,
+          "angular_sequence_ohm": {
+            "8": 0.0006774021596878765,
+            "16": 0.0006825297797419393,
+            "32": 0.0006839266454907569,
+            "64": 0.0006842670594652245,
+            "128": 0.0006843390867012152
+          },
+          "rim_near_minus_far_v_per_a": 7.93030604438082e-05
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.0008165425207822555,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.30998116212423077,
+          "axial_current_cosine_moment": 0.08797297809412984,
+          "angular_sequence_ohm": {
+            "8": 0.0008096055937654283,
+            "16": 0.0008147332138229795,
+            "32": 0.0008161300795717973,
+            "64": 0.0008164704935462649,
+            "128": 0.0008165425207822555
+          },
+          "rim_near_minus_far_v_per_a": 0.00026159269303510885
+        }
+      ]
+    },
+    {
+      "height_mm": 1.565,
+      "refine": 4,
+      "nodes_per_mode": 3825,
+      "cut_z_mm": 1.54,
+      "cut_downward_a": 0.9990806117800567,
+      "triangles_per_mode": 7168,
+      "max_mode": 128,
+      "max_modal_residual_a": 1.3672792958431479e-11,
+      "max_energy_relative_error": 1.3046328342708049e-11,
+      "ideal_total_current_imbalance_rel": 1.2911777579698223e-12,
+      "axis_ideal_ohm": 0.0007737647954291132,
+      "axis_uniform_ohm": 0.0007737647959182546,
+      "axis_thin_ohm": 0.000776659753873925,
+      "axis_ideal_relative_increase": -0.003727447483111934,
+      "axis_uniform_relative_increase": -0.003727446853310612,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.001122480556298084,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.10367005189960166,
+          "axial_current_cosine_moment": 0.29839849745632796,
+          "angular_sequence_ohm": {
+            "8": 0.0011205796445187908,
+            "16": 0.0011220021741125043,
+            "32": 0.0011223682053106481,
+            "64": 0.0011224590794150432,
+            "128": 0.001122480556298084
+          },
+          "rim_near_minus_far_v_per_a": 0.0001517310155738584
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.0011230205130664558,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.10420096008436164,
+          "axial_current_cosine_moment": 0.2963328075110265,
+          "angular_sequence_ohm": {
+            "8": 0.0011211196012871627,
+            "16": 0.0011225421308808765,
+            "32": 0.00112290816207902,
+            "64": 0.0011229990361834154,
+            "128": 0.0011230205130664558
+          },
+          "rim_near_minus_far_v_per_a": 0.000152529048399056
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0013387389823278975,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.10760916593316328,
+          "axial_current_cosine_moment": 0.32298420622569907,
+          "angular_sequence_ohm": {
+            "8": 0.0013317265229689183,
+            "16": 0.0013368744058387307,
+            "32": 0.0013382929331246351,
+            "64": 0.001338653275839739,
+            "128": 0.0013387389823278975
+          },
+          "rim_near_minus_far_v_per_a": 0.00016996803383611118
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.0013393715810576412,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.1081325481313895,
+          "axial_current_cosine_moment": 0.32074831954068245,
+          "angular_sequence_ohm": {
+            "8": 0.001332359121698662,
+            "16": 0.0013375070045684744,
+            "32": 0.0013389255318543786,
+            "64": 0.0013392858745694825,
+            "128": 0.0013393715810576412
+          },
+          "rim_near_minus_far_v_per_a": 0.00017083181847008422
+        }
+      ]
+    },
+    {
+      "height_mm": 0.165,
+      "refine": 4,
+      "nodes_per_mode": 3825,
+      "cut_z_mm": 0.14,
+      "cut_downward_a": 0.9990203732141362,
+      "triangles_per_mode": 7168,
+      "max_mode": 128,
+      "max_modal_residual_a": 4.324579198647472e-12,
+      "max_energy_relative_error": 4.528201989188257e-12,
+      "ideal_total_current_imbalance_rel": 2.9176932785740945e-12,
+      "axis_ideal_ohm": 0.0001884420633268384,
+      "axis_uniform_ohm": 0.0001884420638235977,
+      "axis_thin_ohm": 0.00019130909384101327,
+      "axis_ideal_relative_increase": -0.014986378622217966,
+      "axis_uniform_relative_increase": -0.014986376025586168,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.00047970911709697,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.11122763248366518,
+          "axial_current_cosine_moment": 0.5117982310936667,
+          "angular_sequence_ohm": {
+            "8": 0.0004778082053189594,
+            "16": 0.0004792307349113902,
+            "32": 0.0004795967661095339,
+            "64": 0.0004796876402139293,
+            "128": 0.00047970911709697
+          },
+          "rim_near_minus_far_v_per_a": 6.8695985323292e-05
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.0005922596655032678,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.3719466286060309,
+          "axial_current_cosine_moment": 0.07914381697470241,
+          "angular_sequence_ohm": {
+            "8": 0.0005903587537222834,
+            "16": 0.0005917812833176881,
+            "32": 0.0005921473145158317,
+            "64": 0.0005922381886202271,
+            "128": 0.0005922596655032678
+          },
+          "rim_near_minus_far_v_per_a": 0.00023579403603673474
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0006846979651199423,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.09846261918196175,
+          "axial_current_cosine_moment": 0.553966413459229,
+          "angular_sequence_ohm": {
+            "8": 0.0006776855057625821,
+            "16": 0.0006828333886307758,
+            "32": 0.00068425191591668,
+            "64": 0.0006846122586317838,
+            "128": 0.0006846979651199423
+          },
+          "rim_near_minus_far_v_per_a": 7.939282557705366e-05
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.0008168208957992861,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.31042775984453885,
+          "axial_current_cosine_moment": 0.08566465019478665,
+          "angular_sequence_ohm": {
+            "8": 0.0008098084364383271,
+            "16": 0.0008149563193101195,
+            "32": 0.0008163748465960239,
+            "64": 0.0008167351893111275,
+            "128": 0.0008168208957992861
+          },
+          "rim_near_minus_far_v_per_a": 0.00026160795517317977
+        }
+      ]
+    },
+    {
+      "height_mm": 1.565,
+      "refine": 8,
+      "nodes_per_mode": 14817,
+      "cut_z_mm": 1.54,
+      "cut_downward_a": 0.9999223040413897,
+      "triangles_per_mode": 28672,
+      "max_mode": 128,
+      "max_modal_residual_a": 1.0542944607572401e-10,
+      "max_energy_relative_error": 1.106795679794433e-10,
+      "ideal_total_current_imbalance_rel": 1.534546125866866e-10,
+      "axis_ideal_ohm": 0.0007738238419879002,
+      "axis_uniform_ohm": 0.0007738238420622359,
+      "axis_thin_ohm": 0.000776659753873925,
+      "axis_ideal_relative_increase": -0.003651421194260984,
+      "axis_uniform_relative_increase": -0.0036514210985488793,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.0011225698725113899,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.10375787135377568,
+          "axial_current_cosine_moment": 0.2961671469020276,
+          "angular_sequence_ohm": {
+            "8": 0.0011206635338602783,
+            "16": 0.0011220873611705786,
+            "32": 0.0011224548091719295,
+            "64": 0.0011225471133259955,
+            "128": 0.0011225698725113899
+          },
+          "rim_near_minus_far_v_per_a": 0.00015175638474651776
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.0011231113292036177,
+          "thin_ohm": 0.0010170435941123039,
+          "relative_increase": 0.10429025432670058,
+          "axial_current_cosine_moment": 0.29408042740873047,
+          "angular_sequence_ohm": {
+            "8": 0.0011212049905525061,
+            "16": 0.0011226288178628064,
+            "32": 0.0011229962658641575,
+            "64": 0.0011230885700182235,
+            "128": 0.0011231113292036177
+          },
+          "rim_near_minus_far_v_per_a": 0.0001525566777019441
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0013388578095296423,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.10770747792642865,
+          "axial_current_cosine_moment": 0.32056900978960634,
+          "angular_sequence_ohm": {
+            "8": 0.001331823730277235,
+            "16": 0.0013369767477143632,
+            "32": 0.0013384009197458737,
+            "64": 0.001338766975788681,
+            "128": 0.0013388578095296423
+          },
+          "rim_near_minus_far_v_per_a": 0.0001699989337823706
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.001339492165531755,
+          "thin_ohm": 0.0012086745248266403,
+          "relative_increase": 0.10823231400850264,
+          "axial_current_cosine_moment": 0.31831036088586345,
+          "angular_sequence_ohm": {
+            "8": 0.0013324580862793477,
+            "16": 0.0013376111037164762,
+            "32": 0.0013390352757479866,
+            "64": 0.0013394013317907939,
+            "128": 0.001339492165531755
+          },
+          "rim_near_minus_far_v_per_a": 0.0001708651647748289
+        }
+      ]
+    },
+    {
+      "height_mm": 0.165,
+      "refine": 8,
+      "nodes_per_mode": 14817,
+      "cut_z_mm": 0.14,
+      "cut_downward_a": 0.9997524844952674,
+      "triangles_per_mode": 28672,
+      "max_mode": 128,
+      "max_modal_residual_a": 7.804534680154286e-12,
+      "max_energy_relative_error": 2.2405397691568912e-11,
+      "ideal_total_current_imbalance_rel": 2.473022576355699e-11,
+      "axis_ideal_ohm": 0.00018848071801584943,
+      "axis_uniform_ohm": 0.00018848071805820985,
+      "axis_thin_ohm": 0.00019130909384101327,
+      "axis_ideal_relative_increase": -0.014784325033259327,
+      "axis_uniform_relative_increase": -0.014784324811835226,
+      "sectors": [
+        {
+          "aperture_deg": 90,
+          "orientation": "same",
+          "solid_ohm": 0.00047977740955656946,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.11138582932732,
+          "axial_current_cosine_moment": 0.5115632806300288,
+          "angular_sequence_ohm": {
+            "8": 0.00047787107090708353,
+            "16": 0.0004792948982157584,
+            "32": 0.00047966234621710935,
+            "64": 0.0004797546503711754,
+            "128": 0.00047977740955656946
+          },
+          "rim_near_minus_far_v_per_a": 6.87168619983075e-05
+        },
+        {
+          "aperture_deg": 90,
+          "orientation": "opposite",
+          "solid_ohm": 0.0005923095227067993,
+          "thin_ohm": 0.00043169293407939224,
+          "relative_increase": 0.37206212089139323,
+          "axial_current_cosine_moment": 0.07801625938804692,
+          "angular_sequence_ohm": {
+            "8": 0.0005904031840543176,
+            "16": 0.0005918270113659883,
+            "32": 0.0005921944593673392,
+            "64": 0.0005922867635214052,
+            "128": 0.0005923095227067993
+          },
+          "rim_near_minus_far_v_per_a": 0.00023579605684314784
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "same",
+          "solid_ohm": 0.0006847949663832337,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.09861823854577945,
+          "axial_current_cosine_moment": 0.5537121049099323,
+          "angular_sequence_ohm": {
+            "8": 0.0006777608871329577,
+            "16": 0.0006829139045679547,
+            "32": 0.0006843380765994652,
+            "64": 0.0006847041326422726,
+            "128": 0.0006847949663832337
+          },
+          "rim_near_minus_far_v_per_a": 7.94174695178241e-05
+        },
+        {
+          "aperture_deg": 45,
+          "orientation": "opposite",
+          "solid_ohm": 0.0008168962224001085,
+          "thin_ohm": 0.0006233238647937287,
+          "relative_increase": 0.31054860649437366,
+          "axial_current_cosine_moment": 0.08444419065761023,
+          "angular_sequence_ohm": {
+            "8": 0.0008098621431462064,
+            "16": 0.0008150151605848296,
+            "32": 0.00081643933261634,
+            "64": 0.0008168053886591475,
+            "128": 0.0008168962224001085
+          },
+          "rim_near_minus_far_v_per_a": 0.0002616119652691406
+        }
+      ]
+    }
+  ]
+}

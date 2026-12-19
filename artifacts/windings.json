@@ -1,0 +1,576 @@
+{
+  "summary": {
+    "source": "https://doi.org/10.3390/electronics9050875",
+    "source_pdf_sha256": "a5bbc5d83a424dec875181ee589ddd815c1b28df02745d27e9798f64335e39d1",
+    "scope": "published 5-7 kHz VNA measurements versus reconstructed DC sheets, not blind data",
+    "sigma_s_per_m": 50650000.0,
+    "accepted": 9,
+    "total": 9,
+    "fem_mape_pct": 3.9053075143253957,
+    "baseline_mape_pct": 3.8617944261027697,
+    "alternate_copper_mape_pct": 15.133689763358783,
+    "max_abs_delta_pct": 5.361852828883307,
+    "max_polygon_change_pct": 0.001470686526716669,
+    "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6"
+  },
+  "results": [
+    {
+      "group": 1,
+      "pcb": 1,
+      "turns": 3,
+      "rin_mm": 15.0,
+      "rout_mm": 33.0,
+      "pitch_mm": 6.0,
+      "width_mm": 5.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 26.5,
+      "paper_simulated_mohm": 27.4,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 25.460667156594965,
+          "mesh_nodes": 8466,
+          "mesh_change_mohm": 0.012689710438648638,
+          "flux_indicator": 0.0026620997720074374,
+          "checks": {
+            "initial_matrix_residual_a": 2.281772860934783e-12,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 2.281772860934783e-12,
+            "max_power_mismatch_normalized": 1.5499000630585938e-12,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.025460667156594965,
+            "min_driving_resistance_ohm": 0.025460667156594965,
+            "passed": true,
+            "min_normalized_power_increment": 0.000498404474658932
+          },
+          "geometry_sha256": "99618c4fdf9fc4ed83623652f66452313792faf8ce12604336b4f7adc241ef85"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 25.46066835494671,
+          "mesh_nodes": 10897,
+          "mesh_change_mohm": 0.012608491768463514,
+          "flux_indicator": 0.0027651559240322258,
+          "checks": {
+            "initial_matrix_residual_a": 1.009938947792513e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 1.009938947792513e-11,
+            "max_power_mismatch_normalized": 5.933334391538618e-12,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.02546066835494671,
+            "min_driving_resistance_ohm": 0.02546066835494671,
+            "passed": true,
+            "min_normalized_power_increment": 0.0004952144850515613
+          },
+          "geometry_sha256": "b4779ece9f4e59c11138d537a8ab020c7ed7938e850f69fa1ef7f877bdd3ba8e"
+        }
+      ],
+      "fem_mohm": 25.46066835494671,
+      "baseline_mohm": 25.51907161849839,
+      "difference_mohm": -1.0393316450532915,
+      "difference_pct": -3.9220062077482742,
+      "alternate_copper_mohm": 22.232408371549596,
+      "polygon_change_pct": 4.7066784913951665e-06
+    },
+    {
+      "group": 1,
+      "pcb": 2,
+      "turns": 3,
+      "rin_mm": 15.0,
+      "rout_mm": 33.0,
+      "pitch_mm": 6.0,
+      "width_mm": 4.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 31.5,
+      "paper_simulated_mohm": 33.8,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 31.869386172666548,
+          "mesh_nodes": 7374,
+          "mesh_change_mohm": 0.015631507816429857,
+          "flux_indicator": 0.0026985242994351406,
+          "checks": {
+            "initial_matrix_residual_a": 5.797197791257425e-12,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 5.797197791257425e-12,
+            "max_power_mismatch_normalized": 3.3458436269725154e-12,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.03186938617266655,
+            "min_driving_resistance_ohm": 0.03186938617266655,
+            "passed": true,
+            "min_normalized_power_increment": 0.0004904866297624693
+          },
+          "geometry_sha256": "d603a39985e4da3d3e6695bdffcfc4a592f8ca7553cfded797957e1bb6a05f07"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 31.869531367403795,
+          "mesh_nodes": 9921,
+          "mesh_change_mohm": 0.015046431969180374,
+          "flux_indicator": 0.002734407264115788,
+          "checks": {
+            "initial_matrix_residual_a": 1.975360847117358e-12,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 1.975360847117358e-12,
+            "max_power_mismatch_normalized": 1.624687407983488e-12,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.031869531367403794,
+            "min_driving_resistance_ohm": 0.031869531367403794,
+            "passed": true,
+            "min_normalized_power_increment": 0.0004721259247812438
+          },
+          "geometry_sha256": "d72014eb95cdf7ba1d5a76e6232f2da3c2bf4048da2189525e2e4c37780fdc4f"
+        }
+      ],
+      "fem_mohm": 31.869531367403795,
+      "baseline_mohm": 31.898839523122987,
+      "difference_mohm": 0.3695313674037948,
+      "difference_pct": 1.173115452075546,
+      "alternate_copper_mohm": 27.8286660072052,
+      "polygon_change_pct": 0.00045559314025833686
+    },
+    {
+      "group": 1,
+      "pcb": 3,
+      "turns": 3,
+      "rin_mm": 15.0,
+      "rout_mm": 33.0,
+      "pitch_mm": 6.0,
+      "width_mm": 3.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 41.0,
+      "paper_simulated_mohm": 44.48,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 42.53843199225147,
+          "mesh_nodes": 6501,
+          "mesh_change_mohm": 0.01816745201912301,
+          "flux_indicator": 0.002312797833654654,
+          "checks": {
+            "initial_matrix_residual_a": 3.731497749681623e-12,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 3.731497749681623e-12,
+            "max_power_mismatch_normalized": 2.3792768501863613e-12,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.04253843199225147,
+            "min_driving_resistance_ohm": 0.04253843199225147,
+            "passed": true,
+            "min_normalized_power_increment": 0.00042708325550016213
+          },
+          "geometry_sha256": "4bfdf892b69606aa1543143fa306be7687d9de529e95bf2aa08f2fddffe5a39a"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 42.5386376358485,
+          "mesh_nodes": 9058,
+          "mesh_change_mohm": 0.017269894581027623,
+          "flux_indicator": 0.002324250252237741,
+          "checks": {
+            "initial_matrix_residual_a": 1.3642420526593924e-12,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 1.3642420526593924e-12,
+            "max_power_mismatch_normalized": 2.0577562296922787e-12,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.0425386376358485,
+            "min_driving_resistance_ohm": 0.0425386376358485,
+            "passed": true,
+            "min_normalized_power_increment": 0.0004059813746003421
+          },
+          "geometry_sha256": "f573ac42baeaf1956b07b7431d88242bf09b3b2df9f56dfaf2fa6f1e78b74de0"
+        }
+      ],
+      "fem_mohm": 42.5386376358485,
+      "baseline_mohm": 42.53178603083065,
+      "difference_mohm": 1.5386376358485023,
+      "difference_pct": 3.7527747215817087,
+      "alternate_copper_mohm": 37.144993615448726,
+      "polygon_change_pct": 0.0004834301298828336
+    },
+    {
+      "group": 2,
+      "pcb": 1,
+      "turns": 7,
+      "rin_mm": 15.0,
+      "rout_mm": 57.0,
+      "pitch_mm": 6.0,
+      "width_mm": 5.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 93.0,
+      "paper_simulated_mohm": 94.94,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 89.2183293470892,
+          "mesh_nodes": 28433,
+          "mesh_change_mohm": 0.02141807504554838,
+          "flux_indicator": 0.0012789388438087241,
+          "checks": {
+            "initial_matrix_residual_a": 5.744498626780725e-12,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 5.744498626780725e-12,
+            "max_power_mismatch_normalized": 1.6415045631051608e-12,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.08921832934708919,
+            "min_driving_resistance_ohm": 0.08921832934708919,
+            "passed": true,
+            "min_normalized_power_increment": 0.00024006361923932577
+          },
+          "geometry_sha256": "368b10d95bbd18cac4c5233dce893ceeddf8975ef30c27a949893a60260f7404"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 89.21790305069233,
+          "mesh_nodes": 32406,
+          "mesh_change_mohm": 0.020894072697549837,
+          "flux_indicator": 0.0012771668852766622,
+          "checks": {
+            "initial_matrix_residual_a": 3.331838277498278e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 3.331838277498278e-11,
+            "max_power_mismatch_normalized": 2.057606947088465e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.08921790305069233,
+            "min_driving_resistance_ohm": 0.08921790305069233,
+            "passed": true,
+            "min_normalized_power_increment": 0.00023419147932313684
+          },
+          "geometry_sha256": "baca4968f916d1f54a83fa4faf3df3a632d23f5dc89176b1eaf9b44735d02909"
+        }
+      ],
+      "fem_mohm": 89.21790305069233,
+      "baseline_mohm": 89.31675066474438,
+      "difference_mohm": -3.7820969493076717,
+      "difference_pct": -4.066770913234052,
+      "alternate_copper_mohm": 77.90560825128284,
+      "polygon_change_pct": -0.0004778125750504181
+    },
+    {
+      "group": 2,
+      "pcb": 2,
+      "turns": 7,
+      "rin_mm": 15.0,
+      "rout_mm": 57.0,
+      "pitch_mm": 6.0,
+      "width_mm": 4.2,
+      "thickness_um": 70.0,
+      "measured_mohm": 111.69,
+      "paper_simulated_mohm": 104.9,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 106.27008069243162,
+          "mesh_nodes": 25384,
+          "mesh_change_mohm": 0.024782587546387513,
+          "flux_indicator": 0.001264257989403855,
+          "checks": {
+            "initial_matrix_residual_a": 3.201557075005468e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 3.201557075005468e-11,
+            "max_power_mismatch_normalized": 2.382963360247933e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.10627008069243161,
+            "min_driving_resistance_ohm": 0.10627008069243161,
+            "passed": true,
+            "min_normalized_power_increment": 0.00023320380849350844
+          },
+          "geometry_sha256": "00305d330c41ad2b479f7bbca36c01932fdda55a851aba7d546a917771cbf5d2"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 106.26962877522801,
+          "mesh_nodes": 29699,
+          "mesh_change_mohm": 0.0235455261058809,
+          "flux_indicator": 0.001225214108353045,
+          "checks": {
+            "initial_matrix_residual_a": 2.7320886221773866e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 2.7320886221773866e-11,
+            "max_power_mismatch_normalized": 1.3928766521922144e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.10626962877522801,
+            "min_driving_resistance_ohm": 0.10626962877522801,
+            "passed": true,
+            "min_normalized_power_increment": 0.00022156401953452086
+          },
+          "geometry_sha256": "eae22ad4802347e2976481718bddb22403d2f2f0c3dc9b66d146f843f4c77841"
+        }
+      ],
+      "fem_mohm": 106.26962877522801,
+      "baseline_mohm": 106.32946507707663,
+      "difference_mohm": -5.4203712247719835,
+      "difference_pct": -4.853049713288549,
+      "alternate_copper_mohm": 92.79527746430176,
+      "polygon_change_pct": -0.00042525346801713937
+    },
+    {
+      "group": 2,
+      "pcb": 3,
+      "turns": 7,
+      "rin_mm": 15.0,
+      "rout_mm": 57.0,
+      "pitch_mm": 6.0,
+      "width_mm": 3.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 154.0,
+      "paper_simulated_mohm": 154.59,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 148.87364028811413,
+          "mesh_nodes": 21564,
+          "mesh_change_mohm": 0.03222247150663771,
+          "flux_indicator": 0.001181922178864684,
+          "checks": {
+            "initial_matrix_residual_a": 1.3583512786796703e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 1.3583512786796703e-11,
+            "max_power_mismatch_normalized": 1.507605283405842e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.14887364028811412,
+            "min_driving_resistance_ohm": 0.14887364028811412,
+            "passed": true,
+            "min_normalized_power_increment": 0.00021644175183919585
+          },
+          "geometry_sha256": "cb64d5dbf46b91b9031ece134aac7890761c2908f311883d44b95cec55bb6cd8"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 148.8725406890632,
+          "mesh_nodes": 25703,
+          "mesh_change_mohm": 0.030261893376265503,
+          "flux_indicator": 0.001139912752608634,
+          "checks": {
+            "initial_matrix_residual_a": 6.377445099792212e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 6.377445099792212e-11,
+            "max_power_mismatch_normalized": 3.8900769319493814e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.1488725406890632,
+            "min_driving_resistance_ohm": 0.1488725406890632,
+            "passed": true,
+            "min_normalized_power_increment": 0.00020327384241712395
+          },
+          "geometry_sha256": "287aedd0d4f09157241ff0b697749ca57b5c8c9cf1a756cd62bcd5978f86a79f"
+        }
+      ],
+      "fem_mohm": 148.8725406890632,
+      "baseline_mohm": 148.8612511079073,
+      "difference_mohm": -5.127459310936814,
+      "difference_pct": -3.329519033075856,
+      "alternate_copper_mohm": 129.9963957649341,
+      "polygon_change_pct": -0.0007386123217045792
+    },
+    {
+      "group": 3,
+      "pcb": 1,
+      "turns": 10,
+      "rin_mm": 15.0,
+      "rout_mm": 75.0,
+      "pitch_mm": 6.0,
+      "width_mm": 5.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 166.86,
+      "paper_simulated_mohm": 165.41,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 159.37605421226482,
+          "mesh_nodes": 49555,
+          "mesh_change_mohm": 0.02712490209677565,
+          "flux_indicator": 0.0009204782287385223,
+          "checks": {
+            "initial_matrix_residual_a": 1.2694655222855733e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 1.2694655222855733e-11,
+            "max_power_mismatch_normalized": 1.0601471306041312e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.1593760542122648,
+            "min_driving_resistance_ohm": 0.1593760542122648,
+            "passed": true,
+            "min_normalized_power_increment": 0.00017019433835806588
+          },
+          "geometry_sha256": "1d6f9982c5d1bb96b773feb2bef6f1c45632623237f4522d1dc2db02994d4a7a"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 159.3748436987484,
+          "mesh_nodes": 54684,
+          "mesh_change_mohm": 0.025691212984291223,
+          "flux_indicator": 0.000882925609085629,
+          "checks": {
+            "initial_matrix_residual_a": 2.1827872842550278e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 2.1827872842550278e-11,
+            "max_power_mismatch_normalized": 1.55405252960891e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.1593748436987484,
+            "min_driving_resistance_ohm": 0.1593748436987484,
+            "passed": true,
+            "min_normalized_power_increment": 0.0001611999258355538
+          },
+          "geometry_sha256": "75176a965d3bd5f827f46fb747153e5bca707440196357b87bb8ea247654b6fb"
+        }
+      ],
+      "fem_mohm": 159.3748436987484,
+      "baseline_mohm": 159.49419761561492,
+      "difference_mohm": -7.485156301251607,
+      "difference_pct": -4.485890148179072,
+      "alternate_copper_mohm": 139.1670697668093,
+      "polygon_change_pct": -0.0007595328685994218
+    },
+    {
+      "group": 3,
+      "pcb": 2,
+      "turns": 10,
+      "rin_mm": 15.0,
+      "rout_mm": 75.0,
+      "pitch_mm": 6.0,
+      "width_mm": 4.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 210.6,
+      "paper_simulated_mohm": 205.315,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 199.30988604977114,
+          "mesh_nodes": 43144,
+          "mesh_change_mohm": 0.032719798304048364,
+          "flux_indicator": 0.0009071142635512119,
+          "checks": {
+            "initial_matrix_residual_a": 4.636677066599537e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 4.636677066599537e-11,
+            "max_power_mismatch_normalized": 4.1127739979838104e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.19930988604977112,
+            "min_driving_resistance_ohm": 0.19930988604977112,
+            "passed": true,
+            "min_normalized_power_increment": 0.00016416545587647199
+          },
+          "geometry_sha256": "1a1352fa2a26977469b4129b2be1cf1c77f60bb2a370d2cb4bba5e7ebd6d1630"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 199.30793794237175,
+          "mesh_nodes": 48018,
+          "mesh_change_mohm": 0.03061609954829736,
+          "flux_indicator": 0.0008550392250418273,
+          "checks": {
+            "initial_matrix_residual_a": 1.077384605141507e-10,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 1.077384605141507e-10,
+            "max_power_mismatch_normalized": 7.257090690197728e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.19930793794237175,
+            "min_driving_resistance_ohm": 0.19930793794237175,
+            "passed": true,
+            "min_normalized_power_increment": 0.00015361204307451996
+          },
+          "geometry_sha256": "a9437db894dc91d11120c23b9bd41e0b5fe5ffc9d30d6d5187e31f6209db64c1"
+        }
+      ],
+      "fem_mohm": 199.30793794237175,
+      "baseline_mohm": 199.36774701951867,
+      "difference_mohm": -11.292062057628243,
+      "difference_pct": -5.361852828883307,
+      "alternate_copper_mohm": 174.0368872589067,
+      "polygon_change_pct": -0.0009774263775907954
+    },
+    {
+      "group": 3,
+      "pcb": 3,
+      "turns": 10,
+      "rin_mm": 15.0,
+      "rout_mm": 75.0,
+      "pitch_mm": 6.0,
+      "width_mm": 3.0,
+      "thickness_um": 70.0,
+      "measured_mohm": 277.5,
+      "paper_simulated_mohm": 271.84,
+      "variants": [
+        {
+          "segments_per_turn": 144,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 265.8411712951461,
+          "mesh_nodes": 37204,
+          "mesh_change_mohm": 0.039991698913277585,
+          "flux_indicator": 0.0008246627385196769,
+          "checks": {
+            "initial_matrix_residual_a": 1.4551915228366852e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 1.4551915228366852e-11,
+            "max_power_mismatch_normalized": 2.0768145326251228e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.2658411712951461,
+            "min_driving_resistance_ohm": 0.2658411712951461,
+            "passed": true,
+            "min_normalized_power_increment": 0.00015043455729014002
+          },
+          "geometry_sha256": "b417f7d40535cc4508a882611f1cfe91f963d2fa88c9dbc4e97f92ebcfc268aa"
+        },
+        {
+          "segments_per_turn": 288,
+          "status": "ok",
+          "reasons": [],
+          "mohm": 265.8372616048574,
+          "mesh_nodes": 42476,
+          "mesh_change_mohm": 0.03708568598359552,
+          "flux_indicator": 0.0007811945636986984,
+          "checks": {
+            "initial_matrix_residual_a": 9.084831498196166e-11,
+            "iterative_refinements": 0,
+            "max_kcl_a_per_unit_a": 9.084831498196166e-11,
+            "max_power_mismatch_normalized": 8.367456753218245e-11,
+            "max_reciprocity_mismatch_normalized": 0.0,
+            "min_symmetric_eigenvalue_ohm": 0.26583726160485743,
+            "min_driving_resistance_ohm": 0.26583726160485743,
+            "passed": true,
+            "min_normalized_power_increment": 0.000139505221200781
+          },
+          "geometry_sha256": "93b2101bb7f8ba02573ca8a67e8aacbd42f575888e1ab73b77b0cee47ed46ddc"
+        }
+      ],
+      "fem_mohm": 265.8372616048574,
+      "baseline_mohm": 265.8236626926915,
+      "difference_mohm": -11.662738395142583,
+      "difference_pct": -4.202788610862196,
+      "alternate_copper_mohm": 232.13069185693112,
+      "polygon_change_pct": -0.001470686526716669
+    }
+  ]
+}

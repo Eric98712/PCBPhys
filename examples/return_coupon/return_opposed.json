@@ -1,0 +1,36 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "Shared-return coupon C0, single source POWER to ANALOG, unbuilt",
+  "temperature_c": 20,
+  "material": {
+    "rho20_ohm_m": 1.724e-08,
+    "alpha_per_k": 0.00393,
+    "source": "Nominal copper for a design-state comparison. No readings or fitted corrections."
+  },
+  "layers": [
+    {"id": "F.Cu", "z_mm": 0, "thickness_um": 35},
+    {"id": "B.Cu", "z_mm": 1.565, "thickness_um": 35}
+  ],
+  "kicad": {"path": "return_coupon.kicad_pcb", "plating_um": 25},
+  "contacts": [
+    {"id": "POWER", "pad": "TP2.1"},
+    {"id": "ANALOG", "pad": "TP3.1"}
+  ],
+  "probes": [
+    {"id": "REMOTE", "pad": "TP4.1"},
+    {"id": "ADC", "pad": "TP5.1"},
+    {"id": "LOCAL", "pad": "TP6.1"}
+  ],
+  "ports": [
+    {"id": "opposed", "positive": "POWER", "negative": "ANALOG"}
+  ],
+  "observations": [
+    {"id": "remote", "positive": "ADC", "negative": "REMOTE"},
+    {"id": "local", "positive": "ADC", "negative": "LOCAL"}
+  ],
+  "cases": [
+    {"id": "forward", "currents_a": {"opposed": 0.1}},
+    {"id": "reverse", "currents_a": {"opposed": -0.1}}
+  ],
+  "settings": {"max_edge_mm": 0.65, "levels": 3}
+}

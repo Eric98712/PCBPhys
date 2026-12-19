@@ -1,0 +1,4 @@
+measurements/mtrl/* -text
+measurements/mtrl/provenance.json -text
+*.py text eol=lf
+*.md text eol=lf

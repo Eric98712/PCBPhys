@@ -1,0 +1,40 @@
+{
+  "cases": {
+    "pair": {
+      "durations_ms": [
+        153.686,
+        149.9573,
+        151.246,
+        152.9508,
+        158.3173,
+        189.919,
+        161.6825
+      ],
+      "median_ms": 153.686,
+      "result_sha256": "b71396f0bbb978da05d4d889fe5912aebdfe1831de3c019595e7c533465e582b"
+    },
+    "wide": {
+      "durations_ms": [
+        189.7083,
+        184.4531,
+        183.081,
+        193.3581,
+        182.4352,
+        181.5267,
+        193.326
+      ],
+      "median_ms": 184.4531,
+      "result_sha256": "48d1c63fccc90d120dd394ab15cb8222d90d1028cbe06755ef702471a176ffe6"
+    }
+  },
+  "code_sha256": "c951e7d5a60c346f85190c4675c09b3a075eb5aacca5c35315b45766c403f6a1",
+  "format": "pcbphys.caprange.timing/1",
+  "result_sha256": "63e4f07b3599297f86820f92e04a0cbb9d9feb9713fb3aa267d11b13a5294fec",
+  "scope": "Warm process, fresh section cache, file and board input through full Python result, no process startup, JSON export or file output.",
+  "script_sha256": "15d88088a18899cfa8d8521e0d331653ff32de22a6d36a1e404eafaf75186e12",
+  "thread_limits": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

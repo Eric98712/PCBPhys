@@ -1,0 +1,10 @@
+{
+  "name": "transition-barrel-6-far",
+  "format": "pcbphys.transition/1",
+  "kicad": {
+    "path": "boards/barrel-6-far.kicad_pcb",
+    "net": "SIG",
+    "reference_net": "GND",
+    "probe_offset_mm": 0.85
+  }
+}

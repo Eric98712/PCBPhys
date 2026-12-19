@@ -1,0 +1,1303 @@
+{
+  "$defs": {
+    "Abstain": {
+      "additionalProperties": false,
+      "properties": {
+        "exclusions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "fields": {
+          "title": "Fields",
+          "type": "null"
+        },
+        "format": {
+          "const": "pcbphys.loop.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "geometry": {
+          "additionalProperties": true,
+          "title": "Geometry",
+          "type": "object"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "metrics": {
+          "title": "Metrics",
+          "type": "null"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality": {
+          "$ref": "#/$defs/Rejected"
+        },
+        "resolved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Slot"
+            },
+            {
+              "$ref": "#/$defs/Via"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolved"
+        },
+        "result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "local_pec_external_inductance",
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/LoopJob"
+        },
+        "status": {
+          "const": "abstain",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "scope",
+        "hardware_validation",
+        "specification",
+        "provenance",
+        "geometry",
+        "exclusions",
+        "result_sha256",
+        "status",
+        "resolved",
+        "metrics",
+        "fields",
+        "quality"
+      ],
+      "title": "Abstain",
+      "type": "object"
+    },
+    "Alternative": {
+      "additionalProperties": false,
+      "properties": {
+        "observed_change_nh": {
+          "minimum": 0,
+          "title": "Observed Change Nh",
+          "type": "number"
+        },
+        "return_fractions": {
+          "patternProperties": {
+            "^\\S(?:.*\\S)?$": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Return Fractions",
+          "type": "object"
+        },
+        "value_nh": {
+          "minimum": 0,
+          "title": "Value Nh",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value_nh",
+        "return_fractions",
+        "observed_change_nh"
+      ],
+      "title": "Alternative",
+      "type": "object"
+    },
+    "Aperture": {
+      "additionalProperties": false,
+      "properties": {
+        "across_mm": {
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Across Mm",
+          "type": "number"
+        },
+        "along_mm": {
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Along Mm",
+          "type": "number"
+        },
+        "offset_mm": {
+          "default": 0,
+          "description": "Signed slot centre offset from the trace centre",
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Offset Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "along_mm",
+        "across_mm"
+      ],
+      "title": "Aperture",
+      "type": "object"
+    },
+    "AperturePath": {
+      "additionalProperties": false,
+      "properties": {
+        "equivalent_straight_length_mm": {
+          "minimum": 0,
+          "title": "Equivalent Straight Length Mm",
+          "type": "number"
+        },
+        "negative_exit_mm": {
+          "title": "Negative Exit Mm",
+          "type": "number"
+        },
+        "negative_neck_mm": {
+          "minimum": 0,
+          "title": "Negative Neck Mm",
+          "type": "number"
+        },
+        "positive_exit_mm": {
+          "title": "Positive Exit Mm",
+          "type": "number"
+        },
+        "positive_neck_mm": {
+          "minimum": 0,
+          "title": "Positive Neck Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "negative_exit_mm",
+        "positive_exit_mm",
+        "negative_neck_mm",
+        "positive_neck_mm",
+        "equivalent_straight_length_mm"
+      ],
+      "title": "AperturePath",
+      "type": "object"
+    },
+    "Barrel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "radius_mm": {
+          "description": "Outside conducting barrel radius, excluding annular pad",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Radius Mm",
+          "type": "number"
+        },
+        "x_mm": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Y Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "x_mm",
+        "y_mm",
+        "radius_mm"
+      ],
+      "title": "Barrel",
+      "type": "object"
+    },
+    "Currents": {
+      "additionalProperties": false,
+      "properties": {
+        "angle_deg": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Angle Deg",
+          "type": "array"
+        },
+        "signed_current_per_rad": {
+          "patternProperties": {
+            "^\\S(?:.*\\S)?$": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Signed Current Per Rad",
+          "type": "object"
+        }
+      },
+      "required": [
+        "angle_deg",
+        "signed_current_per_rad"
+      ],
+      "title": "Currents",
+      "type": "object"
+    },
+    "LoopJob": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "description": "Used for the electrical-size screen only",
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "format": {
+          "const": "pcbphys.loop/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "geometry": {
+          "discriminator": {
+            "mapping": {
+              "slot": "#/$defs/Slot",
+              "slot_board": "#/$defs/SlotBoard",
+              "via": "#/$defs/Via",
+              "via_board": "#/$defs/ViaBoard"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Slot"
+            },
+            {
+              "$ref": "#/$defs/SlotBoard"
+            },
+            {
+              "$ref": "#/$defs/Via"
+            },
+            {
+              "$ref": "#/$defs/ViaBoard"
+            }
+          ],
+          "title": "Geometry"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "reference_ohm": {
+          "maximum": 100000.0,
+          "minimum": 0.01,
+          "title": "Reference Ohm",
+          "type": "number"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        },
+        "source": {
+          "description": "Basis for the geometry, idealizations and dielectric assumption",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "test_frequency_hz": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000.0,
+          "title": "Test Frequency Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "geometry",
+        "source",
+        "er",
+        "test_frequency_hz",
+        "reference_ohm"
+      ],
+      "title": "LoopJob",
+      "type": "object"
+    },
+    "Passed": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "additionalProperties": true,
+          "title": "Checks",
+          "type": "object"
+        },
+        "electrical_length": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Electrical Length",
+          "type": "number"
+        },
+        "electrical_limit": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Electrical Limit",
+          "type": "number"
+        },
+        "max_fraction_change": {
+          "minimum": 0,
+          "title": "Max Fraction Change",
+          "type": "number"
+        },
+        "max_relative_change": {
+          "minimum": 0,
+          "title": "Max Relative Change",
+          "type": "number"
+        },
+        "observed_change_nh": {
+          "minimum": 0,
+          "title": "Observed Change Nh",
+          "type": "number"
+        },
+        "passed": {
+          "const": true,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "refinement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Refinement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "span_mm": {
+          "minimum": 0,
+          "title": "Span Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "passed",
+        "reasons",
+        "span_mm",
+        "electrical_length",
+        "electrical_limit",
+        "observed_change_nh",
+        "max_relative_change",
+        "max_fraction_change",
+        "checks"
+      ],
+      "title": "Passed",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "numpy": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Numpy",
+          "type": "string"
+        },
+        "python": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Python",
+          "type": "string"
+        },
+        "scipy": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Scipy",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "code_sha256",
+        "input_sha256",
+        "python",
+        "numpy",
+        "scipy"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Refinement": {
+      "additionalProperties": false,
+      "properties": {
+        "final_order": {
+          "maximum": 32,
+          "minimum": 6,
+          "title": "Final Order",
+          "type": "integer"
+        },
+        "initial_max_fraction_change": {
+          "minimum": 0,
+          "title": "Initial Max Fraction Change",
+          "type": "number"
+        },
+        "initial_max_relative_change": {
+          "minimum": 0,
+          "title": "Initial Max Relative Change",
+          "type": "number"
+        },
+        "initial_order": {
+          "maximum": 32,
+          "minimum": 6,
+          "title": "Initial Order",
+          "type": "integer"
+        },
+        "initial_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Initial Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "initial_order",
+        "final_order",
+        "initial_reasons",
+        "initial_max_relative_change",
+        "initial_max_fraction_change"
+      ],
+      "title": "Refinement",
+      "type": "object"
+    },
+    "Rejected": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinates Mm"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "diagnostics": {
+          "additionalProperties": true,
+          "title": "Diagnostics",
+          "type": "object"
+        },
+        "passed": {
+          "const": false,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "refinement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Refinement"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "passed",
+        "reasons",
+        "detail",
+        "coordinates_mm",
+        "diagnostics"
+      ],
+      "title": "Rejected",
+      "type": "object"
+    },
+    "Series": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "isolated_series_L_between_equal_resistances",
+          "title": "Model",
+          "type": "string"
+        },
+        "reactance_ohm": {
+          "minimum": 0,
+          "title": "Reactance Ohm",
+          "type": "number"
+        },
+        "reflection_abs": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Reflection Abs",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "reactance_ohm",
+        "reflection_abs"
+      ],
+      "title": "Series",
+      "type": "object"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "properties": {
+        "fraction_change": {
+          "default": 0.01,
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "title": "Fraction Change",
+          "type": "number"
+        },
+        "refine_on_failure": {
+          "default": false,
+          "description": "Retry an unresolved discretization once at higher order without changing tolerances.",
+          "title": "Refine On Failure",
+          "type": "boolean"
+        },
+        "relative_change": {
+          "default": 0.015,
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "title": "Relative Change",
+          "type": "number"
+        },
+        "slot_order": {
+          "default": 12,
+          "maximum": 32,
+          "minimum": 6,
+          "multipleOf": 2,
+          "title": "Slot Order",
+          "type": "integer"
+        },
+        "via_order": {
+          "default": 10,
+          "maximum": 24,
+          "minimum": 6,
+          "multipleOf": 2,
+          "title": "Via Order",
+          "type": "integer"
+        }
+      },
+      "title": "Settings",
+      "type": "object"
+    },
+    "Slot": {
+      "additionalProperties": false,
+      "properties": {
+        "aperture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Aperture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null is the unbroken control with zero excess L"
+        },
+        "height_mm": {
+          "description": "Spacing between ideal signal and return sheets",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "kind": {
+          "const": "slot",
+          "title": "Kind",
+          "type": "string"
+        },
+        "negative_mm": {
+          "description": "From trace centre to the negative transverse plane edge",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Negative Mm",
+          "type": "number"
+        },
+        "positive_mm": {
+          "description": "From trace centre to the positive transverse plane edge",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Positive Mm",
+          "type": "number"
+        },
+        "width_mm": {
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Width Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "width_mm",
+        "height_mm",
+        "negative_mm",
+        "positive_mm",
+        "aperture"
+      ],
+      "title": "Slot",
+      "type": "object"
+    },
+    "SlotBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "slot_board",
+          "title": "Kind",
+          "type": "string"
+        },
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "net",
+        "reference_net",
+        "kind"
+      ],
+      "title": "SlotBoard",
+      "type": "object"
+    },
+    "SlotMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "aperture_path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AperturePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "negative_fraction": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Negative Fraction"
+        },
+        "positive_fraction": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Positive Fraction"
+        },
+        "quantity": {
+          "const": "slot_excess_nh",
+          "title": "Quantity",
+          "type": "string"
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/Series"
+        },
+        "straight_nh_per_mm": {
+          "minimum": 0,
+          "title": "Straight Nh Per Mm",
+          "type": "number"
+        },
+        "value_nh": {
+          "minimum": 0,
+          "title": "Value Nh",
+          "type": "number"
+        }
+      },
+      "required": [
+        "quantity",
+        "value_nh",
+        "negative_fraction",
+        "positive_fraction",
+        "straight_nh_per_mm",
+        "aperture_path",
+        "sensitivity"
+      ],
+      "title": "SlotMetrics",
+      "type": "object"
+    },
+    "SlotOK": {
+      "additionalProperties": false,
+      "properties": {
+        "exclusions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Streams"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format": {
+          "const": "pcbphys.loop.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "geometry": {
+          "additionalProperties": true,
+          "title": "Geometry",
+          "type": "object"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/SlotMetrics"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality": {
+          "$ref": "#/$defs/Passed"
+        },
+        "resolved": {
+          "$ref": "#/$defs/Slot"
+        },
+        "result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "local_pec_external_inductance",
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/LoopJob"
+        },
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "scope",
+        "hardware_validation",
+        "specification",
+        "provenance",
+        "geometry",
+        "exclusions",
+        "result_sha256",
+        "status",
+        "resolved",
+        "metrics",
+        "quality",
+        "fields"
+      ],
+      "title": "SlotOK",
+      "type": "object"
+    },
+    "Streams": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_return_cumulative": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Baseline Return Cumulative",
+          "type": "array"
+        },
+        "return_cumulative": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Return Cumulative",
+          "type": "array"
+        },
+        "signal_stream_change": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Signal Stream Change",
+          "type": "array"
+        },
+        "symmetry": {
+          "const": "even_stream_about_slot_x",
+          "title": "Symmetry",
+          "type": "string"
+        },
+        "x_mm": {
+          "items": {
+            "type": "number"
+          },
+          "title": "X Mm",
+          "type": "array"
+        },
+        "y_mm": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Y Mm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "symmetry",
+        "x_mm",
+        "y_mm",
+        "baseline_return_cumulative",
+        "return_cumulative",
+        "signal_stream_change"
+      ],
+      "title": "Streams",
+      "type": "object"
+    },
+    "Via": {
+      "additionalProperties": false,
+      "properties": {
+        "antipad_radius_mm": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 0.001,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional alternative effective source boundary for plane spreading",
+          "title": "Antipad Radius Mm"
+        },
+        "height_mm": {
+          "description": "Uniform vertical section between facing reference planes",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "kind": {
+          "const": "via",
+          "title": "Kind",
+          "type": "string"
+        },
+        "returns": {
+          "description": "All tied to the same reference",
+          "items": {
+            "$ref": "#/$defs/Barrel"
+          },
+          "maxItems": 12,
+          "title": "Returns",
+          "type": "array"
+        },
+        "signal": {
+          "$ref": "#/$defs/Barrel"
+        }
+      },
+      "required": [
+        "kind",
+        "height_mm",
+        "signal"
+      ],
+      "title": "Via",
+      "type": "object"
+    },
+    "ViaBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "drill_basis": {
+          "enum": [
+            "finished",
+            "tool"
+          ],
+          "title": "Drill Basis",
+          "type": "string"
+        },
+        "kind": {
+          "const": "via_board",
+          "title": "Kind",
+          "type": "string"
+        },
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "plating_um": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 300,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plating Um"
+        },
+        "reference_layers": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 256,
+                "minLength": 1,
+                "pattern": "^\\S(?:.*\\S)?$",
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One adjacent inner pair, in F-to-B order. Required when more than two inner planes exist.",
+          "title": "Reference Layers"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "net",
+        "reference_net",
+        "kind",
+        "drill_basis"
+      ],
+      "title": "ViaBoard",
+      "type": "object"
+    },
+    "ViaMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "alternative_aperture_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Alternative"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "const": "via_section_nh",
+          "title": "Quantity",
+          "type": "string"
+        },
+        "return_distances_mm": {
+          "patternProperties": {
+            "^\\S(?:.*\\S)?$": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Return Distances Mm",
+          "type": "object"
+        },
+        "return_fractions": {
+          "patternProperties": {
+            "^\\S(?:.*\\S)?$": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 256,
+            "minLength": 1
+          },
+          "title": "Return Fractions",
+          "type": "object"
+        },
+        "section_nh_per_mm": {
+          "minimum": 0,
+          "title": "Section Nh Per Mm",
+          "type": "number"
+        },
+        "sensitivity": {
+          "$ref": "#/$defs/Series"
+        },
+        "value_nh": {
+          "minimum": 0,
+          "title": "Value Nh",
+          "type": "number"
+        }
+      },
+      "required": [
+        "quantity",
+        "value_nh",
+        "section_nh_per_mm",
+        "return_fractions",
+        "return_distances_mm",
+        "alternative_aperture_source",
+        "sensitivity"
+      ],
+      "title": "ViaMetrics",
+      "type": "object"
+    },
+    "ViaOK": {
+      "additionalProperties": false,
+      "properties": {
+        "exclusions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Currents"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "format": {
+          "const": "pcbphys.loop.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "geometry": {
+          "additionalProperties": true,
+          "title": "Geometry",
+          "type": "object"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/ViaMetrics"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality": {
+          "$ref": "#/$defs/Passed"
+        },
+        "resolved": {
+          "$ref": "#/$defs/Via"
+        },
+        "result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "local_pec_external_inductance",
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/LoopJob"
+        },
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "scope",
+        "hardware_validation",
+        "specification",
+        "provenance",
+        "geometry",
+        "exclusions",
+        "result_sha256",
+        "status",
+        "resolved",
+        "metrics",
+        "quality",
+        "fields"
+      ],
+      "title": "ViaOK",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/SlotOK"
+    },
+    {
+      "$ref": "#/$defs/ViaOK"
+    },
+    {
+      "$ref": "#/$defs/Abstain"
+    }
+  ],
+  "title": "PCBPhys local return result v1"
+}

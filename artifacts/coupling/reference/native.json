@@ -1,0 +1,58 @@
+{
+  "boards": {
+    "partial-4": {
+      "after": "966ff7c00f49a870f1f00bd9322d2b49215a08d2fd0a86e69a33c884c71faa92",
+      "before": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
+      "copper_count": 4,
+      "max_s_abs": 0.0,
+      "original_result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
+      "reasons": [],
+      "status": "ok",
+      "unconnected": 0,
+      "version": "10.0.8",
+      "violations": 0
+    },
+    "partial-4-slot": {
+      "after": "f0a963874db9eb47246efc040df9367141305f2dd926715245f94fd08733da93",
+      "before": "606096103cd7cfd43df25182b76d4bb3a5b0cefa462e819d62dc05970fb4c732",
+      "copper_count": 4,
+      "max_s_abs": null,
+      "original_result_sha256": "ddd6f5b08933230c9cb5c6c6fa8b474c95472ae4d10b177ae331b5a79b172973",
+      "reasons": [
+        "reference_gap"
+      ],
+      "status": "abstain",
+      "unconnected": 0,
+      "version": "10.0.8",
+      "violations": 0
+    },
+    "partial-4-wide": {
+      "after": "e7d98a84fec24e8e6246753b2b20cabef83b71f288483eb9f4cd2d157b783058",
+      "before": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
+      "copper_count": 4,
+      "max_s_abs": 0.0,
+      "original_result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
+      "reasons": [],
+      "status": "ok",
+      "unconnected": 0,
+      "version": "10.0.8",
+      "violations": 0
+    },
+    "stepped-4": {
+      "after": "1025979b3227be9dbd4611af34a39fdcc3291ba49a7b1d41c433e8eb024f323f",
+      "before": "f432130658fe327de4d48ec257eacc7d1ca6736ae25682eaf5162d95d41f4421",
+      "copper_count": 4,
+      "max_s_abs": 0.0,
+      "original_result_sha256": "500a569d40a4ffe453cc5c8542a52b955b0832a8bebd81576c38ccb0c6b8c800",
+      "reasons": [],
+      "status": "ok",
+      "unconnected": 0,
+      "version": "10.0.8",
+      "violations": 0
+    }
+  },
+  "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+  "format": "pcbphys.coupling.kicad/1",
+  "result_sha256": "77372bcfde4fbc5e86497ac146c1bbbab76b48d00b201b784451c8676ea172e7",
+  "scope": "KiCad refill and save, DRC, decisions and S samples. No hardware."
+}

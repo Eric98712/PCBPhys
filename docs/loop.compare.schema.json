@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "height_scale": {
+          "default": 1.0,
+          "maximum": 2,
+          "minimum": 0.5,
+          "title": "Height Scale",
+          "type": "number"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "radius_scale": {
+          "default": 1.0,
+          "maximum": 2,
+          "minimum": 0.5,
+          "title": "Radius Scale",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "pcbphys.loop.compare/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "margin_nh": {
+      "maximum": 1000000.0,
+      "minimum": 0,
+      "title": "Margin Nh",
+      "type": "number"
+    },
+    "scenarios": {
+      "items": {
+        "$ref": "#/$defs/Scenario"
+      },
+      "maxItems": 32,
+      "title": "Scenarios",
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "margin_nh"
+  ],
+  "title": "CompareSpec",
+  "type": "object"
+}

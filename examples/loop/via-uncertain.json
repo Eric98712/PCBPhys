@@ -1,0 +1,20 @@
+{
+  "format": "pcbphys.loop.compare/1",
+  "margin_nh": 0.22,
+  "scenarios": [
+    {
+      "id": "thin_small",
+      "height_scale": 0.9,
+      "radius_scale": 0.95
+    },
+    {
+      "id": "thick_large",
+      "height_scale": 1.1,
+      "radius_scale": 1.05
+    },
+    {
+      "id": "drill_as_tool",
+      "radius_scale": 0.8823529411764705
+    }
+  ]
+}

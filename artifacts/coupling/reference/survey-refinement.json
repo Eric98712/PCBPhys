@@ -1,0 +1,1237 @@
+{
+  "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+  "format": "pcbphys.coupling.refinement/1",
+  "hardware_validation": "not_established",
+  "result_sha256": "4b89c5b60c24709e2191ad3f4835860b5f7e8fc2c18315123be4e8dea874ae9d",
+  "rows": [
+    {
+      "base": "buried-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "b6bd1bcbdf4d8e257f326d10d144bfe76b5b7a767a3a2b99131dc38953c5b2de",
+      "metric": "rc_far2",
+      "outcome": "agreed",
+      "prediction": {
+        "direction": "lower",
+        "metrics": {
+          "delta_window_v_per_v": [
+            -0.0001663807673234017,
+            -3.798289280621328e-06
+          ],
+          "direction": "lower"
+        },
+        "reasons": [],
+        "result_sha256": "715a8bf7c9892a81b5a94fd0452f4e571a5b5999b2d356d7b3220a610231afed"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "buried_plies-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "7b20ecad459593bfd5ce7e0f9a93da299a5dc52e890d67fcba3d463b89026852",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "f9989644865e2b3b95ef896f15f295698605e3bb49abb48dd630646383e5fec7"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "buried_plies-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "028077111c45e6af09c658f7cb85dfd0e7370bc0a72185197e1403c39aab0522",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "bb6d91eabe39b8c32cecc417252defb74d1b316097ca2daf92577c905f88899a"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "buried_plies-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "439fbab3f51fddf4c0c91d3a5e6fcba696532c0f7d7de5827f5884459a1c7eae",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "84e17259b4637cebdd6ccafdc861bf6906fc45eb822757c112da6ec99ddc509d"
+      },
+      "reference_direction": "reversal"
+    },
+    {
+      "base": "buried_plies-3",
+      "change": "widen_80um",
+      "diagnostics": {},
+      "first_sha256": "3d177cc5235d0866e5eaefdfd0d715ec7a4a1a3ca3069bb57304030c9c9e3226",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "3cd28f806fcc94251190f03b850cf9023b0a6bb503225d36135153e7df123f42"
+      },
+      "reference_direction": "reversal"
+    },
+    {
+      "base": "buried_plies-4",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "52f19efc4a3d9732115f0d0f2c46c10e0362b1890816d69823c9e773a03a5b3a",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "c61cd01ba7d5071c5c37f358270ed49eb123287d57b102078d62bea399090871"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-1",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "9d4707b8484e4e8bbcca8503d07c3c114d1483d1a49410a95583d7cb8cea9f93",
+      "metric": "fext",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "2ba6ddd32deefa415aa88cd53752274687d63582df3297e308056832d1c55893"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-1",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "e20e1037801e1dd38afbc6bcb303d7208f88585a0995a02280c5f25b79554f96",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "db376823d45c8578b838538495ac6ffcdca1c6291dbac61af23a1594ea1e24e4"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-1",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "537091d84ee34c580418289132cdd0724e2236d0e14c63b1509f19ae4907d4f7",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "c4f8df248b21bce95423b83435311b43088a81c185ba5585fda29856a7080c0f"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "ae26a15a37347debdd76c524052e2d85f65d7732df968946978687491e2efd3b",
+      "metric": "next",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "9383d8f2fb0d2654122019b88a38ee3e99a920b94a86cfa924f536d18cfab200"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "dbd84ae6dca7cedcf758bad0691c5555629a8f2b235430e4ffa1c52e4923015b",
+      "metric": "fext",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "378d65ce5f3db3974dcb877a45c1676c4f4a0082262abb277086761f4b7b3c94"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "cf9029648f0b0bbc070f8c344be6fc238da47a6f62f003ada84db6343cff6ccc",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "715d3809b2c023189c206699e10ef09db9bc7746208facaca0b92aabaca24d1d"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "214dd32db8eb52eb96f8719c5efef08f80d5789f10d20b33c8c134011898e005",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "3faa761ac94812d2c2229de502c8f7792e8dd2140181126c6d73222f1e71f32c"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-2",
+      "change": "widen_80um",
+      "diagnostics": {},
+      "first_sha256": "8c1c2c143fa551536149fd1d28e4c3bb80229e6da9918e312632ae2b09689f01",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "c80633b0f6e3f63a88099e65f594c6e0cfae2978503cc0b45c9d5ac7ebf67fc5"
+      },
+      "reference_direction": "reversal"
+    },
+    {
+      "base": "surface-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "b7f17deba44727ed64ce743acba5ea23a205f5e7b027d31047e778392de1420a",
+      "metric": "next",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "54e7a0002b50cd473306051750fe97cd63584c744cb7c2e20e450cc62ed1455c"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "d21be12527577e48477f82968c92ce4c438d6336fb60756ba27a8f1acbe39c69",
+      "metric": "fext",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "f0e0cee1c87bd7b52c795781c061e59aa33b2c274994c081c8caaef5ac20d214"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "fb0272f9f0c8de95e28a8056f7cfdc9d827e52d8fe6dd63a57fca8a77381e21a",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "8750addf139729f0a993a8e0c39423912fee8d2ad39bde088f74ccc35bfe85d3"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "039b7d66a03c05e4eb35de74c10d2fe153b1197a08a40cd39821d5eef7f71cbe",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "9903148e6206be283c2f4d705c34ffa0e243fbe131827e5cd7af769732a8eb06"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-4",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "22a4b7ec05398d781805c029326bd08e2715336ab5395a753440688d57e13ab4",
+      "metric": "next",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "b41034d4ec3e236ec7af7651d6e53da4a94ef9278b990ee9da58e5b401774ff5"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-4",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "a3ee96fe7d07f4ca75a701c4997fca9f401dae8deccde45604fa02398535cf53",
+      "metric": "fext",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "7fe362b3cb6feee4e5ce332c33a853e1ccf81bb4e13982e6087cdbdf489b82c2"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-4",
+      "change": "gap_1um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.21497553257173718,
+            "extent_v_per_v": 0.0011699007247599278,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.3691812947521638e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.00117126990605468
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.21497621863047972,
+            "extent_v_per_v": 0.0011697261539944375,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.3667752291479326e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0011710929292235853
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "be9486570e75067cd4dc9dfc0d7dccd1322fffc7e0c6a4b765b6cfe658da53d9",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "325d1c2d50ab7180e7f731ff83e71f0d25ce73f1e0195fab2589663a7aa6b62f"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-4",
+      "change": "gap_1um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.6764510667543322,
+            "extent_v_per_v": 0.0017324095839506399,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.045494969001801e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0017344550789196416
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.6764488148336241,
+            "extent_v_per_v": 0.0017323532792687638,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.0428346669360924e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0017343961139356999
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "3f99b650423495e30d53e5faceae235bd6f9f8fa80cba26e20889c1eab115f75",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "56462d7790bba0a5e417089b110f3d9cce2b7622c8178f9d6e5d97f013a54eb4"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-4",
+      "change": "gap_120um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.21497553257173718,
+            "extent_v_per_v": 0.0011699007247599278,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.3691812947521638e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.00117126990605468
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.21504164116880506,
+            "extent_v_per_v": 0.0011493747067879033,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.1119416853271502e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0011504866484732305
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "513820d32ab37e822e7a6c7866265649fed80f6b2102181a215a0e4d318bfe03",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "ad53088db6642128fc9dcd778144ed456615a82310c2240693caec0bf5215855"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-4",
+      "change": "gap_120um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.6764510667543322,
+            "extent_v_per_v": 0.0017324095839506399,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.045494969001801e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0017344550789196416
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.6762503704321688,
+            "extent_v_per_v": 0.001722106101896843,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.6950918414076365e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0017238011937382506
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "966ddfd69d26d5b9bff5dfc70055f5d86e7a636823b0fecb3058cb6ddb32e524",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "41d15110f552998e7c7934dd07cdc9839dd104c4f4265d776f2b6074d9e30776"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface-4",
+      "change": "widen_80um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.21497553257173718,
+            "extent_v_per_v": 0.0011699007247599278,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.3691812947521638e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.00117126990605468
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.21485549717983662,
+            "extent_v_per_v": 0.001208156622421872,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.3742008585157974e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0012095308232803878
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "9e9455edb6183b10be60864f60c2610c2624e88e97891aad50976988be13bc10",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "428da1d857ac28e813bf53311d8590e9e492c85552a365a9d696e9783946f458"
+      },
+      "reference_direction": "higher"
+    },
+    {
+      "base": "surface-4",
+      "change": "widen_80um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.6764510667543322,
+            "extent_v_per_v": 0.0017324095839506399,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.045494969001801e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0017344550789196416
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.6765182389990607,
+            "extent_v_per_v": 0.0018189998800582682,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.067961339017964e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0018210678413972863
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "d6282d20d21494d727c21ab600b6e3c22900f8c9a4a67580593b45c2f4f679b1",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "15c38c940dfa8e3de003962cd215e252c02b66a88e45813de5981e4cdfc270ec"
+      },
+      "reference_direction": "higher"
+    },
+    {
+      "base": "surface_plies-1",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "8ff1d88a487515d5e1da4e8b89120d3256e93803206e010d25860184a7279ad1",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "c81bc0f86c0a32ec614aef524358acb489da06b3de5ebc25f6a19b44ca327f6a"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-1",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "fb00cf9790bcca55cd02616a989abc90494ef0a24050b5f5e3cae111163b6292",
+      "metric": "passive_far2",
+      "outcome": "agreed",
+      "prediction": {
+        "direction": "lower",
+        "metrics": {
+          "critical_frequency_hz": 2000000000.0,
+          "direction": "never_higher",
+          "smaller_over_larger_max": 0.9998741371808207
+        },
+        "reasons": [],
+        "result_sha256": "a653d10293deaf2811a7e6d05edad799d77e1adcc1a88b99701f8f97fbeee192"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "439697f339627903b266bdc48304f7d8fd42c39fac497e98cf2121ffa80289ce",
+      "metric": "next",
+      "outcome": "agreed",
+      "prediction": {
+        "direction": "lower",
+        "metrics": {
+          "delta_max": -0.00031182023222929567,
+          "delta_min": -0.00031182023222929567,
+          "direction": "lower"
+        },
+        "reasons": [],
+        "result_sha256": "eac8c75dd95d82302bdf20f943645732341ac5d87eac444e5308bbca15f662d0"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "897f35e5c2357bc1c9f6a77b34e36430eb6ecde868d679bca7e2e2c216a5c567",
+      "metric": "fext",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "bfe2193ca675ff7117dab3eeeecb069528db7c5082c70949740f30c00eaee9cc"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "73090a08f000b5b567e5d840888dc5b9d60f0d56e576a99447adc268e65eca72",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "d9f4b00917e89c59e01c2b0c5e145cdc251a978710a5f82eb9824a4faa1d5c38"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-2",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "e9d76f5cbe2ae34cd4fa14b89ad69ea7470ac12215942609a03988034cea124b",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "f753d9c65c4147cbd1af32176046977e1875cd817aed4b2f9adf590234c92f00"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-2",
+      "change": "widen_80um",
+      "diagnostics": {},
+      "first_sha256": "9577cac1ac95a12e5be2f298f87bdd486f30395f8c90fd395e93c41f3b2d3f6b",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "02b85ec398a92325a309a87d31d73e3d652bd2a9eaaf678c6be8639b6bf741b8"
+      },
+      "reference_direction": "reversal"
+    },
+    {
+      "base": "surface_plies-2",
+      "change": "widen_80um",
+      "diagnostics": {},
+      "first_sha256": "14f96583a3e3f828eae05126d26ae55f12e24917ffc34e0238ba9dc560b594e2",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "11444a3a142e3b7c5a985cb7c45518a546b65d8f5518d494f7b26e5886aeb357"
+      },
+      "reference_direction": "reversal"
+    },
+    {
+      "base": "surface_plies-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "7c5227061a4b529addf57fe57ba180da021d9336fa42fe9890c98601ce1d7a13",
+      "metric": "next",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "ad75945172d86dbdac673d9d3e005c1215ce7eaabb1d9c0f6d30c67d77afb748"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "d44a25968f416919d280a66db36f49aa1fa4d4d86c40407a0ed86811b6dc345c",
+      "metric": "fext",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "f9ab17e9e11d1d82b43cf13edb3f931387020c360f52a6c205c3363782728f11"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "b10c19c4facfe031f5a91081547cb8554c4e60315035a709865abbfb8b715f81",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "load_direction_unresolved"
+        ],
+        "result_sha256": "7d317c03728d03e6319341d687e204523cf308b52a7fcce1eae0c80748168985"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-3",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "1d992af7988913eaf88e64204c510bfe29bd64785e0f99afda2c7875ddca2a83",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "passive_dominance_unresolved"
+        ],
+        "result_sha256": "a73337ed43266b3f3666267a7159b76dd6638561ae2a4d153edf4990f8cbf1a8"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "5bc34f2ea965f2275a4563dd7acf6f52c1019a2effa4d5e244ceb6cb3d9835d5",
+      "metric": "next",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "f31c20956c1c78643df427d8ce1c21331e9e6b365f3c049babbc9e56b9ad14ff"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "gap_1um",
+      "diagnostics": {},
+      "first_sha256": "fe0fc93ac54aaff1cf6fe2a92cfb7e58f36105dbfa4b26c2cfb356c42c99694f",
+      "metric": "fext",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "within_numerical_sensitivity"
+        ],
+        "result_sha256": "def0c13ef85b0500bcfa0dafeafbe1b92cdf191c642349a61ff464111ecdaf61"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "gap_1um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.201050264950244,
+            "extent_v_per_v": 0.0010241458596625661,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.240839199178247e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0010263866988617443
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.2010442573495552,
+            "extent_v_per_v": 0.0010240035507294767,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.237754079034634e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0010262413048085113
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "0c09eaec7227261c6536a413e01c05ea12f3614b7163734f50518069013b29d2",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "730fe5f5b484e99eb24354cb761e256bce0679cea7589fdf2dd19878b6496654"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "gap_1um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.49342090834145136,
+            "extent_v_per_v": 0.002652618167423042,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 5.701907504182427e-06,
+            "midpoint_worst_increase_v_per_v": 2.6931881948188963e-05,
+            "sensitivity_v_per_v": 0.002685251956875413
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.49341337974822863,
+            "extent_v_per_v": 0.002652984940628039,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 5.69558533800108e-06,
+            "midpoint_worst_increase_v_per_v": 2.7201734410453593e-05,
+            "sensitivity_v_per_v": 0.002685882260376494
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "77e72c4dcb478ea435f3db21a5567ce2816edcd826d5c0c313140b3c908b8d3e",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "b4d499c40da93bb87240d24a193abe1a9e1f92e88d5faede22ba4045d96607a2"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "gap_120um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.201050264950244,
+            "extent_v_per_v": 0.0010241458596625661,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.240839199178247e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0010263866988617443
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.20047633724174643,
+            "extent_v_per_v": 0.00100755101036441,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 1.8956927717421502e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0010094467031361522
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "b10598c30c5f40ea6241ab2dbf231a5aa225e12dd37344c2fbf9b82b18a38efc",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "54cc1fd410f66395c72c70b19c203f9324c845397c2850e4863b30407984bfa3"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "gap_120um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.49342090834145136,
+            "extent_v_per_v": 0.002652618167423042,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 5.701907504182427e-06,
+            "midpoint_worst_increase_v_per_v": 2.6931881948188963e-05,
+            "sensitivity_v_per_v": 0.002685251956875413
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.49273164517790013,
+            "extent_v_per_v": 0.0026866426491750257,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 4.94586099292992e-06,
+            "midpoint_worst_increase_v_per_v": 4.679088983527979e-05,
+            "sensitivity_v_per_v": 0.0027383794000032354
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "f6bddde7e9e5df2723d601b656870440df583b895a74efd87bf46a6e47b45e44",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "83a4d14c440feacadf5cd1086b31d25f140445fec9dbffd5d6a22e8af4e8d8af"
+      },
+      "reference_direction": "lower"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "widen_80um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.201050264950244,
+            "extent_v_per_v": 0.0010241458596625661,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.240839199178247e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0010263866988617443
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.20115938726409346,
+            "extent_v_per_v": 0.0010639858213378256,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 2.4426379646596097e-06,
+            "midpoint_worst_increase_v_per_v": 0.0,
+            "sensitivity_v_per_v": 0.0010664284593024853
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "3a9905884f130b52b193c93266eeeb7e9036941fec073f43a18c393d0ccb2340",
+      "metric": "rc_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "06a1625916afcb4fb97df02fbf4296360d7d9d1aa9c03a2a33139ee807c8ab17"
+      },
+      "reference_direction": "higher"
+    },
+    {
+      "base": "surface_plies-4",
+      "change": "widen_80um",
+      "diagnostics": {
+        "baseline": {
+          "diagnostics": {
+            "closure_margin_lower": 0.49342090834145136,
+            "extent_v_per_v": 0.002652618167423042,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 5.701907504182427e-06,
+            "midpoint_worst_increase_v_per_v": 2.6931881948188963e-05,
+            "sensitivity_v_per_v": 0.002685251956875413
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        },
+        "candidate": {
+          "diagnostics": {
+            "closure_margin_lower": 0.4936850662902392,
+            "extent_v_per_v": 0.002814704917613166,
+            "max_fixed_condition_inf": 1.0,
+            "max_fixed_residual": 0.0,
+            "mesh_v_per_v": 6.092725494430216e-06,
+            "midpoint_worst_increase_v_per_v": 2.5379428926358694e-05,
+            "sensitivity_v_per_v": 0.002846177072033955
+          },
+          "reasons": [
+            "load_numerical_sensitivity"
+          ]
+        }
+      },
+      "first_sha256": "65900e4ecf60cf7054154a799912faa2faf60b98cfc0a81670b75768bad2cc9d",
+      "metric": "passive_far2",
+      "outcome": "solver_abstained",
+      "prediction": {
+        "direction": null,
+        "metrics": null,
+        "reasons": [
+          "baseline_load_abstained",
+          "candidate_load_abstained"
+        ],
+        "result_sha256": "f04998226e2ad35e6ba42cf87dd8ffa6627727432c1e43d950079e4d96c6497e"
+      },
+      "reference_direction": "higher"
+    }
+  ],
+  "scope": "Exploratory follow-up on all and only initial abstentions. Same geometry, 81 frequencies, terminal conditions, 96h extent and thresholds. Double section resolution from 12 to 24. No tuning of the fixed survey or reference cases.",
+  "script_sha256": "116ca0ea1d913758f233822b49f6c1e296903a84282c77574b6f1fcc6f82c964",
+  "summary": {
+    "all": {
+      "agreed": 3,
+      "opposed": 0,
+      "reference_unresolved": 0,
+      "solver_abstained": 43,
+      "total": 46
+    },
+    "by_change": {
+      "gap_120um": {
+        "agreed": 0,
+        "opposed": 0,
+        "reference_unresolved": 0,
+        "solver_abstained": 4,
+        "total": 4
+      },
+      "gap_1um": {
+        "agreed": 3,
+        "opposed": 0,
+        "reference_unresolved": 0,
+        "solver_abstained": 31,
+        "total": 34
+      },
+      "widen_80um": {
+        "agreed": 0,
+        "opposed": 0,
+        "reference_unresolved": 0,
+        "solver_abstained": 8,
+        "total": 8
+      }
+    },
+    "by_metric": {
+      "fext": {
+        "agreed": 0,
+        "opposed": 0,
+        "reference_unresolved": 0,
+        "solver_abstained": 7,
+        "total": 7
+      },
+      "next": {
+        "agreed": 1,
+        "opposed": 0,
+        "reference_unresolved": 0,
+        "solver_abstained": 5,
+        "total": 6
+      },
+      "passive_far2": {
+        "agreed": 1,
+        "opposed": 0,
+        "reference_unresolved": 0,
+        "solver_abstained": 15,
+        "total": 16
+      },
+      "rc_far2": {
+        "agreed": 1,
+        "opposed": 0,
+        "reference_unresolved": 0,
+        "solver_abstained": 16,
+        "total": 17
+      }
+    },
+    "refusal_reasons": {
+      "baseline_load_abstained": 12,
+      "candidate_load_abstained": 12,
+      "load_direction_unresolved": 10,
+      "passive_dominance_unresolved": 9,
+      "within_numerical_sensitivity": 12
+    },
+    "remaining_reference": {
+      "higher": 4,
+      "lower": 34,
+      "reversal": 5
+    },
+    "resolved_decreases": 3,
+    "resolved_increases": 0
+  },
+  "survey_sha256": "b81e9159380077f7aa852e55cc196d65d3f47810ec0d3e97eb7be819b1223774"
+}

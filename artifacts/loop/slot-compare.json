@@ -1,0 +1,686 @@
+{
+  "decision": "right_lower",
+  "format": "pcbphys.loop.compare-result/1",
+  "hardware_validation": "not_established",
+  "input_pair_sha256": [
+    "3578671310de657ce534ec6972182be60ddb9e8fdd7eea60a0470145c53fb8c5",
+    "a1a0b995f81e29271b3ac220fa1b7205a97f7131f13b1bad68c12bbcf9617134"
+  ],
+  "inputs": {
+    "left": {
+      "er": 4.2,
+      "format": "pcbphys.loop/1",
+      "geometry": {
+        "kind": "slot_board",
+        "net": "SIG",
+        "path": "../si/boards/split.kicad_pcb",
+        "reference_net": "GND"
+      },
+      "name": "横向 6 mm 开槽",
+      "reference_ohm": 50.0,
+      "settings": {
+        "fraction_change": 0.01,
+        "refine_on_failure": false,
+        "relative_change": 0.015,
+        "slot_order": 12,
+        "via_order": 10
+      },
+      "source": "合成 KiCad 直线试样。介质厚度作为两张理想薄片间距。",
+      "test_frequency_hz": 100000000.0
+    },
+    "right": {
+      "er": 4.2,
+      "format": "pcbphys.loop/1",
+      "geometry": {
+        "kind": "slot_board",
+        "net": "SIG",
+        "path": "boards/slot-short.kicad_pcb",
+        "reference_net": "GND"
+      },
+      "name": "横向 3 mm 开槽",
+      "reference_ohm": 50.0,
+      "settings": {
+        "fraction_change": 0.01,
+        "refine_on_failure": false,
+        "relative_change": 0.015,
+        "slot_order": 12,
+        "via_order": 10
+      },
+      "source": "合成 KiCad 直线试样。介质厚度作为两张理想薄片间距。",
+      "test_frequency_hz": 100000000.0
+    },
+    "spec": {
+      "format": "pcbphys.loop.compare/1",
+      "margin_nh": 0.05,
+      "scenarios": [
+        {
+          "height_scale": 0.9,
+          "id": "thin",
+          "radius_scale": 1.0
+        },
+        {
+          "height_scale": 1.175,
+          "id": "copper_midplane",
+          "radius_scale": 1.0
+        }
+      ]
+    }
+  },
+  "left_geometry": {
+    "along_unit": [
+      1.0,
+      0.0
+    ],
+    "aperture_centre_mm": [
+      125.0,
+      76.0
+    ],
+    "aperture_corners_mm": [
+      [
+        124.0,
+        73.0
+      ],
+      [
+        126.0,
+        73.0
+      ],
+      [
+        126.0,
+        79.0
+      ],
+      [
+        124.0,
+        79.0
+      ]
+    ],
+    "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+    "control_anchor": "aperture",
+    "layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "net": "SIG",
+    "positive_unit": [
+      -0.0,
+      1.0
+    ],
+    "reference_net": "GND",
+    "stackup": {
+      "copper_mm": {
+        "B.Cu": 0.035,
+        "F.Cu": 0.035
+      },
+      "gaps": [
+        {
+          "er": 4.2,
+          "height_mm": 0.2
+        }
+      ]
+    },
+    "trace_centre_mm": [
+      125.0,
+      76.0
+    ],
+    "trace_uuids": [
+      "c40440b8-2bdb-5dc3-8026-286a912e6ce7"
+    ],
+    "type": "kicad",
+    "uniform_end_mm": [
+      135.0,
+      76.0
+    ],
+    "uniform_half_window_mm": 10.0,
+    "uniform_start_mm": [
+      115.0,
+      76.0
+    ],
+    "warnings": [
+      "Saved fills are used. Refill in KiCad and run DRC after edits."
+    ],
+    "zone_uuid": "e2628626-1b15-511a-8219-0d249b588df9"
+  },
+  "provenance": {
+    "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+    "input_sha256": "a34f57a41cb0f2e7fd94587de205d4d18ef9209f706f793e441047987bf8bfad",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "reason": null,
+  "result_sha256": "22ead4cd1cd391bcb3adcbc128f9187c35ed1dbfa52e645e793e8bef88c9af79",
+  "right_geometry": {
+    "along_unit": [
+      1.0,
+      0.0
+    ],
+    "aperture_centre_mm": [
+      125.0,
+      76.0
+    ],
+    "aperture_corners_mm": [
+      [
+        124.0,
+        74.5
+      ],
+      [
+        126.0,
+        74.5
+      ],
+      [
+        126.0,
+        77.5
+      ],
+      [
+        124.0,
+        77.5
+      ]
+    ],
+    "board_sha256": "cc2c76a8ba27a2d169c0e78683f70c3ff3979158a4374cc4ddc16e209745ac4d",
+    "control_anchor": "aperture",
+    "layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "net": "SIG",
+    "positive_unit": [
+      -0.0,
+      1.0
+    ],
+    "reference_net": "GND",
+    "stackup": {
+      "copper_mm": {
+        "B.Cu": 0.035,
+        "F.Cu": 0.035
+      },
+      "gaps": [
+        {
+          "er": 4.2,
+          "height_mm": 0.2
+        }
+      ]
+    },
+    "trace_centre_mm": [
+      125.0,
+      76.0
+    ],
+    "trace_uuids": [
+      "c40440b8-2bdb-5dc3-8026-286a912e6ce7"
+    ],
+    "type": "kicad",
+    "uniform_end_mm": [
+      135.0,
+      76.0
+    ],
+    "uniform_half_window_mm": 10.0,
+    "uniform_start_mm": [
+      115.0,
+      76.0
+    ],
+    "warnings": [
+      "Saved fills are used. Refill in KiCad and run DRC after edits."
+    ],
+    "zone_uuid": "e2628626-1b15-511a-8219-0d249b588df9"
+  },
+  "rows": [
+    {
+      "decision": "right_lower",
+      "left": {
+        "fields": null,
+        "metrics": {
+          "aperture_path": {
+            "equivalent_straight_length_mm": 4.546579254377024,
+            "negative_exit_mm": -3.0,
+            "negative_neck_mm": 3.0,
+            "positive_exit_mm": 3.0,
+            "positive_neck_mm": 4.0
+          },
+          "negative_fraction": 0.4967004188310421,
+          "positive_fraction": 0.5032995811689579,
+          "quantity": "slot_excess_nh",
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 1.2049572198635354,
+            "reflection_abs": 0.01204869754199012
+          },
+          "straight_nh_per_mm": 0.4218004064724625,
+          "value_nh": 1.9177489775554941
+        },
+        "quality": {
+          "checks": {
+            "charge_tail": 2.5212160718579444e-14,
+            "control_identity": false,
+            "degrees": 6604,
+            "energy_work_relative": 1.157839777383513e-16,
+            "iterations": 21,
+            "max_signal_stream_change": 0.004892495025146733,
+            "order": 12,
+            "residual": 6.562493068347077e-10,
+            "tests": {
+              "closer_boundary": {
+                "change_nh": 0.0004006163305119159,
+                "fraction_change": 0.00027471334994477736,
+                "relative_change": 0.00020889925386510772
+              },
+              "coarser_grid": {
+                "change_nh": 0.004690571316274594,
+                "fraction_change": 7.830029074840095e-06,
+                "relative_change": 0.002445873454331623
+              },
+              "constrained_window": {
+                "change_nh": 5.748035932917617e-05,
+                "fraction_change": 9.188932242193415e-05,
+                "relative_change": 2.9972827519086946e-05
+              }
+            }
+          },
+          "electrical_length": 0.008886838638047045,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 0.00027471334994477736,
+          "max_relative_change": 0.002445873454331623,
+          "observed_change_nh": 0.004690571316274594,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 13.0
+        },
+        "resolved": {
+          "aperture": {
+            "across_mm": 6.0,
+            "along_mm": 2.0,
+            "offset_mm": 0.0
+          },
+          "height_mm": 0.2,
+          "kind": "slot",
+          "negative_mm": 6.0,
+          "positive_mm": 7.0,
+          "width_mm": 0.2
+        },
+        "status": "ok"
+      },
+      "primary": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.7541992700907729,
+        "observed_change_sum_nh": 0.00804652268542183
+      },
+      "right": {
+        "fields": null,
+        "metrics": {
+          "aperture_path": {
+            "equivalent_straight_length_mm": 2.7585314988089853,
+            "negative_exit_mm": -1.5,
+            "negative_neck_mm": 4.5,
+            "positive_exit_mm": 1.5,
+            "positive_neck_mm": 5.5
+          },
+          "negative_fraction": 0.49858016704488584,
+          "positive_fraction": 0.5014198329551142,
+          "quantity": "slot_excess_nh",
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.7310798426115442,
+            "reflection_abs": 0.007310603060997123
+          },
+          "straight_nh_per_mm": 0.4218004064724625,
+          "value_nh": 1.1635497074647212
+        },
+        "quality": {
+          "checks": {
+            "charge_tail": 2.5212160718579444e-14,
+            "control_identity": false,
+            "degrees": 5840,
+            "energy_work_relative": 1.9083379377822043e-16,
+            "iterations": 19,
+            "max_signal_stream_change": 0.005001870633120411,
+            "order": 12,
+            "residual": 7.200735405007596e-10,
+            "tests": {
+              "closer_boundary": {
+                "change_nh": 0.0010768608634552645,
+                "fraction_change": 0.00030207040718788214,
+                "relative_change": 0.0009254962263723614
+              },
+              "coarser_grid": {
+                "change_nh": 0.0033559513691472365,
+                "fraction_change": 1.2956541862452209e-05,
+                "relative_change": 0.0028842354973038302
+              }
+            }
+          },
+          "electrical_length": 0.008886838638047045,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 0.00030207040718788214,
+          "max_relative_change": 0.0028842354973038302,
+          "observed_change_nh": 0.0033559513691472365,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 13.0
+        },
+        "resolved": {
+          "aperture": {
+            "across_mm": 3.0,
+            "along_mm": 2.0,
+            "offset_mm": 0.0
+          },
+          "height_mm": 0.2,
+          "kind": "slot",
+          "negative_mm": 6.0,
+          "positive_mm": 7.0,
+          "width_mm": 0.2
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "height_scale": 1.0,
+        "id": "nominal",
+        "radius_scale": 1.0
+      }
+    },
+    {
+      "decision": "right_lower",
+      "left": {
+        "fields": null,
+        "metrics": {
+          "aperture_path": {
+            "equivalent_straight_length_mm": 4.911905671531422,
+            "negative_exit_mm": -3.0,
+            "negative_neck_mm": 3.0,
+            "positive_exit_mm": 3.0,
+            "positive_neck_mm": 4.0
+          },
+          "negative_fraction": 0.4967643048699574,
+          "positive_fraction": 0.5032356951300426,
+          "quantity": "slot_excess_nh",
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 1.2405618805642797,
+            "reflection_abs": 0.012404664307305267
+          },
+          "straight_nh_per_mm": 0.4019652833471958,
+          "value_nh": 1.974415555031826
+        },
+        "quality": {
+          "checks": {
+            "charge_tail": 2.7170082750516734e-14,
+            "control_identity": false,
+            "degrees": 6888,
+            "energy_work_relative": 2.2492185534007515e-16,
+            "iterations": 21,
+            "max_signal_stream_change": 0.0058801435326101305,
+            "order": 12,
+            "residual": 7.320029322380163e-10,
+            "tests": {
+              "closer_boundary": {
+                "change_nh": 0.00040629214113385714,
+                "fraction_change": 0.00027652027130176116,
+                "relative_change": 0.00020577843407808242
+              },
+              "coarser_grid": {
+                "change_nh": 0.005304757555854023,
+                "fraction_change": 7.642679158315069e-06,
+                "relative_change": 0.0026867482594202484
+              },
+              "constrained_window": {
+                "change_nh": 5.830899493841635e-05,
+                "fraction_change": 9.250518134784613e-05,
+                "relative_change": 2.9532280977940558e-05
+              }
+            }
+          },
+          "electrical_length": 0.008886838638047045,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 0.00027652027130176116,
+          "max_relative_change": 0.0026867482594202484,
+          "observed_change_nh": 0.005304757555854023,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 13.0
+        },
+        "resolved": {
+          "aperture": {
+            "across_mm": 6.0,
+            "along_mm": 2.0,
+            "offset_mm": 0.0
+          },
+          "height_mm": 0.18000000000000002,
+          "kind": "slot",
+          "negative_mm": 6.0,
+          "positive_mm": 7.0,
+          "width_mm": 0.2
+        },
+        "status": "ok"
+      },
+      "primary": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.7588870372670042,
+        "observed_change_sum_nh": 0.008592432925492721
+      },
+      "right": {
+        "fields": null,
+        "metrics": {
+          "aperture_path": {
+            "equivalent_straight_length_mm": 3.0239639295289944,
+            "negative_exit_mm": -1.5,
+            "negative_neck_mm": 4.5,
+            "positive_exit_mm": 1.5,
+            "positive_neck_mm": 5.5
+          },
+          "negative_fraction": 0.4986450584696209,
+          "positive_fraction": 0.5013549415303791,
+          "quantity": "slot_excess_nh",
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.7637390923277709,
+            "reflection_abs": 0.0076371681895078085
+          },
+          "straight_nh_per_mm": 0.4019652833471958,
+          "value_nh": 1.2155285177648218
+        },
+        "quality": {
+          "checks": {
+            "charge_tail": 2.7170082750516734e-14,
+            "control_identity": false,
+            "degrees": 5916,
+            "energy_work_relative": 0.0,
+            "iterations": 19,
+            "max_signal_stream_change": 0.005994896660279788,
+            "order": 12,
+            "residual": 8.65855430148393e-10,
+            "tests": {
+              "closer_boundary": {
+                "change_nh": 0.0011069299283970047,
+                "fraction_change": 0.00030609253034913353,
+                "relative_change": 0.0009106573085035356
+              },
+              "coarser_grid": {
+                "change_nh": 0.0032876753696386984,
+                "fraction_change": 4.129851795542372e-06,
+                "relative_change": 0.002704729112965815
+              }
+            }
+          },
+          "electrical_length": 0.008886838638047045,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 0.00030609253034913353,
+          "max_relative_change": 0.002704729112965815,
+          "observed_change_nh": 0.0032876753696386984,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 13.0
+        },
+        "resolved": {
+          "aperture": {
+            "across_mm": 3.0,
+            "along_mm": 2.0,
+            "offset_mm": 0.0
+          },
+          "height_mm": 0.18000000000000002,
+          "kind": "slot",
+          "negative_mm": 6.0,
+          "positive_mm": 7.0,
+          "width_mm": 0.2
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "height_scale": 0.9,
+        "id": "thin",
+        "radius_scale": 1.0
+      }
+    },
+    {
+      "decision": "right_lower",
+      "left": {
+        "fields": null,
+        "metrics": {
+          "aperture_path": {
+            "equivalent_straight_length_mm": 4.039838555032672,
+            "negative_exit_mm": -3.0,
+            "negative_neck_mm": 3.0,
+            "positive_exit_mm": 3.0,
+            "positive_neck_mm": 4.0
+          },
+          "negative_fraction": 0.4965883796475566,
+          "positive_fraction": 0.5034116203524435,
+          "quantity": "slot_excess_nh",
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 1.1487518801575425,
+            "reflection_abs": 0.01148676091235615
+          },
+          "straight_nh_per_mm": 0.45256645190788536,
+          "value_nh": 1.8282954011318147
+        },
+        "quality": {
+          "checks": {
+            "charge_tail": 2.9625805151178875e-14,
+            "control_identity": false,
+            "degrees": 6320,
+            "energy_work_relative": 1.2144897634571175e-16,
+            "iterations": 20,
+            "max_signal_stream_change": 0.003675794370708449,
+            "order": 12,
+            "residual": 1.9651959573980082e-09,
+            "tests": {
+              "closer_boundary": {
+                "change_nh": 0.00039092070908353094,
+                "fraction_change": 0.0002715857819027834,
+                "relative_change": 0.00021381703899792651
+              },
+              "coarser_grid": {
+                "change_nh": 0.004662482354176323,
+                "fraction_change": 8.539648598537841e-06,
+                "relative_change": 0.002550179993501046
+              },
+              "constrained_window": {
+                "change_nh": 5.606912781597195e-05,
+                "fraction_change": 9.082485583433719e-05,
+                "relative_change": 3.066743360031541e-05
+              }
+            }
+          },
+          "electrical_length": 0.008886838638047045,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 0.0002715857819027834,
+          "max_relative_change": 0.002550179993501046,
+          "observed_change_nh": 0.004662482354176323,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 13.0
+        },
+        "resolved": {
+          "aperture": {
+            "across_mm": 6.0,
+            "along_mm": 2.0,
+            "offset_mm": 0.0
+          },
+          "height_mm": 0.23500000000000001,
+          "kind": "slot",
+          "negative_mm": 6.0,
+          "positive_mm": 7.0,
+          "width_mm": 0.2
+        },
+        "status": "ok"
+      },
+      "primary": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.7460723339141402,
+        "observed_change_sum_nh": 0.008060038533217018
+      },
+      "right": {
+        "fields": null,
+        "metrics": {
+          "aperture_path": {
+            "equivalent_straight_length_mm": 2.3913020124566113,
+            "negative_exit_mm": -1.5,
+            "negative_neck_mm": 4.5,
+            "positive_exit_mm": 1.5,
+            "positive_neck_mm": 5.5
+          },
+          "negative_fraction": 0.49846108010910295,
+          "positive_fraction": 0.501538919890897,
+          "quantity": "slot_excess_nh",
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.6799808075032918,
+            "reflection_abs": 0.006799650877795729
+          },
+          "straight_nh_per_mm": 0.45256645190788536,
+          "value_nh": 1.0822230672176745
+        },
+        "quality": {
+          "checks": {
+            "charge_tail": 2.9625805151178875e-14,
+            "control_identity": false,
+            "degrees": 5588,
+            "energy_work_relative": 2.0517452607611998e-16,
+            "iterations": 18,
+            "max_signal_stream_change": 0.003778268078268263,
+            "order": 12,
+            "residual": 1.5980929430953209e-09,
+            "tests": {
+              "closer_boundary": {
+                "change_nh": 0.0010263693889343006,
+                "fraction_change": 0.0002950843403058956,
+                "relative_change": 0.0009483898652918478
+              },
+              "coarser_grid": {
+                "change_nh": 0.003397556179040695,
+                "fraction_change": 8.162462848571028e-06,
+                "relative_change": 0.003139423176199332
+              }
+            }
+          },
+          "electrical_length": 0.008886838638047045,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 0.0002950843403058956,
+          "max_relative_change": 0.003139423176199332,
+          "observed_change_nh": 0.003397556179040695,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 13.0
+        },
+        "resolved": {
+          "aperture": {
+            "across_mm": 3.0,
+            "along_mm": 2.0,
+            "offset_mm": 0.0
+          },
+          "height_mm": 0.23500000000000001,
+          "kind": "slot",
+          "negative_mm": 6.0,
+          "positive_mm": 7.0,
+          "width_mm": 0.2
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "height_scale": 1.175,
+        "id": "copper_midplane",
+        "radius_scale": 1.0
+      }
+    }
+  ],
+  "scope": "local_pec_external_inductance",
+  "scope_note": "Lower local inductance only. Finite scenarios and numerical changes are not error bounds.",
+  "status": "ok"
+}

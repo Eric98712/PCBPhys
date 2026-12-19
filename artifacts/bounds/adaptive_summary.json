@@ -1,0 +1,7386 @@
+{
+  "one_vs_three_margin_v": 1e-06,
+  "paired": [
+    {
+      "contact": "ideal_pad",
+      "left_enclosure_sha256": "24ad4dc550f49928c9f82dae2c109a39ffeaeb97fa1827e3ad8404331c64bff2",
+      "right_enclosure_sha256": "7dda6ae15daf52d649731180132be1fc1d4cc121102dfc58c76c88c27afd681d",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0004129612763689576,
+            0.00041299942905821267
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0008444777487697015,
+            0.0008445007998689427
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00043150137081073,
+            0.00043151647240074386
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.3540256691274894e-08,
+            1.3558531408317938e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            7.354149787687136e-06,
+            7.369812029748381e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            7.356253498340063e-06,
+            7.367690044378411e-06
+          ]
+        }
+      ],
+      "top_copper_um": 30
+    },
+    {
+      "contact": "uniform_pad",
+      "left_enclosure_sha256": "702cfe7b8331503ee9ce8b2ef9e57101a1f7b82d793b7461302fc4073627ab71",
+      "right_enclosure_sha256": "9d80b6c3559af8c5c5e7fc75747c07ec3007811635732c91621f804d22c496ae",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0004129613105882385,
+            0.0004129994611840065
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0008444784247566942,
+            0.0008445017015986947
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.0004315022404146882,
+            0.0004315171141684557
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.4732071368495776e-08,
+            1.4738101525590805e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            7.353850122411715e-06,
+            7.370333683774328e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            7.355595582248737e-06,
+            7.368582193780211e-06
+          ]
+        }
+      ],
+      "top_copper_um": 30
+    },
+    {
+      "contact": "center",
+      "left_enclosure_sha256": "ecffd29fb29e5b88e8f13ea327df94a40c57bf3198df55dd8e81e6a42c6d6144",
+      "right_enclosure_sha256": "81acb488deb83256a54567e6223872cd88c6b0d069d87c9d04828f4fc8839028",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.00041295470373627096,
+            0.0004130059306458989
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0008444742188509387,
+            0.0008445054260115914
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.0004314994953656925,
+            0.0004315195151146677
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.9705054576022123e-08,
+            1.9666889860461445e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            7.350646872802054e-06,
+            7.373503499084164e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            7.353836609223702e-06,
+            7.370351927378076e-06
+          ]
+        }
+      ],
+      "top_copper_um": 30
+    },
+    {
+      "contact": "top",
+      "left_enclosure_sha256": "d0818e505fcfb8e9d8b23f092017471a26b36e1b811f10fafa0d62e476ebaf1b",
+      "right_enclosure_sha256": "648f6a531af003d7e7acd590a0622c2a46b33b05c79861c194d81f41a126ebaa",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.00041295512237482393,
+            0.0004130055240336453
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0008444746922684107,
+            0.0008445042948379142
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00043149877080426893,
+            0.00043151956989358675
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.8784462952962358e-08,
+            1.8776893252399373e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            7.352332991009191e-06,
+            7.373437899707038e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            7.3546610064546384e-06,
+            7.371117453962153e-06
+          ]
+        }
+      ],
+      "top_copper_um": 30
+    },
+    {
+      "contact": "bottom",
+      "left_enclosure_sha256": "b4330c0dd6aeb8ef524ac89315a70e31594d5ddcb086e74dc321ccef95753be2",
+      "right_enclosure_sha256": "ef908b0f1f65c66918d0245c589f3ef0e58b4a8ad26256424cd0e5ce74b14b87",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0004129562088854541,
+            0.00041300443264438236
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0008444755279839163,
+            0.0008445047753817599
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00043150034273737757,
+            0.00043151931909846217
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.8380023518793877e-08,
+            1.8347599314308385e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            7.350516733099123e-06,
+            7.371998773650836e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            7.353651174336528e-06,
+            7.368896756617917e-06
+          ]
+        }
+      ],
+      "top_copper_um": 30
+    },
+    {
+      "contact": "ideal_pad",
+      "left_enclosure_sha256": "3a18a914350cae6a370f73e55efe4d208d22624aebd9d71250503b21308e4d90",
+      "right_enclosure_sha256": "b3c6f552ddd087b4b615fdff071b9d651003d9460cbff116b5c8c16032d5d916",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0003539668082988644,
+            0.00035399951064411415
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0007238380703628218,
+            0.0007238578284795348
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00036985831783542067,
+            0.00036987126206395736
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.1605948331039112e-08,
+            1.1621612611353724e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            6.303556949178367e-06,
+            6.316981750889505e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            6.305360138278151e-06,
+            6.315162897509406e-06
+          ]
+        }
+      ],
+      "top_copper_um": 35
+    },
+    {
+      "contact": "uniform_pad",
+      "left_enclosure_sha256": "18fd0e3295ff5278d1648f4fd7f39296f44d68a35b10ab8bf201f58a73232f02",
+      "right_enclosure_sha256": "462c5d028446900c83977e1c0db91db239dc955b5681db84fb4c8e428e6447e1",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.00035396683762629135,
+            0.0003539995381854392
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0007238386497746251,
+            0.0007238586013953101
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00036985906320987093,
+            0.0003698718121483338
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.2627510058796522e-08,
+            1.2632678240127754e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            6.303300086957345e-06,
+            6.317428888341865e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            6.304796210101737e-06,
+            6.315927597016142e-06
+          ]
+        }
+      ],
+      "top_copper_um": 35
+    },
+    {
+      "contact": "center",
+      "left_enclosure_sha256": "e88d4a9bdee36c30819e0f1d80080989e61068993d7378ffae2994e4284e6bea",
+      "right_enclosure_sha256": "6fe4abb4fdbbfaa1605c496416c614c98b200f04fe22bc4fba1b600351f25fd1",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.000353961174650096,
+            0.0003540050833865197
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0007238350447426311,
+            0.000723861793705299
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.0003698567103187793,
+            0.0003698738700925351
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.6890029683272614e-08,
+            1.6857317161816183e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            6.300554473981228e-06,
+            6.320145843274797e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            6.303288526112981e-06,
+            6.317444503664501e-06
+          ]
+        }
+      ],
+      "top_copper_um": 35
+    },
+    {
+      "contact": "top",
+      "left_enclosure_sha256": "b4420f6e04ef216b073452b4dbfb252e533df1f820fc075b082df79ce30eb7ec",
+      "right_enclosure_sha256": "abd91b93f8190420327fb86eee164032c8f653b8d77ccea91d8e3d90427b09dd",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.00035396153345554484,
+            0.00035400473489276323
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0007238354505153073,
+            0.000723860824148126
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.0003698560892553628,
+            0.00036987391705976244
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.6100975446928023e-08,
+            1.6094485221560047e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            6.301999704892995e-06,
+            6.3200896277683805e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            6.30399514254682e-06,
+            6.318100680339923e-06
+          ]
+        }
+      ],
+      "top_copper_um": 35
+    },
+    {
+      "contact": "bottom",
+      "left_enclosure_sha256": "8cb63aa1ba6005423590cb12077db47ba0f23b12c5d7637dd61994419bbdea3b",
+      "right_enclosure_sha256": "9f13a8841e22e8e9afae472a45fabdb6747bff1b5f2b3593d5c2aba601af7ef8",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0003539624647390712,
+            0.00035400379943314054
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0007238361668322629,
+            0.0007238612360613631
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00036985743662822253,
+            0.0003698737020931917
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.5754321619902462e-08,
+            1.5726528364739376e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            6.3004429022098734e-06,
+            6.3188561018761e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            6.303129573511361e-06,
+            6.316197223829776e-06
+          ]
+        }
+      ],
+      "top_copper_um": 35
+    },
+    {
+      "contact": "ideal_pad",
+      "left_enclosure_sha256": "a8519b42647e685c2fbd7b2e129ae3dc6d7c45dc7a160466056c409d8dfb5b14",
+      "right_enclosure_sha256": "bf7acef228f471312d6822908b99cc72aa5af0695b546704985660df04f22fb3",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.00030972095727525357,
+            0.00030974957179962876
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0006333583115762549,
+            0.0006333755999062959
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00032362602810666715,
+            0.00032363735430100134
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.0155195018423516e-08,
+            1.0168901139795246e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            5.515612339416548e-06,
+            5.527359023195986e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            5.517190122056191e-06,
+            5.525767534434972e-06
+          ]
+        }
+      ],
+      "top_copper_um": 40
+    },
+    {
+      "contact": "uniform_pad",
+      "left_enclosure_sha256": "d856879c90d9dec555506fdff48093972bf0738866c8d3355ff40c33502b4f92",
+      "right_enclosure_sha256": "53af35629f9caa577eca5dc286779210071bd6f43e75aa1f89c3ae0ec33f4e9b",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0003097209829419009,
+            0.0003097495958877994
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0006333588185683707,
+            0.0006333762761974813
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.0003236266803096819,
+            0.0003236378356264698
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.1049054202138317e-08,
+            1.1053576472369878e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            5.515387592567354e-06,
+            5.5277502615900725e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            5.516696685117703e-06,
+            5.5264366467694925e-06
+          ]
+        }
+      ],
+      "top_copper_um": 40
+    },
+    {
+      "contact": "center",
+      "left_enclosure_sha256": "c45c4f635e44c3dbc0362d8ab8bee70c261ac0119030c2da1a0d1f9d353b4e66",
+      "right_enclosure_sha256": "4e4f56857767f7dadea53825a142cc1f30d93a78a2c11c040d252b2e7f5e66af",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.00030971602781443026,
+            0.00030975444796373466
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0006333556641428821,
+            0.0006333790694919791
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00032362462152824446,
+            0.00032363963632845187
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.4778780842581735e-08,
+            1.4750157386107035e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            5.5129851599061775e-06,
+            5.5301276183093955e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            5.5153774609232885e-06,
+            5.527763940748759e-06
+          ]
+        }
+      ],
+      "top_copper_um": 40
+    },
+    {
+      "contact": "top",
+      "left_enclosure_sha256": "b5d1bfde641f73dcfc5e86216bd4a8c08ee04fb62583068e81184f6654ea1307",
+      "right_enclosure_sha256": "fcb74a75053131c2902d64c70d8930ec64833b11642295d9d827e5b2fa47cfed",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0003097163417813353,
+            0.0003097541430255129
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0006333560192007059,
+            0.0006333782211283794
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00032362407810286646,
+            0.00032363967741937057
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.40883477312594e-08,
+            1.4082669764637948e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            5.514249742538379e-06,
+            5.5300784245824955e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            5.515995754817858e-06,
+            5.5283380902696385e-06
+          ]
+        }
+      ],
+      "top_copper_um": 40
+    },
+    {
+      "contact": "bottom",
+      "left_enclosure_sha256": "15cd62fdaa32009c08f7662b838870fcc1676b4184fe4ebc955cd47b098c0e39",
+      "right_enclosure_sha256": "bba427f9308708ee9b74cd325bd96888d8eacca4fa53282ded1d8909fc31a819",
+      "targets": [
+        {
+          "decision": "right_lower",
+          "difference_interval_v": [
+            0.0003097171566564502,
+            0.00030975332448753814
+          ],
+          "id": "remote",
+          "kind": "observation",
+          "left_budget": "exceeded",
+          "left_worst_abs_interval_v": [
+            0.0006333566459806395,
+            0.0006333785815393878
+          ],
+          "limit_v": 0.0005,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            0.00032362525705184966,
+            0.00032363948932418926
+          ]
+        },
+        {
+          "decision": "equivalent",
+          "difference_interval_v": [
+            -1.3785024480783175e-08,
+            1.37607060398573e-08
+          ],
+          "id": "local",
+          "kind": "observation",
+          "left_budget": "within",
+          "left_worst_abs_interval_v": [
+            5.5128875437131175e-06,
+            5.528999085625647e-06
+          ],
+          "limit_v": 1e-05,
+          "right_budget": "within",
+          "right_worst_abs_interval_v": [
+            5.51523837958579e-06,
+            5.526672568193901e-06
+          ]
+        }
+      ],
+      "top_copper_um": 40
+    }
+  ],
+  "range": {
+    "currents_a": {
+      "analog": [
+        -0.02,
+        0.02
+      ],
+      "power": [
+        0.05,
+        0.1
+      ]
+    },
+    "format": "pcbphys.dc.range/1",
+    "targets": [
+      {
+        "id": "remote",
+        "kind": "observation",
+        "limit_v": 0.0005
+      },
+      {
+        "id": "local",
+        "kind": "observation",
+        "limit_v": 1e-05
+      }
+    ]
+  },
+  "runs": [
+    {
+      "active_triangles": 14025,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "24ad4dc550f49928c9f82dae2c109a39ffeaeb97fa1827e3ad8404331c64bff2",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.1261016067812495,
+            6.143856303694367
+          ],
+          "remote": [
+            708.8433380007452,
+            708.8637542411384
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.143856303694367,
+            -6.1261016067812495
+          ],
+          "remote": [
+            -708.8637542411384,
+            -708.8433380007452
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.015955634184669013,
+            0.015943309319891845
+          ],
+          "remote": [
+            1411.5537708157278,
+            1411.5904516164233
+          ]
+        },
+        "both": {
+          "local": [
+            -4.918012359087496,
+            -4.897966294157775
+          ],
+          "remote": [
+            844.4777487697014,
+            844.5007998689425
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.897966294157775,
+            4.918012359087496
+          ],
+          "remote": [
+            -844.5007998689425,
+            -844.4777487697014
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.277626450685164,
+            -12.262301695130844
+          ],
+          "remote": [
+            -6.14379204339117,
+            -6.126170008225226
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.143802233160491,
+            -6.126168002179902
+          ],
+          "remote": [
+            702.7084262372131,
+            702.7287039530542
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.126168002179902,
+            6.143802233160491
+          ],
+          "remote": [
+            -702.7287039530542,
+            -702.7084262372131
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "96fa8f68fc8777fe10c9fe1677f0b4f4a2db68c50f11ce55f19db1de313f47ee",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.0046064929720502e-08,
+          "min_tolerance_lower_v": 2.3348071847785713e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.3051099241240344e-08,
+          "min_tolerance_lower_v": 2.1008445865133837e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.354149787687136,
+          7.369812029748381
+        ],
+        "remote": [
+          844.4777487697014,
+          844.5007998689426
+        ]
+      }
+    },
+    {
+      "active_triangles": 13499,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "702cfe7b8331503ee9ce8b2ef9e57101a1f7b82d793b7461302fc4073627ab71",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.125722738088228,
+            6.144436541963455
+          ],
+          "remote": [
+            708.8438991178025,
+            708.8646688939284
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.144436541963455,
+            -6.125722738088228
+          ],
+          "remote": [
+            -708.8646688939284,
+            -708.8438991178025
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01667225238869846,
+            0.01667958226467636
+          ],
+          "remote": [
+            1411.5549823830577,
+            1411.5919983817164
+          ]
+        },
+        "both": {
+          "local": [
+            -4.918546396415169,
+            -4.8975736977502
+          ],
+          "remote": [
+            844.4784247566943,
+            844.5017015986948
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.8975736977502,
+            4.918546396415169
+          ],
+          "remote": [
+            -844.5017015986948,
+            -844.4784247566943
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.278395964078742,
+            -12.261915266148648
+          ],
+          "remote": [
+            -6.144223295524252,
+            -6.12593196316384
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.144319522621458,
+            -6.125832427554248
+          ],
+          "remote": [
+            702.708947296424,
+            702.7294654566189
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.125832427554248,
+            6.144319522621458
+          ],
+          "remote": [
+            -702.7294654566189,
+            -702.708947296424
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "d2f16e3d279d14687a8769f5b29013b470862ae893ee986009b4550fbc2c6013",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.0972698664969106e-08,
+          "min_tolerance_lower_v": 2.334574623058446e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.3276842000434845e-08,
+          "min_tolerance_lower_v": 2.1008454152375453e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.353850122411715,
+          7.370333683774327
+        ],
+        "remote": [
+          844.4784247566942,
+          844.5017015986947
+        ]
+      }
+    },
+    {
+      "active_triangles": 14401,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "center",
+      "enclosure_sha256": "ecffd29fb29e5b88e8f13ea327df94a40c57bf3198df55dd8e81e6a42c6d6144",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.122516888434089,
+            6.147664709026836
+          ],
+          "remote": [
+            708.8400742687785,
+            708.8680896535835
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.147664709026836,
+            -6.122516888434089
+          ],
+          "remote": [
+            -708.8680896535835,
+            -708.8400742687785
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.021854767621287942,
+            0.021922312688180377
+          ],
+          "remote": [
+            1411.5487035461776,
+            1411.5974724542423
+          ]
+        },
+        "both": {
+          "local": [
+            -4.922045314742928,
+            -4.894032418158918
+          ],
+          "remote": [
+            844.4742188509387,
+            844.5054260115915
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.894032418158918,
+            4.922045314742928
+          ],
+          "remote": [
+            -844.5054260115915,
+            -844.4742188509387
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.282445667322486,
+            -12.257849982532473
+          ],
+          "remote": [
+            -6.1487760670890825,
+            -6.121375777215259
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.147589756892985,
+            -6.122524295501048
+          ],
+          "remote": [
+            702.7050442218681,
+            702.7329678561896
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.122524295501048,
+            6.147589756892985
+          ],
+          "remote": [
+            -702.7329678561896,
+            -702.7050442218681
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "96a220fd6268bb2d7e61cf79023a7762069419858f393be7c13fb0f148356131",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.8012896584010265e-08,
+          "min_tolerance_lower_v": 2.3326372963472422e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 3.120716065279128e-08,
+          "min_tolerance_lower_v": 2.1008266696606628e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "bd26c6cc404ad3b679905079abbfe15342d003f8995f445338bfef3f4462e8c1",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.8799096043952317e-08,
+              "min_tolerance_lower_v": 3.561262147750524e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.0942725741033917e-08,
+              "min_tolerance_lower_v": 2.1008266696606628e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "6301970a311294fe5f197c89c531f5611e21ddb42260ef5baa14e0eea294d2e0",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.1841792647405173e-08,
+              "min_tolerance_lower_v": 2.3326372963472422e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.433237598433847e-08,
+              "min_tolerance_lower_v": 3.5185252211093407e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "80db38a7a65e0899ff71abe62241a7aa811aaef4b7f93baa58daab91e27d51ef",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.5065461391936423e-08,
+              "min_tolerance_lower_v": 5.341893221625786e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.7923634321378556e-08,
+              "min_tolerance_lower_v": 3.860091118308972e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "1273d3ed9d7333c2c1c7a24d82f6f4db8e76e3e43c046850f243a5ac013bafe1",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.8012896584010265e-08,
+              "min_tolerance_lower_v": 4.113353713577968e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 3.120716065279128e-08,
+              "min_tolerance_lower_v": 5.277787831664011e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.350646872802054,
+          7.373503499084164
+        ],
+        "remote": [
+          844.4742188509387,
+          844.5054260115915
+        ]
+      }
+    },
+    {
+      "active_triangles": 14588,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "top",
+      "enclosure_sha256": "d0818e505fcfb8e9d8b23f092017471a26b36e1b811f10fafa0d62e476ebaf1b",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.122986180796176,
+            6.147191092888775
+          ],
+          "remote": [
+            708.8405154499774,
+            708.8676617943653
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.147191092888775,
+            -6.122986180796176
+          ],
+          "remote": [
+            -708.8676617943653,
+            -708.8405154499774
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.021765358888493555,
+            0.020207196594208124
+          ],
+          "remote": [
+            1411.5492278761412,
+            1411.596301025658
+          ]
+        },
+        "both": {
+          "local": [
+            -4.922047487534691,
+            -4.895652493707557
+          ],
+          "remote": [
+            844.4746922684106,
+            844.5042948379142
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.895652493707557,
+            4.922047487534691
+          ],
+          "remote": [
+            -844.5042948379142,
+            -844.4746922684106
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.282195825168797,
+            -12.259716884495392
+          ],
+          "remote": [
+            -6.148018108072233,
+            -6.122807478814015
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.147568373146094,
+            -6.124167062833143
+          ],
+          "remote": [
+            702.7055532851211,
+            702.7317983723353
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.124167062833143,
+            6.147568373146094
+          ],
+          "remote": [
+            -702.7317983723353,
+            -702.7055532851211
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "7811d3c7f5f1b62a9ddfaac7548f7bd040207c025d83b17b22a02b720bb14645",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.6394993827133702e-08,
+          "min_tolerance_lower_v": 2.3334468600108105e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.960256950346861e-08,
+          "min_tolerance_lower_v": 2.1008298252723752e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "4f2fc34f68297ade6f211802a66af637ccbcd40028dc3a633bde0b72a73278b8",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.7550982734712954e-08,
+              "min_tolerance_lower_v": 3.5620835314165713e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.968381541064893e-08,
+              "min_tolerance_lower_v": 2.1008298252723752e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "79f2a69e0af3d57fb8aa19ba7ea36e21d2ff6fc38017051b0c5c50cd91885794",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.063253628924133e-08,
+              "min_tolerance_lower_v": 2.3334468600108105e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.3139845894081443e-08,
+              "min_tolerance_lower_v": 3.5185277664256057e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "e8414de01a1a854f95194fbd4d28f806d881a71bae606234b6393ee0833e720e",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.3401310312950605e-08,
+              "min_tolerance_lower_v": 5.3431252971248587e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.624508721419857e-08,
+              "min_tolerance_lower_v": 3.8600955192198856e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "d600867ccecdabd887d4bff63448d3d827e54b0995a9f22b805f18ffc554ab28",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.6394993827133702e-08,
+              "min_tolerance_lower_v": 4.114566792979099e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.960256950346861e-08,
+              "min_tolerance_lower_v": 5.277791649638408e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.352332991009191,
+          7.373437899707038
+        ],
+        "remote": [
+          844.4746922684106,
+          844.5042948379142
+        ]
+      }
+    },
+    {
+      "active_triangles": 14493,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "b4330c0dd6aeb8ef524ac89315a70e31594d5ddcb086e74dc321ccef95753be2",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.12275544567797,
+            6.147421979535858
+          ],
+          "remote": [
+            708.840585516986,
+            708.8675574557242
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.147421979535858,
+            -6.12275544567797
+          ],
+          "remote": [
+            -708.8675574557242,
+            -708.840585516986
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.02040824122886892,
+            0.022105644735502885
+          ],
+          "remote": [
+            1411.5501651941852,
+            1411.596652549659
+          ]
+        },
+        "both": {
+          "local": [
+            -4.920596018290817,
+            -4.893848518373612
+          ],
+          "remote": [
+            844.4755279839163,
+            844.5047753817599
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.893848518373612,
+            4.920596018290817
+          ],
+          "remote": [
+            -844.5047753817599,
+            -844.4755279839163
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.280922655839285,
+            -12.257734791081736
+          ],
+          "remote": [
+            -6.147411635283068,
+            -6.122056566293126
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.146115572875463,
+            -6.122364448831732
+          ],
+          "remote": [
+            702.7063518995161,
+            702.732322871618
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.122364448831732,
+            6.146115572875463
+          ],
+          "remote": [
+            -702.732322871618,
+            -702.7063518995161
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "0124e1bc069c5ab15b0129fc5c5f7ba110d3529c2aabededd4494686b8371418",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.674749991720491e-08,
+          "min_tolerance_lower_v": 2.3325382996514974e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.9247397843665238e-08,
+          "min_tolerance_lower_v": 2.100833359597655e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "f404b2e860c28b43df0fab80e111e452fea54d534259badf53997d159684fb24",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.7813343032797826e-08,
+              "min_tolerance_lower_v": 3.561182224415866e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.947822907631076e-08,
+              "min_tolerance_lower_v": 2.100833359597655e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "1e70abbebc1a27a7b6296f3b517976c65a70c130bc720f11de101f4fc6bd6b58",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.0901775350192288e-08,
+              "min_tolerance_lower_v": 2.3325382996514974e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.2855315120975677e-08,
+              "min_tolerance_lower_v": 3.5185317594975806e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "948ef6c81deb7617800848883ee837cf7149ec92afbbfcf1b2028b279bfa3f8c",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.375112404373043e-08,
+              "min_tolerance_lower_v": 5.3417733366238e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.5970972101747678e-08,
+              "min_tolerance_lower_v": 3.860101062564695e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "2073379686e08121ef1fac728aca656a407265c0db0d1474dc0daedfab8ce1e1",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.674749991720491e-08,
+              "min_tolerance_lower_v": 4.113211377943719e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.9247397843665238e-08,
+              "min_tolerance_lower_v": 5.277797639246373e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.350516733099123,
+          7.371998773650836
+        ],
+        "remote": [
+          844.4755279839163,
+          844.5047753817599
+        ]
+      }
+    },
+    {
+      "active_triangles": 14025,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "3a18a914350cae6a370f73e55efe4d208d22624aebd9d71250503b21308e4d90",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.250944223114958,
+            5.266162558045559
+          ],
+          "remote": [
+            607.5800039901401,
+            607.5975036533243
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.266162558045559,
+            -5.250944223114958
+          ],
+          "remote": [
+            -607.5975036533243,
+            -607.5800039901401
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.013676276449830613,
+            0.013665713774579256
+          ],
+          "remote": [
+            1209.903232111589,
+            1209.9346728455391
+          ]
+        },
+        "both": {
+          "local": [
+            -4.215439177374062,
+            -4.198256810229603
+          ],
+          "remote": [
+            723.8380703628218,
+            723.8578284795349
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.198256810229603,
+            4.215439177374062
+          ],
+          "remote": [
+            -723.8578284795349,
+            -723.8380703628218
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.523679829068936,
+            -10.51054429592735
+          ],
+          "remote": [
+            -5.266107482771283,
+            -5.25100284702941
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.266116211400295,
+            -5.251001132435474
+          ],
+          "remote": [
+            602.321508192596,
+            602.3388891210678
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.251001132435474,
+            5.266116211400295
+          ],
+          "remote": [
+            -602.3388891210678,
+            -602.321508192596
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "69445b7b5d7142ef591b6ad610f94f3ee287c8959dae79ae93bdfa6a0d5718ff",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.718236714445836e-08,
+          "min_tolerance_lower_v": 2.0726918653089472e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.97581167130948e-08,
+          "min_tolerance_lower_v": 1.801438216953954e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.303556949178367,
+          6.3169817508895045
+        ],
+        "remote": [
+          723.8380703628218,
+          723.8578284795349
+        ]
+      }
+    },
+    {
+      "active_triangles": 13499,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "18fd0e3295ff5278d1648f4fd7f39296f44d68a35b10ab8bf201f58a73232f02",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.250619473803595,
+            5.266659910900796
+          ],
+          "remote": [
+            607.580484941665,
+            607.5982876466232
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.266659910900796,
+            -5.250619473803595
+          ],
+          "remote": [
+            -607.5982876466232,
+            -607.580484941665
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.0142905257270696,
+            0.014296812073127673
+          ],
+          "remote": [
+            1209.9042705906022,
+            1209.9359986499633
+          ]
+        },
+        "both": {
+          "local": [
+            -4.215896927858648,
+            -4.197920293558808
+          ],
+          "remote": [
+            723.8386497746252,
+            723.8586013953102
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.197920293558808,
+            4.215896927858648
+          ],
+          "remote": [
+            -723.8586013953102,
+            -723.8386497746252
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.524339422853679,
+            -10.510213060209043
+          ],
+          "remote": [
+            -5.266477139243964,
+            -5.250798796766595
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.266559606981648,
+            -5.250713491376684
+          ],
+          "remote": [
+            602.3219548088816,
+            602.3395418433959
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.250713491376684,
+            5.266559606981648
+          ],
+          "remote": [
+            -602.3395418433959,
+            -602.3219548088816
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "cdb9bb865497ab0066eb8b6e834b296ab9d658c1c80fa81e44b3ff418fb3c420",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.797663429983893e-08,
+          "min_tolerance_lower_v": 2.0724925238952833e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.9951620684916367e-08,
+          "min_tolerance_lower_v": 1.8014389272501698e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.3033000869573454,
+          6.317428888341865
+        ],
+        "remote": [
+          723.8386497746252,
+          723.8586013953102
+        ]
+      }
+    },
+    {
+      "active_triangles": 14401,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "center",
+      "enclosure_sha256": "e88d4a9bdee36c30819e0f1d80080989e61068993d7378ffae2994e4284e6bea",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.247871631370782,
+            5.269426882614014
+          ],
+          "remote": [
+            607.5772065281652,
+            607.6012196871213
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.269426882614014,
+            -5.247871631370782
+          ],
+          "remote": [
+            -607.6012196871213,
+            -607.5772065281652
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.018732636454898383,
+            0.018790535980627993
+          ],
+          "remote": [
+            1209.8988887729004,
+            1209.9406906472586
+          ]
+        },
+        "both": {
+          "local": [
+            -4.2188959693884005,
+            -4.194884942273707
+          ],
+          "remote": [
+            723.8350447426311,
+            723.861793705299
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.194884942273707,
+            4.2188959693884005
+          ],
+          "remote": [
+            -723.861793705299,
+            -723.8350447426311
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.527810556918284,
+            -10.506728571525578
+          ],
+          "remote": [
+            -5.270379468919779,
+            -5.246893541493993
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.26936263510462,
+            -5.247877979354447
+          ],
+          "remote": [
+            602.3186093456453,
+            602.3425438592274
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.247877979354447,
+            5.26936263510462
+          ],
+          "remote": [
+            -602.3425438592274,
+            -602.3186093456453
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "ff4397fcd09af4bfff1296739f8b012f5b80516ccbc7de8407720e7bbbae336a",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.401102711469423e-08,
+          "min_tolerance_lower_v": 2.0708319750069223e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.674896266788013e-08,
+          "min_tolerance_lower_v": 1.8014228597738263e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "39ae382e494bee8140671b6cafac2f6af237470084ad1fb0ac9832ad49010961",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.6113491812629554e-08,
+              "min_tolerance_lower_v": 3.123938989677224e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.795088518647524e-08,
+              "min_tolerance_lower_v": 1.8014228597738263e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "f680bce93bd5b3fead375dc2d21f8f074864bf72754087885aceda83892c48d0",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.872151569068678e-08,
+              "min_tolerance_lower_v": 2.0708319750069223e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.085629747966281e-08,
+              "min_tolerance_lower_v": 3.016593046728227e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "903162b53b7a0bf20a2c3499bee1bb26b1ed7aea958777855bbb58ba98e11dd5",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.1484655750172737e-08,
+              "min_tolerance_lower_v": 4.6859084845158354e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.3934513581966986e-08,
+              "min_tolerance_lower_v": 3.309720958644863e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "b71adc81fe54b693eef050daefe94549de9ddb4e59d15fcd17466bb8525a5d4f",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.401102711469423e-08,
+              "min_tolerance_lower_v": 3.6328746211783276e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.674896266788013e-08,
+              "min_tolerance_lower_v": 4.524889570092341e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.3005544739812285,
+          6.320145843274797
+        ],
+        "remote": [
+          723.8350447426311,
+          723.861793705299
+        ]
+      }
+    },
+    {
+      "active_triangles": 14588,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "top",
+      "enclosure_sha256": "b4420f6e04ef216b073452b4dbfb252e533df1f820fc075b082df79ce30eb7ec",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.248273870542583,
+            5.26902093826993
+          ],
+          "remote": [
+            607.5775846709205,
+            607.6008529675711
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.26902093826993,
+            -5.248273870542583
+          ],
+          "remote": [
+            -607.6008529675711,
+            -607.5775846709205
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.018656019010351223,
+            0.017320456923989844
+          ],
+          "remote": [
+            1209.899338179233,
+            1209.9396865949936
+          ]
+        },
+        "both": {
+          "local": [
+            -4.21889784499863,
+            -4.196273564137741
+          ],
+          "remote": [
+            723.8354505153072,
+            723.8608241481261
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.196273564137741,
+            4.21889784499863
+          ],
+          "remote": [
+            -723.8608241481261,
+            -723.8354505153072
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.527596422769946,
+            -10.508328756941438
+          ],
+          "remote": [
+            -5.26972980868142,
+            -5.248120694075185
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.269344318815331,
+            -5.2492860520835425
+          ],
+          "remote": [
+            602.3190456723396,
+            602.3415414633953
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.2492860520835425,
+            5.269344318815331
+          ],
+          "remote": [
+            -602.3415414633953,
+            -602.3190456723396
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "7ffb511f3f01156229d5e3a0d02f225559f3b2e05f7de15cea5500b8824c38f4",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.2624280860889362e-08,
+          "min_tolerance_lower_v": 2.0715258789800248e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.5373632818732893e-08,
+          "min_tolerance_lower_v": 1.8014255645137793e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "1e0996070966144113a52b0546a1ae417590f1c57f6cb6da7018967735f34729",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.504370004884126e-08,
+              "min_tolerance_lower_v": 3.124643026041771e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.687184329179368e-08,
+              "min_tolerance_lower_v": 1.8014255645137793e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "05d23f89e4a92825dc9fb5deb47011633789cce76ddaac8d7d7f883ae847d4b9",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.7685031368192863e-08,
+              "min_tolerance_lower_v": 2.0715258789800248e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.9834154954291853e-08,
+              "min_tolerance_lower_v": 3.0165952283616984e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "a91a7046fa66aca245d55ea15aa2acbac9ff5986102dd00dbfc77d49baef2b00",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.0058266731788346e-08,
+              "min_tolerance_lower_v": 4.6869645390626566e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.2495791055724903e-08,
+              "min_tolerance_lower_v": 3.3097247307530893e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "95441ccfa108e4ff8a94f9481211531528f32f03ddde4fa0b90362cc9562cbd4",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.2624280860889362e-08,
+              "min_tolerance_lower_v": 3.63391439252173e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.5373632818732893e-08,
+              "min_tolerance_lower_v": 4.524892842542548e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.301999704892995,
+          6.320089627768381
+        ],
+        "remote": [
+          723.8354505153072,
+          723.8608241481261
+        ]
+      }
+    },
+    {
+      "active_triangles": 14493,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "8cb63aa1ba6005423590cb12077db47ba0f23b12c5d7637dd61994419bbdea3b",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.248076086258465,
+            5.269218851777081
+          ],
+          "remote": [
+            607.5776447183579,
+            607.6007635511427
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.269218851777081,
+            -5.248076086258465
+          ],
+          "remote": [
+            -607.6007635511427,
+            -607.5776447183579
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01749279420134822,
+            0.018947715758028852
+          ],
+          "remote": [
+            1209.9001415791045,
+            1209.9399879301222
+          ]
+        },
+        "both": {
+          "local": [
+            -4.2176537409216595,
+            -4.194727287950096
+          ],
+          "remote": [
+            723.8361668322628,
+            723.8612360613631
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.194727287950096,
+            4.2176537409216595
+          ],
+          "remote": [
+            -723.8612360613631,
+            -723.8361668322628
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.526505147338199,
+            -10.506629807176212
+          ],
+          "remote": [
+            -5.269209989884302,
+            -5.247477039890544
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.268099072815215,
+            -5.24774094366365
+          ],
+          "remote": [
+            602.3197301889064,
+            602.3419910508194
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.24774094366365,
+            5.268099072815215
+          ],
+          "remote": [
+            -602.3419910508194,
+            -602.3197301889064
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 1,
+      "result_sha256": "f4a853281d5b571d2fb6d1cd7170bff7a8a4c260d69f430ac82a54f653e9f589",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.292645297156307e-08,
+          "min_tolerance_lower_v": 2.0707471065425602e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.5069229100200836e-08,
+          "min_tolerance_lower_v": 1.8014285938832723e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "e561e6fc73eec391050b5ee609e80a4e1db57c845c5c2e1f4cb61f93a7936d5a",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.5268596863673644e-08,
+              "min_tolerance_lower_v": 3.123870471831825e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.669564643465849e-08,
+              "min_tolerance_lower_v": 1.8014285938832723e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "d6c3c4f8b996ea878df1a1ab869fa7728a1a2a5de6949b0e10cdb4d30878bc4b",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.7915826327642846e-08,
+              "min_tolerance_lower_v": 2.0707471065425602e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.9590294027784242e-08,
+              "min_tolerance_lower_v": 3.0165986509445324e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "15f8dfb1ac5b4d6040bc8cb05dd6aae5091ec8e3c89ceb2e6c0d4cff086552cd",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.0358129151564857e-08,
+              "min_tolerance_lower_v": 4.685805707747738e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.2260861912877985e-08,
+              "min_tolerance_lower_v": 3.3097294821160696e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "4f17a05d7f2f498351c60dbc0175e299d5a804c46c05da1bf8d59cf9a440131f",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.292645297156307e-08,
+              "min_tolerance_lower_v": 3.632752599212199e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.5069229100200836e-08,
+              "min_tolerance_lower_v": 4.5248979764167994e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.300442902209873,
+          6.3188561018761
+        ],
+        "remote": [
+          723.8361668322628,
+          723.8612360613631
+        ]
+      }
+    },
+    {
+      "active_triangles": 14025,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "a8519b42647e685c2fbd7b2e129ae3dc6d7c45dc7a160466056c409d8dfb5b14",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.594576203704251,
+            4.607892229725266
+          ],
+          "remote": [
+            531.6325034998184,
+            531.6478156845968
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.607892229725266,
+            -4.594576203704251
+          ],
+          "remote": [
+            -531.6478156845968,
+            -531.6325034998184
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01196672885723311,
+            0.011957486360118683
+          ],
+          "remote": [
+            1058.6653281098359,
+            1058.692838720247
+          ]
+        },
+        "both": {
+          "local": [
+            -3.688509271090612,
+            -3.673474718150116
+          ],
+          "remote": [
+            633.3583115762549,
+            633.3755999062959
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.673474718150116,
+            3.688509271090612
+          ],
+          "remote": [
+            -633.3755999062959,
+            -633.3583115762549
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.208219837739794,
+            -9.196726271616352
+          ],
+          "remote": [
+            -4.607844032528534,
+            -4.594627506218979
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.607851676215678,
+            -4.594625999710953
+          ],
+          "remote": [
+            527.0313196771923,
+            527.0465279684753
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.594625999710953,
+            4.607851676215678
+          ],
+          "remote": [
+            -527.0465279684753,
+            -527.0313196771923
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 1,
+      "result_sha256": "b0b4baedd1f96a236f18d1e1c9b458ab7cbd4b75dbdb290bd4511ca937003f16",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.503455294049606e-08,
+          "min_tolerance_lower_v": 1.8761053870944706e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.728833004103425e-08,
+          "min_tolerance_lower_v": 1.576883439884724e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.515612339416548,
+          5.527359023195986
+        ],
+        "remote": [
+          633.3583115762549,
+          633.3755999062959
+        ]
+      }
+    },
+    {
+      "active_triangles": 13499,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "d856879c90d9dec555506fdff48093972bf0738866c8d3355ff40c33502b4f92",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.594292054822289,
+            4.608327405803438
+          ],
+          "remote": [
+            531.6329243391766,
+            531.64850166906
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.608327405803438,
+            -4.594292054822289
+          ],
+          "remote": [
+            -531.64850166906,
+            -531.6329243391766
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.012504187207705412,
+            0.01250968580115118
+          ],
+          "remote": [
+            1058.6662367884444,
+            1058.693998783997
+          ]
+        },
+        "both": {
+          "local": [
+            -3.688909795913891,
+            -3.6731802739932444
+          ],
+          "remote": [
+            633.3588185683707,
+            633.3762761974813
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6731802739932444,
+            3.688909795913891
+          ],
+          "remote": [
+            -633.3762761974813,
+            -633.3588185683707
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.208796971648542,
+            -9.196436451009465
+          ],
+          "remote": [
+            -4.608167470059873,
+            -4.594448973972113
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.608239640670309,
+            -4.594374321361972
+          ],
+          "remote": [
+            527.0317104731714,
+            527.0470990910333
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.594374321361972,
+            4.608239640670309
+          ],
+          "remote": [
+            -527.0470990910333,
+            -527.0317104731714
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 1,
+      "result_sha256": "b22cbee9738beb99c05c6c51d0d539fabeebdcdf8a19558c96adcce4e80ead84",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5729521920646482e-08,
+          "min_tolerance_lower_v": 1.8759309676445447e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.7457629110580215e-08,
+          "min_tolerance_lower_v": 1.57688406143328e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.515387592567354,
+          5.527750261590072
+        ],
+        "remote": [
+          633.3588185683707,
+          633.3762761974813
+        ]
+      }
+    },
+    {
+      "active_triangles": 14401,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "center",
+      "enclosure_sha256": "c45c4f635e44c3dbc0362d8ab8bee70c261ac0119030c2da1a0d1f9d353b4e66",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.5918876738519945,
+            4.610748525094129
+          ],
+          "remote": [
+            531.6300557057086,
+            531.651067225857
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.610748525094129,
+            -4.5918876738519945
+          ],
+          "remote": [
+            -531.651067225857,
+            -531.6300557057086
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.016391060940007814,
+            0.016441721459783364
+          ],
+          "remote": [
+            1058.661527667328,
+            1058.6981043127857
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6915339772527758,
+            -3.6705243213843484
+          ],
+          "remote": [
+            633.3556641428821,
+            633.3790694919791
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6705243213843484,
+            3.6915339772527758
+          ],
+          "remote": [
+            -633.3790694919791,
+            -633.3556641428821
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.211834246620775,
+            -9.193387490751698
+          ],
+          "remote": [
+            -4.61158204462149,
+            -4.591031838396074
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.6106923103126745,
+            -4.591893228113674
+          ],
+          "remote": [
+            527.0287831704278,
+            527.0497258781202
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.591893228113674,
+            4.6106923103126745
+          ],
+          "remote": [
+            -527.0497258781202,
+            -527.0287831704278
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 1,
+      "result_sha256": "433cc9aac631a335ad3d182c876ffda3dd03ada5efd26a0f1b60fbbd96cba2be",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.1009655868428004e-08,
+          "min_tolerance_lower_v": 1.8744779767995e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.3405349096907407e-08,
+          "min_tolerance_lower_v": 1.5768700022619497e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "1ad688eccca34461b483a708a28202d52533dfa99512e3a67c1520eb4d2baf8c",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.4099311649250568e-08,
+              "min_tolerance_lower_v": 2.795946614056837e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.57070307692524e-08,
+              "min_tolerance_lower_v": 1.5768700022619497e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "0d8cabe99f39bd42d8a7ee37bc0469a2a8eff6ed7ac58b1a36eaaa685244007a",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.6381331362780316e-08,
+              "min_tolerance_lower_v": 1.8744779767995e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.824926508168832e-08,
+              "min_tolerance_lower_v": 2.6401439158521394e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "2643190426cfc34dd837b7c839a9e6664d1db39586612c9598c4cfea75b9f45c",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.8799082199000757e-08,
+              "min_tolerance_lower_v": 4.1939199210852557e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.0942707692336528e-08,
+              "min_tolerance_lower_v": 2.896943338757252e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "076fe713bf88793265d55d72d452d5f2b257fa060a0dd030c4a74fbbb77c04fc",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.1009655868428004e-08,
+              "min_tolerance_lower_v": 3.2725152913338785e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.3405349096907407e-08,
+              "min_tolerance_lower_v": 3.96021587377821e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.512985159906178,
+          5.530127618309396
+        ],
+        "remote": [
+          633.3556641428821,
+          633.3790694919791
+        ]
+      }
+    },
+    {
+      "active_triangles": 14588,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "top",
+      "enclosure_sha256": "b5d1bfde641f73dcfc5e86216bd4a8c08ee04fb62583068e81184f6654ea1307",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.592239636482151,
+            4.610393319905526
+          ],
+          "remote": [
+            531.6303865871726,
+            531.650746345126
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.610393319905526,
+            -4.592239636482151
+          ],
+          "remote": [
+            -531.650746345126,
+            -531.6303865871726
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01632401769716455,
+            0.015155398241501965
+          ],
+          "remote": [
+            1058.6619209064354,
+            1058.6972257684888
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6915356150232013,
+            -3.6717393695426024
+          ],
+          "remote": [
+            633.356019200706,
+            633.3782211283794
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6717393695426024,
+            3.6915356150232013
+          ],
+          "remote": [
+            -633.3782211283794,
+            -633.356019200706
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.211646869138006,
+            -9.194787663093008
+          ],
+          "remote": [
+            -4.611013581290775,
+            -4.592105608382032
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.610676279450887,
+            -4.593125296392452
+          ],
+          "remote": [
+            527.0291649632388,
+            527.0488487793868
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.593125296392452,
+            4.610676279450887
+          ],
+          "remote": [
+            -527.0488487793868,
+            -527.0291649632388
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 1,
+      "result_sha256": "077698f683888079f3968caf78dba97310edc67fe2506b7b15a6b51770174816",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.9796245480598503e-08,
+          "min_tolerance_lower_v": 1.8750851446355975e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.2201927673400142e-08,
+          "min_tolerance_lower_v": 1.5768723689514164e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "e872012c0916207fe0c38608a85a58407db3cea2b23bb071fc79a6e5d268c759",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.3163237293826498e-08,
+              "min_tolerance_lower_v": 2.7965626481962263e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.476286211098771e-08,
+              "min_tolerance_lower_v": 1.5768723689514164e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "05bfd85f1430134820ad2d195f5b350bdfd63f3fd7934f6c4bbbcb8a3d680c3a",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.5474402246287928e-08,
+              "min_tolerance_lower_v": 1.8750851446355975e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.7354884783475534e-08,
+              "min_tolerance_lower_v": 2.6401458248161943e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "ffe7c4f669973b933c6fe059724b62d21a9ea6961a3060643f2d27c6c4e1188b",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.7550983058435328e-08,
+              "min_tolerance_lower_v": 4.19484397229434e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.968381614798361e-08,
+              "min_tolerance_lower_v": 2.896946639410464e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "6c2e8f5c8cead5bda01c338083a67429e10fdc02f7c3302e06f5cf7192cde987",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.9796245480598503e-08,
+              "min_tolerance_lower_v": 3.273425094179341e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.2201927673400142e-08,
+              "min_tolerance_lower_v": 3.960218737224292e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.514249742538379,
+          5.530078424582496
+        ],
+        "remote": [
+          633.3560192007059,
+          633.3782211283793
+        ]
+      }
+    },
+    {
+      "active_triangles": 14493,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "15cd62fdaa32009c08f7662b838870fcc1676b4184fe4ebc955cd47b098c0e39",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.59206658000031,
+            4.610566489798911
+          ],
+          "remote": [
+            531.6304391304635,
+            531.6506680953473
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.610566489798911,
+            -4.59206658000031
+          ],
+          "remote": [
+            -531.6506680953473,
+            -531.6304391304635
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01530618527066198,
+            0.01657923969096229
+          ],
+          "remote": [
+            1058.6626238858305,
+            1058.6974894148457
+          ]
+        },
+        "both": {
+          "local": [
+            -3.690447017647567,
+            -3.6703863837715094
+          ],
+          "remote": [
+            633.3566459806395,
+            633.3785815393878
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6703863837715094,
+            3.690447017647567
+          ],
+          "remote": [
+            -633.3785815393878,
+            -633.3566459806395
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.2106920023445,
+            -9.19330108283364
+          ],
+          "remote": [
+            -4.610558738050803,
+            -4.591542412894987
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.609586684126999,
+            -4.591773331251922
+          ],
+          "remote": [
+            527.0297639172504,
+            527.0492421576146
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.591773331251922,
+            4.609586684126999
+          ],
+          "remote": [
+            -527.0492421576146,
+            -527.0297639172504
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 1,
+      "result_sha256": "bb35a34aba441043cc8e09ef58dd719781ec663b48428222ba63de90ff8babaf",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.0060633876057916e-08,
+          "min_tolerance_lower_v": 1.874403722251725e-08,
+          "status": "undetermined"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.193555874838325e-08,
+          "min_tolerance_lower_v": 1.576875019654374e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "de294dd8892e55d6af6ce1e1ecd51edfdbef0180b023e1d96ac5502dafc01bd3",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.3360014656306988e-08,
+              "min_tolerance_lower_v": 2.795886665625961e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.4608680273181469e-08,
+              "min_tolerance_lower_v": 1.576875019654374e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.05,
+              0.07500000000000001
+            ]
+          },
+          "evaluation_sha256": "decf8d5d74bdc9e1ec3d17505dc39ea60fb04b5fa1a01b0e93caf6b105847146",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.567633810509487e-08,
+              "min_tolerance_lower_v": 1.874403722251725e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.714149401202275e-08,
+              "min_tolerance_lower_v": 2.6401488195862524e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              -0.02,
+              0.0
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "6f774cf094c707f929f3f28a7d36498f59bbc8b33f4fdf61332359217fba5052",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.7813352875075983e-08,
+              "min_tolerance_lower_v": 4.193829998438942e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 1.9478240364241956e-08,
+              "min_tolerance_lower_v": 2.8969507968623683e-06,
+              "status": "within"
+            }
+          }
+        },
+        {
+          "currents_a": {
+            "analog": [
+              0.0,
+              0.02
+            ],
+            "power": [
+              0.07500000000000001,
+              0.1
+            ]
+          },
+          "evaluation_sha256": "1aa106d03b6be68ccb4d27f8b7f92b4970838cadbef57f8c43146c76b7ec3c68",
+          "width_check": {
+            "local": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.0060633876057916e-08,
+              "min_tolerance_lower_v": 3.2724085297346264e-08,
+              "status": "within"
+            },
+            "remote": {
+              "counterexample_a": null,
+              "max_width_upper_v": 2.193555874838325e-08,
+              "min_tolerance_lower_v": 3.9602232293793785e-06,
+              "status": "within"
+            }
+          }
+        }
+      ],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.512887543713117,
+          5.528999085625647
+        ],
+        "remote": [
+          633.3566459806395,
+          633.3785815393878
+        ]
+      }
+    },
+    {
+      "active_triangles": 14730,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "0d643bc5b3bc4f47f7e1d2c924fc860cb0e81f48c6504b364928fd1f213b5004",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.1282238199974515,
+            6.1417255042953585
+          ],
+          "remote": [
+            455.106774277255,
+            455.12162685357055
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.1417255042953585,
+            -6.1282238199974515
+          ],
+          "remote": [
+            -455.12162685357055,
+            -455.106774277255
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.011969356999404471,
+            0.01195922169844551
+          ],
+          "remote": [
+            904.0802640134215,
+            904.1065867323794
+          ]
+        },
+        "both": {
+          "local": [
+            -4.915605564789136,
+            -4.900364029946072
+          ],
+          "remote": [
+            539.9936816679912,
+            540.0104481731491
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.900364029946072,
+            4.915605564789136
+          ],
+          "remote": [
+            -540.0104481731491,
+            -539.9936816679912
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.276267172481507,
+            -12.263641611405074
+          ],
+          "remote": [
+            -6.141920154834343,
+            -6.1280313610159505
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.141756442802035,
+            -6.128203016791734
+          ],
+          "remote": [
+            448.9717700600015,
+            448.9866795549737
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.128203016791734,
+            6.141756442802035
+          ],
+          "remote": [
+            -448.9866795549737,
+            -448.9717700600015
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "f712c8c8fd6972dbab17adff32fc7b872bd99988328b968ae49fcb16a8185529",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5241534843063564e-08,
+          "min_tolerance_lower_v": 2.336197425557893e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.6766505158039118e-08,
+          "min_tolerance_lower_v": 1.3396363390437093e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.355857678345783,
+          7.368091646106548
+        ],
+        "remote": [
+          539.9936816679912,
+          540.0104481731491
+        ]
+      }
+    },
+    {
+      "active_triangles": 14679,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "dae16caa6baac4e7a3ac6b0c20e1e65ffcb306893022b671bae21d54dc6108ea",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.128561796383538,
+            6.141590443127528
+          ],
+          "remote": [
+            455.10800490957297,
+            455.12182372856074
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.141590443127528,
+            -6.128561796383538
+          ],
+          "remote": [
+            -455.12182372856074,
+            -455.10800490957297
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.011390071999527504,
+            0.011387870971153598
+          ],
+          "remote": [
+            904.0826728773482,
+            904.1068322760186
+          ]
+        },
+        "both": {
+          "local": [
+            -4.915327445262727,
+            -4.900796547374502
+          ],
+          "remote": [
+            539.9951150314732,
+            540.0105272113866
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.900796547374502,
+            4.915327445262727
+          ],
+          "remote": [
+            -540.0105272113866,
+            -539.9951150314732
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.276418421448966,
+            -12.263888258601542
+          ],
+          "remote": [
+            -6.141721112762233,
+            -6.1284310101385415
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.141561320004834,
+            -6.128593120534608
+          ],
+          "remote": [
+            448.9729609047879,
+            448.9867156104451
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.128593120534608,
+            6.141561320004834
+          ],
+          "remote": [
+            -448.9867156104451,
+            -448.9729609047879
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "6248ba8a25f22856c4fc97e75638c90895f653f70d6b3228950723a6348a1dd8",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.4530897888224924e-08,
+          "min_tolerance_lower_v": 2.3364330053926865e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5412179913416954e-08,
+          "min_tolerance_lower_v": 1.3396399586168752e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.356202175711678,
+          7.367982712729976
+        ],
+        "remote": [
+          539.9951150314732,
+          540.0105272113866
+        ]
+      }
+    },
+    {
+      "active_triangles": 15763,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "center",
+      "enclosure_sha256": "a55ccee0842d0adfde457237cbd3a048d10f5f7534d318caeafdbb659806deb8",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.1256213413003895,
+            6.144533829756334
+          ],
+          "remote": [
+            455.1050232095768,
+            455.12460157796136
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.144533829756334,
+            -6.1256213413003895
+          ],
+          "remote": [
+            -455.12460157796136,
+            -455.1050232095768
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.016440471623443413,
+            0.016436340819996377
+          ],
+          "remote": [
+            904.0775300060633,
+            904.1115643610254
+          ]
+        },
+        "both": {
+          "local": [
+            -4.9186633237952035,
+            -4.897464943853621
+          ],
+          "remote": [
+            539.9917248972142,
+            540.0136696398439
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.897464943853621,
+            4.9186633237952035
+          ],
+          "remote": [
+            -540.0136696398439,
+            -539.9917248972142
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.279651160999151,
+            -12.26066331191774
+          ],
+          "remote": [
+            -6.144905795165281,
+            -6.1252494128223445
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.144606315941956,
+            -6.1255529859182145
+          ],
+          "remote": [
+            448.9698727053905,
+            448.98959687416004
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.1255529859182145,
+            6.144606315941956
+          ],
+          "remote": [
+            -448.98959687416004,
+            -448.9698727053905
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "4cb91060458609ddf5e132d1446c4fd1501202302faf60bd2e613c147ca5a96b",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.1198379941582587e-08,
+          "min_tolerance_lower_v": 2.3345854121189612e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.1944742629668152e-08,
+          "min_tolerance_lower_v": 1.3396260389848643e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.353358720883064,
+          7.370831615188449
+        ],
+        "remote": [
+          539.9917248972142,
+          540.0136696398439
+        ]
+      }
+    },
+    {
+      "active_triangles": 15591,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "top",
+      "enclosure_sha256": "04ea0ae1a48e8e99ef496a41e262f2f97044f26ea746f5c9e97be145922c4d53",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.125811631432703,
+            6.144372995150246
+          ],
+          "remote": [
+            455.10491212498266,
+            455.1246704998742
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.144372995150246,
+            -6.125811631432703
+          ],
+          "remote": [
+            -455.1246704998742,
+            -455.10491212498266
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.016819247875519715,
+            0.015268391599623574
+          ],
+          "remote": [
+            904.0770894713135,
+            904.1112464233446
+          ]
+        },
+        "both": {
+          "local": [
+            -4.919049247099054,
+            -4.898649310443201
+          ],
+          "remote": [
+            539.9914771392401,
+            540.0131926555323
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.898649310443201,
+            4.919049247099054
+          ],
+          "remote": [
+            -540.0131926555323,
+            -539.9914771392401
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.27994374499284,
+            -12.261976364448955
+          ],
+          "remote": [
+            -6.144977720578075,
+            -6.125851634477581
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.144974023084039,
+            -6.126761459774806
+          ],
+          "remote": [
+            448.9696830946232,
+            448.98907017517797
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.126761459774806,
+            6.144974023084039
+          ],
+          "remote": [
+            -448.98907017517797,
+            -448.9696830946232
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "b890e438e071a025c88f285c2a43df44392298abaf23f111bf4c7e331bbfcebc",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.0399936655853604e-08,
+          "min_tolerance_lower_v": 2.335169870077486e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.1715516291956476e-08,
+          "min_tolerance_lower_v": 1.3396256064409145e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.354597666115504,
+          7.371174742059929
+        ],
+        "remote": [
+          539.9914771392401,
+          540.0131926555323
+        ]
+      }
+    },
+    {
+      "active_triangles": 15606,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "exceeded"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "1bd0d5361dd7a5d502c8069b01662fd5c48b8609e1d101839048600b8ceba4d9",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.125822341591377,
+            6.144362417970517
+          ],
+          "remote": [
+            455.10493792629785,
+            455.1246198661349
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.144362417970517,
+            -6.125822341591377
+          ],
+          "remote": [
+            -455.1246198661349,
+            -455.10493792629785
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.015188300179020744,
+            0.01689398492160051
+          ],
+          "remote": [
+            904.0777928263558,
+            904.1118510250533
+          ]
+        },
+        "both": {
+          "local": [
+            -4.917446625963751,
+            -4.896995496943184
+          ],
+          "remote": [
+            539.992143462649,
+            540.013854154814
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.896995496943184,
+            4.917446625963751
+          ],
+          "remote": [
+            -540.013854154814,
+            -539.992143462649
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.278368990925639,
+            -12.260294843455569
+          ],
+          "remote": [
+            -6.14432952416076,
+            -6.125142209295512
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.143380646202895,
+            -6.125098428616418
+          ],
+          "remote": [
+            448.9703389295895,
+            448.9897471293869
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.125098428616418,
+            6.143380646202895
+          ],
+          "remote": [
+            -448.9897471293869,
+            -448.9703389295895
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "c968762db9376714b079ed6a3d0de02b11985b9177d998d1c2ff8e7420b06a72",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.045112902056639e-08,
+          "min_tolerance_lower_v": 2.334347182092313e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.1710692164994867e-08,
+          "min_tolerance_lower_v": 1.339628802154395e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.352925411189541,
+          7.369590615542152
+        ],
+        "remote": [
+          539.992143462649,
+          540.013854154814
+        ]
+      }
+    },
+    {
+      "active_triangles": 14730,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "5ea7df43699643e7280f8aac70c1a88f8ded92e0d999ea0ad0cefe3d3dc382e9",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.252763274573364,
+            5.264336147649398
+          ],
+          "remote": [
+            390.09152080988696,
+            390.10425159139135
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.264336147649398,
+            -5.252763274573364
+          ],
+          "remote": [
+            -390.10425159139135,
+            -390.09152080988696
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.010259449906790457,
+            0.010250765293290762
+          ],
+          "remote": [
+            774.9259405828999,
+            774.9485029204114
+          ]
+        },
+        "both": {
+          "local": [
+            -4.213376198645099,
+            -4.200312023746609
+          ],
+          "remote": [
+            462.85172714437044,
+            462.8660984379183
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.200312023746609,
+            4.213376198645099
+          ],
+          "remote": [
+            -462.8660984379183,
+            -462.85172714437044
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.522514716665619,
+            -10.511692812393402
+          ],
+          "remote": [
+            -5.264502987380269,
+            -5.252598311864886
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.264362665097812,
+            -5.252745441738449
+          ],
+          "remote": [
+            384.83294576641833,
+            384.84572533561476
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.252745441738449,
+            5.264362665097812
+          ],
+          "remote": [
+            -384.84572533561476,
+            -384.83294576641833
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "ce06922ea764b6a82dcb1d344a0a34a25a2203b2e42fcd2877238b4dc9d7df9f",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.3064174898490748e-08,
+          "min_tolerance_lower_v": 2.0738835063666545e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.437129354785114e-08,
+          "min_tolerance_lower_v": 1.14897400490289e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.3050208667395715,
+          6.31550712454124
+        ],
+        "remote": [
+          462.85172714437044,
+          462.8660984379183
+        ]
+      }
+    },
+    {
+      "active_triangles": 14679,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "22106a681c8390e7f8ea1269bb5ed98e6164b42a01c7a7f465217fb00cfa9b41",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.253052956593901,
+            5.264220391798775
+          ],
+          "remote": [
+            390.09257562653835,
+            390.1044203546774
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.264220391798775,
+            -5.253052956593901
+          ],
+          "remote": [
+            -390.1044203546774,
+            -390.09257562653835
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.009762938068613704,
+            0.009761051930694516
+          ],
+          "remote": [
+            774.9280053074909,
+            774.9487134064849
+          ]
+        },
+        "both": {
+          "local": [
+            -4.213137822639933,
+            -4.200682742212126
+          ],
+          "remote": [
+            462.85295573067174,
+            462.8661661983316
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.200682742212126,
+            4.213137822639933
+          ],
+          "remote": [
+            -462.8661661983316,
+            -462.85295573067174
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.522644374204255,
+            -10.511904208719013
+          ],
+          "remote": [
+            -5.264332396713015,
+            -5.252940851742545
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.26419542845804,
+            -5.253079806072555
+          ],
+          "remote": [
+            384.8339664799161,
+            384.845756252844
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.253079806072555,
+            5.26419542845804
+          ],
+          "remote": [
+            -384.845756252844,
+            -384.8339664799161
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "ddd4304df2918d781a91e89e7dc9cd4ee858352b5293c0167d85c3d59b993afd",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.2455080427807344e-08,
+          "min_tolerance_lower_v": 2.074085426119771e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.3210467659846829e-08,
+          "min_tolerance_lower_v": 1.1489771073358238e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.305316139811198,
+          6.315413764397931
+        ],
+        "remote": [
+          462.85295573067174,
+          462.8661661983316
+        ]
+      }
+    },
+    {
+      "active_triangles": 15763,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "center",
+      "enclosure_sha256": "269bd66473ca8c7d57101273c7c1b7fd607c108bf624ace1b0c4c9b8a7e7a750",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.250532575564513,
+            5.266743286320845
+          ],
+          "remote": [
+            390.0900198916801,
+            390.10680135744195
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.266743286320845,
+            -5.250532575564513
+          ],
+          "remote": [
+            -390.10680135744195,
+            -390.0900198916801
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.014091835631791338,
+            0.014088296889874152
+          ],
+          "remote": [
+            774.9235971457005,
+            774.9527694587586
+          ]
+        },
+        "both": {
+          "local": [
+            -4.2159971359812545,
+            -4.197827092268951
+          ],
+          "remote": [
+            462.85004991062266,
+            462.86885969453857
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.197827092268951,
+            4.2159971359812545
+          ],
+          "remote": [
+            -462.86885969453857,
+            -462.85004991062266
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.52541528389084,
+            -10.509139978621793
+          ],
+          "remote": [
+            -5.267062114168251,
+            -5.250213779616968
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.266805414796221,
+            -5.250473985831055
+          ],
+          "remote": [
+            384.8313194605288,
+            384.848225894808
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.250473985831055,
+            5.266805414796221
+          ],
+          "remote": [
+            -384.848225894808,
+            -384.8313194605288
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "6cfef0c0697521e94ae58328bcadce8273bf4d8b7e465577f0ccbab03e2b4238",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.817004371230379e-08,
+          "min_tolerance_lower_v": 2.0725017803442313e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.8809783915912887e-08,
+          "min_tolerance_lower_v": 1.1489651762640325e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.302878901712391,
+          6.317855671291958
+        ],
+        "remote": [
+          462.85004991062266,
+          462.86885969453857
+        ]
+      }
+    },
+    {
+      "active_triangles": 15591,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "top",
+      "enclosure_sha256": "1ca7ff555668af5e82e70bb8bc51babe81d16f4b7191ab99571512cb2f035b0f",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.2506956746232385,
+            5.266605435211868
+          ],
+          "remote": [
+            390.0899246692445,
+            390.1068604427241
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.266605435211868,
+            -5.2506956746232385
+          ],
+          "remote": [
+            -390.1068604427241,
+            -390.0899246692445
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01441651293520195,
+            0.013087210195926827
+          ],
+          "remote": [
+            774.9232195329046,
+            774.9524969580549
+          ]
+        },
+        "both": {
+          "local": [
+            -4.216327936133809,
+            -4.198842254473551
+          ],
+          "remote": [
+            462.8498375382166,
+            462.86845086316794
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.198842254473551,
+            4.216327936133809
+          ],
+          "remote": [
+            -462.86845086316794,
+            -462.8498375382166
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.525666079955762,
+            -10.510265442453724
+          ],
+          "remote": [
+            -5.267123775132558,
+            -5.250729957845236
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.267120600716429,
+            -5.251509811857951
+          ],
+          "remote": [
+            384.83115692889305,
+            384.8477744500978
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.251509811857951,
+            5.267120600716429
+          ],
+          "remote": [
+            -384.8477744500978,
+            -384.83115692889305
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "dc9835586aaaa3bec9440c10a8f741c35dec978bc97fd552c4d60579f969978b",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.7485681660259363e-08,
+          "min_tolerance_lower_v": 2.0730027393996482e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.8613324951294527e-08,
+          "min_tolerance_lower_v": 1.148964805470165e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.303940846266414,
+          6.3181497882749875
+        ],
+        "remote": [
+          462.8498375382166,
+          462.86845086316794
+        ]
+      }
+    },
+    {
+      "active_triangles": 15606,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "440050af51d00da39da561babe940bcfaf2147c6cec8536ab1fbcc0baab4f329",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.250704852327416,
+            5.2665963713344714
+          ],
+          "remote": [
+            390.0899467825966,
+            390.10681704540224
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.2665963713344714,
+            -5.250704852327416
+          ],
+          "remote": [
+            -390.10681704540224,
+            -390.0899467825966
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.013018562025327305,
+            0.014480579846384024
+          ],
+          "remote": [
+            774.923822405293,
+            774.9530151936036
+          ]
+        },
+        "both": {
+          "local": [
+            -4.214954263812915,
+            -4.197424697295537
+          ],
+          "remote": [
+            462.85040867018347,
+            462.86901786631415
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.197424697295537,
+            4.214954263812915
+          ],
+          "remote": [
+            -462.86901786631415,
+            -462.85040867018347
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.524316293653637,
+            -10.50882413584908
+          ],
+          "remote": [
+            -5.266568181210528,
+            -5.25012187589047
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.265754851834923,
+            -5.250084354005906
+          ],
+          "remote": [
+            384.831719070879,
+            384.84835470001883
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.250084354005906,
+            5.265754851834923
+          ],
+          "remote": [
+            -384.84835470001883,
+            -384.831719070879
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 2,
+      "result_sha256": "6788c9cae9c736f90a752abb143133b05c10047a909f98e5057d95f7261ee563",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.7529566517379552e-08,
+          "min_tolerance_lower_v": 2.072297576775576e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.86091961307222e-08,
+          "min_tolerance_lower_v": 1.1489675446416373e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.302507482427399,
+          6.3167919681458065
+        ],
+        "remote": [
+          462.8504086701834,
+          462.8690178663141
+        ]
+      }
+    },
+    {
+      "active_triangles": 14730,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "34adf0e8c593d9df7a4e6a41244a4b01c778d9518d84b49d4a9cd3ff2a15e3e1",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.5961678648767945,
+            4.606294129159019
+          ],
+          "remote": [
+            341.33008070684485,
+            341.34122014053486
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.606294129159019,
+            -4.5961678648767945
+          ],
+          "remote": [
+            -341.34122014053486,
+            -341.33008070684485
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.008977017174615624,
+            0.008969417343201993
+          ],
+          "remote": [
+            678.0601980088593,
+            678.0799400491334
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6867041736171426,
+            -3.6752730214429223
+          ],
+          "remote": [
+            404.99526124987415,
+            405.00783613021474
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6752730214429223,
+            3.6867041736171426
+          ],
+          "remote": [
+            -405.00783613021474,
+            -404.99526124987415
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.20720038158336,
+            -9.197731206319682
+          ],
+          "remote": [
+            -4.606440118651307,
+            -4.596023518115357
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.606317332416148,
+            -4.59615226145108
+          ],
+          "remote": [
+            336.72882754374547,
+            336.74000966686754
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.59615226145108,
+            4.606317332416148
+          ],
+          "remote": [
+            -336.74000966686754,
+            -336.72882754374547
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 2,
+      "result_sha256": "886ae0fa02e752f1f7c6a9cff46cc4601bfa3174791ffe6d0d7bfbab48e01638",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.1431152174220483e-08,
+          "min_tolerance_lower_v": 1.8771480686884908e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.2574880340556136e-08,
+          "min_tolerance_lower_v": 1.0059772542739127e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.516893257414682,
+          5.526068735259708
+        ],
+        "remote": [
+          404.99526124987415,
+          405.00783613021474
+        ]
+      }
+    },
+    {
+      "active_triangles": 14679,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "6a617728805db0f7ea3e5791e3f6391f1511f3ab44981819456bbabd1594e7f4",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.596421346324303,
+            4.606192833712162
+          ],
+          "remote": [
+            341.3310036803026,
+            341.34136779714726
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.606192833712162,
+            -4.596421346324303
+          ],
+          "remote": [
+            -341.34136779714726,
+            -341.3310036803026
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.008542554346533487,
+            0.008540904398018509
+          ],
+          "remote": [
+            678.062004655906,
+            678.0801242067495
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6864955845018588,
+            -3.6755974094758277
+          ],
+          "remote": [
+            404.9963362719525,
+            405.00789540874314
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6755974094758277,
+            3.6864955845018588
+          ],
+          "remote": [
+            -405.00789540874314,
+            -404.9963362719525
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.207313819251581,
+            -9.197916190769863
+          ],
+          "remote": [
+            -4.606290838035322,
+            -4.596323254208867
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.606170990822341,
+            -4.596444839162638
+          ],
+          "remote": [
+            336.7297206768244,
+            336.74003670838124
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.596444839162638,
+            4.606170990822341
+          ],
+          "remote": [
+            -336.74003670838124,
+            -336.7297206768244
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 2,
+      "result_sha256": "91c0e249541b1e6d742c5d44950c434a89caae1eb121a966a564af418cef638c",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.089817502603138e-08,
+          "min_tolerance_lower_v": 1.8773247535549248e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.155913679059116e-08,
+          "min_tolerance_lower_v": 1.0059799689507858e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.517151630239648,
+          5.525987035752624
+        ],
+        "remote": [
+          404.9963362719525,
+          405.00789540874314
+        ]
+      }
+    },
+    {
+      "active_triangles": 15763,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "center",
+      "enclosure_sha256": "c90df92673f3a20372dbb5e2e2838ac238f1678a6cd322290611742572793709",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.594216007901229,
+            4.608400371376224
+          ],
+          "remote": [
+            341.3287674073029,
+            341.3434511806336
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.608400371376224,
+            -4.594216007901229
+          ],
+          "remote": [
+            -341.3434511806336,
+            -341.3287674073029
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01233034893589636,
+            0.012327252826450849
+          ],
+          "remote": [
+            678.0581475056289,
+            678.0836732640314
+          ]
+        },
+        "both": {
+          "local": [
+            -3.688997490044153,
+            -3.6730987094872547
+          ],
+          "remote": [
+            404.99379367344073,
+            405.0102522258702
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6730987094872547,
+            3.688997490044153
+          ],
+          "remote": [
+            -405.0102522258702,
+            -404.99379367344073
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.209738371002395,
+            -9.195497483661958
+          ],
+          "remote": [
+            -4.608679346764167,
+            -4.593937059448744
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.60845473474149,
+            -4.594164740645409
+          ],
+          "remote": [
+            336.7274045293392,
+            336.74219765238445
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.594164740645409,
+            4.60845473474149
+          ],
+          "remote": [
+            -336.74219765238445,
+            -336.7274045293392
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 2,
+      "result_sha256": "6fdb20d85d871736011ad45b9a5f04992736dae81941b12e580729fa379979d4",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5898780556897943e-08,
+          "min_tolerance_lower_v": 1.8759390600610782e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.6458552429464354e-08,
+          "min_tolerance_lower_v": 1.0059695292374336e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.515019041443383,
+          5.528123709799006
+        ],
+        "remote": [
+          404.99379367344073,
+          405.0102522258702
+        ]
+      }
+    },
+    {
+      "active_triangles": 15591,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "top",
+      "enclosure_sha256": "a23c0224eb69fecebbe280e1dd3ce060232af61c8c2ef03f99f10390c6e9cc90",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.594358722073918,
+            4.608279749000747
+          ],
+          "remote": [
+            341.3286840915316,
+            341.34350287812583
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.608279749000747,
+            -4.594358722073918
+          ],
+          "remote": [
+            -341.34350287812583,
+            -341.3286840915316
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.012614437791486301,
+            0.011451297861509373
+          ],
+          "remote": [
+            678.0578171002303,
+            678.0834348224536
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6892869364852294,
+            -3.6739869803044787
+          ],
+          "remote": [
+            404.9936078523456,
+            405.0098944946123
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6739869803044787,
+            3.6892869364852294
+          ],
+          "remote": [
+            -405.0098944946123,
+            -404.9936078523456
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.209957811010616,
+            -9.19648227106869
+          ],
+          "remote": [
+            -4.6087332935101255,
+            -4.594388723120988
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.608730518415863,
+            -4.595071092588777
+          ],
+          "remote": [
+            336.72726231902425,
+            336.7418026340021
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.595071092588777,
+            4.608730518415863
+          ],
+          "remote": [
+            -336.7418026340021,
+            -336.72726231902425
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 2,
+      "result_sha256": "20122c44bdce10a9ad646e9e64e1537de3d7ac2550633050718819bc416d8291",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5299956180751134e-08,
+          "min_tolerance_lower_v": 1.876377401118181e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.628664226675246e-08,
+          "min_tolerance_lower_v": 1.005969204820595e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.515948247539848,
+          5.528381057679725
+        ],
+        "remote": [
+          404.9936078523456,
+          405.0098944946123
+        ]
+      }
+    },
+    {
+      "active_triangles": 15606,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "934a5f8b3fe96e64c67f43270b61ae55c8eb1c3ecd55c086856a5d519439343e",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.594366755917007,
+            4.608271814877299
+          ],
+          "remote": [
+            341.32870344340387,
+            341.3434649006711
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.608271814877299,
+            -4.594366755917007
+          ],
+          "remote": [
+            -341.3434649006711,
+            -341.32870344340387
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.011391224058896818,
+            0.01267048987028725
+          ],
+          "remote": [
+            678.0583446185669,
+            678.083888268756
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6880849686197092,
+            -3.672746622204346
+          ],
+          "remote": [
+            404.99410759631877,
+            405.0103906157441
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.672746622204346,
+            3.6880849686197092
+          ],
+          "remote": [
+            -405.0103906157441,
+            -404.99410759631877
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.208776744619652,
+            -9.195221131157568
+          ],
+          "remote": [
+            -4.608247145303274,
+            -4.593856655523765
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.607535483988849,
+            -4.593823820994066
+          ],
+          "remote": [
+            336.7277541965026,
+            336.74231034674534
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.593823820994066,
+            4.607535483988849
+          ],
+          "remote": [
+            -336.74231034674534,
+            -336.7277541965026
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 2,
+      "result_sha256": "b165867090ac699e2144ab2d08c1bbba1756dc1116d9233e0492caf7c3c5e099",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5338346415363718e-08,
+          "min_tolerance_lower_v": 1.875760386263839e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.6283019425291256e-08,
+          "min_tolerance_lower_v": 1.005971601610423e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.51469405786329,
+          5.527192961278487
+        ],
+        "remote": [
+          404.99410759631877,
+          405.0103906157441
+        ]
+      }
+    },
+    {
+      "active_triangles": 13989,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "7dda6ae15daf52d649731180132be1fc1d4cc121102dfc58c76c88c27afd681d",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.128721827052609,
+            6.141224461667212
+          ],
+          "remote": [
+            364.6964646438397,
+            364.71002864389044
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.141224461667212,
+            -6.128721827052609
+          ],
+          "remote": [
+            -364.71002864389044,
+            -364.6964646438397
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.010841038348006543,
+            0.010833042093317678
+          ],
+          "remote": [
+            723.2597619097163,
+            723.2832759319417
+          ]
+        },
+        "both": {
+          "local": [
+            -4.914942468692579,
+            -4.901022558537967
+          ],
+          "remote": [
+            431.50137081073,
+            431.51647240074385
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.901022558537967,
+            4.914942468692579
+          ],
+          "remote": [
+            -431.51647240074385,
+            -431.50137081073
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.27617361384827,
+            -12.263726959846059
+          ],
+          "remote": [
+            -6.141726000485646,
+            -6.128222733316652
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.141222673031324,
+            -6.128731611943185
+          ],
+          "remote": [
+            358.5614965549479,
+            358.5750479989799
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.128731611943185,
+            6.141222673031324
+          ],
+          "remote": [
+            -358.5750479989799,
+            -358.5614965549479
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "48a4a7b4bd344f3cb7d2f722c322c3dca332bb6ffbf676c23f783a084aba9796",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.3919910154612553e-08,
+          "min_tolerance_lower_v": 2.336588765838329e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.510159001389106e-08,
+          "min_tolerance_lower_v": 1.0684053972887004e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.356253498340063,
+          7.367690044378411
+        ],
+        "remote": [
+          431.50137081073,
+          431.51647240074385
+        ]
+      }
+    },
+    {
+      "active_triangles": 13400,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "9d80b6c3559af8c5c5e7fc75747c07ec3007811635732c91621f804d22c496ae",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.128032243762743,
+            6.142117218047952
+          ],
+          "remote": [
+            364.69727602215295,
+            364.7106431579659
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.142117218047952,
+            -6.128032243762743
+          ],
+          "remote": [
+            -364.7106431579659,
+            -364.69727602215295
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.012144463853520615,
+            0.012146041997405857
+          ],
+          "remote": [
+            723.2613186915761,
+            723.284371235663
+          ]
+        },
+        "both": {
+          "local": [
+            -4.915895245776184,
+            -4.9002227455284855
+          ],
+          "remote": [
+            431.50224041468823,
+            431.5171141684557
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.9002227455284855,
+            4.915895245776184
+          ],
+          "remote": [
+            -431.5171141684557,
+            -431.50224041468823
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.277310249900426,
+            -12.262987095577078
+          ],
+          "remote": [
+            -6.141870805021021,
+            -6.128277627977648
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.1421309279379175,
+            -6.128016955728891
+          ],
+          "remote": [
+            358.56218804562894,
+            358.5755827014912
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.128016955728891,
+            6.1421309279379175
+          ],
+          "remote": [
+            -358.5755827014912,
+            -358.56218804562894
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "6a7b89f7c788e0b5a98c8bbcefdfc87bf4bc9a4b57628a79d7518f29fa4cd9d8",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.567250024769854e-08,
+          "min_tolerance_lower_v": 2.3361351035732445e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.4873753767491837e-08,
+          "min_tolerance_lower_v": 1.0684070674312828e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.355595582248737,
+          7.3685821937802105
+        ],
+        "remote": [
+          431.50224041468823,
+          431.5171141684557
+        ]
+      }
+    },
+    {
+      "active_triangles": 15217,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "center",
+      "enclosure_sha256": "81acb488deb83256a54567e6223872cd88c6b0d069d87c9d04828f4fc8839028",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.126179279850583,
+            6.143973866111385
+          ],
+          "remote": [
+            364.69471392201035,
+            364.7129228900785
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.143973866111385,
+            -6.126179279850583
+          ],
+          "remote": [
+            -364.7129228900785,
+            -364.69471392201035
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.015058433623666856,
+            0.015053672176250707
+          ],
+          "remote": [
+            723.2571533024234,
+            723.2879666276081
+          ]
+        },
+        "both": {
+          "local": [
+            -4.917845718705904,
+            -4.898281559511088
+          ],
+          "remote": [
+            431.4994953656925,
+            431.51951511466774
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.898281559511088,
+            4.917845718705904
+          ],
+          "remote": [
+            -431.51951511466774,
+            -431.4994953656925
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.279599254225765,
+            -12.26071179914559
+          ],
+          "remote": [
+            -6.144740490312955,
+            -6.1254132038335465
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.143954342954782,
+            -6.126203564454603
+          ],
+          "remote": [
+            358.5596594888922,
+            358.5778236290502
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.126203564454603,
+            6.143954342954782
+          ],
+          "remote": [
+            -358.5778236290502,
+            -358.5596594888922
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "b182b4159dcb324d4973a963747ca25790d21e09244fb51a70b952bcf8f3563d",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.9564159194816814e-08,
+          "min_tolerance_lower_v": 2.335071214104844e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.001974897527868e-08,
+          "min_tolerance_lower_v": 1.068395159246269e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.353836609223702,
+          7.370351927378076
+        ],
+        "remote": [
+          431.4994953656925,
+          431.51951511466774
+        ]
+      }
+    },
+    {
+      "active_triangles": 14695,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "top",
+      "enclosure_sha256": "648f6a531af003d7e7acd590a0622c2a46b33b05c79861c194d81f41a126ebaa",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.125840568129439,
+            6.144321611403835
+          ],
+          "remote": [
+            364.69407602092105,
+            364.71355892702513
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.144321611403835,
+            -6.125840568129439
+          ],
+          "remote": [
+            -364.71355892702513,
+            -364.69407602092105
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01623554975576052,
+            0.014651704778898047
+          ],
+          "remote": [
+            723.2559434972306,
+            723.2885051589819
+          ]
+        },
+        "both": {
+          "local": [
+            -4.91872156672577,
+            -4.898992021877713
+          ],
+          "remote": [
+            431.49877080426893,
+            431.5195698935868
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.898992021877713,
+            4.91872156672577
+          ],
+          "remote": [
+            -431.5195698935868,
+            -431.49877080426893
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.280464900042503,
+            -12.261443304000908
+          ],
+          "remote": [
+            -6.145437001038295,
+            -6.1253842386414465
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.144766448652479,
+            -6.126979575857658
+          ],
+          "remote": [
+            358.5590313019146,
+            358.5777824063518
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.126979575857658,
+            6.144766448652479
+          ],
+          "remote": [
+            -358.5777824063518,
+            -358.5590313019146
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "5684adb4f36e2de0f5601e22e8ed080e8c2b797328f0f8baf25056a0c3a1b1d5",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.9729544848055953e-08,
+          "min_tolerance_lower_v": 2.3353893470650655e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 2.0799089317787735e-08,
+          "min_tolerance_lower_v": 1.0683925134964177e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.354661006454639,
+          7.371117453962153
+        ],
+        "remote": [
+          431.49877080426893,
+          431.5195698935868
+        ]
+      }
+    },
+    {
+      "active_triangles": 15354,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "ef908b0f1f65c66918d0245c589f3ef0e58b4a8ad26256424cd0e5ce74b14b87",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            6.126473616969161,
+            6.143673227412677
+          ],
+          "remote": [
+            364.69493677506455,
+            364.71266981299595
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -6.143673227412677,
+            -6.126473616969161
+          ],
+          "remote": [
+            -364.71266981299595,
+            -364.69493677506455
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.013637752614923568,
+            0.015266034918683318
+          ],
+          "remote": [
+            723.2579734493779,
+            723.2877736569102
+          ]
+        },
+        "both": {
+          "local": [
+            -4.916447363198247,
+            -4.898041830003463
+          ],
+          "remote": [
+            431.5003427373776,
+            431.5193190984622
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.898041830003463,
+            4.916447363198247
+          ],
+          "remote": [
+            -431.5193190984622,
+            -431.5003427373776
+          ]
+        },
+        "opposed": {
+          "local": [
+            -12.278046909567307,
+            -12.260618496892606
+          ],
+          "remote": [
+            -6.143717503025712,
+            -6.125748566807139
+          ]
+        },
+        "power_only": {
+          "local": [
+            -6.142532168256708,
+            -6.1259863938213694
+          ],
+          "remote": [
+            358.56054079716387,
+            358.57759972106385
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            6.1259863938213694,
+            6.142532168256708
+          ],
+          "remote": [
+            -358.57759972106385,
+            -358.56054079716387
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "dc55cacf36167efaecb1e5bab2866f91373bc5bba57a2344cd02682a3428e07d",
+      "top_copper_um": 30,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.840553319478337e-08,
+          "min_tolerance_lower_v": 2.33494635629116e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.8976361084563587e-08,
+          "min_tolerance_lower_v": 1.0683999718132853e-06,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          7.353651174336528,
+          7.368896756617917
+        ],
+        "remote": [
+          431.5003427373776,
+          431.5193190984622
+        ]
+      }
+    },
+    {
+      "active_triangles": 13989,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "b3c6f552ddd087b4b615fdff071b9d651003d9460cbff116b5c8c16032d5d916",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.25319013468372,
+            5.2639066852890934
+          ],
+          "remote": [
+            312.59696969252883,
+            312.6085959859357
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.2639066852890934,
+            -5.25319013468372
+          ],
+          "remote": [
+            -312.6085959859357,
+            -312.59696969252883
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.00929232361551975,
+            0.009285471795338954
+          ],
+          "remote": [
+            619.936938775997,
+            619.9570936661527
+          ]
+        },
+        "both": {
+          "local": [
+            -4.212807833385642,
+            -4.200876474412789
+          ],
+          "remote": [
+            369.8583178354207,
+            369.8712620639574
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.200876474412789,
+            4.212807833385642
+          ],
+          "remote": [
+            -369.8712620639574,
+            -369.8583178354207
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.522434528645425,
+            -10.511765963120382
+          ],
+          "remote": [
+            -5.26433657479303,
+            -5.252762339986359
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.263905150978468,
+            -5.253198520814526
+          ],
+          "remote": [
+            307.33842561643985,
+            307.3500411472453
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.253198520814526,
+            5.263905150978468
+          ],
+          "remote": [
+            -307.3500411472453,
+            -307.33842561643985
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "105b0d642ad65eb07b6f91c2fd4bf276bb67648117d1a47451779546cd6ada52",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.1931358972852667e-08,
+          "min_tolerance_lower_v": 2.0742189396449826e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.2944228536659417e-08,
+          "min_tolerance_lower_v": 9.164903405238022e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.305360138278151,
+          6.315162897509406
+        ],
+        "remote": [
+          369.8583178354207,
+          369.8712620639574
+        ]
+      }
+    },
+    {
+      "active_triangles": 13400,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "462c5d028446900c83977e1c0db91db239dc955b5681db84fb4c8e428e6447e1",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.252599063711107,
+            5.264671904680165
+          ],
+          "remote": [
+            312.5976651592917,
+            312.6091227104028
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.264671904680165,
+            -5.252599063711107
+          ],
+          "remote": [
+            -312.6091227104028,
+            -312.5976651592917
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.010409544114037427,
+            0.010410899065684905
+          ],
+          "remote": [
+            619.9382731601935,
+            619.9580324937668
+          ]
+        },
+        "both": {
+          "local": [
+            -4.213624498882723,
+            -4.200190920878647
+          ],
+          "remote": [
+            369.85906320987095,
+            369.8718121483338
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.200190920878647,
+            4.213624498882723
+          ],
+          "remote": [
+            -369.8718121483338,
+            -369.85906320987095
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.52340878905084,
+            -10.511131792780056
+          ],
+          "remote": [
+            -5.264460693554273,
+            -5.252809391874426
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.264683654890173,
+            -5.252585958549451
+          ],
+          "remote": [
+            307.33901832226604,
+            307.35049946199985
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.252585958549451,
+            5.264683654890173
+          ],
+          "remote": [
+            -307.35049946199985,
+            -307.33901832226604
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "1e2a842d98f3dc56777e327b7d5441b8098d147574363ae5460e683811d7fe3b",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.3433578004076284e-08,
+          "min_tolerance_lower_v": 2.0738300866273082e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.2748938462879219e-08,
+          "min_tolerance_lower_v": 9.164917720710251e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.3047962101017365,
+          6.315927597016142
+        ],
+        "remote": [
+          369.85906320987095,
+          369.8718121483338
+        ]
+      }
+    },
+    {
+      "active_triangles": 15217,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "center",
+      "enclosure_sha256": "6fe4abb4fdbbfaa1605c496416c614c98b200f04fe22bc4fba1b600351f25fd1",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.251010817457392,
+            5.266263309646236
+          ],
+          "remote": [
+            312.59546908108285,
+            312.61107675738504
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.266263309646236,
+            -5.251010817457392
+          ],
+          "remote": [
+            -312.61107675738504,
+            -312.59546908108285
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.012907218578015866,
+            0.012903141324888501
+          ],
+          "remote": [
+            619.934702838736,
+            619.9611142433525
+          ]
+        },
+        "both": {
+          "local": [
+            -4.215296323737239,
+            -4.198527055198791
+          ],
+          "remote": [
+            369.8567103187793,
+            369.87387009253507
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.198527055198791,
+            4.215296323737239
+          ],
+          "remote": [
+            -369.87387009253507,
+            -369.8567103187793
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.525370783447233,
+            -10.509181548013153
+          ],
+          "remote": [
+            -5.266920414146645,
+            -5.250354180700501
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.266246573722164,
+            -5.251031630634592
+          ],
+          "remote": [
+            307.336850995412,
+            307.3524202482087
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.251031630634592,
+            5.266246573722164
+          ],
+          "remote": [
+            -307.3524202482087,
+            -307.336850995412
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "4e3b26391c0c840793c4beefc65b12ae622191529ab17755a4c4de767e594674",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.6769268538448818e-08,
+          "min_tolerance_lower_v": 2.0729181858029223e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.7159773755851425e-08,
+          "min_tolerance_lower_v": 9.164815650920609e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.303288526112981,
+          6.3174445036645
+        ],
+        "remote": [
+          369.8567103187793,
+          369.87387009253507
+        ]
+      }
+    },
+    {
+      "active_triangles": 14695,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "top",
+      "enclosure_sha256": "abd91b93f8190420327fb86eee164032c8f653b8d77ccea91d8e3d90427b09dd",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.25072048278759,
+            5.266561385808584
+          ],
+          "remote": [
+            312.59492229935705,
+            312.6116219432424
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.266561385808584,
+            -5.25072048278759
+          ],
+          "remote": [
+            -312.6116219432424,
+            -312.59492229935705
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01391619308309129,
+            0.01255861251175455
+          ],
+          "remote": [
+            619.9336658475937,
+            619.9615758616112
+          ]
+        },
+        "both": {
+          "local": [
+            -4.216047062959008,
+            -4.199136012489267
+          ],
+          "remote": [
+            369.8560892553628,
+            369.87391705976245
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.199136012489267,
+            4.216047062959008
+          ],
+          "remote": [
+            -369.87391705976245,
+            -369.8560892553628
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.526112777831802,
+            -10.50980853993188
+          ],
+          "remote": [
+            -5.267517436151713,
+            -5.250329339842406
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.266942675847382,
+            -5.251696773320127
+          ],
+          "remote": [
+            307.33631253919873,
+            307.3523849274066
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.251696773320127,
+            5.266942675847382
+          ],
+          "remote": [
+            -307.3523849274066,
+            -307.33631253919873
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "cd567dd4974d4a3527527674145714328b4a1e79f20c2bb5044f79fb5b4f731d",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.6911050469741485e-08,
+          "min_tolerance_lower_v": 2.0731908655806148e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.782780439966669e-08,
+          "min_tolerance_lower_v": 9.164792972552728e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.30399514254682,
+          6.318100680339923
+        ],
+        "remote": [
+          369.8560892553628,
+          369.87391705976245
+        ]
+      }
+    },
+    {
+      "active_triangles": 15354,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "9f13a8841e22e8e9afae472a45fabdb6747bff1b5f2b3593d5c2aba601af7ef8",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            5.251263095860016,
+            5.266005628698109
+          ],
+          "remote": [
+            312.59566008953,
+            312.61085984731693
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -5.266005628698109,
+            -5.251263095860016
+          ],
+          "remote": [
+            -312.61085984731693,
+            -312.59566008953
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.01168951038399284,
+            0.013085182512606642
+          ],
+          "remote": [
+            619.9354058078051,
+            619.9609488630866
+          ]
+        },
+        "both": {
+          "local": [
+            -4.214097744963974,
+            -4.198321562553912
+          ],
+          "remote": [
+            369.8574366282225,
+            369.87370209319164
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            4.198321562553912,
+            4.214097744963974
+          ],
+          "remote": [
+            -369.87370209319164,
+            -369.8574366282225
+          ]
+        },
+        "opposed": {
+          "local": [
+            -10.524040212010126,
+            -10.509101564977511
+          ],
+          "remote": [
+            -5.266043578534842,
+            -5.250641624267327
+          ]
+        },
+        "power_only": {
+          "local": [
+            -5.2650275772151485,
+            -5.250845475214363
+          ],
+          "remote": [
+            307.3376063941493,
+            307.3522283398955
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            5.250845475214363,
+            5.2650275772151485
+          ],
+          "remote": [
+            -307.3522283398955,
+            -307.3376063941493
+          ]
+        }
+      },
+      "near_6uv": "exceeded",
+      "neck_mm": 3,
+      "result_sha256": "4c9157e1fe41b94988c7b40df0ed26448e592bdbfc8ced16285065f5b941a93f",
+      "top_copper_um": 35,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5776182410061958e-08,
+          "min_tolerance_lower_v": 2.0728111590854606e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.626546496916942e-08,
+          "min_tolerance_lower_v": 9.164856901103107e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          6.303129573511361,
+          6.316197223829776
+        ],
+        "remote": [
+          369.85743662822256,
+          369.8737020931917
+        ]
+      }
+    },
+    {
+      "active_triangles": 13989,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "ideal_pad",
+      "enclosure_sha256": "bf7acef228f471312d6822908b99cc72aa5af0695b546704985660df04f22fb3",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.596541369518476,
+            4.605918347695353
+          ],
+          "remote": [
+            273.52234848123595,
+            273.53252148380966
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.605918347695353,
+            -4.596541369518476
+          ],
+          "remote": [
+            -273.53252148380966,
+            -273.52234848123595
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.00813077868189546,
+            0.00812478284732576
+          ],
+          "remote": [
+            542.4448214307538,
+            542.4624569489511
+          ]
+        },
+        "both": {
+          "local": [
+            -3.68620685188382,
+            -3.675766917721812
+          ],
+          "remote": [
+            323.6260281066671,
+            323.63735430100127
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.675766917721812,
+            3.68620685188382
+          ],
+          "remote": [
+            -323.63735430100127,
+            -323.6260281066671
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.207130213649414,
+            -9.197795216612812
+          ],
+          "remote": [
+            -4.606294503991844,
+            -4.596167046394395
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.605917005470971,
+            -4.596548707577427
+          ],
+          "remote": [
+            268.921122414625,
+            268.9312860000343
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.596548707577427,
+            4.605917005470971
+          ],
+          "remote": [
+            -268.9312860000343,
+            -268.921122414625
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 3,
+      "result_sha256": "b25815260d5e31c9184c1dde6c27931f03d8bc9dd9fc463f94992e7005fc42d0",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.0439934162007686e-08,
+          "min_tolerance_lower_v": 1.8774415738317056e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.1326194334216484e-08,
+          "min_tolerance_lower_v": 8.025540479546774e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.517190122056191,
+          5.525767534434972
+        ],
+        "remote": [
+          323.62602810666715,
+          323.6373543010013
+        ]
+      }
+    },
+    {
+      "active_triangles": 13400,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "uniform_pad",
+      "enclosure_sha256": "53af35629f9caa577eca5dc286779210071bd6f43e75aa1f89c3ae0ec33f4e9b",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.596024181632716,
+            4.606587914877107
+          ],
+          "remote": [
+            273.5229570149119,
+            273.532982369238
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.606587914877107,
+            -4.596024181632716
+          ],
+          "remote": [
+            -273.532982369238,
+            -273.5229570149119
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.009108348248178893,
+            0.009109532172772017
+          ],
+          "remote": [
+            542.4459890171571,
+            542.4632784263146
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6869214349669326,
+            -3.675167058316333
+          ],
+          "remote": [
+            323.6266803096819,
+            323.63783562646984
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.675167058316333,
+            3.6869214349669326
+          ],
+          "remote": [
+            -323.63783562646984,
+            -323.6266803096819
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.207982691094815,
+            -9.19724031800024
+          ],
+          "remote": [
+            -4.6064031073270515,
+            -4.596208217501189
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.606598196917965,
+            -4.596012715667266
+          ],
+          "remote": [
+            268.92164103268647,
+            268.93168702663525
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.596012715667266,
+            4.606598196917965
+          ],
+          "remote": [
+            -268.93168702663525,
+            -268.92164103268647
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 3,
+      "result_sha256": "6c731c6c07250b50e11f80d90913f841d8a1d566412dd6900fc1c8b1a11f126a",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.1754376650599424e-08,
+          "min_tolerance_lower_v": 1.8771013273498128e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.1155316787971548e-08,
+          "min_tolerance_lower_v": 8.025553005619036e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.516696685117703,
+          5.5264366467694925
+        ],
+        "remote": [
+          323.6266803096819,
+          323.63783562646984
+        ]
+      }
+    },
+    {
+      "active_triangles": 15217,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "center",
+      "enclosure_sha256": "4e4f56857767f7dadea53825a142cc1f30d93a78a2c11c040d252b2e7f5e66af",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.594634464698379,
+            4.607980395715453
+          ],
+          "remote": [
+            273.5210354447319,
+            273.53469216168236
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.607980395715453,
+            -4.594634464698379
+          ],
+          "remote": [
+            -273.53469216168236,
+            -273.5210354447319
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.011293815877268349,
+            0.011290246701819148
+          ],
+          "remote": [
+            542.4428649827366,
+            542.4659749590911
+          ]
+        },
+        "both": {
+          "local": [
+            -3.6883842829386686,
+            -3.6737111745678463
+          ],
+          "remote": [
+            323.62462152824446,
+            323.63963632845184
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6737111745678463,
+            3.6883842829386686
+          ],
+          "remote": [
+            -323.63963632845184,
+            -323.62462152824446
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.209699436622813,
+            -9.1955338533803
+          ],
+          "remote": [
+            -4.608555363685661,
+            -4.5940599073152
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.607965751823679,
+            -4.594652677765602
+          ],
+          "remote": [
+            268.91974462028,
+            268.93336771513344
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.594652677765602,
+            4.607965751823679
+          ],
+          "remote": [
+            -268.93336771513344,
+            -268.91974462028
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 3,
+      "result_sha256": "22c415834aacbc6ff5f34e89ce758ca2f1157f5065358ea0411fc66ab2375773",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.4673108370822445e-08,
+          "min_tolerance_lower_v": 1.876303413331327e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.50148002074481e-08,
+          "min_tolerance_lower_v": 8.02546369450787e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.515377460923289,
+          5.527763940748759
+        ],
+        "remote": [
+          323.62462152824446,
+          323.63963632845184
+        ]
+      }
+    },
+    {
+      "active_triangles": 14695,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "top",
+      "enclosure_sha256": "fcb74a75053131c2902d64c70d8930ec64833b11642295d9d827e5b2fa47cfed",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.594380426363796,
+            4.608241208548794
+          ],
+          "remote": [
+            273.52055701523955,
+            273.53516919481547
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.608241208548794,
+            -4.594380426363796
+          ],
+          "remote": [
+            -273.53516919481547,
+            -273.52055701523955
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.012176661349201723,
+            0.010988778156813152
+          ],
+          "remote": [
+            542.4419576224824,
+            542.4663788677987
+          ]
+        },
+        "both": {
+          "local": [
+            -3.689041174506128,
+            -3.6742440166163326
+          ],
+          "remote": [
+            323.62407810286646,
+            323.63967741937057
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.6742440166163326,
+            3.689041174506128
+          ],
+          "remote": [
+            -323.63967741937057,
+            -323.62407810286646
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.210348675440008,
+            -9.196082477577558
+          ],
+          "remote": [
+            -4.609077751397343,
+            -4.594038178431737
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.608574836107867,
+            -4.595234681997111
+          ],
+          "remote": [
+            268.9192734760685,
+            268.9333368041575
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.595234681997111,
+            4.608574836107867
+          ],
+          "remote": [
+            -268.9333368041575,
+            -268.9192734760685
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 3,
+      "result_sha256": "98e1616897413efc68048db0020157198b23fad93c5b2e91b611dbae041a8fd9",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.4797157889795773e-08,
+          "min_tolerance_lower_v": 1.876542010442844e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.5599316504150772e-08,
+          "min_tolerance_lower_v": 8.025443851197849e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.515995754817857,
+          5.528338090269639
+        ],
+        "remote": [
+          323.62407810286646,
+          323.63967741937057
+        ]
+      }
+    },
+    {
+      "active_triangles": 15354,
+      "adaptive_steps": 8,
+      "budgets": {
+        "local": "within",
+        "remote": "within"
+      },
+      "contact": "bottom",
+      "enclosure_sha256": "bba427f9308708ee9b74cd325bd96888d8eacca4fa53282ded1d8909fc31a819",
+      "intervals_uv": {
+        "analog_only": {
+          "local": [
+            4.5948552120496595,
+            4.607754921765861
+          ],
+          "remote": [
+            273.5212025799263,
+            273.5345023605323
+          ]
+        },
+        "analog_reversed": {
+          "local": [
+            -4.607754921765861,
+            -4.5948552120496595
+          ],
+          "remote": [
+            -273.5345023605323,
+            -273.5212025799263
+          ]
+        },
+        "balanced": {
+          "local": [
+            -0.010228314663270253,
+            0.011449527462202447
+          ],
+          "remote": [
+            542.4434800854367,
+            542.4658302429691
+          ]
+        },
+        "both": {
+          "local": [
+            -3.687335522703074,
+            -3.673531371550409
+          ],
+          "remote": [
+            323.62525705184964,
+            323.63948932418924
+          ]
+        },
+        "both_reversed": {
+          "local": [
+            3.673531371550409,
+            3.687335522703074
+          ],
+          "remote": [
+            -323.63948932418924,
+            -323.62525705184964
+          ]
+        },
+        "opposed": {
+          "local": [
+            -9.208535184223486,
+            -9.195463870608624
+          ],
+          "remote": [
+            -4.607788129565041,
+            -4.5943114229464665
+          ]
+        },
+        "power_only": {
+          "local": [
+            -4.606899126668838,
+            -4.59448979434775
+          ],
+          "remote": [
+            268.92040559663695,
+            268.9331997913102
+          ]
+        },
+        "power_reversed": {
+          "local": [
+            4.59448979434775,
+            4.606899126668838
+          ],
+          "remote": [
+            -268.9331997913102,
+            -268.92040559663695
+          ]
+        }
+      },
+      "near_6uv": "within",
+      "neck_mm": 3,
+      "result_sha256": "f58ea0bb092f802edb572e675663a88835056172e0064e39a5e6d696138b93dd",
+      "top_copper_um": 40,
+      "width_check": {
+        "local": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.3804151152664705e-08,
+          "min_tolerance_lower_v": 1.876209766738315e-08,
+          "status": "within"
+        },
+        "remote": {
+          "counterexample_a": null,
+          "max_width_upper_v": 1.4232272339589655e-08,
+          "min_tolerance_lower_v": 8.025499788520026e-07,
+          "status": "within"
+        }
+      },
+      "width_subboxes": [],
+      "width_verified": {
+        "local": true,
+        "remote": true
+      },
+      "worst_abs_uv": {
+        "local": [
+          5.5152383795857896,
+          5.5266725681939
+        ],
+        "remote": [
+          323.62525705184964,
+          323.63948932418924
+        ]
+      }
+    }
+  ],
+  "scope": "45 C0 scenarios with ideal or uniform contacts. The other 27 include interface resistance and stay on P1/RT0. No hardware data.",
+  "summary": {
+    "both_widths_after_subdivision": 45,
+    "both_widths_within": 36,
+    "near_6uv_counts_by_thickness": {
+      "30": {
+        "exceeded": 15
+      },
+      "35": {
+        "exceeded": 15
+      },
+      "40": {
+        "within": 15
+      }
+    },
+    "paired_decisions": {
+      "local": {
+        "equivalent": 15
+      },
+      "remote": {
+        "right_lower": 15
+      }
+    },
+    "sign_reversed": 45,
+    "subdivided_boxes": 9,
+    "total": 45,
+    "unresolved_balanced_local": 45
+  }
+}

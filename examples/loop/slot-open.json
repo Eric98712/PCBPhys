@@ -1,0 +1,20 @@
+{
+  "format": "pcbphys.loop/1",
+  "er": 4.2,
+  "test_frequency_hz": 100000000,
+  "reference_ohm": 50,
+  "name": "贯穿平面边缘",
+  "geometry": {
+    "kind": "slot",
+    "width_mm": 0.2,
+    "height_mm": 0.2,
+    "negative_mm": 6,
+    "positive_mm": 7,
+    "aperture": {
+      "along_mm": 2,
+      "across_mm": 14,
+      "offset_mm": 0
+    }
+  },
+  "source": "开槽贯穿侧边，必须弃权。"
+}

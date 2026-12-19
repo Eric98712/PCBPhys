@@ -1,0 +1,11 @@
+footprint,sense,observed_mV,reported_abs_error_pct
+A,Y,9.55,4.5
+A,X,9.68,3.2
+B,Y,9.50,5
+B,X,9.55,4.5
+C,Y,9.80,2
+C,X,9.90,1
+D,X,10.06,0.6
+E,Y,9.59,4.1
+E,X,9.60,4
+main,no_kelvin,12.28,22.8

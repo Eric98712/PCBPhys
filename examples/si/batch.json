@@ -1,0 +1,34 @@
+{
+  "format": "pcbphys.si.batch/1",
+  "variants": [
+    {
+      "id": "nominal"
+    },
+    {
+      "id": "short",
+      "lengths_mm": [
+        25
+      ]
+    },
+    {
+      "id": "long",
+      "lengths_mm": [
+        100
+      ]
+    },
+    {
+      "id": "slow",
+      "edge": {
+        "rise_ps": 450,
+        "incident_v": 1
+      }
+    },
+    {
+      "id": "low-swing",
+      "edge": {
+        "rise_ps": 280,
+        "incident_v": 0.2
+      }
+    }
+  ]
+}

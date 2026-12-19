@@ -1,0 +1,42 @@
+{
+  "reader": "scikit-rf",
+  "reports": {
+    "control": {
+      "max_abs_difference": 0.0,
+      "points": 301,
+      "ports": 2,
+      "result_sha256": "207d724aeb8533a78878e013ef487f527ed740ec993ef0f7e11102c8816e80b4"
+    },
+    "lossy": {
+      "max_abs_difference": 0.0,
+      "points": 301,
+      "ports": 2,
+      "result_sha256": "28e0160cdc96d6700bc1af6d3b4b0eab66d6b68d7509f53fb32b56fd975884d1"
+    },
+    "pair": {
+      "max_abs_difference": 0.0,
+      "points": 301,
+      "ports": 4,
+      "result_sha256": "4c69a2f1429a787f8b56529fa84ef1b0689920c34f5c0627ca39ac7425fd9da5"
+    },
+    "step": {
+      "max_abs_difference": 0.0,
+      "points": 301,
+      "ports": 2,
+      "result_sha256": "6144238e27eebc125bca268de75965377f7244ce2a2bc29a66c554352c01679a"
+    },
+    "stripline": {
+      "max_abs_difference": 0.0,
+      "points": 301,
+      "ports": 4,
+      "result_sha256": "fb983cfcfd4c9a836a5f076c270902251a074248e047baca03c6b28b63270d12"
+    },
+    "wide": {
+      "max_abs_difference": 0.0,
+      "points": 301,
+      "ports": 4,
+      "result_sha256": "7d7d6dbb29bc51d522eea6c5a838ddb3d5b71514551bba3de64490a3b95c01d7"
+    }
+  },
+  "version": "2.3.0"
+}

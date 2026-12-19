@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>回流探针 · 单次报告</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f38;--muted:#546c74;--line:#d8e4e0;--green:#006d61;--light:#f1f6f4;--amber:#8e481b}
+body{margin:0;background:var(--light);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1190px;margin:auto;padding:0 32px}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.pair,.rail,.heading,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:62px}svg{display:block;width:100%}header svg{width:32px;flex-shrink:0}
+.badge,.mark{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-weight:650}
+.mark{font-size:19px}.badge{font-size:13px;background:#e4f4ee;padding:4px 10px;border-radius:6px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.1vw,36px);line-height:1.38;letter-spacing:-.025em}h2{font-size:18px}h3{font-size:15px}
+.heading{margin:25px 0 18px;flex-wrap:wrap}.sub,footer{font-size:14px;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(305px,1fr);gap:17px;margin-bottom:17px}
+.card,details{min-width:0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:21px;box-shadow:0 3px 15px #123e3706}
+.badge{flex-shrink:0}.warn{background:#fff2df;color:var(--amber)}.wide{grid-column:1/-1}.heading>div:first-child,.pair>*{min-width:0}
+h1,p,.pair,code,pre,strong,span{overflow-wrap:anywhere}.plot{margin:16px 0 12px;border-radius:10px;overflow:hidden;background:#0d343d}
+.out{font:600 clamp(34px,4vw,47px)/1.25 "Segoe UI",sans-serif;margin:8px 0 13px;letter-spacing:-.02em}.out small{font-size:19px;font-weight:500}
+.pair{margin:5px 0;align-items:baseline}.pair span{font-size:14px;color:var(--muted)}.pair b{text-align:right}.note{border-left:3px solid #379184;border-radius:2px 7px 7px 2px;background:#edf6f3;padding:11px 13px;margin-top:14px;font-size:14px}
+.note.warn{border-color:#ca833b;background:#fff6e9}.sep{border-top:1px solid var(--line);margin:15px 0}
+.rail{margin:14px 0 3px;gap:9px;font-size:14px}.rail input{min-width:30px;flex:1;accent-color:var(--green);cursor:pointer}.rail output{min-width:79px;text-align:right;font-weight:600}.split{display:flex;background:#83b8b6;height:10px;border-radius:5px;overflow:hidden;margin:13px 0 5px}
+.split span{background:var(--green)}.row{border-top:1px solid var(--line);padding:6px 0 2px}.chosen{background:#f0f8f6;box-shadow:inset 3px 0 #399987;padding-left:10px;padding-right:7px}.row:first-child{border-top:none}
+.bar{margin:10px 0 14px;flex-wrap:wrap}select{color:var(--ink);background:white;border:1px solid #9fbab5;border-radius:7px;padding:5px 12px;font:inherit;font-size:14px;max-width:100%}
+label{color:var(--muted)}.tag{color:var(--green);font-weight:600;margin-bottom:4px;font-size:14px}.id{overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;color:var(--muted)}details{padding:15px 20px}
+summary{cursor:pointer;font-size:15px;font-weight:600}pre{white-space:pre-wrap;font:13px/1.6 Consolas,"Microsoft YaHei",monospace;margin-bottom:0}footer{padding:16px 0 28px}
+@media(max-width:900px){.wrap{padding:0 20px}.grid{grid-template-columns:1fr}.card{padding:18px}.heading{margin-top:17px}}
+@media(max-width:500px){.wrap{padding:0 12px}.card,details{padding:14px;border-radius:11px}header .wrap{min-height:54px}.mark{font-size:17px}.sub,footer{font-size:13px}.heading{gap:7px}.grid{gap:12px;margin-bottom:12px}.rail{gap:6px;font-size:13px}.rail output{min-width:52px}.pair{gap:8px}h2{font-size:17px}.badge{font-size:12px}.plot{margin-top:11px}.wrap .id{font-size:12px}}
+@media print{.grid{grid-template-columns:1fr 1fr}.card,details,.plot{break-inside:avoid;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:12px}.rail input{display:none}.wrap{padding:0}.card{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="mark"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#006d61"/><path d="M5 12H13V6H21V12H29M5 17H29M5 22H13V28H21V22H29" stroke="#ebfffb" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PCBPhys <span class="id" id="version"></span></div>
+<span class="badge" id="badge"></span>
+</div></header>
+<main class="wrap">
+<section class="heading"><div><h1 id="name"></h1><p class="sub" id="metadata"></p></div></section>
+<div id="body"></div>
+<details><summary>输入标识、坐标与数值检查</summary><pre id="detail"></pre></details>
+<footer>局部模型采用理想导体与电小结构假设。此报告没有对应的硬件精度保证。频点灵敏度以单个等效串联电感计算，不代表整条通道的反射。<p class="id" id="hash"></p></footer>
+</main>
+<script id="payload" type="application/json">{"name":"没有回流孔","status":"abstain","geometry":{"type":"explicit"},"resolved":{"antipad_radius_mm":null,"height_mm":1.0,"kind":"via","returns":[],"signal":{"id":"SIG","radius_mm":0.17,"x_mm":0.0,"y_mm":0.0}},"metrics":null,"fields":null,"quality":{"coordinates_mm":[0.0,0.0],"diagnostics":{},"passed":false,"reasons":["no_return_conductor"]},"settings":{"fraction_change":0.01,"refine_on_failure":false,"relative_change":0.015,"slot_order":12,"via_order":10},"test_frequency_hz":100000000.0,"reference_ohm":50.0,"er":4.2,"provenance":{"code_sha256":"84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16","input_sha256":"5ca9544221e7431d29e54202f48123a50079555ea841cd3cf6b8fdea5626c8df","numpy":"2.3.5","python":"3.13.9","scipy":"1.16.3","version":"0.6.0"},"result_sha256":"7e1bb4e58eb66d27071da04d98935380616fc508a88d4383e8bc890976af0a1f","hardware_validation":"not_established"}</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const r=JSON.parse($('payload').textContent),g=r.resolved,f=r.fields,m=r.metrics,q=r.quality;
+const safe=s=>String(s).replace(/[&<>"]/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[t]));
+const num=(x,n=3)=>x!==0 && Math.abs(x)<Math.pow(10,-n)?x.toExponential(2):x.toFixed(n);
+const trim=x=>Number(x.toPrecision(4)).toString();
+const mm=x=>trim(x)+' mm',percent=x=>num(100*x,2)+'%';
+const pair=(a,b)=>'<div class="pair"><span>'+safe(a)+'</span><b>'+safe(b)+'</b></div>';
+const title=a=>'<h2>'+safe(a)+'</h2>';
+const hint=(text,warn=false)=>'<p class="note'+(warn?' warn':'')+'">'+safe(text)+'</p>';
+const sep='<div class="sep"></div>';
+const val=(label,value)=>'<div class="tag">'+safe(label)+'</div><div class="out" id="value">'+num(value,4)+' <small>nH</small></div>';
+const group=(left,right)=>'<div class="grid"><section class="card">'+left+'</section><section class="card">'+right+'</section></div>';
+const svg=(content,label)=>'<svg role="img" aria-label="'+safe(label)+'" viewBox="0 0 710 382">'+content+'</svg>';
+const slider=(label,step,max)=>'<div class="rail"><label for="pos">'+label+'</label><input type="range" id="pos" min="0" max="'+max+'" value="0" step="'+step+'"><output id="reading" for="pos"></output></div>';
+const chartBox='<div id="chart"></div><p id="tooltip" class="sub"></p>';
+const compact=()=>innerWidth<550;
+function plot(x,series,unit,marker=null){
+ const W=compact()?380:670,H=compact()?212:220,L=51,R=W-22,B=H-37,T=23;
+ const bounds=series.flatMap(([s])=>s),lo=Math.min(0,...bounds),hi=Math.max(...bounds,lo===0?1e-10:0);
+ const X=a=>L+(a-x[0])*(R-L)/(x[x.length-1]-x[0]),Y=b=>B-(b-lo)*(B-T)/(hi-lo);
+ let body='<g font-size="12" fill="#4a666d"><text x="3" y="15">'+safe(unit)+'</text>';
+ for(let j=0;j<=4;j++){
+  let y=lo+(hi-lo)*j/4,t=x[0]+(x[x.length-1]-x[0])*j/4;
+  body+='<path d="M'+L+' '+Y(y)+'H'+R+'" stroke="#d9e6e1"/><text text-anchor="end" x="'+(L-6)+'" y="'+(Y(y)+4)+'">'+Number(y.toPrecision(3))+'</text><text x="'+X(t)+'" text-anchor="middle" y="'+(B+19)+'">'+Number(t.toPrecision(3))+'</text>';
+ }
+ body+='</g>';
+ for(const [v,c,dashed] of series){
+  let pts=x.map((u,i)=>X(u)+','+Y(v[i])).join(' ');
+  body+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.4" '+(dashed?'stroke-dasharray="6 4"':'')+'/>';
+ }
+ if(marker!==null)body+='<path d="M'+X(marker)+' '+T+'V'+B+'" stroke="#bf6a30" stroke-width="1.6" stroke-dasharray="4 4"/>';
+ $('chart').innerHTML='<svg role="img" aria-label="取样曲线" viewBox="0 0 '+W+' '+H+'">'+body+'</svg>';
+}
+function quality(){
+ let h=title('检查与适用范围')+pair('尺寸 / 介质波长',percent(q.electrical_length))+
+ pair('电感最大相对变化',percent(q.max_relative_change))+pair('分流最大绝对变化',num(q.max_fraction_change,5));
+ if(q.refinement)h+=pair('数值加密阶数',q.refinement.initial_order+' → '+q.refinement.final_order);
+ h+=sep+pair('测试频率',trim(r.test_frequency_hz/1e6)+' MHz')+
+ pair('参考阻抗',trim(r.reference_ohm)+' Ω')+pair('独立串联感抗',num(m.sensitivity.reactance_ohm)+' Ω')+
+ pair('独立串联反射幅值',num(m.sensitivity.reflection_abs,5));
+ h+=hint(g.kind==='slot'?'只计算局部开槽相对完整参考面的增量。未包含实际铜厚、焊盘、台阶和辐射。':'只计算两参考面之间的均匀导体段。未包含端部、焊盘、残桩和电容。',true);
+ return h;
+}
+function noField(){
+ return title('未附场分布')+hint('此报告只有标量指标。需要交互图时，请传入原始任务，或使用 loop --fields 生成包含场数据的结果。');
+}
+function line(x1,y1,x2,y2,color,w=1,extra=''){
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" '+extra+'/>';
+}
+function circle(x,y,r,fill,stroke,w=1,extra=''){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" '+extra+'/>';
+}
+function label(x,y,text,color='#d7eeeb',anchor='start'){
+ return '<text x="'+x+'" y="'+y+'" style="paint-order:stroke;stroke:#0d343d;stroke-width:3px" fill="'+color+'" text-anchor="'+anchor+'" font-size="'+(compact()?22:16)+'">'+safe(text)+'</text>';
+}
+function ruler(scale){
+ const v=Math.pow(10,Math.floor(Math.log10(120/scale))),a=[5,2,1].map(k=>k*v).find(k=>k*scale<=120),x=687-a*scale;
+ return line(x,362,687,362,'#b3d8d4',2)+line(x,358,x,366,'#b3d8d4',2)+line(687,358,687,366,'#b3d8d4',2)+label(x-9,368,mm(a),'#d7eeeb','end');
+}
+function drawSlot(){
+ const a=g.aperture,b=r.baseline,frameWidth=g.positive_mm+g.negative_mm;
+ let side=val('相对完整参考面的额外外电感',m.value_nh)+pair('线宽 / 介质厚度',mm(g.width_mm)+' / '+mm(g.height_mm))+
+ pair('参考面总宽度',mm(frameWidth))+pair('完整线外电感',num(m.straight_nh_per_mm,4)+' nH/mm');
+ if(a){
+  side+=sep+pair('槽口沿线 × 横向',mm(a.along_mm)+' × '+mm(a.across_mm))+pair('槽中心横向偏移',mm(a.offset_mm))+
+  '<div class="split"><span style="width:'+m.negative_fraction*100+'%"></span></div>'+
+  pair('−y 侧回流',percent(m.negative_fraction))+pair('+y 侧回流',percent(m.positive_fraction))+
+  pair('等效均匀线长度',mm(m.aperture_path.equivalent_straight_length_mm));
+ }else side+=hint('完整平面作为零点，均匀线仍有电感。图中只绘制完整参考面的解析基线。');
+ if(!b&&!f){$('body').innerHTML=group(side,quality())+'<section class="card">'+noField()+'</section>';return}
+ const y=b?b.y_mm:f.y_mm,G=b?b.return_cumulative:f.baseline_return_cumulative;
+ const x=b?[0,frameWidth]:f.x_mm;
+ const halfSpan=a?Math.min(x.at(-1),Math.max(1.28*frameWidth,0.8*a.along_mm)):frameWidth;
+ const scale=Math.min(330/halfSpan,290/frameWidth),X=t=>355+t*scale,Y=t=>188+(t+(g.negative_mm-g.positive_mm)/2)*scale;
+ let pic=label(20,26,'−y　参考面负侧')+label(689,26,'沿线方向 +x →','#ffbf84','end')+label(20,368,'+y　参考面正侧')+ruler(scale);
+ const sx=X(-halfSpan),sy=Y(-g.negative_mm),sw=halfSpan*scale*2,sh=frameWidth*scale;
+ pic+='<defs><clipPath id="crop"><rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'"/></clipPath></defs><rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="#145053" stroke="#73a4a4"/>';
+ if(a)pic+='<rect x="'+X(-a.along_mm/2)+'" y="'+Y(a.offset_mm-a.across_mm/2)+'" width="'+a.along_mm*scale+'" height="'+a.across_mm*scale+'" fill="#08252d" stroke="#86ada8"/>';
+ let path='';
+ for(let k=0;k<20;k++){
+  const level=(k+.5)/20;
+  if(b){
+   const j=G.findIndex(v=>v>=level),yy=Y(y[j-1]+(y[j]-y[j-1])*(level-G[j-1])/(G[j]-G[j-1]));
+   path+='M355 '+yy+'H'+X(halfSpan);continue;
+  }
+  const c=f.return_cumulative;
+  for(let i=0;i<x.length-1&&x[i]<halfSpan;i++)for(let j=0;j<y.length-1;j++){
+   const A=c[i][j],B=c[i+1][j],C=c[i+1][j+1],D=c[i][j+1];
+   if(Math.min(A,B,C,D)>level||Math.max(A,B,C,D)<=level)continue;
+   const points=[];
+   function edge(u,v,m,n,o,p){
+    if((u>level)!==(v>level)){const t=(level-u)/(v-u);points.push(X(m+(o-m)*t).toFixed(3)+' '+Y(n+(p-n)*t).toFixed(3))}
+   }
+   edge(A,B,x[i],y[j],x[i+1],y[j]);edge(B,C,x[i+1],y[j],x[i+1],y[j+1]);
+   edge(C,D,x[i+1],y[j+1],x[i],y[j+1]);edge(D,A,x[i],y[j+1],x[i],y[j]);
+   if(points.length===4&&((A>level)===((A+B+C+D)/4>level)))points.push(points.shift());
+   for(let t=0;t+1<points.length;t+=2)path+='M'+points[t]+'L'+points[t+1];
+  }
+ }
+ pic+='<g clip-path="url(#crop)"><path id="half" d="'+path+'" stroke="#8af3da" stroke-width="1.5" stroke-linecap="round" fill="none"/><use href="#half" transform="translate(710 0) scale(-1 1)"/>'+
+ line(sx,Y(0),sx+sw,Y(0),'#ffac6e',Math.max(2,scale*g.width_mm),'opacity=".78"')+
+ line(355,sy,355,sy+sh,'white',2,'id="slice" stroke-dasharray="6 4"')+'</g>';
+ const main=title('回流等流线与信号线投影')+'<p class="sub">青色为地层回流，橙色为信号投影。白色虚线标出取样位置。</p><div class="plot">'+svg(pic,'参考面和开槽的局部回流')+'</div>'+
+ (a?slider('沿线取样 x',1,1000):'')+'<p class="sub">局部等比例俯视。仅显示中心窗口，极窄的信号投影至少显示为两像素。</p>';
+ $('body').innerHTML=group(main,side)+group(title('横向累积回流 · 横轴 y / mm')+chartBox,quality());
+ const update=()=>{
+  const target=b?0:halfSpan*Number($('pos').value)/1000;
+  if(a){$('reading').textContent=mm(target);$('slice').setAttribute('transform','translate('+(target*scale)+' 0)')}
+  let values=G;
+  if(a){
+   let j=x.findIndex(v=>v>=target);
+   j=j===-1?x.length-1:Math.max(j,1);
+   let factor=(target-x[j-1])/(x[j]-x[j-1]);
+   values=y.map((_,i)=>(1-factor)*f.return_cumulative[j-1][i]+factor*f.return_cumulative[j][i]);
+  }
+  const curves=[[values.map(v=>v*100),'#007364']];
+  if(a)curves.push([G.map(v=>v*100),'#788b91',true]);
+  plot(y,curves,'%');
+  $('tooltip').textContent=(a&&target<=a.along_mm/2?'取样线穿过开槽。':'取样线位于连续参考面。')+(a?'实线为本次结果，虚线为完整平面。':'')+'曲线越陡，回流越集中。';
+ };
+ if(a)$('pos').oninput=update;
+ update();return update;
+}
+function drawVia(){
+ const posts=[g.signal,...g.returns],alt=m.alternative_aperture_source;
+ const tag=i=>i===0?'S':'G'+i;
+ const bounds=(key,sign)=>posts.map((p,i)=>p[key]+sign*(i===0&&g.antipad_radius_mm||p.radius_mm));
+ const left=Math.min(...bounds('x_mm',-1)),right=Math.max(...bounds('x_mm',1));
+ const up=Math.min(...bounds('y_mm',-1)),down=Math.max(...bounds('y_mm',1));
+ const scale=Math.min(570/(right-left),264/(down-up)),X=x=>355+(x-(left+right)/2)*scale,Y=y=>186+(y-(up+down)/2)*scale;
+ let side=val('孔筒均匀段外电感',m.value_nh)+pair('两参考面间距',mm(g.height_mm))+pair('信号孔筒半径',mm(g.signal.radius_mm))+
+  pair('单位长度外电感',num(m.section_nh_per_mm,4)+' nH/mm')+pair('回流孔数量',g.returns.length);
+ if(alt)side+=sep+pair('反焊盘等效半径',mm(g.antipad_radius_mm))+pair('替代源模型',num(alt.value_nh,4)+' nH')+
+  hint('替代源把信号孔筒半径换成反焊盘半径，用于检查结论对边界假设是否敏感。两值不能相加，也不能当作误差上下界。');
+ let list=title('各孔回流分配')+'<p class="sub">按输入顺序编号。距离取两孔的中心距。</p>';
+ posts.forEach((p,i)=>{
+  if(i===0)return;
+  list+='<div class="row" id="row'+i+'">'+pair(tag(i)+'  ·  '+mm(m.return_distances_mm[p.id]),percent(m.return_fractions[p.id]))+
+   '<div class="id">'+safe(p.id)+'</div></div>';
+ });
+ const select='<div class="bar"><label for="post">查看导体</label><select id="post">'+posts.map((p,i)=>
+ '<option value="'+i+'">'+tag(i)+' · '+safe(p.id)+'</option>').join('')+'</select></div>';
+ const main=title('信号孔与回流孔')+'<p class="sub">橙色为信号孔，青色为回流孔。'+(alt?'虚线圆为反焊盘等效边界。':'')+'</p><div class="plot" id="top"></div>'+
+  select+'<p id="focus" class="sub"></p>';
+ const chart=f?title('周向电流分布 · 横轴 θ / °')+chartBox+slider('角度 θ',.1,359.9)+
+  '<p class="sub">信号电流取 +1 A，回流为负。0° 沿 +x，90° 沿 +y，白点为当前周向取样点。曲线按原始角度周期插值。</p>':noField();
+ $('body').innerHTML=group(main,side)+group(chart,list+sep+quality());
+ $('post').value='1';
+ function update(){
+  const i=Number($('post').value),p=posts[i],px=X(p.x_mm),py=Y(p.y_mm),R=p.radius_mm*scale;
+  let pic=label(20,28,'+x →　+y ↓')+label(690,28,'等比例俯视','#d7eeeb','end')+ruler(scale);
+  if(i)pic+=line(X(g.signal.x_mm),Y(g.signal.y_mm),px,py,'#98babb',1.6,'stroke-dasharray="5 4"');
+  if(alt)pic+=circle(X(g.signal.x_mm),Y(g.signal.y_mm),g.antipad_radius_mm*scale,'none','#ffbb80',2,'stroke-dasharray="5 5"');
+  posts.forEach((v,j)=>{
+   const x=X(v.x_mm),y=Y(v.y_mm),d=v.radius_mm*scale;
+   pic+=circle(x,y,d,j?'#287d78':'#b55726',i===j?'#fff':j?'#89efd9':'#ffb67a',i===j?3:1.5,'class="barrel"');
+   if(d>=(compact()?25:18))pic+=label(x,y+(compact()?7:5),tag(j),'white','middle');
+  });
+  if(R<(compact()?25:18)){
+   const dir=px<355?-1:1,tx=px+dir*(R+23),ty=py-19;
+   pic+=line(px,py,tx,ty,'white',1.3)+label(tx+dir*3,ty,tag(i),'white',dir===1?'start':'end');
+  }
+  if(f){
+   const theta=Number($('pos').value),t=theta*Math.PI/180;
+   pic+=line(px,py,px+R*Math.cos(t),py+R*Math.sin(t),'white',1.7)+
+    circle(px+R*Math.cos(t),py+R*Math.sin(t),5,'white','#092d36',1.5,'id="marker"');
+   const angles=f.angle_deg,A=f.signed_current_per_rad[p.id];
+   function sample(deg){
+    let k=angles.findIndex(v=>v>=deg);
+    if(k===-1)k=0;
+    const j=(k+A.length-1)%A.length;
+    let lo=angles[j],hi=angles[k];
+    if(k===0){if(deg<=hi)lo-=360;else hi+=360}
+    return A[j]+(A[k]-A[j])*(deg-lo)/(hi-lo);
+   }
+   const x=[0,...angles.filter(v=>v>0&&v<360),360];
+   plot(x,[[x.map(sample),i?'#007364':'#bd5a20']], 'A/rad',theta);
+   $('reading').textContent=theta.toFixed(1)+'°';
+   $('tooltip').textContent=tag(i)+'  ·  '+num(sample(theta),5)+' A/rad  ·  '+(i?'回流占比 '+percent(m.return_fractions[p.id]):'信号电流 +1 A');
+  }
+  $('top').innerHTML=svg(pic,'均匀圆柱截面和关注导体');
+  $('focus').textContent=tag(i)+'  ·  半径 '+mm(p.radius_mm)+'  ·  坐标 ('+trim(p.x_mm)+', '+trim(p.y_mm)+') mm'+(i?'  ·  中心距 '+mm(m.return_distances_mm[p.id]):'');
+  for(let j=1;j<posts.length;j++)$('row'+j).classList.toggle('chosen',i===j);
+ }
+ if(f)$('pos').oninput=update;
+ $('post').onchange=update;
+ update();return update;
+}
+function refused(){
+ const reasons={
+  no_return_conductor:'缺少连接两参考面的回流孔。请核对参考网络和镀通孔连接。',
+  open_or_split_plane:'开槽已贯穿参考面边缘，电流可能离开局部区域。',
+  electrically_large:'局部结构超过介质波长的 5%，当前频率下需考虑传播效应。',
+  unsupported_strip_proportions:'线宽、介质厚度或参考面宽度之比超出模型范围。',
+  unsupported_aperture_proportions:'开槽的尺寸比例超出模型范围。',
+  aperture_not_fully_crossed:'信号线没有完全跨过开槽。',
+  narrow_return_neck:'槽边残留的回流通道过窄。',
+  nearby_step:'槽边到线宽变化处的均匀线段过短。',
+  step_at_aperture:'开槽处需要连续的等宽直线段。',
+  antipad_intersects_return:'反焊盘等效圆与回流孔相交。',
+  barrels_too_close:'孔筒之间的间隙过小，无法可靠分辨。',
+  unsupported_via_proportions:'孔筒半径与整体尺寸的比例超出范围。',
+  barrel_source_surface:'孔筒源的表面条件未达到数值要求。',
+  aperture_source_surface:'替代源的表面条件未达到数值要求。',
+  barrel_source_pair_reference:'孔筒源计算与双圆柱解析解不一致。',
+  aperture_source_pair_reference:'替代源计算与双圆柱解析解不一致。',
+  inductance_change:'改变数值分辨率后，电感变化超出设定阈值。',
+  current_split_change:'改变数值分辨率后，分流变化超出设定阈值。',
+  uniform_window_sensitivity:'附近线宽变化对局部计算的影响太大。',
+  straight_reference_resolution:'完整平面的参考解分辨率不足。',
+  numerical_failure:'求解器未通过数值检查。',
+  reference_net:'换层前后的参考网络不一致。',
+  layer_count:'铜层数量与所选的局部模型不匹配。',
+  stackup_er:'输入介电常数和板文件的叠层记录不一致。',
+  missing_stackup:'缺少必要的叠层参数。',
+  missing_fill:'找不到有效的参考面覆铜。请重新填充并保存。',
+  no_reference:'找不到需要的参考铜层。',
+  fill_mismatch:'已保存覆铜与设计边界不一致。',
+  plane_connection:'参考面连接方式超出当前模型范围。',
+  signal_transition_count:'当前模型要求一处信号过孔换层。',
+  near_plane_edge:'孔位靠近参考面外缘，不能忽略边缘效应。',
+  neighbour_copper:'附近还有会影响回流的其他导体。',
+ };
+ const xy=q.coordinates_mm;
+ let h=title('本次不提供物理评分');
+ for(const code of q.reasons)h+=hint(Object.hasOwn(reasons,code)?reasons[code]:'输入结构或计算条件超出当前支持范围。请在原始 JSON 中查看详细原因。',true)+'<div class="id">'+safe(code)+'</div>';
+ h+=sep+pair('提示坐标',xy?'('+xy.map(trim).join(', ')+') mm':'未指定');
+ if(q.refinement)h+=pair('已尝试的阶数',q.refinement.initial_order+' → '+q.refinement.final_order);
+ $('body').innerHTML=group(h,title('如何处理')+hint('请将本次结果保留为 abstain。缺少有效值时，应从物理量排序中单独列出，不能当作零电感或零风险。')+
+ '<p class="sub">请核对输入结构和坐标，必要时使用更完整的场仿真或实测。更改 KiCad 板后须重新铺铜、保存并执行 DRC。</p>');
+}
+const accepted=r.status==='ok',board=r.geometry,version=r.provenance.version;
+document.title=r.name+' · 回流探针';
+$('name').textContent=r.name;
+$('version').textContent='v'+version;
+$('badge').textContent=accepted?'通过局部数值检查':'不评分 · abstain';
+$('badge').classList.toggle('warn',!accepted);
+$('metadata').textContent=[
+ board.type==='kicad'?'KiCad 板文件':'显式几何',
+ g?(g.kind==='via'?'换层过孔':'参考面开槽与对照'):null,
+ board.net&&board.reference_net?board.net+' / '+board.reference_net:null,
+ Array.isArray(board.layers)?board.layers.join(' → '):null,
+ trim(r.test_frequency_hz/1e6)+' MHz',
+ 'εᵣ = '+trim(r.er)
+].filter(Boolean).join('  ·  ');
+$('hash').textContent='JSON 结果 SHA-256  '+r.result_sha256;
+$('detail').textContent=JSON.stringify({geometry:board,resolved:g,settings:r.settings,quality:q,provenance:r.provenance,hardware_validation:r.hardware_validation},null,2);
+if(!accepted)refused();
+else{
+ let narrow=compact();
+ const render=()=>g.kind==='slot'?drawSlot():drawVia();
+ render();
+ window.addEventListener('resize',()=>{
+  if(narrow===compact())return;
+  const pos=$('pos')?.value,post=$('post')?.value;
+  narrow=compact();
+  const update=render();
+  if(pos!=null)$('pos').value=pos;
+  if(post!=null)$('post').value=post;
+  if(update)update();
+ });
+}
+</script>
+</body>
+</html>

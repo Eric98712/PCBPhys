@@ -1,0 +1,34 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "Power and analog return sharing a copper neck",
+  "layers": [{"id":"B.Cu","z_mm":0,"thickness_um":35}],
+  "copper": [
+    {"layer":"B.Cu","net":"GND",
+     "outline_mm":[[0,0],[8,0],[8,2],[12,2],[12,0],[24,0],[24,10],[12,10],[12,6],[8,6],[8,10],[0,10]]}
+  ],
+  "contacts": [
+    {"id":"STAR","net":"GND","layer":"B.Cu","edge_mm":[[0,0],[0,10]]},
+    {"id":"POWER","net":"GND","layer":"B.Cu","edge_mm":[[24,0],[24,3]]},
+    {"id":"ANALOG","net":"GND","layer":"B.Cu","edge_mm":[[24,7],[24,10]]}
+  ],
+  "probes": [
+    {"id":"ADC_REF","net":"GND","layer":"B.Cu","at_mm":[20,8]},
+    {"id":"SENSOR_REF","net":"GND","layer":"B.Cu","at_mm":[4,8]},
+    {"id":"LOCAL_REF","net":"GND","layer":"B.Cu","at_mm":[19,8]}
+  ],
+  "ports": [
+    {"id":"power","positive":"POWER","negative":"STAR"},
+    {"id":"analog","positive":"ANALOG","negative":"STAR"}
+  ],
+  "observations": [
+    {"id":"remote","positive":"ADC_REF","negative":"SENSOR_REF"},
+    {"id":"local","positive":"ADC_REF","negative":"LOCAL_REF"}
+  ],
+  "cases": [
+    {"id":"power_only","currents_a":{"power":2}},
+    {"id":"analog_only","currents_a":{"analog":0.02}},
+    {"id":"both","currents_a":{"power":2,"analog":0.02}},
+    {"id":"reverse_power","currents_a":{"power":-2,"analog":0.02}}
+  ],
+  "settings":{"max_edge_mm":0.4,"levels":3}
+}

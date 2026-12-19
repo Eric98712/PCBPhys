@@ -1,0 +1,275 @@
+{
+  "format": "pcbphys.transition.result/1",
+  "hardware_validation": "not_established",
+  "markers": [
+    {
+      "at_mm": [
+        97.0,
+        76.0
+      ],
+      "direct_returns": [],
+      "id": "80d1a800-a4f0-5f3c-aecf-9d7a24d37faa",
+      "layers": [
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "reasons": [
+        "reference_unresolved"
+      ],
+      "reference_probes": [
+        {
+          "at_mm": [
+            97.85,
+            76.0
+          ],
+          "nets": [
+            "GND"
+          ],
+          "reference_layer": "In1.Cu",
+          "signal_layer": "In2.Cu",
+          "width_mm": 0.24
+        },
+        {
+          "at_mm": [
+            97.85,
+            76.0
+          ],
+          "nets": [
+            "GND"
+          ],
+          "reference_layer": "In3.Cu",
+          "signal_layer": "In2.Cu",
+          "width_mm": 0.24
+        },
+        {
+          "at_mm": [
+            96.15,
+            76.0
+          ],
+          "nets": [],
+          "reference_layer": "In4.Cu",
+          "signal_layer": "B.Cu",
+          "width_mm": 0.4
+        }
+      ],
+      "stubs": [
+        {
+          "centre_span_mm": 0.41,
+          "face": "F.Cu",
+          "quarter_wave_cases_ghz": [
+            86.5830069061196,
+            91.14308627188993
+          ],
+          "tap": "In2.Cu",
+          "to_outer_face_mm": 0.4275
+        }
+      ]
+    },
+    {
+      "at_mm": [
+        153.0,
+        76.0
+      ],
+      "direct_returns": [],
+      "id": "b05be094-dd62-5405-bbb2-15fe7e9ea523",
+      "layers": [
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "reasons": [
+        "reference_unresolved"
+      ],
+      "reference_probes": [
+        {
+          "at_mm": [
+            152.15,
+            76.0
+          ],
+          "nets": [
+            "GND"
+          ],
+          "reference_layer": "In1.Cu",
+          "signal_layer": "In2.Cu",
+          "width_mm": 0.24
+        },
+        {
+          "at_mm": [
+            152.15,
+            76.0
+          ],
+          "nets": [
+            "GND"
+          ],
+          "reference_layer": "In3.Cu",
+          "signal_layer": "In2.Cu",
+          "width_mm": 0.24
+        },
+        {
+          "at_mm": [
+            153.85,
+            76.0
+          ],
+          "nets": [],
+          "reference_layer": "In4.Cu",
+          "signal_layer": "B.Cu",
+          "width_mm": 0.4
+        }
+      ],
+      "stubs": [
+        {
+          "centre_span_mm": 0.41,
+          "face": "F.Cu",
+          "quarter_wave_cases_ghz": [
+            86.5830069061196,
+            91.14308627188993
+          ],
+          "tap": "In2.Cu",
+          "to_outer_face_mm": 0.4275
+        }
+      ]
+    }
+  ],
+  "metrics": null,
+  "name": "transition-buried-6",
+  "provenance": {
+    "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "input_sha256": "124e31050d0983eeafef4980a59d7ee23ae223b74d503b3617891c53aef41a79"
+  },
+  "quality": {
+    "coordinates_mm": [
+      97.0,
+      76.0
+    ],
+    "detail": "Inspect individual via markers. No common-reference result for the complete selection.",
+    "passed": false,
+    "reasons": [
+      "reference_unresolved"
+    ]
+  },
+  "result_sha256": "41eebab6c6f8c527ab816b77fa48048958c9080ea82f3f209c148ab2f5908e84",
+  "scope": "local_through_via_geometry",
+  "specification": {
+    "format": "pcbphys.transition/1",
+    "kicad": {
+      "net": "AGG",
+      "path": "boards/buried-6.kicad_pcb",
+      "probe_offset_mm": 0.85,
+      "reference_net": "GND"
+    },
+    "name": "transition-buried-6"
+  },
+  "stackup": {
+    "copper_count": 6,
+    "face_to_face_mm": 1.6,
+    "gaps": [
+      {
+        "above": "F.Cu",
+        "below": "In1.Cu",
+        "height_mm": 0.16,
+        "plies": [
+          {
+            "er": 4.1,
+            "height_mm": 0.16,
+            "material": "FR4",
+            "type": "prepreg"
+          }
+        ]
+      },
+      {
+        "above": "In1.Cu",
+        "below": "In2.Cu",
+        "height_mm": 0.18,
+        "plies": [
+          {
+            "er": 3.7,
+            "height_mm": 0.18,
+            "material": "FR4",
+            "type": "core"
+          }
+        ]
+      },
+      {
+        "above": "In2.Cu",
+        "below": "In3.Cu",
+        "height_mm": 0.3,
+        "plies": [
+          {
+            "er": 4.4,
+            "height_mm": 0.3,
+            "material": "FR4",
+            "type": "prepreg"
+          }
+        ]
+      },
+      {
+        "above": "In3.Cu",
+        "below": "In4.Cu",
+        "height_mm": 0.59,
+        "plies": [
+          {
+            "er": 4.2,
+            "height_mm": 0.59,
+            "material": "FR4",
+            "type": "core"
+          }
+        ]
+      },
+      {
+        "above": "In4.Cu",
+        "below": "B.Cu",
+        "height_mm": 0.16,
+        "plies": [
+          {
+            "er": 4.1,
+            "height_mm": 0.16,
+            "material": "FR4",
+            "type": "prepreg"
+          }
+        ]
+      }
+    ],
+    "layers": [
+      {
+        "id": "F.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.0
+      },
+      {
+        "id": "In1.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.195
+      },
+      {
+        "id": "In2.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.41
+      },
+      {
+        "id": "In3.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 0.745
+      },
+      {
+        "id": "In4.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 1.37
+      },
+      {
+        "id": "B.Cu",
+        "thickness_um": 35.0,
+        "z_mm": 1.565
+      }
+    ],
+    "nominal_mm": 1.6,
+    "warnings": []
+  },
+  "status": "abstain",
+  "warnings": [
+    "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+    "Reference metal is sampled only under each arm, not along the complete route.",
+    "Direct returns are same-net through conductors touching all sampled plane regions. Distance is centre to centre, not a pass threshold.",
+    "Stub length runs from the tap midplane to the outer copper face. Quarter-wave cases use uniform extreme gap permittivities; no pad, end or loading corrections.",
+    "No backdrill, capacitor path, launch impedance, resonance prediction or via S-parameters."
+  ]
+}

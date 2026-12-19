@@ -1,0 +1,31 @@
+{
+  "format": "pcbphys.si/1",
+  "stackup": {
+    "kind": "stripline",
+    "height_mm": 0.2,
+    "thickness_mm": 0,
+    "er": 4,
+    "source": "ideal lossless homogeneous reference"
+  },
+  "loss": {
+    "model": "lossless"
+  },
+  "reference_ohm": 50,
+  "sweep": {
+    "start_hz": 0,
+    "stop_hz": 6000000000,
+    "points": 301
+  },
+  "edge": {
+    "rise_ps": 180,
+    "incident_v": 1
+  },
+  "name": "Symmetric stripline control",
+  "segments": [
+    {
+      "length_mm": 50,
+      "width_mm": 0.2,
+      "gap_mm": 0.2
+    }
+  ]
+}

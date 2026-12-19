@@ -1,0 +1,239 @@
+{
+  "scope": "Single Python process. Timings exclude imports, output JSON/file writing and rendering.",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "openblas_num_threads": "1",
+  "mkl_num_threads": "1",
+  "tasks": {
+    "strip": {
+      "format": "pcbphys.dc.result/1",
+      "result_sha256": "3e407753fa874a747df24facd0db062d3351777a78932bc7365362519af1d454",
+      "levels": 2,
+      "mesh_nodes": 1679,
+      "triangles": 3168,
+      "ports": 1,
+      "observations": 1,
+      "first_in_process_ms": 369.923,
+      "full_extraction": {
+        "trials": 5,
+        "median_ms": 28.2125,
+        "min_ms": 27.8908,
+        "max_ms": 29.2282
+      },
+      "reload_from_json": {
+        "trials": 20,
+        "median_ms": 0.22445,
+        "min_ms": 0.2016,
+        "max_ms": 0.4536
+      },
+      "batch": [
+        {
+          "trials": 15,
+          "median_ms": 0.0638,
+          "min_ms": 0.0621,
+          "max_ms": 0.5099,
+          "rows": 1,
+          "accepted_rows": 1,
+          "rows_per_s": 15673.981191222572
+        },
+        {
+          "trials": 15,
+          "median_ms": 0.1072,
+          "min_ms": 0.0923,
+          "max_ms": 0.3935,
+          "rows": 1000,
+          "accepted_rows": 1000,
+          "rows_per_s": 9328358.208955223
+        },
+        {
+          "trials": 15,
+          "median_ms": 8.4831,
+          "min_ms": 6.8067,
+          "max_ms": 9.6384,
+          "rows": 100000,
+          "accepted_rows": 100000,
+          "rows_per_s": 11788143.485282503
+        }
+      ]
+    },
+    "kicad/dc_via": {
+      "format": "pcbphys.dc.result/1",
+      "result_sha256": "6d5269c824a0823e4739cb7d9387bf1cb46bb31b6881933fb0eac8ba3b2da3cc",
+      "levels": 2,
+      "mesh_nodes": 4868,
+      "triangles": 8560,
+      "ports": 1,
+      "observations": 1,
+      "first_in_process_ms": 190.9843,
+      "full_extraction": {
+        "trials": 5,
+        "median_ms": 55.1539,
+        "min_ms": 48.0534,
+        "max_ms": 59.871
+      },
+      "reload_from_json": {
+        "trials": 20,
+        "median_ms": 0.23049999999999998,
+        "min_ms": 0.204,
+        "max_ms": 0.4562
+      },
+      "batch": [
+        {
+          "trials": 15,
+          "median_ms": 0.0459,
+          "min_ms": 0.0452,
+          "max_ms": 0.1057,
+          "rows": 1,
+          "accepted_rows": 1,
+          "rows_per_s": 21786.492374727666
+        },
+        {
+          "trials": 15,
+          "median_ms": 0.0709,
+          "min_ms": 0.065,
+          "max_ms": 0.3257,
+          "rows": 1000,
+          "accepted_rows": 1000,
+          "rows_per_s": 14104372.355430182
+        },
+        {
+          "trials": 15,
+          "median_ms": 5.759,
+          "min_ms": 4.9578,
+          "max_ms": 6.5653,
+          "rows": 100000,
+          "accepted_rows": 100000,
+          "rows_per_s": 17364125.716270186
+        }
+      ]
+    },
+    "shared_return": {
+      "format": "pcbphys.dc.result/1",
+      "result_sha256": "e12ca78c42a8b85298234bd1d3e6be046e98ff2f90580c32b0a1ce514ef31d83",
+      "levels": 3,
+      "mesh_nodes": 45261,
+      "triangles": 89344,
+      "ports": 2,
+      "observations": 2,
+      "first_in_process_ms": 748.8808,
+      "full_extraction": {
+        "trials": 5,
+        "median_ms": 699.5159,
+        "min_ms": 697.704,
+        "max_ms": 701.7317
+      },
+      "reload_from_json": {
+        "trials": 20,
+        "median_ms": 0.4054,
+        "min_ms": 0.3785,
+        "max_ms": 0.7389
+      },
+      "batch": [
+        {
+          "trials": 15,
+          "median_ms": 0.0716,
+          "min_ms": 0.0705,
+          "max_ms": 0.1952,
+          "rows": 1,
+          "accepted_rows": 1,
+          "rows_per_s": 13966.480446927375
+        },
+        {
+          "trials": 15,
+          "median_ms": 0.1952,
+          "min_ms": 0.1914,
+          "max_ms": 0.3,
+          "rows": 1000,
+          "accepted_rows": 813,
+          "rows_per_s": 5122950.819672131
+        },
+        {
+          "trials": 15,
+          "median_ms": 23.5946,
+          "min_ms": 22.3102,
+          "max_ms": 24.7948,
+          "rows": 100000,
+          "accepted_rows": 82528,
+          "rows_per_s": 4238257.906470125
+        }
+      ]
+    }
+  },
+  "return_coupon": {
+    "result_sha256": "23224602c276e19acf7c2f77d74d7683f1ffb91fcef3bd0750c94cdd751d9f5e",
+    "enclosure_sha256": "b07b7db8e2ea905dd684dc6e9633841f0da6e628d4aac4e0ac95e1f209951fc4",
+    "range_sha256": "55ea963894718284e997fbc2920b789cf3c1138db038fd25df5d29af12eb6529",
+    "extraction": {
+      "trials": 5,
+      "median_ms": 307.365,
+      "min_ms": 302.6928,
+      "max_ms": 434.8704
+    },
+    "additional_enclosure": {
+      "trials": 5,
+      "median_ms": 529.5381,
+      "min_ms": 518.3634,
+      "max_ms": 763.8864
+    },
+    "limits": {
+      "trials": 50,
+      "median_ms": 0.5992500000000001,
+      "min_ms": 0.5501,
+      "max_ms": 1.3899
+    },
+    "interval_batch": {
+      "trials": 15,
+      "median_ms": 26.2231,
+      "min_ms": 25.0384,
+      "max_ms": 30.9003,
+      "rows": 100000,
+      "rows_per_s": 3813431.669024639,
+      "all_observation_signs_resolved": 99903,
+      "all_observation_widths_within_tolerance": 0
+    },
+    "adaptive": {
+      "steps": 8,
+      "additional_enclosure": {
+        "trials": 3,
+        "median_ms": 1585.0389,
+        "min_ms": 1513.0498,
+        "max_ms": 1649.2262
+      },
+      "enclosure_sha256": "0fb8c7f96f94b9d75676f4ee275d52cd9b8666e831a143c36261a94bc0f779a8",
+      "range_sha256": "b153e062d4a69223256ea30a45b30cd50d8321768861dd8c0c7015b36c88a24a",
+      "interval_batch": {
+        "trials": 15,
+        "median_ms": 25.0978,
+        "min_ms": 23.2771,
+        "max_ms": 28.1984,
+        "rows": 100000,
+        "rows_per_s": 3984412.976436182,
+        "all_observation_signs_resolved": 100000,
+        "all_observation_widths_within_tolerance": 100000
+      }
+    }
+  },
+  "resistor_bridge": {
+    "basis_sha256": "f434fa6ccd9663a220f570501f02eb6f91d3ed02e46d613761c9fa56c10609c5",
+    "evaluation_sha256": "6d2c9015e6d86b158c7908d7d66b62be31aabc7733c7bd919377af29603501cb",
+    "basis": {
+      "trials": 5,
+      "median_ms": 79.5952,
+      "min_ms": 77.9133,
+      "max_ms": 84.5818
+    },
+    "four_corners_from_basis": {
+      "trials": 25,
+      "median_ms": 3.9239,
+      "min_ms": 3.3466,
+      "max_ms": 4.5961
+    },
+    "four_independent_enclosures": {
+      "trials": 3,
+      "median_ms": 306.8345,
+      "min_ms": 301.8595,
+      "max_ms": 311.7649
+    },
+    "scope": "Small symmetric bridge, same four resistor corners and current box. Independent extractions use their own reference mesh screening."
+  }
+}

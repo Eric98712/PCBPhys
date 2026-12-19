@@ -1,0 +1,80 @@
+[
+  {
+    "height_mm": 1.565,
+    "sides": 48,
+    "fine_edge_mm": 0.05,
+    "nodes": 3780,
+    "status": "ok",
+    "reasons": [],
+    "engine_ohm": 0.0007764696398919243,
+    "thin_ohm": 0.000776659753873925,
+    "relative_difference": -0.00024478412979733744,
+    "flux_indicator": 0.003685665808038395,
+    "through_a_per_a": 0.9999999999999698
+  },
+  {
+    "height_mm": 1.565,
+    "sides": 96,
+    "fine_edge_mm": 0.025,
+    "nodes": 11676,
+    "status": "ok",
+    "reasons": [],
+    "engine_ohm": 0.0007766111015851494,
+    "thin_ohm": 0.000776659753873925,
+    "relative_difference": -6.264298945946045e-05,
+    "flux_indicator": 0.0009001330828529174,
+    "through_a_per_a": 1.0000000000002753
+  },
+  {
+    "height_mm": 1.565,
+    "sides": 192,
+    "fine_edge_mm": 0.0125,
+    "nodes": 44248,
+    "status": "ok",
+    "reasons": [],
+    "engine_ohm": 0.0007766471765988661,
+    "thin_ohm": 0.000776659753873925,
+    "relative_difference": -1.619406052155714e-05,
+    "flux_indicator": 0.00023915275983491912,
+    "through_a_per_a": 0.9999999999994511
+  },
+  {
+    "height_mm": 0.165,
+    "sides": 48,
+    "fine_edge_mm": 0.05,
+    "nodes": 3780,
+    "status": "ok",
+    "reasons": [],
+    "engine_ohm": 0.00019111897985903126,
+    "thin_ohm": 0.00019130909384101327,
+    "relative_difference": -0.0009937529793540012,
+    "flux_indicator": 0.01497395813247064,
+    "through_a_per_a": 0.9999999999999847
+  },
+  {
+    "height_mm": 0.165,
+    "sides": 96,
+    "fine_edge_mm": 0.025,
+    "nodes": 11676,
+    "status": "ok",
+    "reasons": [],
+    "engine_ohm": 0.00019126044155203878,
+    "thin_ohm": 0.00019130909384101327,
+    "relative_difference": -0.00025431247411022984,
+    "flux_indicator": 0.003654981340493955,
+    "through_a_per_a": 1.0000000000000628
+  },
+  {
+    "height_mm": 0.165,
+    "sides": 192,
+    "fine_edge_mm": 0.0125,
+    "nodes": 44248,
+    "status": "ok",
+    "reasons": [],
+    "engine_ohm": 0.00019129651656633862,
+    "thin_ohm": 0.00019130909384101327,
+    "relative_difference": -6.574321388563842e-05,
+    "flux_indicator": 0.000970939351304377,
+    "through_a_per_a": 0.9999999999998913
+  }
+]

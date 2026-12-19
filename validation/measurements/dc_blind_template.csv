@@ -1,0 +1,1 @@
+board_family,batch_id,specimen_id,variant,task_id,role,geometry_sha256,protocol_sha256,prediction_sha256,force_pos,force_neg,sense_pos,sense_neg,current_plus_A,current_minus_A,voltage_plus_uV,voltage_minus_uV,voltage_plus_repeat_uV,copper_temp_start_C,copper_temp_end_C,ambient_C,instrument_id,calibration_id,recontact_id,repeat_id,measurement_time_iso8601,notes

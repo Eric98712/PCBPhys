@@ -1,0 +1,225 @@
+{
+  "batch": {
+    "fresh_cross_sections": {
+      "max_ms": 154.95929999999998,
+      "median_ms": 151.063,
+      "min_ms": 149.26059999999998,
+      "samples_ms": [
+        150.2211,
+        154.89939999999999,
+        149.26059999999998,
+        151.063,
+        152.88549999999998,
+        154.95929999999998,
+        149.286
+      ]
+    },
+    "reuse_cross_sections": {
+      "max_ms": 20.9362,
+      "median_ms": 20.0018,
+      "min_ms": 19.4087,
+      "samples_ms": [
+        20.0018,
+        19.9244,
+        20.0044,
+        20.9362,
+        20.709,
+        19.4087,
+        19.5142
+      ]
+    }
+  },
+  "format": "pcbphys.multilayer.window-timing/1",
+  "hardware_validation": "not_established",
+  "native": {
+    "CM5_MINIMA_3": {
+      "read": {
+        "max_ms": 4869.0319,
+        "median_ms": 4226.1732,
+        "min_ms": 4127.996999999999,
+        "samples_ms": [
+          4869.0319,
+          4226.1732,
+          4127.996999999999
+        ]
+      },
+      "report_sha256": "3be14ab241c2338ef2a8e341072d90b1e678b54f523f43b135776bfc75d2b080",
+      "search_and_solve": {
+        "max_ms": 778.8453999999999,
+        "median_ms": 770.2303999999999,
+        "min_ms": 702.4739,
+        "samples_ms": [
+          778.8453999999999,
+          770.2303999999999,
+          702.4739
+        ]
+      },
+      "total": {
+        "max_ms": 5647.8773,
+        "median_ms": 4996.4036,
+        "min_ms": 4830.470899999999,
+        "samples_ms": [
+          5647.8773,
+          4996.4036,
+          4830.470899999999
+        ]
+      },
+      "tracks": 1884
+    },
+    "One-Air-Max": {
+      "read": {
+        "max_ms": 3909.9496,
+        "median_ms": 3035.0852,
+        "min_ms": 2905.0845999999997,
+        "samples_ms": [
+          2905.0845999999997,
+          3035.0852,
+          3909.9496
+        ]
+      },
+      "report_sha256": "858a8f733ff26f9374c93ecc39f20ac77de51946efe13945561277f13f1af5b2",
+      "search_and_solve": {
+        "max_ms": 2075.8642,
+        "median_ms": 864.6948,
+        "min_ms": 850.0594,
+        "samples_ms": [
+          850.0594,
+          864.6948,
+          2075.8642
+        ]
+      },
+      "total": {
+        "max_ms": 5985.8138,
+        "median_ms": 3899.7799999999997,
+        "min_ms": 3755.144,
+        "samples_ms": [
+          3755.144,
+          3899.7799999999997,
+          5985.8138
+        ]
+      },
+      "tracks": 1638
+    },
+    "kit-dev-coldfire-xilinx_5213": {
+      "read": {
+        "max_ms": 3569.1223,
+        "median_ms": 3376.8936999999996,
+        "min_ms": 3356.6749,
+        "samples_ms": [
+          3376.8936999999996,
+          3569.1223,
+          3356.6749
+        ]
+      },
+      "report_sha256": "f39dd1bff90e712c0d205d5fa48f0a2f4351bd1bcb8ffe8d6eee761a54b24404",
+      "search_and_solve": {
+        "max_ms": 1218.452,
+        "median_ms": 1180.0729999999999,
+        "min_ms": 1173.964,
+        "samples_ms": [
+          1173.964,
+          1218.452,
+          1180.0729999999999
+        ]
+      },
+      "total": {
+        "max_ms": 4787.5743,
+        "median_ms": 4550.8577,
+        "min_ms": 4536.747899999999,
+        "samples_ms": [
+          4550.8577,
+          4787.5743,
+          4536.747899999999
+        ]
+      },
+      "tracks": 2934
+    },
+    "tinytapeout-demo": {
+      "read": {
+        "max_ms": 5917.0044,
+        "median_ms": 5026.6624,
+        "min_ms": 4765.2318,
+        "samples_ms": [
+          5917.0044,
+          4765.2318,
+          5026.6624
+        ]
+      },
+      "report_sha256": "3bc549557de2ba36e0089247cc4bcd34477cc03b13ffd544a63118d822321601",
+      "search_and_solve": {
+        "max_ms": 1587.7201,
+        "median_ms": 1570.3951,
+        "min_ms": 1489.7404,
+        "samples_ms": [
+          1570.3951,
+          1587.7201,
+          1489.7404
+        ]
+      },
+      "total": {
+        "max_ms": 7487.3994999999995,
+        "median_ms": 6516.4028,
+        "min_ms": 6352.9519,
+        "samples_ms": [
+          7487.3994999999995,
+          6352.9519,
+          6516.4028
+        ]
+      },
+      "tracks": 2143
+    },
+    "video": {
+      "read": {
+        "max_ms": 10455.8391,
+        "median_ms": 8616.3542,
+        "min_ms": 8505.3216,
+        "samples_ms": [
+          8616.3542,
+          10455.8391,
+          8505.3216
+        ]
+      },
+      "report_sha256": "2f1ba97c5af19a0f3c51fdd6968f3ad3ebb05f7611f1db6e9950903041a4dd87",
+      "search_and_solve": {
+        "max_ms": 6703.271,
+        "median_ms": 5175.552,
+        "min_ms": 4999.8848,
+        "samples_ms": [
+          5175.552,
+          6703.271,
+          4999.8848
+        ]
+      },
+      "total": {
+        "max_ms": 17159.110099999998,
+        "median_ms": 13791.9062,
+        "min_ms": 13505.2064,
+        "samples_ms": [
+          13791.9062,
+          17159.110099999998,
+          13505.2064
+        ]
+      },
+      "tracks": 7932
+    }
+  },
+  "result_sha256": "dd22bde6984ff067bb6b276e96fe283b2d243f382765bceacf9f96e82c1dc5a4",
+  "scope": "Separate native geometry capture and window search + solve. Each native trial clears section cache and starts KiCad Python. Batch times are totals over all in-memory JSONL tasks with whole-result cache disabled. No process startup for main Python, file output, or performance guarantee.",
+  "script_sha256": "b963e17c9f7c1bf119d3cbe6125c326697c89551bb0a8dc49ec3dae6b4389383",
+  "stream_rows": 22,
+  "stream_sha256": "f643815fe9a98eaccc158093bf83ee08606e9d4cc812cb13eba2c485a5589f9d",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "versions": {
+    "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "version": "0.6.0"
+  },
+  "windows_sha256": "55a99f1e52d0723c80c58aac618bd45376b3134d16536fb39678170ccf87cee9"
+}

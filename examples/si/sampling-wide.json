@@ -1,0 +1,43 @@
+{
+  "format": "pcbphys.si/1",
+  "stackup": {
+    "kind": "microstrip",
+    "height_mm": 0.2,
+    "thickness_mm": 0.035,
+    "er": 4.2,
+    "source": "Nominal SI test coupon, no mask or dielectric tolerance included"
+  },
+  "loss": {
+    "model": "lossless"
+  },
+  "reference_ohm": 50,
+  "sweep": {
+    "start_hz": 0,
+    "stop_hz": 6000000000,
+    "points": 301
+  },
+  "edge": {
+    "rise_ps": 280,
+    "incident_v": 1,
+    "window_ps": 9000
+  },
+  "name": "Increased spacing for the same sensing circuit",
+  "segments": [
+    {
+      "width_mm": 0.4,
+      "gap_mm": 0.8,
+      "length_mm": 50
+    }
+  ],
+  "victim": {
+    "near": {
+      "resistance_ohm": 50,
+      "capacitance_pf": 0
+    },
+    "far": {
+      "resistance_ohm": 1000000,
+      "capacitance_pf": 5
+    },
+    "source": "Illustrative small-signal shunts, not an ADC device model"
+  }
+}

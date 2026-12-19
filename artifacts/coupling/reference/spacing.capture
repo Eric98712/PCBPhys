@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "absolute_error": 0.002162377713510371,
+    "path": "partial-4-fdtd.s4p",
+    "port_order": [
+      "near1",
+      "near2",
+      "far1",
+      "far2"
+    ],
+    "prediction_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
+    "sha256": "34bf5ae8938804c69b78aa2f7eedc3e38dc804f7faf4dcd134d079fa448c1561"
+  },
+  "calibration": "Solve B = S A at equal real 50 ohm ports. No calibration or fixture removal.",
+  "candidate": {
+    "absolute_error": 0.000915629104120413,
+    "path": "partial-4-wide-fdtd.s4p",
+    "port_order": [
+      "near1",
+      "near2",
+      "far1",
+      "far2"
+    ],
+    "prediction_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
+    "sha256": "4cc80a6e5c62b0b3da87f20b253c55497d2941c7da852c6994421c1ef02beea6"
+  },
+  "format": "pcbphys.s4p/1",
+  "max_hz": 2000000000.0,
+  "max_passivity_excess": 0.01,
+  "max_reciprocity_abs": 0.002,
+  "min_hz": 250000000.0,
+  "provenance": "numerical",
+  "reference_ohm": 50.0,
+  "reference_planes": "At finite vertical ports. Ideal line model uses corresponding ends without launch fields.",
+  "source": "openEMS four independent drives, finest stored grid for each spacing. Numerical demonstration.",
+  "uncertainty_source": "Screening perturbation only. Larger medium-to-fine complex change of NEXT and FEXT plus largest matrix change after trimming 20% of the time samples. No discretization bound or measurement uncertainty claim."
+}

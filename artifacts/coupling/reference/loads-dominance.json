@@ -1,0 +1,101 @@
+{
+  "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+  "format": "pcbphys.loads.shared-passive/1",
+  "hardware_validation": "not_established",
+  "helper_sha256": "b7d0848f4b3bbe7e9ce2e899fe55b02bcbdd9ad77f19ce05f13e70ac71c385ba",
+  "isolated_sha256": "b0da950def7038460114681a474ed1b8af9d99eadc8abff6afe3f7d72e1f1d4c",
+  "ngspice_sha256": "33d3c24670c6e00807320a041e8bf1559800ac414e84f055920135eab0e43caa",
+  "pair_sha256": "2892be22bc81f5f5bb03510eb028d5c4653abea7271ad143b70ad65c88a259ed",
+  "records": {
+    "independent_p2": {
+      "far2": {
+        "critical_frequency_hz": 1667968750.0,
+        "max_bracket_width": 1.1102230246251565e-16,
+        "min_drive_transfer": 1.831621031705594e-05,
+        "points": 2560,
+        "upper_factor": 0.5921511578413351
+      },
+      "near2": {
+        "critical_frequency_hz": 82812500.0,
+        "max_bracket_width": 5.551115123125783e-17,
+        "min_drive_transfer": 4.052440982186546e-05,
+        "points": 2560,
+        "upper_factor": 0.3264594020946203
+      }
+    },
+    "model": {
+      "far2": {
+        "critical_frequency_hz": 1662500000.0,
+        "max_bracket_width": 1.1102230246251565e-16,
+        "min_drive_transfer": 0.0002930648800501925,
+        "points": 160,
+        "upper_factor": 0.5920547895411724
+      },
+      "near2": {
+        "critical_frequency_hz": 87500000.0,
+        "max_bracket_width": 5.551115123125783e-17,
+        "min_drive_transfer": 0.000648351780166527,
+        "points": 160,
+        "upper_factor": 0.32646207480415224
+      }
+    },
+    "ngspice_1": {
+      "far2": {
+        "critical_frequency_hz": 1700000000.0,
+        "max_bracket_width": 1.1102230246251565e-16,
+        "min_drive_transfer": 0.002337322341895689,
+        "points": 20,
+        "upper_factor": 0.5913095358363311
+      },
+      "near2": {
+        "critical_frequency_hz": 100000000.0,
+        "max_bracket_width": 5.551115123125783e-17,
+        "min_drive_transfer": 0.00517935898045394,
+        "points": 20,
+        "upper_factor": 0.3264604266447735
+      }
+    },
+    "ngspice_2": {
+      "far2": {
+        "critical_frequency_hz": 1700000000.0,
+        "max_bracket_width": 1.1102230246251565e-16,
+        "min_drive_transfer": 0.002337313146307225,
+        "points": 20,
+        "upper_factor": 0.5915120455140433
+      },
+      "near2": {
+        "critical_frequency_hz": 100000000.0,
+        "max_bracket_width": 5.551115123125783e-17,
+        "min_drive_transfer": 0.0051793490962009055,
+        "points": 20,
+        "upper_factor": 0.3264601962924794
+      }
+    },
+    "ngspice_4": {
+      "far2": {
+        "critical_frequency_hz": 1700000000.0,
+        "max_bracket_width": 1.1102230246251565e-16,
+        "min_drive_transfer": 0.0023373108474174964,
+        "points": 20,
+        "upper_factor": 0.591562661066551
+      },
+      "near2": {
+        "critical_frequency_hz": 100000000.0,
+        "max_bracket_width": 5.551115123125783e-17,
+        "min_drive_transfer": 0.0051793466251460665,
+        "points": 20,
+        "upper_factor": 0.32646013870447405
+      }
+    }
+  },
+  "result_sha256": "8ff738e806b08393942abe0f92df55d40d52f007bc553e6dbc4a16f41e570da4",
+  "scope": "The same single passive termination on both boards at each sampled frequency, all other ports matched. Independent sign test and bisection. Numerical comparisons, no continuum or hardware bound.",
+  "script_sha256": "f3808507d57ae2a8bb480ddb2266a1b726be42c00eedc180da267e1c396663fe",
+  "summary": {
+    "independent_p2": 0.5921511578413351,
+    "model": 0.5920547895411724,
+    "ngspice_1": 0.5913095358363311,
+    "ngspice_2": 0.5915120455140433,
+    "ngspice_4": 0.591562661066551
+  }
+}

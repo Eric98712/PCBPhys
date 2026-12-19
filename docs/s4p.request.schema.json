@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "Capture": {
+      "additionalProperties": false,
+      "properties": {
+        "absolute_error": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Declared absolute amplitude uncertainty per sample. Use null if unknown.",
+          "title": "Absolute Error"
+        },
+        "path": {
+          "description": "Relative .s4p filename inside the manifest folder",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "port_order": {
+          "description": "Physical labels of file ports 1 through 4, in that order",
+          "items": {
+            "enum": [
+              "near1",
+              "near2",
+              "far1",
+              "far2"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Port Order",
+          "type": "array"
+        },
+        "prediction_sha256": {
+          "description": "result_sha256 from this exact coupling report",
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Prediction Sha256",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "prediction_sha256",
+        "port_order",
+        "absolute_error"
+      ],
+      "title": "Capture",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "baseline": {
+      "$ref": "#/$defs/Capture"
+    },
+    "calibration": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Calibration",
+      "type": "string"
+    },
+    "candidate": {
+      "$ref": "#/$defs/Capture"
+    },
+    "format": {
+      "const": "pcbphys.s4p/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "max_hz": {
+      "minimum": 0,
+      "title": "Max Hz",
+      "type": "number"
+    },
+    "max_passivity_excess": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Max Passivity Excess",
+      "type": "number"
+    },
+    "max_reciprocity_abs": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Max Reciprocity Abs",
+      "type": "number"
+    },
+    "min_hz": {
+      "minimum": 0,
+      "title": "Min Hz",
+      "type": "number"
+    },
+    "provenance": {
+      "enum": [
+        "numerical",
+        "measured"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "reference_ohm": {
+      "maximum": 100000.0,
+      "minimum": 0.1,
+      "title": "Reference Ohm",
+      "type": "number"
+    },
+    "reference_planes": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Reference Planes",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Source",
+      "type": "string"
+    },
+    "uncertainty_source": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Uncertainty Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "provenance",
+    "source",
+    "calibration",
+    "reference_planes",
+    "uncertainty_source",
+    "reference_ohm",
+    "min_hz",
+    "max_hz",
+    "max_reciprocity_abs",
+    "max_passivity_excess",
+    "baseline",
+    "candidate"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

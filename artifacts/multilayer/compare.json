@@ -1,0 +1,655 @@
+{
+  "decision": "right_lower",
+  "format": "pcbphys.si.comparison/1",
+  "geometry": {
+    "left": {
+      "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
+      "clearance_mm": 2.0,
+      "net_names": [
+        "AGG",
+        "VIC"
+      ],
+      "port_inset_mm": 3.0,
+      "reference_layers": [
+        "In1.Cu",
+        "In3.Cu"
+      ],
+      "reference_net": "GND",
+      "reference_vias_mm": [
+        [
+          96.0,
+          81.0
+        ],
+        [
+          154.0,
+          81.0
+        ]
+      ],
+      "resolved_stackup": {
+        "er": 4.4,
+        "height_mm": 0.3,
+        "kind": "stripline",
+        "lower_plies": [
+          {
+            "er": 4.4,
+            "height_mm": 0.3
+          }
+        ],
+        "side_er": 3.7,
+        "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+        "thickness_mm": 0.035,
+        "upper_plies": [
+          {
+            "er": 3.7,
+            "height_mm": 0.18
+          }
+        ]
+      },
+      "signal_layer": "In2.Cu",
+      "slices": [
+        [
+          {
+            "end_mm": [
+              150.0,
+              76.0
+            ],
+            "start_mm": [
+              100.0,
+              76.0
+            ],
+            "uuid": "0b9e5ff1-66cf-5c26-b149-1ede740ec8fd"
+          },
+          {
+            "end_mm": [
+              150.0,
+              77.0
+            ],
+            "start_mm": [
+              100.0,
+              77.0
+            ],
+            "uuid": "cbee8ea0-6e38-5af6-bfc3-37164ed63d05"
+          }
+        ]
+      ],
+      "stackup": {
+        "copper_count": 6,
+        "face_to_face_mm": 1.6,
+        "gaps": [
+          {
+            "above": "F.Cu",
+            "below": "In1.Cu",
+            "height_mm": 0.16,
+            "plies": [
+              {
+                "er": 4.1,
+                "height_mm": 0.16,
+                "material": "FR4",
+                "type": "prepreg"
+              }
+            ]
+          },
+          {
+            "above": "In1.Cu",
+            "below": "In2.Cu",
+            "height_mm": 0.18,
+            "plies": [
+              {
+                "er": 3.7,
+                "height_mm": 0.18,
+                "material": "FR4",
+                "type": "core"
+              }
+            ]
+          },
+          {
+            "above": "In2.Cu",
+            "below": "In3.Cu",
+            "height_mm": 0.3,
+            "plies": [
+              {
+                "er": 4.4,
+                "height_mm": 0.3,
+                "material": "FR4",
+                "type": "prepreg"
+              }
+            ]
+          },
+          {
+            "above": "In3.Cu",
+            "below": "In4.Cu",
+            "height_mm": 0.59,
+            "plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.59,
+                "material": "FR4",
+                "type": "core"
+              }
+            ]
+          },
+          {
+            "above": "In4.Cu",
+            "below": "B.Cu",
+            "height_mm": 0.16,
+            "plies": [
+              {
+                "er": 4.1,
+                "height_mm": 0.16,
+                "material": "FR4",
+                "type": "prepreg"
+              }
+            ]
+          }
+        ],
+        "layers": [
+          {
+            "id": "F.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.0
+          },
+          {
+            "id": "In1.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.195
+          },
+          {
+            "id": "In2.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.41
+          },
+          {
+            "id": "In3.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.745
+          },
+          {
+            "id": "In4.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 1.37
+          },
+          {
+            "id": "B.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 1.565
+          }
+        ],
+        "nominal_mm": 1.6,
+        "warnings": []
+      },
+      "type": "kicad",
+      "warnings": [
+        "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+        "Only the selected segment between ideal port planes enters this model. No launch, via or stub S parameters.",
+        "References are treated as equipotential sheets. Deeper layers behind them, mask and dispersion of local geometry are excluded."
+      ]
+    },
+    "right": {
+      "board_sha256": "0bfb6e81503075c01db33e446d7c88f36a725d1d57b7647afadcc9d435f167af",
+      "clearance_mm": 2.0,
+      "net_names": [
+        "AGG",
+        "VIC"
+      ],
+      "port_inset_mm": 3.0,
+      "reference_layers": [
+        "In1.Cu",
+        "In3.Cu"
+      ],
+      "reference_net": "GND",
+      "reference_vias_mm": [
+        [
+          96.0,
+          81.0
+        ],
+        [
+          154.0,
+          81.0
+        ]
+      ],
+      "resolved_stackup": {
+        "er": 4.4,
+        "height_mm": 0.3,
+        "kind": "stripline",
+        "lower_plies": [
+          {
+            "er": 4.4,
+            "height_mm": 0.3
+          }
+        ],
+        "side_er": 3.7,
+        "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+        "thickness_mm": 0.035,
+        "upper_plies": [
+          {
+            "er": 3.7,
+            "height_mm": 0.18
+          }
+        ]
+      },
+      "signal_layer": "In2.Cu",
+      "slices": [
+        [
+          {
+            "end_mm": [
+              150.0,
+              76.0
+            ],
+            "start_mm": [
+              100.0,
+              76.0
+            ],
+            "uuid": "0b9e5ff1-66cf-5c26-b149-1ede740ec8fd"
+          },
+          {
+            "end_mm": [
+              150.0,
+              77.4
+            ],
+            "start_mm": [
+              100.0,
+              77.4
+            ],
+            "uuid": "cbee8ea0-6e38-5af6-bfc3-37164ed63d05"
+          }
+        ]
+      ],
+      "stackup": {
+        "copper_count": 6,
+        "face_to_face_mm": 1.6,
+        "gaps": [
+          {
+            "above": "F.Cu",
+            "below": "In1.Cu",
+            "height_mm": 0.16,
+            "plies": [
+              {
+                "er": 4.1,
+                "height_mm": 0.16,
+                "material": "FR4",
+                "type": "prepreg"
+              }
+            ]
+          },
+          {
+            "above": "In1.Cu",
+            "below": "In2.Cu",
+            "height_mm": 0.18,
+            "plies": [
+              {
+                "er": 3.7,
+                "height_mm": 0.18,
+                "material": "FR4",
+                "type": "core"
+              }
+            ]
+          },
+          {
+            "above": "In2.Cu",
+            "below": "In3.Cu",
+            "height_mm": 0.3,
+            "plies": [
+              {
+                "er": 4.4,
+                "height_mm": 0.3,
+                "material": "FR4",
+                "type": "prepreg"
+              }
+            ]
+          },
+          {
+            "above": "In3.Cu",
+            "below": "In4.Cu",
+            "height_mm": 0.59,
+            "plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.59,
+                "material": "FR4",
+                "type": "core"
+              }
+            ]
+          },
+          {
+            "above": "In4.Cu",
+            "below": "B.Cu",
+            "height_mm": 0.16,
+            "plies": [
+              {
+                "er": 4.1,
+                "height_mm": 0.16,
+                "material": "FR4",
+                "type": "prepreg"
+              }
+            ]
+          }
+        ],
+        "layers": [
+          {
+            "id": "F.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.0
+          },
+          {
+            "id": "In1.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.195
+          },
+          {
+            "id": "In2.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.41
+          },
+          {
+            "id": "In3.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 0.745
+          },
+          {
+            "id": "In4.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 1.37
+          },
+          {
+            "id": "B.Cu",
+            "thickness_um": 35.0,
+            "z_mm": 1.565
+          }
+        ],
+        "nominal_mm": 1.6,
+        "warnings": []
+      },
+      "type": "kicad",
+      "warnings": [
+        "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+        "Only the selected segment between ideal port planes enters this model. No launch, via or stub S parameters.",
+        "References are treated as equipotential sheets. Deeper layers behind them, mask and dispersion of local geometry are excluded."
+      ]
+    }
+  },
+  "hardware_validation": "not_established",
+  "left_specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 280.0,
+      "window_ps": 9000.0
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "path": "boards/buried-6.kicad_pcb",
+      "port_inset_mm": 3.0,
+      "reference_net": "GND",
+      "side_er": 3.7,
+      "signal_layer": "In2.Cu"
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "buried-6",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": "from_board",
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": {
+      "far": {
+        "capacitance_pf": 5.0,
+        "resistance_ohm": 1000000.0
+      },
+      "near": {
+        "capacitance_pf": 0.0,
+        "resistance_ohm": 50.0
+      },
+      "source": "Illustrative small-signal shunts, not an ADC device model"
+    }
+  },
+  "margin": 1e-05,
+  "metric": "loaded_far_peak_v",
+  "name": "buried-6",
+  "provenance": {
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "input_sha256": "8f777f284e38114cb347c9ba205892c17d331b8ff9ce3e42d454ab23cc5edce3",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "result_sha256": "a4d9de37bcd958d6bc42d14bd1314f089a753c7e5708a107a1431a8fe63b29ef",
+  "right_input_sha256": "d8f5792b8393ce35180613327e0f1a6c877715f8105b42ed1ff198ac9ca94980",
+  "right_name": "buried-6-wide",
+  "right_specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 280.0,
+      "window_ps": 9000.0
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "path": "boards/buried-6-wide.kicad_pcb",
+      "port_inset_mm": 3.0,
+      "reference_net": "GND",
+      "side_er": 3.7,
+      "signal_layer": "In2.Cu"
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "buried-6-wide",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": "from_board",
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": {
+      "far": {
+        "capacitance_pf": 5.0,
+        "resistance_ohm": 1000000.0
+      },
+      "near": {
+        "capacitance_pf": 0.0,
+        "resistance_ohm": 50.0
+      },
+      "source": "Illustrative small-signal shunts, not an ADC device model"
+    }
+  },
+  "rows": [
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "fext_peak_v": 2.1217464059547324e-07,
+          "loaded_far_peak_v": 3.2772406978259176e-07,
+          "loaded_near_peak_v": 7.471747545493169e-07,
+          "max_differential_insertion_loss_db": 6.760585040709033e-05,
+          "max_differential_reflected_fraction": 2.90177881750453e-05,
+          "max_fext_abs": 3.259831816869105e-07,
+          "max_flight_ps": 0.00031927904541362295,
+          "max_insertion_loss_db": 6.413314803005443e-05,
+          "max_next_abs": 1.4285365690543117e-06,
+          "max_reflected_fraction": 2.8265141889236012e-05,
+          "max_s11_abs": 5.331648267356548e-05,
+          "max_sdd11_abs": 5.473973239211727e-05,
+          "max_through_v": 3.721631891551169e-10,
+          "max_z_deviation_ohm": 0.00242577227552232,
+          "mode_skew_ps": 5.906068565764144e-06,
+          "next_peak_v": 7.502159925700663e-07
+        },
+        "metrics": {
+          "fext_peak_v": 0.0002917336992028723,
+          "loaded_far_peak_v": 0.00044186557152084855,
+          "loaded_near_peak_v": 0.0018178722456771565,
+          "max_differential_insertion_loss_db": 0.08522194496360345,
+          "max_differential_reflected_fraction": 0.06987738111785094,
+          "max_fext_abs": 0.0013954094894323172,
+          "max_flight_ps": 332.4489378222853,
+          "max_insertion_loss_db": 0.08090276883046006,
+          "max_next_abs": 0.003603107953264647,
+          "max_reflected_fraction": 0.06805832889911155,
+          "max_s11_abs": 0.13580213543075795,
+          "max_sdd11_abs": 0.13939798642171342,
+          "max_through_v": 1.000000002212205,
+          "max_z_deviation_ohm": 6.545629852926631,
+          "mode_skew_ps": 0.07243260222679737,
+          "next_peak_v": 0.001819052218739401
+        },
+        "quality": {
+          "extent_relative_change": 1.0965285346387077e-08,
+          "extent_s_change_abs": 1.0720440148244481e-08,
+          "frequency_step_times_flight": 0.006648978756445706,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000009,
+          "max_transverse_wavelength_fraction": 0.06816979216926354,
+          "mesh_relative_change": 5.581255791253792e-05,
+          "mesh_s_change_abs": 5.333468211723116e-05,
+          "midpoint_interpolation_change_abs": 0.00022630605926163557,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 166.66666666666669,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 5.422881824146408e-09,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 2.770716622009506e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 4.887079942979397e-08,
+              "loaded_far_peak_v": 7.330805465379127e-09,
+              "loaded_near_peak_v": 6.4794639033534385e-09,
+              "max_differential_reflected_fraction": 1.3048585423558468e-06,
+              "max_reflected_fraction": 1.2928004890777611e-06,
+              "max_through_v": 8.751221969305334e-12,
+              "next_peak_v": 9.218691645121457e-09
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 8.557767803641161e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 631.057367215158,
+            "victim_tail_abs": 7.75740385014316e-12,
+            "wrap_change_abs": 3.633766620936285e-10
+          },
+          "unitarity_max_abs": 8.881784197001252e-16
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.00040033558980838554,
+      "observed_change_sum": 4.4477253002586886e-07,
+      "right": {
+        "metric_changes": {
+          "fext_peak_v": 7.740576468206697e-08,
+          "loaded_far_peak_v": 1.170484602432771e-07,
+          "loaded_near_peak_v": 5.011912759611352e-07,
+          "max_differential_insertion_loss_db": 6.737604309990652e-05,
+          "max_differential_reflected_fraction": 2.958794956195443e-05,
+          "max_fext_abs": 1.582206875980186e-07,
+          "max_flight_ps": 0.0003212762255202506,
+          "max_insertion_loss_db": 6.60361409425686e-05,
+          "max_next_abs": 1.0439526886243835e-06,
+          "max_reflected_fraction": 2.9085661684913333e-05,
+          "max_s11_abs": 5.4942045094569236e-05,
+          "max_sdd11_abs": 5.5923017281828136e-05,
+          "max_through_v": 3.721984942473e-10,
+          "max_z_deviation_ohm": 0.0024842011944343767,
+          "mode_skew_ps": 8.497131091189658e-06,
+          "next_peak_v": 4.987994404493669e-07
+        },
+        "metrics": {
+          "fext_peak_v": 3.123364454908209e-05,
+          "loaded_far_peak_v": 4.152998171246299e-05,
+          "loaded_near_peak_v": 0.00016100702472066026,
+          "max_differential_insertion_loss_db": 0.08121056130113359,
+          "max_differential_reflected_fraction": 0.06821287076235344,
+          "max_fext_abs": 0.00018821093444278142,
+          "max_flight_ps": 332.41746886568467,
+          "max_insertion_loss_db": 0.08082783812524341,
+          "max_next_abs": 0.00032004916684467055,
+          "max_reflected_fraction": 0.0680517173388934,
+          "max_s11_abs": 0.1357904995116738,
+          "max_sdd11_abs": 0.13610904918141847,
+          "max_through_v": 1.0000000022125748,
+          "max_z_deviation_ohm": 6.399703462540771,
+          "mode_skew_ps": 0.009973843047760056,
+          "next_peak_v": 0.00016115371628594663
+        },
+        "quality": {
+          "extent_relative_change": 1.0926305193947883e-08,
+          "extent_s_change_abs": 1.0721454108735869e-08,
+          "frequency_step_times_flight": 0.006648349377313693,
+          "highest_model_frequency_hz": 7857142857.142858,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000013,
+          "max_transverse_wavelength_fraction": 0.09016004770773564,
+          "mesh_relative_change": 5.696578467562219e-05,
+          "mesh_s_change_abs": 5.4959784457018034e-05,
+          "midpoint_interpolation_change_abs": 0.00022629802909660015,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 166.66666666666669,
+          "time": {
+            "dt_ps": 4.375,
+            "extent_step_change_abs": 5.42334312181314e-09,
+            "frequency_step_hz": 22045855.37918871,
+            "highest_bin_hz": 7848324514.991181,
+            "mesh_step_change_abs": 2.828610013162758e-05,
+            "peak_sampling_changes": {
+              "fext_peak_v": 1.0521461698740318e-08,
+              "loaded_far_peak_v": 7.410148861707044e-11,
+              "loaded_near_peak_v": 2.8799803593099107e-09,
+              "max_differential_reflected_fraction": 1.2960645320581055e-06,
+              "max_reflected_fraction": 1.2919203160183246e-06,
+              "max_through_v": 8.781197990970213e-12,
+              "next_peak_v": 2.9282591331109345e-10
+            },
+            "period_ps": 45360.00000000001,
+            "precursor_max_abs": 8.354215066475393e-09,
+            "samples_per_rise": 64,
+            "victim_rc_screen_ps": 631.0491631143061,
+            "victim_tail_abs": 6.441374410550945e-13,
+            "wrap_change_abs": 3.633817691195418e-10
+          },
+          "unitarity_max_abs": 6.661338147750939e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "id": "nominal"
+      }
+    }
+  ],
+  "scope": "quasi_tem_passive_symmetric",
+  "scope_note": "Lower is preferred. Nominal and finite paired scenarios only. Observed changes are not error bounds.",
+  "spec_sha256": "aa0785f80b7a8be73bee28bae77908a2a02971ac5da86e49fdde8b78fb505cc6",
+  "status": "ok"
+}

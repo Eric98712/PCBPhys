@@ -1,0 +1,20 @@
+{
+  "format": "pcbphys.loop/1",
+  "er": 4.4,
+  "test_frequency_hz": 100000000,
+  "reference_ohm": 50,
+  "name": "barrel-6-far In2–In3",
+  "geometry": {
+    "kind": "via_board",
+    "path": "boards/barrel-6-far.kicad_pcb",
+    "net": "SIG",
+    "reference_net": "GND",
+    "drill_basis": "finished",
+    "plating_um": 20,
+    "reference_layers": [
+      "In2.Cu",
+      "In3.Cu"
+    ]
+  },
+  "source": "Six-layer ideal coupon, plated barrel between two selected adjacent grounds. Nominal finished drill."
+}

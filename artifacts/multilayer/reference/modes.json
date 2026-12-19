@@ -1,0 +1,2984 @@
+{
+  "dimensions_mm": {
+    "copper": 0.035,
+    "gap": 0.76,
+    "length": 50.0,
+    "width": 0.24
+  },
+  "fast": {
+    "buried-4": {
+      "phase_delay_ps": [
+        341.8014860787325,
+        341.80148607873247
+      ],
+      "result_sha256": "f7b9469c39e3df613c578a576d8f218a496b8a591216cbaca8acec4658f49ea4"
+    },
+    "buried-6": {
+      "phase_delay_ps": [
+        332.3765052200585,
+        332.4489378222853
+      ],
+      "result_sha256": "2351d252e2e830c23325acfd184f3272a62f4cc02043d9160a5b0e9156122f70"
+    }
+  },
+  "format": "pcbphys.multilayer.modes/1",
+  "geometry": {
+    "buried-4": {
+      "lower": [
+        0.2,
+        4.2
+      ],
+      "side_er": 4.2,
+      "upper": [
+        0.2,
+        4.2
+      ]
+    },
+    "buried-6": {
+      "lower": [
+        0.3,
+        4.4
+      ],
+      "side_er": 3.7,
+      "upper": [
+        0.18,
+        3.7
+      ]
+    }
+  },
+  "hardware_validation": "not_established",
+  "records": {
+    "4-uniform": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0018448778772674431,
+            "curl_energy": 5.530414461176397e-24,
+            "denominator": 0.3018458294488344,
+            "dofs": 15799,
+            "effective_er": 4.200000000000031,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 341.8014860787338,
+            "residual": [
+              1.1846280592059711e-07,
+              6.1992543701963566e-12,
+              4.190401248216347e-09
+            ],
+            "transverse_dielectric_energy": 1.267752483685114
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.011530486674590439,
+            "curl_energy": 2.469991848988977e-24,
+            "denominator": 0.3018458302662943,
+            "dofs": 15799,
+            "effective_er": 4.2000000000000055,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 341.8014860787327,
+            "residual": [
+              1.9995406974725065e-08,
+              2.800862319118986e-12,
+              8.684497565525362e-10
+            ],
+            "transverse_dielectric_energy": 1.2677524871184378
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.029518045921926694,
+            "curl_energy": 9.763111796696516e-24,
+            "denominator": 0.30184583031716716,
+            "dofs": 15799,
+            "effective_er": 4.1999999999999975,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 341.80148607873235,
+            "residual": [
+              8.471819827772022e-09,
+              7.565417935755692e-13,
+              3.1642655162755773e-10
+            ],
+            "transverse_dielectric_energy": 1.2677524873321016
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0018448779245745725,
+            "curl_energy": 1.1461675217395389e-22,
+            "denominator": 0.2975282098273959,
+            "dofs": 15700,
+            "effective_er": 4.200000000004344,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 341.8014860789092,
+            "residual": [
+              1.0335271133108953e-06,
+              1.0692232670677034e-10,
+              2.983179125948254e-08
+            ],
+            "transverse_dielectric_energy": 1.2496184812763553
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.011530486701446194,
+            "curl_energy": 6.045537956286206e-23,
+            "denominator": 0.2975282086330979,
+            "dofs": 15700,
+            "effective_er": 4.2000000000001,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 341.8014860787365,
+            "residual": [
+              1.563073608213217e-07,
+              2.834345949677004e-11,
+              1.4606363896163543e-09
+            ],
+            "transverse_dielectric_energy": 1.249618476259041
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.029518045804280774,
+            "curl_energy": 1.1677151407890146e-21,
+            "denominator": 0.29752820844502803,
+            "dofs": 15700,
+            "effective_er": 4.200000000000025,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 341.8014860787334,
+            "residual": [
+              8.2020436917128e-08,
+              1.6191913391816102e-11,
+              3.6691392146792623e-09
+            ],
+            "transverse_dielectric_energy": 1.249618475469125
+          }
+        ]
+      },
+      "n": 10,
+      "reflected_diagonal": false,
+      "section": "buried-4",
+      "sidewall_mm": 3.0,
+      "skew_ps": [
+        -1.7541879060445353e-10,
+        -3.808509063674137e-12,
+        -1.0231815394945443e-12
+      ]
+    },
+    "6-coarse": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017447500669291144,
+            "curl_energy": 8.136694103062374e-09,
+            "denominator": 0.2928691677654968,
+            "dofs": 5615,
+            "effective_er": 3.9720517036775718,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3967339921047,
+            "residual": [
+              2.988929733698299e-08,
+              7.048123742128223e-11,
+              5.005251768608332e-10
+            ],
+            "transverse_dielectric_energy": 1.1633100005594448
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0027261964042724707,
+            "curl_energy": 1.986834257725235e-08,
+            "denominator": 0.29285651800883905,
+            "dofs": 5615,
+            "effective_er": 3.972087285578124,
+            "frequency_ghz": 1.25,
+            "phase_delay_ps": 332.3982228046791,
+            "residual": [
+              1.603124940659437e-08,
+              3.131976131103661e-11,
+              7.714791028234913e-10
+            ],
+            "transverse_dielectric_energy": 1.1632805999961264
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.003925765807616183,
+            "curl_energy": 4.120752144998022e-08,
+            "denominator": 0.29284106676426164,
+            "dofs": 5615,
+            "effective_er": 3.972130784837056,
+            "frequency_ghz": 1.5,
+            "phase_delay_ps": 332.4000428851227,
+            "residual": [
+              1.3420244012616485e-08,
+              6.965507200924637e-11,
+              7.688572001285365e-10
+            ],
+            "transverse_dielectric_energy": 1.16324471055876
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.005343472639637577,
+            "curl_energy": 7.636067340747658e-08,
+            "denominator": 0.2928228195048306,
+            "dofs": 5615,
+            "effective_er": 3.972182207607021,
+            "frequency_ghz": 1.75,
+            "phase_delay_ps": 332.4021944854282,
+            "residual": [
+              1.0985176229183402e-08,
+              1.705402664375051e-11,
+              8.786193994581026e-12
+            ],
+            "transverse_dielectric_energy": 1.1632023579229607
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.006979333853155924,
+            "curl_energy": 1.3030461695904073e-07,
+            "denominator": 0.29280178308519966,
+            "dofs": 5615,
+            "effective_er": 3.9722415611500246,
+            "frequency_ghz": 2.0,
+            "phase_delay_ps": 332.4046779030075,
+            "residual": [
+              7.894801108208904e-09,
+              1.933844210930553e-11,
+              3.8285530301607196e-10
+            ],
+            "transverse_dielectric_energy": 1.1631535739581285
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.00883336904865293,
+            "curl_energy": 2.0878930970767923e-07,
+            "denominator": 0.29277796523584754,
+            "dofs": 5615,
+            "effective_er": 3.9723088538343085,
+            "frequency_ghz": 2.25,
+            "phase_delay_ps": 332.40749348055573,
+            "residual": [
+              5.9334453769700615e-09,
+              2.8341219827597265e-11,
+              4.349709481488162e-10
+            ],
+            "transverse_dielectric_energy": 1.1630983947143079
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010905600457021094,
+            "curl_energy": 3.183410298488725e-07,
+            "denominator": 0.2927513744384247,
+            "dofs": 5615,
+            "effective_er": 3.9723840951282177,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4106416057898,
+            "residual": [
+              4.79453781883593e-09,
+              1.3011153040392823e-11,
+              9.78023217967916e-11
+            ],
+            "transverse_dielectric_energy": 1.1630368599246346
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.013196052931668844,
+            "curl_energy": 4.6626594410858953e-07,
+            "denominator": 0.2927220209234617,
+            "dofs": 5615,
+            "effective_er": 3.9724672955950866,
+            "frequency_ghz": 2.75,
+            "phase_delay_ps": 332.41412271122897,
+            "residual": [
+              4.1439039709688736e-09,
+              1.143761069474997e-11,
+              1.411102346082771e-10
+            ],
+            "transverse_dielectric_energy": 1.1629690169577942
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01570475400482374,
+            "curl_energy": 6.606540872727178e-07,
+            "denominator": 0.29268991543172795,
+            "dofs": 5615,
+            "effective_er": 3.97255846688645,
+            "frequency_ghz": 3.0,
+            "phase_delay_ps": 332.41793727390393,
+            "residual": [
+              3.3924272372804818e-09,
+              8.049095396267967e-12,
+              1.7080636904864832e-10
+            ],
+            "transverse_dielectric_energy": 1.1628949158942803
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.018431733838512578,
+            "curl_energy": 9.103837207744026e-07,
+            "denominator": 0.29265507014437486,
+            "dofs": 5615,
+            "effective_er": 3.9726576217349643,
+            "frequency_ghz": 3.25,
+            "phase_delay_ps": 332.42208581505395,
+            "residual": [
+              2.9925666366215806e-09,
+              1.1293723515286383e-11,
+              3.890687771956891e-11
+            ],
+            "transverse_dielectric_energy": 1.1628146132130215
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02137702528543196,
+            "curl_energy": 1.2251260847611808e-06,
+            "denominator": 0.29261749810531545,
+            "dofs": 5615,
+            "effective_er": 3.9727647739462175,
+            "frequency_ghz": 3.5,
+            "phase_delay_ps": 332.42656889977593,
+            "residual": [
+              2.42110257541832e-09,
+              5.834059179803588e-12,
+              2.456634895509069e-11
+            ],
+            "transverse_dielectric_energy": 1.1627281694912934
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.024540663873162772,
+            "curl_energy": 1.6153504671119873e-06,
+            "denominator": 0.2925772137416432,
+            "dofs": 5615,
+            "effective_er": 3.9728799383899425,
+            "frequency_ghz": 3.75,
+            "phase_delay_ps": 332.43138713664905,
+            "residual": [
+              2.460622440299573e-09,
+              8.572934595188693e-12,
+              1.676458971644479e-11
+            ],
+            "transverse_dielectric_energy": 1.1626356514557838
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027922687818368486,
+            "curl_energy": 2.0923297076017874e-06,
+            "denominator": 0.29253423249066146,
+            "dofs": 5615,
+            "effective_er": 3.9730031309904166,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.43654117732336,
+            "residual": [
+              2.0023704139593918e-09,
+              7.335304935738302e-12,
+              4.879918691358398e-11
+            ],
+            "transverse_dielectric_energy": 1.1625371305002687
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454910378054132,
+            "curl_energy": 1.0017291752078053e-09,
+            "denominator": 0.2870097456541868,
+            "dofs": 5556,
+            "effective_er": 3.9737385770043554,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.46730856004183,
+            "residual": [
+              3.74740499744478e-08,
+              6.156429598910535e-11,
+              1.7141621455607492e-10
+            ],
+            "transverse_dielectric_energy": 1.1405039787923075
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0027273328166780688,
+            "curl_energy": 2.4456929716741026e-09,
+            "denominator": 0.28700844527931113,
+            "dofs": 5556,
+            "effective_er": 3.973743046801774,
+            "frequency_ghz": 1.25,
+            "phase_delay_ps": 332.4674955453041,
+            "residual": [
+              2.274874326270535e-08,
+              4.187956162195541e-11,
+              6.766964766313777e-10
+            ],
+            "transverse_dielectric_energy": 1.1405013771938695
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0039273646498605005,
+            "curl_energy": 5.07155419006676e-09,
+            "denominator": 0.2870068565114706,
+            "dofs": 5556,
+            "effective_er": 3.973748510076025,
+            "frequency_ghz": 1.5,
+            "phase_delay_ps": 332.4677240905902,
+            "residual": [
+              1.3853497847250785e-08,
+              1.2583488847624298e-11,
+              7.644025412645306e-10
+            ],
+            "transverse_dielectric_energy": 1.1404981998954753
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.005345588349034665,
+            "curl_energy": 9.396041842011369e-09,
+            "denominator": 0.28700497912793854,
+            "dofs": 5556,
+            "effective_er": 3.973754966941122,
+            "frequency_ghz": 1.75,
+            "phase_delay_ps": 332.46799420058403,
+            "residual": [
+              1.3715465832136867e-08,
+              9.717357117501477e-12,
+              6.150786546754716e-10
+            ],
+            "transverse_dielectric_energy": 1.1404944460908097
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.006982006037378094,
+            "curl_energy": 1.6029944464560594e-08,
+            "denominator": 0.2870028135652009,
+            "dofs": 5556,
+            "effective_er": 3.9737624175308404,
+            "frequency_ghz": 2.0,
+            "phase_delay_ps": 332.4683058807806,
+            "residual": [
+              7.978858189329728e-09,
+              2.6057217441295307e-11,
+              4.981661749781097e-10
+            ],
+            "transverse_dielectric_energy": 1.1404901176075506
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.00883662016834966,
+            "curl_energy": 2.5678163191704804e-08,
+            "denominator": 0.28700035979396316,
+            "dofs": 5556,
+            "effective_er": 3.973770861999597,
+            "frequency_ghz": 2.25,
+            "phase_delay_ps": 332.46865913752254,
+            "residual": [
+              7.798644416507127e-09,
+              1.6225936956073535e-11,
+              6.093192617129262e-10
+            ],
+            "transverse_dielectric_energy": 1.1404852144363349
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010909433534444986,
+            "curl_energy": 3.9139775944351073e-08,
+            "denominator": 0.28699761769999044,
+            "dofs": 5556,
+            "effective_er": 3.9737803005228916,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.46905397801913,
+            "residual": [
+              4.976253462756379e-09,
+              1.0620451445698454e-11,
+              4.2509662456780006e-11
+            ],
+            "transverse_dielectric_energy": 1.140479736245263
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.013200449229716965,
+            "curl_energy": 5.7308106691287127e-08,
+            "denominator": 0.2869945879613734,
+            "dofs": 5556,
+            "effective_er": 3.9737907332962585,
+            "frequency_ghz": 2.75,
+            "phase_delay_ps": 332.46949041030183,
+            "residual": [
+              4.795061716871115e-09,
+              7.54573283735887e-12,
+              2.1240498249142092e-10
+            ],
+            "transverse_dielectric_energy": 1.1404736858647562
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.015709670707858572,
+            "curl_energy": 8.117080503445991e-08,
+            "denominator": 0.2869912706275167,
+            "dofs": 5556,
+            "effective_er": 3.9738021605360547,
+            "frequency_ghz": 3.0,
+            "phase_delay_ps": 332.4699684432577,
+            "residual": [
+              4.371492530789041e-09,
+              8.58722155766998e-12,
+              3.035838247456013e-11
+            ],
+            "transverse_dielectric_energy": 1.1404670636413579
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.018437101729836206,
+            "curl_energy": 1.1180993445359844e-07,
+            "denominator": 0.2869876659729953,
+            "dofs": 5556,
+            "effective_er": 3.973814582479261,
+            "frequency_ghz": 3.25,
+            "phase_delay_ps": 332.47048808662083,
+            "residual": [
+              3.660057855964064e-09,
+              7.236712193958973e-12,
+              6.456046808267502e-11
+            ],
+            "transverse_dielectric_energy": 1.1404598708308833
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.021382746389049037,
+            "curl_energy": 1.5040206658201746e-07,
+            "denominator": 0.28698377426719135,
+            "dofs": 5556,
+            "effective_er": 3.97382799938327,
+            "frequency_ghz": 3.5,
+            "phase_delay_ps": 332.47104935096354,
+            "residual": [
+              2.9541908602193966e-09,
+              4.906219292459641e-12,
+              2.5996982344622666e-12
+            ],
+            "transverse_dielectric_energy": 1.1404521086825543
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.024546609115239645,
+            "curl_energy": 1.9821838574390934e-07,
+            "denominator": 0.28697959583649457,
+            "dofs": 5556,
+            "effective_er": 3.9738424115261233,
+            "frequency_ghz": 3.75,
+            "phase_delay_ps": 332.47165224770623,
+            "residual": [
+              2.4056326650116677e-09,
+              4.261116481606773e-12,
+              5.0133008855368644e-11
+            ],
+            "transverse_dielectric_energy": 1.1404437786864408
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027928694662796884,
+            "curl_energy": 2.5662480105365353e-07,
+            "denominator": 0.2869751310309815,
+            "dofs": 5556,
+            "effective_er": 3.9738578192063283,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4722967891096,
+            "residual": [
+              2.219728900418677e-09,
+              4.9013118315604875e-12,
+              2.2441493108260602e-10
+            ],
+            "transverse_dielectric_energy": 1.1404348824409758
+          }
+        ]
+      },
+      "n": 6,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 3.0,
+      "skew_ps": [
+        -0.07057456793711481,
+        -0.06927274062496735,
+        -0.06768120546752243,
+        -0.06579971515583338,
+        -0.0636279777730806,
+        -0.06116565696680709,
+        -0.05841237222932705,
+        -0.05536769907286043,
+        -0.05203116935376784,
+        -0.0484022715668857,
+        -0.044480451187610015,
+        -0.040265111057181,
+        -0.03575561178621456
+      ]
+    },
+    "6-far": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446476378483646,
+            "curl_energy": 2.4886860789234302e-08,
+            "denominator": 0.2885121231671125,
+            "dofs": 40735,
+            "effective_er": 3.9718185004170943,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.38697617099405,
+            "residual": [
+              4.7179744487160963e-07,
+              5.5866566307818755e-08,
+              3.5110632179424783e-09
+            ],
+            "transverse_dielectric_energy": 1.1459744451565994
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010906895133301883,
+            "curl_energy": 9.827146189681472e-07,
+            "denominator": 0.2881831502777982,
+            "dofs": 40735,
+            "effective_er": 3.972855684354127,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4303724048675,
+            "residual": [
+              8.033954858013474e-08,
+              9.885219463061412e-09,
+              1.8404588963960578e-10
+            ],
+            "transverse_dielectric_energy": 1.145268022239927
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027935418708868114,
+            "curl_energy": 6.567714867379322e-06,
+            "denominator": 0.2876186729940319,
+            "dofs": 40735,
+            "effective_er": 3.974814556218456,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.5123170192047,
+            "residual": [
+              3.267764142443522e-08,
+              2.4380166950483054e-09,
+              1.0886413992494681e-10
+            ],
+            "transverse_dielectric_energy": 1.144165380893082
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.001745326591452229,
+            "curl_energy": 1.1543623963704341e-09,
+            "denominator": 0.28289899335438756,
+            "dofs": 40576,
+            "effective_er": 3.973364185227736,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45164623652715,
+            "residual": [
+              7.687368571859464e-07,
+              5.011213444029261e-07,
+              4.25124213609962e-09
+            ],
+            "transverse_dielectric_energy": 1.124063356222101
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908425111282968,
+            "curl_energy": 4.512689708388963e-08,
+            "denominator": 0.28288562310311716,
+            "dofs": 40576,
+            "effective_er": 3.9734129778111047,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4536874696121,
+            "residual": [
+              1.261159853322542e-07,
+              5.2603812898454225e-08,
+              7.487552800000685e-10
+            ],
+            "transverse_dielectric_energy": 1.1240378436255245
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027926205851230155,
+            "curl_energy": 2.9616650298655214e-07,
+            "denominator": 0.28286098770304136,
+            "dofs": 40576,
+            "effective_er": 3.973503697294514,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.45748267725907,
+            "residual": [
+              6.288806732790357e-08,
+              2.040032526952424e-08,
+              3.9178882360602074e-11
+            ],
+            "transverse_dielectric_energy": 1.1239913207584933
+          }
+        ]
+      },
+      "n": 16,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 8.0,
+      "skew_ps": [
+        -0.06467006553310739,
+        -0.02331506474456546,
+        0.05483434194565007
+      ]
+    },
+    "6-far-medium": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446871100697521,
+            "curl_energy": 2.499683244973615e-08,
+            "denominator": 0.28964952541453415,
+            "dofs": 15799,
+            "effective_er": 3.9719083591683004,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.39073612498754,
+            "residual": [
+              1.4158025934889233e-07,
+              9.704513417740467e-09,
+              4.180819135335412e-09
+            ],
+            "transverse_dielectric_energy": 1.15051827834853
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010907143170293756,
+            "curl_energy": 9.87030823863366e-07,
+            "denominator": 0.2893141287993545,
+            "dofs": 15799,
+            "effective_er": 3.972946031092618,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.43415228407275,
+            "residual": [
+              2.1554582322131827e-08,
+              1.744336053622178e-09,
+              1.1066902949607993e-10
+            ],
+            "transverse_dielectric_energy": 1.1497889474613148
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027936059965498635,
+            "curl_energy": 6.596392167238518e-06,
+            "denominator": 0.2887451365108742,
+            "dofs": 15799,
+            "effective_er": 3.9749057981104663,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.5161334084206,
+            "residual": [
+              8.599124950362759e-09,
+              5.68189957888522e-10,
+              7.042932903544852e-11
+            ],
+            "transverse_dielectric_energy": 1.1486732905031805
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017453670199157154,
+            "curl_energy": 1.1593133494442118e-09,
+            "denominator": 0.2839794352277288,
+            "dofs": 15700,
+            "effective_er": 3.9734562538795464,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.4554979093321,
+            "residual": [
+              1.4288901815665355e-06,
+              3.579319804573544e-09,
+              3.3706071267403104e-09
+            ],
+            "transverse_dielectric_energy": 1.128382502140807
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908677991348096,
+            "curl_energy": 4.532039695097796e-08,
+            "denominator": 0.2839659531152384,
+            "dofs": 15700,
+            "effective_er": 3.9735050687532847,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4575400512703,
+            "residual": [
+              2.518278708997658e-07,
+              9.589105318401688e-10,
+              6.050130174628521e-09
+            ],
+            "transverse_dielectric_energy": 1.1283566620908414
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027926853376512926,
+            "curl_energy": 2.974359717756906e-07,
+            "denominator": 0.2839410916104742,
+            "dofs": 15700,
+            "effective_er": 3.973595830513836,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.46133698355226,
+            "residual": [
+              7.169951209917896e-08,
+              2.2692282075991633e-10,
+              1.5503875960831692e-10
+            ],
+            "transverse_dielectric_energy": 1.1283094586624427
+          }
+        ]
+      },
+      "n": 10,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 8.0,
+      "skew_ps": [
+        -0.0647617843445687,
+        -0.02338776719756197,
+        0.05479642486835701
+      ]
+    },
+    "6-far-mirror": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446476380524715,
+            "curl_energy": 2.4849162828330412e-08,
+            "denominator": 0.28807509812047477,
+            "dofs": 40735,
+            "effective_er": 3.9718185001353095,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3869761592033,
+            "residual": [
+              4.6767885881790587e-07,
+              1.9553007571725475e-09,
+              3.6989995511049756e-09
+            ],
+            "transverse_dielectric_energy": 1.1442385750878654
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010906895148936308,
+            "curl_energy": 9.811074196412833e-07,
+            "denominator": 0.28771182716625143,
+            "dofs": 40735,
+            "effective_er": 3.9728556843556326,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4303724049305,
+            "residual": [
+              7.702216325621784e-08,
+              3.405798516714752e-10,
+              1.2490192213832074e-09
+            ],
+            "transverse_dielectric_energy": 1.1433949381123103
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027935418711904834,
+            "curl_energy": 6.5554822787665365e-06,
+            "denominator": 0.28708297400524124,
+            "dofs": 40735,
+            "effective_er": 3.9748145562114954,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.51231701891356,
+            "residual": [
+              2.995806097195932e-08,
+              1.2406158538329674e-10,
+              2.1932022864490364e-10
+            ],
+            "transverse_dielectric_energy": 1.142034336228524
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017453265861908786,
+            "curl_energy": 1.1555970092150812e-09,
+            "denominator": 0.283201553936247,
+            "dofs": 40576,
+            "effective_er": 3.9733641856904955,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.4516462558867,
+            "residual": [
+              3.7596959017563264e-07,
+              1.3267067077855665e-09,
+              1.120240233909442e-09
+            ],
+            "transverse_dielectric_energy": 1.1252655425436642
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908425111197459,
+            "curl_energy": 4.5174139366860034e-08,
+            "denominator": 0.2831817816942608,
+            "dofs": 40576,
+            "effective_er": 3.9734129777941862,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.45368746890426,
+            "residual": [
+              6.509753616238614e-08,
+              2.4228733503607155e-10,
+              7.451743666564425e-10
+            ],
+            "transverse_dielectric_energy": 1.1252146212183582
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792620585761286,
+            "curl_energy": 2.964641054305196e-07,
+            "denominator": 0.2831452185757593,
+            "dofs": 40576,
+            "effective_er": 3.9735036972896207,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.45748267705443,
+            "residual": [
+              2.5024473647175475e-08,
+              4.918788055576355e-11,
+              2.689665157262766e-10
+            ],
+            "transverse_dielectric_energy": 1.125120755525352
+          }
+        ]
+      },
+      "n": 16,
+      "reflected_diagonal": true,
+      "section": "buried-6",
+      "sidewall_mm": 8.0,
+      "skew_ps": [
+        -0.06467009668341461,
+        -0.0233150639737687,
+        0.05483434185913438
+      ]
+    },
+    "6-fine": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017445891863911045,
+            "curl_energy": 8.01147369503583e-09,
+            "denominator": 0.28895688355126026,
+            "dofs": 40735,
+            "effective_er": 3.971685434894649,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3814082407014,
+            "residual": [
+              4.387383420144337e-07,
+              5.8192156875373173e-08,
+              2.6264133090592168e-09
+            ],
+            "transverse_dielectric_energy": 1.147664084421502
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.002725944993554392,
+            "curl_energy": 1.9562618104216553e-08,
+            "denominator": 0.2889448502514531,
+            "dofs": 40735,
+            "effective_er": 3.971720943338208,
+            "frequency_ghz": 1.25,
+            "phase_delay_ps": 332.3828940482116,
+            "residual": [
+              2.972021180369525e-07,
+              2.9314527093968766e-08,
+              9.59888757368077e-09
+            ],
+            "transverse_dielectric_energy": 1.1476368160852521
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.003925403670583376,
+            "curl_energy": 4.057353887364533e-08,
+            "denominator": 0.28893014442632214,
+            "dofs": 40735,
+            "effective_er": 3.97176435328603,
+            "frequency_ghz": 1.5,
+            "phase_delay_ps": 332.384710475507,
+            "residual": [
+              2.0139095460582393e-07,
+              2.3560460338189744e-08,
+              3.6434411043728687e-09
+            ],
+            "transverse_dielectric_energy": 1.1476035009519814
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.005342979570931881,
+            "curl_energy": 7.5186078645559e-08,
+            "denominator": 0.28891277597699905,
+            "dofs": 40735,
+            "effective_er": 3.971815670221164,
+            "frequency_ghz": 1.75,
+            "phase_delay_ps": 332.3868577465954,
+            "residual": [
+              1.632079638412816e-07,
+              2.237028978323234e-08,
+              1.127973381365166e-09
+            ],
+            "transverse_dielectric_energy": 1.1475641820974953
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.006978689647747831,
+            "curl_energy": 1.2830068716897207e-07,
+            "denominator": 0.28889274464441417,
+            "dofs": 40735,
+            "effective_er": 3.97187490163715,
+            "frequency_ghz": 2.0,
+            "phase_delay_ps": 332.38933616861624,
+            "residual": [
+              1.1715080697274787e-07,
+              1.3376624129404796e-08,
+              3.212061727708715e-09
+            ],
+            "transverse_dielectric_energy": 1.1475188632031377
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.008832553397146873,
+            "curl_energy": 2.0557914547571905e-07,
+            "denominator": 0.2888700505679237,
+            "dofs": 40735,
+            "effective_er": 3.9719420560799126,
+            "frequency_ghz": 2.25,
+            "phase_delay_ps": 332.3921460917451,
+            "residual": [
+              8.947053808470797e-08,
+              1.6533892462178677e-08,
+              7.116991440625497e-10
+            ],
+            "transverse_dielectric_energy": 1.1474675502029599
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010904593043299526,
+            "curl_energy": 3.134478141505662e-07,
+            "denominator": 0.2888447016646696,
+            "dofs": 40735,
+            "effective_er": 3.9720171428078697,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.39528789496654,
+            "residual": [
+              7.854145230731278e-08,
+              9.580890780716772e-09,
+              1.242980163240759e-10
+            ],
+            "transverse_dielectric_energy": 1.147410280537402
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.013194833415276299,
+            "curl_energy": 4.591010993567511e-07,
+            "denominator": 0.2888167017035764,
+            "dofs": 40735,
+            "effective_er": 3.972100172456438,
+            "frequency_ghz": 2.75,
+            "phase_delay_ps": 332.3987620138741,
+            "residual": [
+              6.007128653563725e-08,
+              1.1045407562027337e-08,
+              1.5260168684250175e-09
+            ],
+            "transverse_dielectric_energy": 1.1473470759184061
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0157033019240515,
+            "curl_energy": 6.505054150770077e-07,
+            "denominator": 0.2887860551813709,
+            "dofs": 40735,
+            "effective_er": 3.972191156729911,
+            "frequency_ghz": 3.0,
+            "phase_delay_ps": 332.4025689277695,
+            "residual": [
+              5.230321605882978e-08,
+              4.486010073618611e-09,
+              8.101797011050849e-10
+            ],
+            "transverse_dielectric_energy": 1.1472779616189586
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.018430028713699382,
+            "curl_energy": 8.96403545206311e-07,
+            "denominator": 0.2887527685605997,
+            "dofs": 40735,
+            "effective_er": 3.972290108338501,
+            "frequency_ghz": 3.25,
+            "phase_delay_ps": 332.406709157023,
+            "residual": [
+              4.077301981381497e-08,
+              5.904146233555523e-09,
+              4.762492622489845e-10
+            ],
+            "transverse_dielectric_energy": 1.1472029713758958
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.021375046564393586,
+            "curl_energy": 1.206319389257829e-06,
+            "denominator": 0.28871684837238576,
+            "dofs": 40735,
+            "effective_er": 3.972397041045744,
+            "frequency_ghz": 3.5,
+            "phase_delay_ps": 332.41118326504807,
+            "residual": [
+              3.9566432597521205e-08,
+              5.770380514241805e-09,
+              4.73242889320602e-10
+            ],
+            "transverse_dielectric_energy": 1.1471221398650744
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02453839091834312,
+            "curl_energy": 1.5905628950509103e-06,
+            "denominator": 0.2886783014612057,
+            "dofs": 40735,
+            "effective_er": 3.9725119697342857,
+            "frequency_ghz": 3.75,
+            "phase_delay_ps": 332.4159918610461,
+            "residual": [
+              3.282837824821613e-08,
+              5.773430458443055e-09,
+              2.0643364795347452e-10
+            ],
+            "transverse_dielectric_energy": 1.1470355036569626
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027920099929694082,
+            "curl_energy": 2.06023566257624e-06,
+            "denominator": 0.28863713452744094,
+            "dofs": 40735,
+            "effective_er": 3.9726349104294996,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4211356009852,
+            "residual": [
+              3.067254509341667e-08,
+              2.50507738685466e-09,
+              2.1075063916242698e-10
+            ],
+            "transverse_dielectric_energy": 1.1469430994348384
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.001745325981484012,
+            "curl_energy": 9.86737071154672e-10,
+            "denominator": 0.2832820642228424,
+            "dofs": 40576,
+            "effective_er": 3.9733628050216914,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.4515884955563,
+            "residual": [
+              9.484143364781011e-07,
+              2.4104186225816524e-07,
+              2.1292597685018677e-09
+            ],
+            "transverse_dielectric_energy": 1.1255846636922393
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0027270749176711083,
+            "curl_energy": 2.4090872166502027e-09,
+            "denominator": 0.2832808027018395,
+            "dofs": 40576,
+            "effective_er": 3.9733672653886485,
+            "frequency_ghz": 1.25,
+            "phase_delay_ps": 332.4517750951366,
+            "residual": [
+              7.491185981729892e-07,
+              1.8087837983858042e-07,
+              5.899158606048616e-09
+            ],
+            "transverse_dielectric_energy": 1.1255821784254865
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.003926993263358833,
+            "curl_energy": 4.995639266053454e-09,
+            "denominator": 0.28327926344010357,
+            "dofs": 40576,
+            "effective_er": 3.973372717610909,
+            "frequency_ghz": 1.5,
+            "phase_delay_ps": 332.4520031888699,
+            "residual": [
+              4.4528930741221807e-07,
+              9.323571737196864e-08,
+              4.201063497077939e-09
+            ],
+            "transverse_dielectric_energy": 1.1255791514577245
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0053450827978572014,
+            "curl_energy": 9.255408036338336e-09,
+            "denominator": 0.2832774415284764,
+            "dofs": 40576,
+            "effective_er": 3.973379161458998,
+            "frequency_ghz": 1.75,
+            "phase_delay_ps": 332.4522727670708,
+            "residual": [
+              2.4896206676545447e-07,
+              7.798895411857182e-08,
+              2.2674166988423394e-09
+            ],
+            "transverse_dielectric_energy": 1.1255755632819164
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0069813457223210345,
+            "curl_energy": 1.579002722691762e-08,
+            "denominator": 0.2832753369241511,
+            "dofs": 40576,
+            "effective_er": 3.9733865973108218,
+            "frequency_ghz": 2.0,
+            "phase_delay_ps": 332.45258384544786,
+            "residual": [
+              2.096154702984978e-07,
+              5.194925012026763e-08,
+              1.0838152597614226e-09
+            ],
+            "transverse_dielectric_energy": 1.1255714138723698
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.008835784425301094,
+            "curl_energy": 2.5293851640558575e-08,
+            "denominator": 0.2832729538899772,
+            "dofs": 40576,
+            "effective_er": 3.97339502500148,
+            "frequency_ghz": 2.25,
+            "phase_delay_ps": 332.4529364169862,
+            "residual": [
+              1.5638413078791656e-07,
+              4.421025687389556e-08,
+              1.5957508647801433e-09
+            ],
+            "transverse_dielectric_energy": 1.125566720185177
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908401675355154,
+            "curl_energy": 3.8553990827744994e-08,
+            "denominator": 0.28327029344331367,
+            "dofs": 40576,
+            "effective_er": 3.9734044444489878,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4533304781238,
+            "residual": [
+              1.217754170627495e-07,
+              4.214142535551311e-08,
+              6.054845513858709e-11
+            ],
+            "transverse_dielectric_energy": 1.1255614863068164
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.013199200630372237,
+            "curl_energy": 5.645041930796653e-08,
+            "denominator": 0.28326735324084884,
+            "dofs": 40576,
+            "effective_er": 3.9734148562629956,
+            "frequency_ghz": 2.75,
+            "phase_delay_ps": 332.4537660542178,
+            "residual": [
+              1.0591084780311082e-07,
+              2.2863309271685567e-08,
+              1.1829680568453682e-09
+            ],
+            "transverse_dielectric_energy": 1.1255557031856602
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01570818467152652,
+            "curl_energy": 7.9956028236261e-08,
+            "denominator": 0.283264131253513,
+            "dofs": 40576,
+            "effective_er": 3.9734262606466717,
+            "frequency_ghz": 3.0,
+            "phase_delay_ps": 332.45424315360447,
+            "residual": [
+              8.57900100936391e-08,
+              2.674615532889719e-08,
+              7.561430370728317e-10
+            ],
+            "transverse_dielectric_energy": 1.1255493629077606
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01843535755911482,
+            "curl_energy": 1.101366674118692e-07,
+            "denominator": 0.2832606301479679,
+            "dofs": 40576,
+            "effective_er": 3.9734386578028906,
+            "frequency_ghz": 3.25,
+            "phase_delay_ps": 332.45476178459234,
+            "residual": [
+              9.193387891282172e-08,
+              2.8594533167527158e-08,
+              6.117550910289538e-10
+            ],
+            "transverse_dielectric_energy": 1.1255424762140103
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.021380723448161183,
+            "curl_energy": 1.4815131289490212e-07,
+            "denominator": 0.28325685057983335,
+            "dofs": 40576,
+            "effective_er": 3.9734520478690682,
+            "frequency_ghz": 3.5,
+            "phase_delay_ps": 332.45532195273563,
+            "residual": [
+              6.78176210448081e-08,
+              1.6953609188921433e-08,
+              6.652355333258697e-10
+            ],
+            "transverse_dielectric_energy": 1.1255350458540692
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.024544286684008175,
+            "curl_energy": 1.9525215761068597e-07,
+            "denominator": 0.2832527919180269,
+            "dofs": 40576,
+            "effective_er": 3.9734664311613086,
+            "frequency_ghz": 3.75,
+            "phase_delay_ps": 332.4559236710485,
+            "residual": [
+              5.674047297585098e-08,
+              2.4156357463772974e-08,
+              7.403936352901042e-10
+            ],
+            "transverse_dielectric_energy": 1.1255270695260626
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027926052011980416,
+            "curl_energy": 2.5278471756651446e-07,
+            "denominator": 0.28324845435233226,
+            "dofs": 40576,
+            "effective_er": 3.973481808017179,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4565669534273,
+            "residual": [
+              5.479718869289702e-08,
+              1.056283404860882e-08,
+              7.195677387272781e-11
+            ],
+            "transverse_dielectric_energy": 1.1255185482042158
+          }
+        ]
+      },
+      "n": 16,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 3.0,
+      "skew_ps": [
+        -0.07018025485490398,
+        -0.06888104692501429,
+        -0.06729271336291731,
+        -0.06541502047537051,
+        -0.06324767683162236,
+        -0.06079032524110062,
+        -0.05804258315725974,
+        -0.055004040343703764,
+        -0.051674225834972276,
+        -0.048052627569347806,
+        -0.044138687687564016,
+        -0.039931810002372004,
+        -0.035431352442060415
+      ]
+    },
+    "6-medium": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446285755059597,
+            "curl_energy": 8.0465869474575e-09,
+            "denominator": 0.29008613393433824,
+            "dofs": 15799,
+            "effective_er": 3.9717751031225332,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.38516028553573,
+            "residual": [
+              1.1219770397596547e-07,
+              1.4737255289684661e-08,
+              3.62986518620545e-09
+            ],
+            "transverse_dielectric_energy": 1.152175203167784
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.002726006534740979,
+            "curl_energy": 1.964833666262623e-08,
+            "denominator": 0.2900738007927365,
+            "dofs": 15799,
+            "effective_er": 3.971810628485558,
+            "frequency_ghz": 1.25,
+            "phase_delay_ps": 332.38664678423885,
+            "residual": [
+              7.247681734811866e-08,
+              7.67909827169889e-09,
+              4.762915173373017e-09
+            ],
+            "transverse_dielectric_energy": 1.1521468327981679
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0039254923190812025,
+            "curl_energy": 4.0751276071960346e-08,
+            "denominator": 0.2900587308434741,
+            "dofs": 15799,
+            "effective_er": 3.971854058857417,
+            "frequency_ghz": 1.5,
+            "phase_delay_ps": 332.38846404562906,
+            "residual": [
+              5.6970547634838004e-08,
+              7.823635864187918e-09,
+              1.1012550871214444e-09
+            ],
+            "transverse_dielectric_energy": 1.152112179973765
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.005343100281850772,
+            "curl_energy": 7.5515332698789e-08,
+            "denominator": 0.2900409346126241,
+            "dofs": 15799,
+            "effective_er": 3.9719054000597804,
+            "frequency_ghz": 1.75,
+            "phase_delay_ps": 332.39061230787587,
+            "residual": [
+              4.142177736647745e-08,
+              4.341212548248362e-09,
+              1.9207705426182997e-09
+            ],
+            "transverse_dielectric_energy": 1.1520712903291117
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.006978847335238666,
+            "curl_energy": 1.288623261238499e-07,
+            "denominator": 0.2900204154254803,
+            "dofs": 15799,
+            "effective_er": 3.971964659558085,
+            "frequency_ghz": 2.0,
+            "phase_delay_ps": 332.39309187693317,
+            "residual": [
+              3.095252715607997e-08,
+              3.5882819787873955e-09,
+              4.094290462219874e-10
+            ],
+            "transverse_dielectric_energy": 1.152024181758366
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.00883275306234721,
+            "curl_energy": 2.0647872056550534e-07,
+            "denominator": 0.2899971796059805,
+            "dofs": 15799,
+            "effective_er": 3.97203184562828,
+            "frequency_ghz": 2.25,
+            "phase_delay_ps": 332.3959030916696,
+            "residual": [
+              2.413045811520703e-08,
+              2.497139174058972e-09,
+              3.5899150319096407e-10
+            ],
+            "transverse_dielectric_energy": 1.1519708846807228
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010904839644064017,
+            "curl_energy": 3.1481876926873803e-07,
+            "denominator": 0.2899712348088541,
+            "dofs": 15799,
+            "effective_er": 3.972106967818516,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.3990463431807,
+            "residual": [
+              2.2434859094452303e-08,
+              1.987137625766603e-09,
+              6.144973418997779e-11
+            ],
+            "transverse_dielectric_energy": 1.1519114355401048
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.013195131915979777,
+            "curl_energy": 4.6110809279212424e-07,
+            "denominator": 0.2899425894070913,
+            "dofs": 15799,
+            "effective_er": 3.972190036641706,
+            "frequency_ghz": 2.75,
+            "phase_delay_ps": 332.4025220619204,
+            "residual": [
+              1.5721753915961177e-08,
+              8.931639650489562e-10,
+              2.2367507845899581e-10
+            ],
+            "transverse_dielectric_energy": 1.1518458742885562
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.015703657343943543,
+            "curl_energy": 6.53347637244671e-07,
+            "denominator": 0.2899112529283798,
+            "dofs": 15799,
+            "effective_er": 3.9722810637688153,
+            "frequency_ghz": 3.0,
+            "phase_delay_ps": 332.4063307257813,
+            "residual": [
+              1.4408700479407495e-08,
+              1.3400492681561838e-09,
+              1.4287770966348035e-10
+            ],
+            "transverse_dielectric_energy": 1.1517742461690026
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.018430446065874174,
+            "curl_energy": 9.003179686260861e-07,
+            "denominator": 0.28987723538513466,
+            "dofs": 15799,
+            "effective_er": 3.972380061939739,
+            "frequency_ghz": 3.25,
+            "phase_delay_ps": 332.410472856359,
+            "residual": [
+              1.2198583575574897e-08,
+              1.0331216790240043e-09,
+              4.2792192012086616e-10
+            ],
+            "transverse_dielectric_energy": 1.1516965990110928
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.021375530861262294,
+            "curl_energy": 1.2115840429927433e-06,
+            "denominator": 0.2898405477803553,
+            "dofs": 15799,
+            "effective_er": 3.972487044964135,
+            "frequency_ghz": 3.5,
+            "phase_delay_ps": 332.4149490189791,
+            "residual": [
+              1.0252709607805431e-08,
+              9.917422927145e-10,
+              2.553900424473454e-10
+            ],
+            "transverse_dielectric_energy": 1.1516129852509573
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.024538947219429945,
+            "curl_energy": 1.5975002336462392e-06,
+            "denominator": 0.2898012025833872,
+            "dofs": 15799,
+            "effective_er": 3.972602027717965,
+            "frequency_ghz": 3.75,
+            "phase_delay_ps": 332.41975982254394,
+            "residual": [
+              9.3944278062241e-09,
+              7.900585467980652e-10,
+              5.625774290862751e-10
+            ],
+            "transverse_dielectric_energy": 1.1515234638010743
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792073326725455,
+            "curl_energy": 2.0692157876464477e-06,
+            "denominator": 0.28975921271338223,
+            "dofs": 15799,
+            "effective_er": 3.972725026126346,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4249059188064,
+            "residual": [
+              7.039694873576566e-09,
+              4.861485102766781e-10,
+              2.7207569530673936e-11
+            ],
+            "transverse_dielectric_energy": 1.1514280960065637
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017453663596620076,
+            "curl_energy": 9.909266383211585e-10,
+            "denominator": 0.284353698170692,
+            "dofs": 15700,
+            "effective_er": 3.973454748996139,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.4554349532081,
+            "residual": [
+              1.2490215422361412e-06,
+              5.23743075454786e-09,
+              2.9258222511430176e-09
+            ],
+            "transverse_dielectric_energy": 1.129868808308239
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0027271381115904687,
+            "curl_energy": 2.4193168088207154e-09,
+            "denominator": 0.28435243180638714,
+            "dofs": 15700,
+            "effective_er": 3.9734592119053582,
+            "frequency_ghz": 1.25,
+            "phase_delay_ps": 332.45562165698385,
+            "residual": [
+              7.276847150971933e-07,
+              2.1312305222930734e-09,
+              3.797867087484974e-08
+            ],
+            "transverse_dielectric_energy": 1.129866314550344
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.003927084184573048,
+            "curl_energy": 5.016862867105403e-09,
+            "denominator": 0.28435086898418127,
+            "dofs": 15700,
+            "effective_er": 3.9734646667686433,
+            "frequency_ghz": 1.5,
+            "phase_delay_ps": 332.455849858564,
+            "residual": [
+              5.811389688955645e-07,
+              1.645203452972113e-09,
+              1.574628794021038e-08
+            ],
+            "transverse_dielectric_energy": 1.1298632069877685
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.005345206504165447,
+            "curl_energy": 9.294719192218801e-09,
+            "denominator": 0.2843490266685402,
+            "dofs": 15700,
+            "effective_er": 3.973471113682253,
+            "frequency_ghz": 1.75,
+            "phase_delay_ps": 332.45611956189015,
+            "residual": [
+              4.213227867456371e-07,
+              1.9334606042989067e-09,
+              3.9249514749428727e-10
+            ],
+            "transverse_dielectric_energy": 1.1298595530951276
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0069815071998723666,
+            "curl_energy": 1.585708894335845e-08,
+            "denominator": 0.28434690005722374,
+            "dofs": 15700,
+            "effective_er": 3.973478552776865,
+            "frequency_ghz": 2.0,
+            "phase_delay_ps": 332.4564307723281,
+            "residual": [
+              3.3752893771651077e-07,
+              2.256001714066299e-09,
+              1.189954179636743e-08
+            ],
+            "transverse_dielectric_energy": 1.1298553338829371
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.008835988844738229,
+            "curl_energy": 2.5401270222988504e-08,
+            "denominator": 0.28434448878110197,
+            "dofs": 15700,
+            "effective_er": 3.9734869842361156,
+            "frequency_ghz": 2.25,
+            "phase_delay_ps": 332.45678349744344,
+            "residual": [
+              2.963905872968162e-07,
+              8.243006399559713e-10,
+              6.743982039481011e-09
+            ],
+            "transverse_dielectric_energy": 1.1298505479976897
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908654214885564,
+            "curl_energy": 3.8717727825335125e-08,
+            "denominator": 0.28434179528763204,
+            "dofs": 15700,
+            "effective_er": 3.9734964082145012,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4571777435673,
+            "residual": [
+              2.2020787962726323e-07,
+              7.330410344082155e-10,
+              6.0301611481961e-09
+            ],
+            "transverse_dielectric_energy": 1.1298452052809425
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.013199506214490056,
+            "curl_energy": 5.66901545204057e-08,
+            "denominator": 0.2843388192994015,
+            "dofs": 15700,
+            "effective_er": 3.9735068249139256,
+            "frequency_ghz": 2.75,
+            "phase_delay_ps": 332.45761351899864,
+            "residual": [
+              1.8933622453815512e-07,
+              2.4102794598715547e-10,
+              6.899169124885418e-09
+            ],
+            "transverse_dielectric_energy": 1.1298393047668847
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.015708548457615438,
+            "curl_energy": 8.029555538579264e-08,
+            "denominator": 0.28433556118555803,
+            "dofs": 15700,
+            "effective_er": 3.973518234548037,
+            "frequency_ghz": 3.0,
+            "phase_delay_ps": 332.45809083251186,
+            "residual": [
+              1.6348707646243155e-07,
+              3.143699188744335e-10,
+              1.2518550640550075e-08
+            ],
+            "transverse_dielectric_energy": 1.1298328480713282
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.018435784355589558,
+            "curl_energy": 1.1060436416813379e-07,
+            "denominator": 0.28433202046663736,
+            "dofs": 15700,
+            "effective_er": 3.9735306373554624,
+            "frequency_ghz": 3.25,
+            "phase_delay_ps": 332.4586096939108,
+            "residual": [
+              9.75170679687445e-08,
+              3.443144664895539e-10,
+              1.7590812140255707e-09
+            ],
+            "transverse_dielectric_energy": 1.1298258334601892
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.021381218306065444,
+            "curl_energy": 1.4878045243162137e-07,
+            "denominator": 0.284328197376831,
+            "dofs": 15700,
+            "effective_er": 3.973544033591618,
+            "frequency_ghz": 3.5,
+            "phase_delay_ps": 332.45917011368607,
+            "residual": [
+              1.007539441787461e-07,
+              9.80614352084153e-10,
+              4.362492589393696e-09
+            ],
+            "transverse_dielectric_energy": 1.1298182620342647
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.024544854951399096,
+            "curl_energy": 1.9608125533413935e-07,
+            "denominator": 0.28432409251539653,
+            "dofs": 15700,
+            "effective_er": 3.97355842353866,
+            "frequency_ghz": 3.75,
+            "phase_delay_ps": 332.45977210343125,
+            "residual": [
+              1.3548581516464588e-07,
+              3.519671849612631e-10,
+              1.8079754360300626e-09
+            ],
+            "transverse_dielectric_energy": 1.1298101363589583
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792669859540855,
+            "curl_energy": 2.5385805322769696e-07,
+            "denominator": 0.28431970665432194,
+            "dofs": 15700,
+            "effective_er": 3.9735738074956446,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4604156754312,
+            "residual": [
+              7.564162022362158e-08,
+              4.115070626225071e-10,
+              1.194337961862857e-10
+            ],
+            "transverse_dielectric_energy": 1.1298014597231658
+          }
+        ]
+      },
+      "n": 10,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 3.0,
+      "skew_ps": [
+        -0.07027466767237911,
+        -0.06897487274500236,
+        -0.06738581293495827,
+        -0.06550725401427826,
+        -0.06333889539490656,
+        -0.060880405773843904,
+        -0.058131400386571386,
+        -0.05509145707821972,
+        -0.05176010673056908,
+        -0.04813683755179454,
+        -0.04422109470698388,
+        -0.04001228088731068,
+        -0.0355097566247764
+      ]
+    },
+    "6-mirror": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017445891896722442,
+            "curl_energy": 8.000489665603373e-09,
+            "denominator": 0.2885606947928069,
+            "dofs": 40735,
+            "effective_er": 3.971685434758577,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3814082350076,
+            "residual": [
+              4.6539613915483026e-07,
+              1.8439099598212526e-09,
+              4.541425902004903e-09
+            ],
+            "transverse_dielectric_energy": 1.1460905222548687
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010904593055854745,
+            "curl_energy": 3.130117081981472e-07,
+            "denominator": 0.2884428173688913,
+            "dofs": 40735,
+            "effective_er": 3.972017142817133,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.3952878953542,
+            "residual": [
+              7.883384662596557e-08,
+              2.2385710354508326e-10,
+              1.273335659135455e-09
+            ],
+            "transverse_dielectric_energy": 1.1458138303754595
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027920099930634358,
+            "curl_energy": 2.0572915989502816e-06,
+            "denominator": 0.2882246741305914,
+            "dofs": 40735,
+            "effective_er": 3.972634910424987,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4211356007964,
+            "residual": [
+              2.7847835232093095e-08,
+              1.4210794764472406e-10,
+              2.45563902545598e-10
+            ],
+            "transverse_dielectric_energy": 1.1453041259632735
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017453259790431697,
+            "curl_energy": 9.879155333311556e-10,
+            "denominator": 0.28362084834340107,
+            "dofs": 40576,
+            "effective_er": 3.9733628044531883,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.4515884717729,
+            "residual": [
+              3.6055569701457204e-07,
+              1.4695491864654385e-09,
+              8.738362256011101e-10
+            ],
+            "transverse_dielectric_energy": 1.1269307784374152
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908401684106556,
+            "curl_energy": 3.8599446495185947e-08,
+            "denominator": 0.2836042635148667,
+            "dofs": 40576,
+            "effective_er": 3.9734044444375516,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.45333047764535,
+            "residual": [
+              6.912590949790802e-08,
+              1.4300744155184597e-10,
+              7.445922767246316e-10
+            ],
+            "transverse_dielectric_energy": 1.1268885010275012
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792605201724902,
+            "curl_energy": 2.5307479628075935e-07,
+            "denominator": 0.2835734839526918,
+            "dofs": 40576,
+            "effective_er": 3.973481808009057,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.45656695308753,
+            "residual": [
+              2.5934962679255955e-08,
+              7.15049637254874e-11,
+              2.6266355757087467e-10
+            ],
+            "transverse_dielectric_energy": 1.1268100886801022
+          }
+        ]
+      },
+      "n": 16,
+      "reflected_diagonal": true,
+      "section": "buried-6",
+      "sidewall_mm": 3.0,
+      "skew_ps": [
+        -0.07018023676528173,
+        -0.05804258229113657,
+        -0.03543135229114114
+      ]
+    },
+    "6-scan-1.7": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446513397517964,
+            "curl_energy": 3.657904442357725e-09,
+            "denominator": 0.2912667982582824,
+            "dofs": 10063,
+            "effective_er": 3.971826930979499,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3873289322869,
+            "residual": [
+              6.376383032511781e-08,
+              4.81345703018228e-12,
+              2.7790777457070703e-09
+            ],
+            "transverse_dielectric_energy": 1.1568696409106018
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010904483076305453,
+            "curl_energy": 1.4295963848457192e-07,
+            "denominator": 0.29121175759069673,
+            "dofs": 10063,
+            "effective_er": 3.971977087371892,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.39361188612,
+            "residual": [
+              1.1323301688812377e-08,
+              2.7673975611679544e-12,
+              6.526024165509625e-11
+            ],
+            "transverse_dielectric_energy": 1.1567385020226224
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027917438494945376,
+            "curl_energy": 9.377812598239021e-07,
+            "denominator": 0.2911096706292248,
+            "dofs": 10063,
+            "effective_er": 3.9722562265852166,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.40529151810205,
+            "residual": [
+              4.388780928015457e-09,
+              8.464607152950344e-13,
+              5.007017023217486e-11
+            ],
+            "transverse_dielectric_energy": 1.1564956347717397
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454045313095542,
+            "curl_energy": 7.849995759551863e-10,
+            "denominator": 0.2854691581976241,
+            "dofs": 9984,
+            "effective_er": 3.9735416959904093,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.4590723222604,
+            "residual": [
+              2.2470085199874728e-07,
+              2.5067360806916374e-09,
+              1.4611663878838499e-08
+            ],
+            "transverse_dielectric_energy": 1.1343253901267447
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908868714835613,
+            "curl_energy": 3.066754837374348e-08,
+            "denominator": 0.28545916085508494,
+            "dofs": 9984,
+            "effective_er": 3.9735745670278706,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4604474496475,
+            "residual": [
+              4.877215357182017e-08,
+              3.1421728016987623e-10,
+              7.221445663674331e-10
+            ],
+            "transverse_dielectric_energy": 1.1343044322071711
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027927133028985068,
+            "curl_energy": 2.0102545649509595e-07,
+            "denominator": 0.285440594045679,
+            "dofs": 9984,
+            "effective_er": 3.9736356262875323,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.46300178837487,
+            "residual": [
+              1.4606124183323923e-08,
+              1.3422266488115667e-10,
+              1.1501630758914416e-09
+            ],
+            "transverse_dielectric_energy": 1.134265516764813
+          }
+        ]
+      },
+      "n": 8,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 1.7,
+      "skew_ps": [
+        -0.0717433899735056,
+        -0.06683556352749065,
+        -0.05771027027282116
+      ]
+    },
+    "6-scan-10": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017447485038172418,
+            "curl_energy": 3.192009752807845e-08,
+            "denominator": 0.2904773567318824,
+            "dofs": 10063,
+            "effective_er": 3.9720481322787817,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3965845578011,
+            "residual": [
+              6.340801259671774e-08,
+              5.735957333471425e-12,
+              2.7370438138163422e-09
+            ],
+            "transverse_dielectric_energy": 1.1538627107231152
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01090831687158158,
+            "curl_energy": 1.267876210056164e-06,
+            "denominator": 0.29006013671410347,
+            "dofs": 10063,
+            "effective_er": 3.973373553920897,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4520381758868,
+            "residual": [
+              1.1488267259006076e-08,
+              1.2965128240968833e-12,
+              9.166822856343515e-11
+            ],
+            "transverse_dielectric_energy": 1.152979102399939
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02794303641486016,
+            "curl_energy": 8.563870305106505e-06,
+            "denominator": 0.28940622385737225,
+            "dofs": 10063,
+            "effective_er": 3.975898448249965,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.55765031452887,
+            "residual": [
+              4.2399649894757826e-09,
+              3.484220551052058e-13,
+              2.7173596706120406e-11
+            ],
+            "transverse_dielectric_energy": 1.1518682738406558
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454059570341175,
+            "curl_energy": 1.183548854552791e-09,
+            "denominator": 0.28478669493556824,
+            "dofs": 9984,
+            "effective_er": 3.973544940944926,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45920807198075,
+            "residual": [
+              2.2961974435888589e-07,
+              1.9551231024064656e-09,
+              1.4407252724168984e-08
+            ],
+            "transverse_dielectric_energy": 1.1316154253455672
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908923814818278,
+            "curl_energy": 4.6277380691427125e-08,
+            "denominator": 0.28477294770408845,
+            "dofs": 9984,
+            "effective_er": 3.973594640099552,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4612871839789,
+            "residual": [
+              3.7818616324796424e-08,
+              1.580346551486243e-10,
+              1.4283898508438142e-09
+            ],
+            "transverse_dielectric_energy": 1.1315891152594058
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027927494611185415,
+            "curl_energy": 3.03834681862608e-07,
+            "denominator": 0.28474768177804893,
+            "dofs": 9984,
+            "effective_er": 3.973687073572025,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4651540067565,
+            "residual": [
+              1.4195294493483187e-08,
+              1.0435999251494376e-10,
+              9.631355712969025e-10
+            ],
+            "transverse_dielectric_energy": 1.1315414136843973
+          }
+        ]
+      },
+      "n": 8,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 10,
+      "skew_ps": [
+        -0.06262351417967693,
+        -0.009249008092126587,
+        0.09249630777236462
+      ]
+    },
+    "6-scan-3": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446663270943746,
+            "curl_energy": 8.075924284487883e-09,
+            "denominator": 0.2910050928445038,
+            "dofs": 10063,
+            "effective_er": 3.9718610514069455,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3887566346492,
+            "residual": [
+              5.535846153086841e-08,
+              4.432406987825001e-12,
+              2.617654981662554e-09
+            ],
+            "transverse_dielectric_energy": 1.1558501794650609
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010905076036038311,
+            "curl_energy": 3.1596537081283005e-07,
+            "denominator": 0.29088904592453124,
+            "dofs": 10063,
+            "effective_er": 3.9721930741044744,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4026491530317,
+            "residual": [
+              1.1290179580999339e-08,
+              1.0981650710737928e-12,
+              3.7613578918183066e-11
+            ],
+            "transverse_dielectric_energy": 1.1555825444948211
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027921340490986206,
+            "curl_energy": 2.0767380759666773e-06,
+            "denominator": 0.2906750346401643,
+            "dofs": 10063,
+            "effective_er": 3.972811425528357,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4285207117683,
+            "residual": [
+              4.227970937847547e-09,
+              7.72378132150925e-13,
+              1.1495915330783646e-11
+            ],
+            "transverse_dielectric_energy": 1.1550925891588615
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454050689971186,
+            "curl_energy": 9.944446114617226e-10,
+            "denominator": 0.285230589213436,
+            "dofs": 9984,
+            "effective_er": 3.97354291855232,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45912346703227,
+            "residual": [
+              2.273733235677244e-07,
+              1.837686145656689e-09,
+              1.4228291211892952e-08
+            ],
+            "transverse_dielectric_energy": 1.1333782518497673
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01090889624638557,
+            "curl_energy": 3.885517410146803e-08,
+            "denominator": 0.28521860240511154,
+            "dofs": 9984,
+            "effective_er": 3.973584597078898,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.46086704579346,
+            "residual": [
+              3.639345142035486e-08,
+              2.385767978637913e-10,
+              1.133777072226394e-09
+            ],
+            "transverse_dielectric_energy": 1.1333543983826422
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027927318617274943,
+            "curl_energy": 2.5475906218807077e-07,
+            "denominator": 0.28519636883522775,
+            "dofs": 9984,
+            "effective_er": 3.9736620322549894,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.46410644333656,
+            "residual": [
+              1.3205317809072214e-08,
+              7.051239552643811e-11,
+              9.944987056087484e-10
+            ],
+            "transverse_dielectric_energy": 1.1333102311850596
+          }
+        ]
+      },
+      "n": 8,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 3,
+      "skew_ps": [
+        -0.07036683238305841,
+        -0.05821789276177469,
+        -0.0355857315682897
+      ]
+    },
+    "6-scan-4": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446780453530752,
+            "curl_energy": 1.1474170929517421e-08,
+            "denominator": 0.2908765922060645,
+            "dofs": 10063,
+            "effective_er": 3.9718877279477924,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.38987285790574,
+            "residual": [
+              6.819270425861832e-08,
+              2.8580899931637157e-12,
+              2.8532789464463804e-09
+            ],
+            "transverse_dielectric_energy": 1.1553552887235883
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010905534277308221,
+            "curl_energy": 4.494570249079618e-07,
+            "denominator": 0.290714157678805,
+            "dofs": 10063,
+            "effective_er": 3.9723599895474235,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.40963302208513,
+            "residual": [
+              1.0999139938999681e-08,
+              1.472496452410016e-12,
+              2.6985080836539055e-11
+            ],
+            "transverse_dielectric_energy": 1.1549850038679619
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792436103368964,
+            "curl_energy": 2.960584735587361e-06,
+            "denominator": 0.2904171003790704,
+            "dofs": 10063,
+            "effective_er": 3.9732412058594,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.446501350744,
+            "residual": [
+              4.3473149586080355e-09,
+              6.769657140646578e-13,
+              4.39834835219699e-11
+            ],
+            "transverse_dielectric_energy": 1.154318439402552
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454053340374696,
+            "curl_energy": 1.0623428601212665e-09,
+            "denominator": 0.2851165943375053,
+            "dofs": 9984,
+            "effective_er": 3.973543530204217,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45914905493333,
+            "residual": [
+              2.452682239397485e-07,
+              1.603008455698543e-09,
+              1.6309068318065556e-08
+            ],
+            "transverse_dielectric_energy": 1.1329256172852182
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01090890579373771,
+            "curl_energy": 4.1512401589715945e-08,
+            "denominator": 0.2851039638161142,
+            "dofs": 9984,
+            "effective_er": 3.9735880744449013,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.46101251744955,
+            "residual": [
+              3.95348105574839e-08,
+              2.2076731965414124e-10,
+              1.0648810722102553e-09
+            ],
+            "transverse_dielectric_energy": 1.1329008315617761
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027927380565083225,
+            "curl_energy": 2.722337918133023e-07,
+            "denominator": 0.2850805640225005,
+            "dofs": 9984,
+            "effective_er": 3.973670846336818,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4644751667195,
+            "residual": [
+              1.4080454411546226e-08,
+              1.0310283717639526e-10,
+              9.405924927818887e-10
+            ],
+            "transverse_dielectric_energy": 1.1328550611276005
+          }
+        ]
+      },
+      "n": 8,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 4,
+      "skew_ps": [
+        -0.06927619702759102,
+        -0.051379495364415106,
+        -0.017973815975551588
+      ]
+    },
+    "6-scan-5": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446897696149727,
+            "curl_energy": 1.4873692935185505e-08,
+            "denominator": 0.29077900915682253,
+            "dofs": 10063,
+            "effective_er": 3.97191441954532,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.39098970742555,
+            "residual": [
+              6.240799287393582e-08,
+              2.776257915865685e-12,
+              2.7389519541287655e-09
+            ],
+            "transverse_dielectric_energy": 1.1549832004257152
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010905993660352107,
+            "curl_energy": 5.835052395947127e-07,
+            "denominator": 0.29057090735888447,
+            "dofs": 10063,
+            "effective_er": 3.972527320354642,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4166341230205,
+            "residual": [
+              1.071764883945305e-08,
+              1.141271178299994e-12,
+              4.1562087105262435e-11
+            ],
+            "transverse_dielectric_energy": 1.1545134107904302
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027927400394409278,
+            "curl_energy": 3.854170313434354e-06,
+            "denominator": 0.2901949605019484,
+            "dofs": 10063,
+            "effective_er": 3.9736736639892314,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.46459303873263,
+            "residual": [
+              4.197091182163281e-09,
+              5.487588061873105e-13,
+              1.0651257653648827e-11
+            ],
+            "transverse_dielectric_energy": 1.1536884658350435
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454055107887134,
+            "curl_energy": 1.1029147709901152e-09,
+            "denominator": 0.28503208135641367,
+            "dofs": 9984,
+            "effective_er": 3.97354392736385,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45916566974444,
+            "residual": [
+              2.353762396616911e-07,
+              2.0031209385163143e-09,
+              1.4993475794256028e-08
+            ],
+            "transverse_dielectric_energy": 1.132590006844156
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01090891160134134,
+            "curl_energy": 4.31022486341261e-08,
+            "denominator": 0.2850190695692605,
+            "dofs": 9984,
+            "effective_er": 3.973590188837861,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4611009706457,
+            "residual": [
+              3.434065276754107e-08,
+              2.4309749899415235e-10,
+              8.039453547326048e-10
+            ],
+            "transverse_dielectric_energy": 1.132564678541778
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027927417939443377,
+            "curl_energy": 2.8271413341403704e-07,
+            "denominator": 0.2849949921531235,
+            "dofs": 9984,
+            "effective_er": 3.9736761645278773,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4646976447601,
+            "residual": [
+              1.3325620284969775e-08,
+              7.603686936629687e-11,
+              1.0283629503504699e-09
+            ],
+            "transverse_dielectric_energy": 1.1325180335470328
+          }
+        ]
+      },
+      "n": 8,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 5,
+      "skew_ps": [
+        -0.06817596231888956,
+        -0.04446684762518771,
+        -0.00010460602749162717
+      ]
+    },
+    "6-scan-6": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017447015006638498,
+            "curl_energy": 1.827542778649204e-08,
+            "denominator": 0.2906999570673955,
+            "dofs": 10063,
+            "effective_er": 3.9719411260521618,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3921071770361,
+            "residual": [
+              6.007243708078572e-08,
+              6.307727990419133e-12,
+              2.76101941310003e-09
+            ],
+            "transverse_dielectric_energy": 1.154684720171507
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0109064544408811,
+            "curl_energy": 7.182768800182621e-07,
+            "denominator": 0.2904471420455266,
+            "dofs": 10063,
+            "effective_er": 3.972695160591377,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4236563903032,
+            "residual": [
+              1.0467152887501117e-08,
+              1.0149288529816284e-12,
+              1.1149303702495672e-11
+            ],
+            "transverse_dielectric_energy": 1.154119589225305
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027930462988158843,
+            "curl_energy": 4.76017931079545e-06,
+            "denominator": 0.2899979072139443,
+            "dofs": 10063,
+            "effective_er": 3.9741094275625755,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4828220126836,
+            "residual": [
+              4.012583778528893e-09,
+              2.306326995767921e-13,
+              4.97196728233007e-11
+            ],
+            "transverse_dielectric_energy": 1.1531607231509404
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454056399679064,
+            "curl_energy": 1.1298794150825694e-09,
+            "denominator": 0.2849652229395696,
+            "dofs": 9984,
+            "effective_er": 3.97354421719123,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45917779440805,
+            "residual": [
+              2.37293600705647e-07,
+              1.5605966486510696e-09,
+              1.3921750641188169e-08
+            ],
+            "transverse_dielectric_energy": 1.132324485965629
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01090891553980571,
+            "curl_energy": 4.416059210687385e-08,
+            "denominator": 0.2849519585476895,
+            "dofs": 9984,
+            "effective_er": 3.9735916232238715,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.46116097652026,
+            "residual": [
+              4.100090794347265e-08,
+              2.2994580540992809e-10,
+              7.519656008980746e-10
+            ],
+            "transverse_dielectric_energy": 1.13229880107947
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792744306203911,
+            "curl_energy": 2.897117193525928e-07,
+            "denominator": 0.28492744765805633,
+            "dofs": 9984,
+            "effective_er": 3.973679739162153,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4648471837999,
+            "residual": [
+              1.486494538177793e-08,
+              9.989865679659083e-11,
+              1.0395866389956154e-09
+            ],
+            "transverse_dielectric_energy": 1.1322516477657631
+          }
+        ]
+      },
+      "n": 8,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 6,
+      "skew_ps": [
+        -0.06707061737193953,
+        -0.03750458621703956,
+        0.017974828883666305
+      ]
+    },
+    "6-scan-8": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017447249848003255,
+            "curl_energy": 2.50887457626169e-08,
+            "denominator": 0.29057520154073213,
+            "dofs": 10063,
+            "effective_er": 3.971994589120894,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3943441994024,
+            "residual": [
+              6.235650913728542e-08,
+              5.4357589447361954e-12,
+              2.834790735484205e-09
+            ],
+            "transverse_dielectric_energy": 1.154220244625321
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01090738125563056,
+            "curl_energy": 9.90644970996987e-07,
+            "denominator": 0.2902367882494028,
+            "dofs": 10063,
+            "effective_er": 3.9730327543557102,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4377805257979,
+            "residual": [
+              1.2362341030623144e-08,
+              8.986645559611606e-13,
+              4.483646787178941e-11
+            ],
+            "transverse_dielectric_energy": 1.1534811104022133
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027936675836412926,
+            "curl_energy": 6.620389426538613e-06,
+            "denominator": 0.2896640282681455,
+            "dofs": 10063,
+            "effective_er": 3.974993427953625,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.51979867465656,
+            "residual": [
+              4.62724254714625e-09,
+              6.364815778362116e-13,
+              3.7243319539470576e-11
+            ],
+            "transverse_dielectric_energy": 1.1523545963605915
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017454058249196042,
+            "curl_energy": 1.1634703587765485e-09,
+            "denominator": 0.28486321186748637,
+            "dofs": 9984,
+            "effective_er": 3.9735446343963203,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45919524780106,
+            "residual": [
+              2.3762039752106896e-07,
+              1.1619530690112614e-09,
+              1.2952580119574009e-08
+            ],
+            "transverse_dielectric_energy": 1.1319193357786963
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.01090892061471009,
+            "curl_energy": 4.548287390325009e-08,
+            "denominator": 0.2848496409990039,
+            "dofs": 9984,
+            "effective_er": 3.973593472276893,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.46123832949223,
+            "residual": [
+              3.4664883593511075e-08,
+              2.3010130404127387e-10,
+              8.80362893695974e-10
+            ],
+            "transverse_dielectric_energy": 1.131893241270657
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792747495291172,
+            "curl_energy": 2.9850185556309335e-07,
+            "denominator": 0.28482463004837555,
+            "dofs": 9984,
+            "effective_er": 3.973684276719569,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.46503700507407,
+            "residual": [
+              1.514067911105181e-08,
+              8.199669858447753e-11,
+              1.023925833010253e-09
+            ],
+            "transverse_dielectric_energy": 1.131845626633385
+          }
+        ]
+      },
+      "n": 8,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 8,
+      "skew_ps": [
+        -0.06485104839867972,
+        -0.023457803694327595,
+        0.05476166958248996
+      ]
+    },
+    "6-wider": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446125499769776,
+            "curl_energy": 1.4754551821147034e-08,
+            "denominator": 0.2887246468051974,
+            "dofs": 40735,
+            "effective_er": 3.9717386191141686,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.3836336670212,
+            "residual": [
+              4.265897513436468e-07,
+              6.477782774365765e-08,
+              3.80975806457684e-09
+            ],
+            "transverse_dielectric_energy": 1.146772419827433
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010905509429548897,
+            "curl_energy": 5.788450590746253e-07,
+            "denominator": 0.28852298390945635,
+            "dofs": 40735,
+            "effective_er": 3.9723509384271485,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.409254320093,
+            "residual": [
+              7.211496306084081e-08,
+              1.0683019210002534e-08,
+              4.359190786118461e-11
+            ],
+            "transverse_dielectric_energy": 1.146325391218625
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792615320554557,
+            "curl_energy": 3.823523594295314e-06,
+            "denominator": 0.28815610069849507,
+            "dofs": 40735,
+            "effective_er": 3.97349620595638,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4571692822327,
+            "residual": [
+              3.077368267604632e-08,
+              3.2827515236858314e-09,
+              1.90835236502096e-10
+            ],
+            "transverse_dielectric_energy": 1.145531206120491
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017453263626281135,
+            "curl_energy": 1.0943299754823216e-09,
+            "denominator": 0.2830770371617709,
+            "dofs": 40576,
+            "effective_er": 3.9733636838575914,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.4516252616898,
+            "residual": [
+              1.055561340046744e-06,
+              1.526197818889997e-07,
+              6.727376433701693e-10
+            ],
+            "transverse_dielectric_energy": 1.1247705105151682
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908416673318723,
+            "curl_energy": 4.276670334707258e-08,
+            "denominator": 0.2830642449500531,
+            "dofs": 40576,
+            "effective_er": 3.97340990221855,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.45355880286013,
+            "residual": [
+              1.4159295042126857e-07,
+              7.602633254510057e-08,
+              1.2645037239522594e-09
+            ],
+            "transverse_dielectric_energy": 1.1247458516952675
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0279261503409195,
+            "curl_energy": 2.805138621957762e-07,
+            "denominator": 0.28304055989432897,
+            "dofs": 40576,
+            "effective_er": 3.973495797853714,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4571522095273,
+            "residual": [
+              5.72189425245056e-08,
+              2.2965242745497535e-08,
+              3.1841440595314907e-10
+            ],
+            "transverse_dielectric_energy": 1.1247003885131936
+          }
+        ]
+      },
+      "n": 16,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 5.0,
+      "skew_ps": [
+        -0.06799159466862648,
+        -0.0443044827671315,
+        1.7072705418286205e-05
+      ]
+    },
+    "6-wider-medium": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.001744651969764546,
+            "curl_energy": 1.48194514152246e-08,
+            "denominator": 0.2898571844817909,
+            "dofs": 15799,
+            "effective_er": 3.9718283618691617,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.38738880518144,
+            "residual": [
+              1.3663957515634294e-07,
+              1.630661948109995e-08,
+              3.6302325590042983e-09
+            ],
+            "transverse_dielectric_energy": 1.151296723786145
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010905756598694676,
+            "curl_energy": 5.813818330896547e-07,
+            "denominator": 0.2896510480156223,
+            "dofs": 15799,
+            "effective_er": 3.972440970546763,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4130212758123,
+            "residual": [
+              2.1588402408412136e-08,
+              1.8193023910430373e-09,
+              3.815125992900903e-11
+            ],
+            "transverse_dielectric_energy": 1.1508334596515457
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792678972059912,
+            "curl_energy": 3.840194263467964e-06,
+            "denominator": 0.28927818844091874,
+            "dofs": 15799,
+            "effective_er": 3.973586773482867,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4609580931883,
+            "residual": [
+              8.35688085756888e-09,
+              6.922780680122766e-10,
+              7.846112648479675e-11
+            ],
+            "transverse_dielectric_energy": 1.150018388717946
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017453667668116844,
+            "curl_energy": 1.0989954685013432e-09,
+            "denominator": 0.28415225498718777,
+            "dofs": 15700,
+            "effective_er": 3.9734556762870135,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45547374600835,
+            "residual": [
+              1.1707413106671797e-06,
+              5.2314022511729295e-09,
+              3.0226454672543923e-09
+            ],
+            "transverse_dielectric_energy": 1.1290688924525154
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908669336453338,
+            "curl_energy": 4.294909744180205e-08,
+            "denominator": 0.28413932988045043,
+            "dofs": 15700,
+            "effective_er": 3.973501916149554,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4574081643001,
+            "residual": [
+              2.1297727494742544e-07,
+              1.5005065021069336e-09,
+              6.0609902652331016e-09
+            ],
+            "transverse_dielectric_energy": 1.1290438160174985
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.02792679730017529,
+            "curl_energy": 2.8170987908076897e-07,
+            "denominator": 0.2841154022165556,
+            "dofs": 15700,
+            "effective_er": 3.9735878517019922,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.4610031992549,
+            "residual": [
+              8.4051716651761e-08,
+              3.3689998175992763e-10,
+              1.406840199891235e-10
+            ],
+            "transverse_dielectric_energy": 1.1289975940563144
+          }
+        ]
+      },
+      "n": 10,
+      "reflected_diagonal": false,
+      "section": "buried-6",
+      "sidewall_mm": 5.0,
+      "skew_ps": [
+        -0.06808494082690686,
+        -0.04438688848779293,
+        -4.510606657959215e-05
+      ]
+    },
+    "6-wider-mirror": {
+      "modes": {
+        "even": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017446125507027987,
+            "curl_energy": 1.4733322084656788e-08,
+            "denominator": 0.2883092187639987,
+            "dofs": 40735,
+            "effective_er": 3.971738619011703,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.38363366273364,
+            "residual": [
+              4.353372711109608e-07,
+              2.020437220770878e-09,
+              4.251592522486192e-09
+            ],
+            "transverse_dielectric_energy": 1.145122399872145
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010905509442333303,
+            "curl_energy": 5.77977302498878e-07,
+            "denominator": 0.28809044955476265,
+            "dofs": 40735,
+            "effective_er": 3.972350938421941,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4092543198751,
+            "residual": [
+              7.346328918814288e-08,
+              4.40797878994778e-10,
+              1.2171915697578584e-09
+            ],
+            "transverse_dielectric_energy": 1.1446068968855008
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.027926153206065816,
+            "curl_energy": 3.817361576954714e-06,
+            "denominator": 0.2876917062670974,
+            "dofs": 40735,
+            "effective_er": 3.973496205955332,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.45716928218894,
+            "residual": [
+              2.874480375337599e-08,
+              1.33758090185173e-10,
+              2.0972834580135213e-10
+            ],
+            "transverse_dielectric_energy": 1.1436850598411412
+          }
+        ],
+        "odd": [
+          {
+            "beta_eigenvalue_per_mm2": 0.0017453263660709576,
+            "curl_energy": 1.0955691036735195e-09,
+            "denominator": 0.28339821966615364,
+            "dofs": 40576,
+            "effective_er": 3.9733636838092714,
+            "frequency_ghz": 1.0,
+            "phase_delay_ps": 332.45162525966833,
+            "residual": [
+              3.77489997419267e-07,
+              2.411978960859562e-09,
+              1.3120309283465303e-09
+            ],
+            "transverse_dielectric_energy": 1.1260466882212454
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.010908416667177592,
+            "curl_energy": 4.281434704550951e-08,
+            "denominator": 0.2833795838701346,
+            "dofs": 40576,
+            "effective_er": 3.9734099021996347,
+            "frequency_ghz": 2.5,
+            "phase_delay_ps": 332.4535588020688,
+            "residual": [
+              5.8679578741029286e-08,
+              1.0786366259268508e-10,
+              7.062923579326252e-10
+            ],
+            "transverse_dielectric_energy": 1.1259988398318148
+          },
+          {
+            "beta_eigenvalue_per_mm2": 0.0279261503400997,
+            "curl_energy": 2.808156291271906e-07,
+            "denominator": 0.28334504370048097,
+            "dofs": 40576,
+            "effective_er": 3.9734957978997185,
+            "frequency_ghz": 4.0,
+            "phase_delay_ps": 332.45715221145184,
+            "residual": [
+              2.394333114966465e-08,
+              5.701120595638536e-11,
+              2.7748048303521955e-10
+            ],
+            "transverse_dielectric_energy": 1.12591029658765
+          }
+        ]
+      },
+      "n": 16,
+      "reflected_diagonal": true,
+      "section": "buried-6",
+      "sidewall_mm": 5.0,
+      "skew_ps": [
+        -0.06799159693468937,
+        -0.044304482193695094,
+        1.707073710122131e-05
+      ]
+    }
+  },
+  "result_sha256": "d48ebaae954e1e878febbfe79ca4f3af4dd803c6835c71ce3eca791cf58844bd",
+  "scikit_fem": "12.0.2",
+  "scope": "Post hoc spectral phase check only. Infinite uniform PEC guide, one transverse symmetry mode per problem. No launches, losses, waveform, or hardware accuracy claim.",
+  "script_sha256": "3091d36c54858546641ee4fd810b9d22246ebee673580d5a5bc1f57737dc93b2",
+  "summary": {
+    "additional_boundary_checks": {
+      "far": {
+        "four_ghz_diagonal_change_ps": 8.65156835061498e-11,
+        "four_ghz_final_grid_change_ps": 3.7917077293059265e-05,
+        "four_ghz_sign_resolved_by_grid_check": true,
+        "sidewall_mm": 8.0,
+        "skew_ps": [
+          -0.06467006553310739,
+          -0.02331506474456546,
+          0.05483434194565007
+        ]
+      },
+      "wider": {
+        "four_ghz_diagonal_change_ps": 1.968317064893199e-09,
+        "four_ghz_final_grid_change_ps": 6.217877199787836e-05,
+        "four_ghz_sign_resolved_by_grid_check": false,
+        "sidewall_mm": 5.0,
+        "skew_ps": [
+          -0.06799159466862648,
+          -0.0443044827671315,
+          1.7072705418286205e-05
+        ]
+      }
+    },
+    "coarse_change_ps": {
+      "delay": 0.01572983568229347,
+      "skew": 0.0003943130822108287
+    },
+    "eigenproblems": 168,
+    "far_change_ps": {
+      "delay": 0.09118141821949166,
+      "skew": 0.09026569438771048
+    },
+    "fast6_skew_ps": -0.07243260222679737,
+    "fine6_all_even_earlier": true,
+    "fine6_skew_ps": [
+      -0.07018025485490398,
+      -0.06888104692501429,
+      -0.06729271336291731,
+      -0.06541502047537051,
+      -0.06324767683162236,
+      -0.06079032524110062,
+      -0.05804258315725974,
+      -0.055004040343703764,
+      -0.051674225834972276,
+      -0.048052627569347806,
+      -0.044138687687564016,
+      -0.039931810002372004,
+      -0.035431352442060415
+    ],
+    "max_bare4_analytic_error_ps": 1.7672618923825212e-10,
+    "max_fast6_relative_delay": 0.0001342765816048086,
+    "max_fast6_skew_difference_ps": 0.037001249784736956,
+    "max_solver_residuals": [
+      1.4288901815665355e-06,
+      5.011213444029261e-07,
+      3.797867087484974e-08
+    ],
+    "medium_change_ps": {
+      "delay": 0.0038487220039087333,
+      "skew": 9.44128174751313e-05
+    },
+    "mirror_change_ps": {
+      "delay": 2.3783400138199795e-08,
+      "skew": 1.80896222445881e-08
+    },
+    "wider_change_ps": {
+      "delay": 0.0360336812474884,
+      "skew": 0.0354484251474787
+    }
+  }
+}

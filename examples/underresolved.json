@@ -1,0 +1,14 @@
+{
+  "format":"pcbphys.dc/1",
+  "name":"Under-resolved copper neck, expected abstention",
+  "layers":[{"id":"F.Cu","z_mm":0,"thickness_um":18}],
+  "copper":[{"layer":"F.Cu","net":"TEST",
+    "outline_mm":[[-2,-0.25],[-0.1,-0.25],[-0.1,-0.05],[0.1,-0.05],[0.1,-0.25],[2,-0.25],
+                  [2,0.25],[0.1,0.25],[0.1,0.05],[-0.1,0.05],[-0.1,0.25],[-2,0.25]]}],
+  "contacts":[
+    {"id":"F+","layer":"F.Cu","net":"TEST","edge_mm":[[-2,-0.25],[-2,0.25]]},
+    {"id":"F-","layer":"F.Cu","net":"TEST","edge_mm":[[2,-0.25],[2,0.25]]}
+  ],
+  "ports":[{"id":"drive","positive":"F+","negative":"F-"}],
+  "settings":{"max_edge_mm":0.8,"levels":2}
+}

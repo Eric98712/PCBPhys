@@ -1,0 +1,2682 @@
+{
+  "changes": {
+    "gap_120um": "Move trace 2 by 120 um, widths fixed.",
+    "gap_1um": "Move trace 2 by 1 um, widths fixed.",
+    "widen_80um": "Add 80 um to trace 1 width at fixed pitch. Gap decreases by 40 um."
+  },
+  "field_levels": [
+    8,
+    13,
+    20
+  ],
+  "format": "pcbphys.coupling.transfer-plan/1",
+  "groups": {
+    "buried-1": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-1-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.14,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-1-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.26,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-1-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.141,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-1-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.1,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.23,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      }
+    },
+    "buried-2": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-2-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.36,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-2-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.48,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-2-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.361,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-2-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.32,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.43,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      }
+    },
+    "buried-3": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-3-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.23,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-3-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.35,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-3-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.231,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-3-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.19,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.34,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      }
+    },
+    "buried-4": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-4-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.72,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-4-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.84,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-4-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.721,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried-4-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.68,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.5,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.1,
+          "height_mm": 0.19,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ],
+          "side_er": 4.1,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.19
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      }
+    },
+    "buried_plies-1": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-1-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.14,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-1-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.26,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-1-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.141,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-1-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.1,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.23,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      }
+    },
+    "buried_plies-2": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-2-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.36,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-2-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.48,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-2-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.361,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-2-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.32,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.43,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      }
+    },
+    "buried_plies-3": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-3-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.23,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-3-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.35,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-3-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.231,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-3-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.19,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.34,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.035,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      }
+    },
+    "buried_plies-4": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-4-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.72,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-4-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.84,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-4-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.721,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "buried_plies-4-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.68,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.5,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.7,
+          "height_mm": 0.27,
+          "kind": "stripline",
+          "lower_plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.3,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": 4.0,
+          "thickness_mm": 0.018,
+          "upper_plies": [
+            {
+              "er": 4.15,
+              "height_mm": 0.13
+            },
+            {
+              "er": 3.9,
+              "height_mm": 0.05
+            }
+          ]
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      }
+    },
+    "surface-1": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-1-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.14,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-1-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.26,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-1-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.141,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-1-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.1,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.23,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      }
+    },
+    "surface-2": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-2-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.36,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-2-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.48,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-2-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.361,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-2-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.32,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.43,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      }
+    },
+    "surface-3": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-3-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.23,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-3-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.35,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-3-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.231,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-3-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.19,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.34,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      }
+    },
+    "surface-4": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-4-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.72,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-4-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.84,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-4-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.721,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface-4-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.68,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.5,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 4.05,
+          "height_mm": 0.16,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 4.05,
+              "height_mm": 0.16
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      }
+    },
+    "surface_plies-1": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-1-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.14,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-1-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.26,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-1-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.141,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.15,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-1-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.1,
+            "kind": "pair",
+            "length_mm": 9.0,
+            "widths_mm": [
+              0.23,
+              0.28
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 2000000000.0
+        }
+      }
+    },
+    "surface_plies-2": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-2-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.36,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-2-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.48,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-2-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.361,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.35,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-2-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.32,
+            "kind": "pair",
+            "length_mm": 24.0,
+            "widths_mm": [
+              0.43,
+              0.21
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 0.0,
+          "stop_hz": 3000000000.0
+        }
+      }
+    },
+    "surface_plies-3": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-3-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.23,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-3-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.35,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-3-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.231,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.26,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-3-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.19,
+            "kind": "pair",
+            "length_mm": 47.0,
+            "widths_mm": [
+              0.34,
+              0.26
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.035,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 1500000000.0,
+          "stop_hz": 2150000000.0
+        }
+      }
+    },
+    "surface_plies-4": {
+      "base": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-4-base",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.72,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_120um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-4-gap_120um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.84,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "gap_1um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-4-gap_1um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.721,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.42,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      },
+      "widen_80um": {
+        "format": "pcbphys.coupling/1",
+        "name": "surface_plies-4-widen_80um",
+        "reference_ohm": 50.0,
+        "sections": [
+          {
+            "gap_mm": 0.68,
+            "kind": "pair",
+            "length_mm": 78.0,
+            "widths_mm": [
+              0.5,
+              0.16
+            ]
+          }
+        ],
+        "stackup": {
+          "er": 3.55,
+          "height_mm": 0.25,
+          "kind": "microstrip",
+          "lower_plies": [
+            {
+              "er": 3.55,
+              "height_mm": 0.11
+            },
+            {
+              "er": 4.5,
+              "height_mm": 0.14
+            }
+          ],
+          "side_er": null,
+          "thickness_mm": 0.018,
+          "upper_plies": null
+        },
+        "sweep": {
+          "points": 81,
+          "start_hz": 500000000.0,
+          "stop_hz": 2500000000.0
+        }
+      }
+    }
+  },
+  "hardware_validation": "not_established",
+  "metrics": [
+    "next",
+    "fext",
+    "rc_far2",
+    "passive_far2"
+  ],
+  "protocol": {
+    "capacitors_pf": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      3.0,
+      3.25,
+      3.5,
+      3.75,
+      4.0,
+      4.25,
+      4.5,
+      4.75,
+      5.0
+    ],
+    "counts": "All cases retained as solver_abstained, reference_unresolved, agreed or opposed. A reference reversal contradicts any claimed common direction. Also report reference direction when the solver abstains.",
+    "epsilon": 1e-10,
+    "field": "Independent P2 triangle meshes. Solve vacuum and loaded cross-sections then propagate by direct physical-basis matrix exponential. Never use fast L,C in the reference.",
+    "loads": "Other three ports matched to 50 ohms. Receiver far2. Fast continuous 0.5 to 5 pF with parallel 1 Mohm checked against 19 common capacitors every 0.25 pF. Any resolved opposite point counts against a claimed direction. Full passive disk checked independently by sign bisection at the dense positive frequencies. The fast model tests only its specified frequency samples and midpoints.",
+    "max_change_v_per_v": 0.001,
+    "models": "Public CouplingStudy and LoadStudy, default resolutions and prescribed grids. Include all 48 comparisons for each of four metrics. Keep every refusal and every conflicting sign.",
+    "numerics": "For each transfer or multiplier, compare n=20 with n=13 and 641 with 321 points. Add both absolute changes and 1e-10. Report n=8 as an additional coarse diagnostic. Require separation from zero or unity after widening. This is a perturbation screen, not an error bound.",
+    "rc_ohm": 1000000.0,
+    "reference_points": 641
+  },
+  "reference_script_sha256": "eafc750d2835366e900c4eaffa2ac86b09436335f074335ac70c8fdeda680203",
+  "result_sha256": "4a8507a0e48688926fe96a5b20e2093fd263f722daa66c0d9879a63635ce8235",
+  "scope": "Fixed synthetic suite, four stacks by four uniform straight-line patterns, three changes per base. No mask, ends, bends, active devices or physical measurements. No random population interpretation.",
+  "script_sha256": "b7468583abe3f8f2c5deaeebdcb75521aa9326e8adcc33848f6905a4be12fa1e"
+}

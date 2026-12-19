@@ -1,0 +1,1067 @@
+{
+  "decision": "right_lower",
+  "format": "pcbphys.loop.compare-result/1",
+  "hardware_validation": "not_established",
+  "input_pair_sha256": [
+    "f881dc0f6f721e11fe1eb1140df3637451c131a37f397412aa445d62e7ae29a7",
+    "7b61139c452b78138ac7c0e0f3f13bd79d574045318bf595526d57757f755a4e"
+  ],
+  "inputs": {
+    "left": {
+      "er": 4.2,
+      "format": "pcbphys.loop/1",
+      "geometry": {
+        "drill_basis": "finished",
+        "kind": "via_board",
+        "net": "SIG",
+        "path": "boards/via-near.kicad_pcb",
+        "plating_um": 20.0,
+        "reference_layers": null,
+        "reference_net": "GND"
+      },
+      "name": "单地孔 · 1 mm",
+      "reference_ohm": 50.0,
+      "settings": {
+        "fraction_change": 0.01,
+        "refine_on_failure": false,
+        "relative_change": 0.015,
+        "slot_order": 12,
+        "via_order": 10
+      },
+      "source": "合成四层试样。0.30 mm 按成品孔径解释，假设径向孔铜 20 μm。只计算内参考面之间的均匀段。",
+      "test_frequency_hz": 100000000.0
+    },
+    "right": {
+      "er": 4.2,
+      "format": "pcbphys.loop/1",
+      "geometry": {
+        "drill_basis": "finished",
+        "kind": "via_board",
+        "net": "SIG",
+        "path": "boards/via-double.kicad_pcb",
+        "plating_um": 20.0,
+        "reference_layers": null,
+        "reference_net": "GND"
+      },
+      "name": "双地孔 · ±1 mm",
+      "reference_ohm": 50.0,
+      "settings": {
+        "fraction_change": 0.01,
+        "refine_on_failure": false,
+        "relative_change": 0.015,
+        "slot_order": 12,
+        "via_order": 10
+      },
+      "source": "合成四层试样。0.30 mm 按成品孔径解释，假设径向孔铜 20 μm。只计算内参考面之间的均匀段。",
+      "test_frequency_hz": 100000000.0
+    },
+    "spec": {
+      "format": "pcbphys.loop.compare/1",
+      "margin_nh": 0.05,
+      "scenarios": [
+        {
+          "height_scale": 0.9,
+          "id": "thin_small",
+          "radius_scale": 0.95
+        },
+        {
+          "height_scale": 1.1,
+          "id": "thick_large",
+          "radius_scale": 1.05
+        },
+        {
+          "height_scale": 1.0,
+          "id": "drill_as_tool",
+          "radius_scale": 0.8823529411764705
+        }
+      ]
+    }
+  },
+  "left_geometry": {
+    "antipad_area_equivalent_radius_mm": 0.501937438,
+    "board_sha256": "0cc8ef9296b1f5d00968eaafc56bd43b2638c4e148323af7b1e6e04c04a775b7",
+    "drill_basis": "finished",
+    "gap_index": 1,
+    "layer_zone_uuids": {
+      "In1.Cu": "fa3f7a7a-4f14-5880-8c93-4c9a805f04b5",
+      "In2.Cu": "2f65e31a-d23a-52a1-bd81-e88b60f23ada"
+    },
+    "layers": [
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "min_edge_clearance_mm": 5.700000000000001,
+    "net": "SIG",
+    "plating_um": 20.0,
+    "reference_net": "GND",
+    "signal_centre_mm": [
+      125.0,
+      76.0
+    ],
+    "stackup": {
+      "copper_mm": {
+        "B.Cu": 0.035,
+        "F.Cu": 0.035,
+        "In1.Cu": 0.035,
+        "In2.Cu": 0.035
+      },
+      "gaps": [
+        {
+          "er": 4.2,
+          "height_mm": 0.2
+        },
+        {
+          "er": 4.2,
+          "height_mm": 1.0
+        },
+        {
+          "er": 4.2,
+          "height_mm": 0.2
+        }
+      ]
+    },
+    "trace_uuids": {
+      "B.Cu": "4c59da92-6c42-5da7-8cf1-c7c662b672f5",
+      "F.Cu": "ccc01af6-4424-537c-ba39-0bd191215e90"
+    },
+    "type": "kicad",
+    "via_records": [
+      {
+        "at_mm": [
+          125.0,
+          76.0
+        ],
+        "drill_mm": 0.3,
+        "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+        "land_radius_mm": 0.3,
+        "net": "SIG"
+      },
+      {
+        "at_mm": [
+          125.0,
+          77.0
+        ],
+        "drill_mm": 0.3,
+        "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+        "land_radius_mm": 0.3,
+        "net": "GND"
+      }
+    ],
+    "warnings": [
+      "Saved fills are used. Refill in KiCad and run DRC after edits.",
+      "Only the selected gap contributes to this value. Do not sum windows into a full transition model."
+    ]
+  },
+  "provenance": {
+    "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+    "input_sha256": "fbd966a619027e0a4447dfe89b4da3d3a3a70eef74ee733d8f0ba72715ec66ce",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "reason": null,
+  "result_sha256": "3a7131ba405fdf0a4c9fbf504367c1c18143cb082bab3d8c022be05bf041f6e3",
+  "right_geometry": {
+    "antipad_area_equivalent_radius_mm": 0.501937438,
+    "board_sha256": "39c4ac25ef934354dc1e95f0538a4d8050318bd07946449c09a5da7e8dc48d52",
+    "drill_basis": "finished",
+    "gap_index": 1,
+    "layer_zone_uuids": {
+      "In1.Cu": "fa3f7a7a-4f14-5880-8c93-4c9a805f04b5",
+      "In2.Cu": "2f65e31a-d23a-52a1-bd81-e88b60f23ada"
+    },
+    "layers": [
+      "In1.Cu",
+      "In2.Cu"
+    ],
+    "min_edge_clearance_mm": 4.7,
+    "net": "SIG",
+    "plating_um": 20.0,
+    "reference_net": "GND",
+    "signal_centre_mm": [
+      125.0,
+      76.0
+    ],
+    "stackup": {
+      "copper_mm": {
+        "B.Cu": 0.035,
+        "F.Cu": 0.035,
+        "In1.Cu": 0.035,
+        "In2.Cu": 0.035
+      },
+      "gaps": [
+        {
+          "er": 4.2,
+          "height_mm": 0.2
+        },
+        {
+          "er": 4.2,
+          "height_mm": 1.0
+        },
+        {
+          "er": 4.2,
+          "height_mm": 0.2
+        }
+      ]
+    },
+    "trace_uuids": {
+      "B.Cu": "4c59da92-6c42-5da7-8cf1-c7c662b672f5",
+      "F.Cu": "ccc01af6-4424-537c-ba39-0bd191215e90"
+    },
+    "type": "kicad",
+    "via_records": [
+      {
+        "at_mm": [
+          125.0,
+          76.0
+        ],
+        "drill_mm": 0.3,
+        "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+        "land_radius_mm": 0.3,
+        "net": "SIG"
+      },
+      {
+        "at_mm": [
+          125.0,
+          77.0
+        ],
+        "drill_mm": 0.3,
+        "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+        "land_radius_mm": 0.3,
+        "net": "GND"
+      },
+      {
+        "at_mm": [
+          125.0,
+          75.0
+        ],
+        "drill_mm": 0.3,
+        "id": "f5a8612c-cc32-5659-8323-e367b16f058c",
+        "land_radius_mm": 0.3,
+        "net": "GND"
+      }
+    ],
+    "warnings": [
+      "Saved fills are used. Refill in KiCad and run DRC after edits.",
+      "Only the selected gap contributes to this value. Do not sum windows into a full transition model."
+    ]
+  },
+  "rows": [
+    {
+      "alternative_aperture_source": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.19220701183039074,
+        "observed_change_sum_nh": 3.391099944238807e-05
+      },
+      "decision": "right_lower",
+      "left": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 1.7990375895116095e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+            },
+            "value_nh": 0.4234356952183648
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999998
+          },
+          "section_nh_per_mm": 0.6966867627588804,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.43774120314731074,
+            "reflection_abs": 0.004377370092668763
+          },
+          "value_nh": 0.6966867627588804
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 0.0,
+              "coarser_basis": {
+                "change_nh": 1.7990375895116095e-05,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 4.248667766622391e-05
+              },
+              "energy_work_relative": 0.0,
+              "order": 10,
+              "pair_exact_relative": 3.583308472165925e-08,
+              "residual": 2.220446049250313e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 6.479265318164188e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 1.1102230246251565e-16,
+              "coarser_basis": {
+                "change_nh": 5.734335228879672e-11,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 8.230865771256652e-11
+              },
+              "energy_work_relative": 1.274860478281041e-16,
+              "order": 10,
+              "pair_exact_relative": 4.440892098500626e-16,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 1.4729451122451537e-10,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.0011429414018781373,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 2.220446049250313e-16,
+          "max_relative_change": 4.248667766622391e-05,
+          "observed_change_nh": 5.734335228879672e-11,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 1.671937438
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 1.0,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.17,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.17,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "primary": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.24109886179227918,
+        "observed_change_sum_nh": 1.3045686753088148e-10
+      },
+      "right": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 1.5920623547271973e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5000000000000001,
+              "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5000000000000001
+            },
+            "value_nh": 0.2312286833879741
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5000000000000001,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5
+          },
+          "section_nh_per_mm": 0.45558790096660123,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.2862543205482137,
+            "reflection_abs": 0.0028625314774948516
+          },
+          "value_nh": 0.45558790096660123
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 2.220446049250313e-16,
+              "coarser_basis": {
+                "change_nh": 1.5920623547271973e-05,
+                "fraction_change": 1.1102230246251565e-16,
+                "relative_change": 6.885228646378214e-05
+              },
+              "energy_work_relative": 3.841125618886128e-16,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 5.551115123125783e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 4.1578552941812896e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 1.1102230246251565e-16,
+              "coarser_basis": {
+                "change_nh": 7.311351524208476e-11,
+                "fraction_change": 1.1102230246251565e-16,
+                "relative_change": 1.604816876983848e-10
+              },
+              "energy_work_relative": 1.9495215252609796e-16,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 3.3306690738754696e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 1.707143849970239e-10,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.001599630954848468,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 1.1102230246251565e-16,
+          "max_relative_change": 6.885228646378214e-05,
+          "observed_change_nh": 7.311351524208476e-11,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 2.34
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 1.0,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.17,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            },
+            {
+              "id": "f5a8612c-cc32-5659-8323-e367b16f058c",
+              "radius_mm": 0.17,
+              "x_mm": 125.0,
+              "y_mm": 75.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.17,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "height_scale": 1.0,
+        "id": "nominal",
+        "radius_scale": 1.0
+      }
+    },
+    {
+      "alternative_aperture_source": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.17786652922546398,
+        "observed_change_sum_nh": 2.8935901394133712e-05
+      },
+      "decision": "right_lower",
+      "left": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 1.539133177419494e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+            },
+            "value_nh": 0.39130478824755094
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999998
+          },
+          "section_nh_per_mm": 0.7184335743999005,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.406264615096857,
+            "reflection_abs": 0.004062612624205798
+          },
+          "value_nh": 0.6465902169599105
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 2.220446049250313e-16,
+              "coarser_basis": {
+                "change_nh": 1.539133177419494e-05,
+                "fraction_change": 0.0,
+                "relative_change": 3.933335915240048e-05
+              },
+              "energy_work_relative": 4.085616131632265e-16,
+              "order": 10,
+              "pair_exact_relative": 3.1859043403414944e-08,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 6.0147109961204325e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 1.1102230246251565e-16,
+              "coarser_basis": {
+                "change_nh": 2.6802671193593142e-11,
+                "fraction_change": 1.1102230246251565e-16,
+                "relative_change": 4.145233022487092e-11
+              },
+              "energy_work_relative": 3.708812273945056e-16,
+              "order": 10,
+              "pair_exact_relative": 5.551115123125783e-16,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 7.78082235252376e-11,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.001137130776614799,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 1.1102230246251565e-16,
+          "max_relative_change": 3.933335915240048e-05,
+          "observed_change_nh": 2.6802671193593142e-11,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 1.663437438
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 0.9,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.1615,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.1615,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "primary": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.22210959908186068,
+        "observed_change_sum_nh": 6.140543629129525e-11
+      },
+      "right": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 1.3544569619938773e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5,
+              "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5
+            },
+            "value_nh": 0.21343825902208696
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5000000000000001,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 0.4999999999999999
+          },
+          "section_nh_per_mm": 0.4716451309756109,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.2667090381433875,
+            "reflection_abs": 0.002667080895482659
+          },
+          "value_nh": 0.4244806178780498
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 0.0,
+              "coarser_basis": {
+                "change_nh": 1.3544569619938773e-05,
+                "fraction_change": 1.1102230246251565e-16,
+                "relative_change": 6.345895849224087e-05
+              },
+              "energy_work_relative": 0.0,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 3.8333091129869344e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 4.440892098500626e-16,
+              "coarser_basis": {
+                "change_nh": 3.4602765097702104e-11,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 8.151789184316356e-11
+              },
+              "energy_work_relative": 5.649449307866075e-16,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 9.992007221626409e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 9.191432753800213e-11,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.0015880097043217912,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 2.220446049250313e-16,
+          "max_relative_change": 6.345895849224087e-05,
+          "observed_change_nh": 3.4602765097702104e-11,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 2.3230000000000004
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 0.9,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.1615,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            },
+            {
+              "id": "f5a8612c-cc32-5659-8323-e367b16f058c",
+              "radius_mm": 0.1615,
+              "x_mm": 125.0,
+              "y_mm": 75.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.1615,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "height_scale": 0.9,
+        "id": "thin_small",
+        "radius_scale": 0.95
+      }
+    },
+    {
+      "alternative_aperture_source": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.20571641367261456,
+        "observed_change_sum_nh": 3.946248673752928e-05
+      },
+      "decision": "right_lower",
+      "left": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 2.0881019151874902e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999999
+            },
+            "value_nh": 0.45377537408514645
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999998
+          },
+          "section_nh_per_mm": 0.675865546243665,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.4671247316765812,
+            "reflection_abs": 0.004671196353003544
+          },
+          "value_nh": 0.7434521008680316
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 3.3306690738754696e-16,
+              "coarser_basis": {
+                "change_nh": 2.0881019151874902e-05,
+                "fraction_change": 3.3306690738754696e-16,
+                "relative_change": 4.601620172529853e-05
+              },
+              "energy_work_relative": 0.0,
+              "order": 10,
+              "pair_exact_relative": 4.050745250339105e-08,
+              "residual": 2.220446049250313e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 6.997324690524377e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 2.220446049250313e-16,
+              "coarser_basis": {
+                "change_nh": 1.181521547266584e-10,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 1.5892369473259626e-10
+              },
+              "energy_work_relative": 0.0,
+              "order": 10,
+              "pair_exact_relative": 0.0,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 2.718618950294059e-10,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.0011487520271414758,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 3.3306690738754696e-16,
+          "max_relative_change": 4.601620172529853e-05,
+          "observed_change_nh": 1.181521547266584e-10,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 1.6804374380000002
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 1.1,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.17850000000000002,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.17850000000000002,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "primary": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.2591850850293213,
+        "observed_change_sum_nh": 2.66906829970992e-10
+      },
+      "right": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 1.8581467585654377e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.49999999999999994,
+              "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5000000000000001
+            },
+            "value_nh": 0.2480589604125319
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.4999999999999999,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 0.4999999999999999
+          },
+          "section_nh_per_mm": 0.44024274167155475,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.30427393986694884,
+            "reflection_abs": 0.003042725313526421
+          },
+          "value_nh": 0.4842670158387103
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 1.1102230246251565e-16,
+              "coarser_basis": {
+                "change_nh": 1.8581467585654377e-05,
+                "fraction_change": 1.6653345369377348e-16,
+                "relative_change": 7.490746375278144e-05
+              },
+              "energy_work_relative": 0.0,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 4.5215828886485626e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 2.220446049250313e-16,
+              "coarser_basis": {
+                "change_nh": 1.487546752443336e-10,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 3.0717490636173695e-10
+              },
+              "energy_work_relative": 2.0174743056763134e-16,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 6.661338147750939e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 3.0900443455460685e-10,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.0016112522053751451,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 2.220446049250313e-16,
+          "max_relative_change": 7.490746375278144e-05,
+          "observed_change_nh": 1.487546752443336e-10,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 2.357
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 1.1,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.17850000000000002,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            },
+            {
+              "id": "f5a8612c-cc32-5659-8323-e367b16f058c",
+              "radius_mm": 0.17850000000000002,
+              "x_mm": 125.0,
+              "y_mm": 75.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.17850000000000002,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "height_scale": 1.1,
+        "id": "thick_large",
+        "radius_scale": 1.05
+      }
+    },
+    {
+      "alternative_aperture_source": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.20538271262235488,
+        "observed_change_sum_nh": 3.0055166776926656e-05
+      },
+      "decision": "right_lower",
+      "left": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 1.6043356706463285e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+            },
+            "value_nh": 0.4509280887618592
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.9999999999999998
+          },
+          "section_nh_per_mm": 0.7495280969120032,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.4709423925835775,
+            "reflection_abs": 0.004709371702316146
+          },
+          "value_nh": 0.7495280969120032
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 2.220446049250313e-16,
+              "coarser_basis": {
+                "change_nh": 1.6043356706463285e-05,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 3.5578525947484245e-05
+              },
+              "energy_work_relative": 7.878670162433946e-16,
+              "order": 10,
+              "pair_exact_relative": 2.7384904122129683e-08,
+              "residual": 6.661338147750939e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 5.459223297553446e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 2.220446049250313e-16,
+              "coarser_basis": {
+                "change_nh": 1.1676437594587696e-11,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 1.5578385443712787e-11
+              },
+              "energy_work_relative": 3.5549504678026684e-16,
+              "order": 10,
+              "pair_exact_relative": 4.440892098500626e-16,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 3.132077259822648e-11,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.001129269342434988,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 2.220446049250313e-16,
+          "max_relative_change": 3.5578525947484245e-05,
+          "observed_change_nh": 1.1676437594587696e-11,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 1.651937438
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 1.0,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.15,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.15,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "primary": {
+        "decision": "right_lower",
+        "left_minus_right_nh": 0.25487708705235,
+        "observed_change_sum_nh": 2.7001900715362126e-11
+      },
+      "right": {
+        "fields": null,
+        "metrics": {
+          "alternative_aperture_source": {
+            "observed_change_nh": 1.401181007046337e-05,
+            "return_fractions": {
+              "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5000000000000003,
+              "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5000000000000001
+            },
+            "value_nh": 0.2455453761395043
+          },
+          "quantity": "via_section_nh",
+          "return_distances_mm": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 1.0,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 1.0
+          },
+          "return_fractions": {
+            "3172a42e-35d5-5021-9d9b-eacbb0b15799": 0.5,
+            "f5a8612c-cc32-5659-8323-e367b16f058c": 0.5
+          },
+          "section_nh_per_mm": 0.49465100985965316,
+          "sensitivity": {
+            "model": "isolated_series_L_between_equal_resistances",
+            "reactance_ohm": 0.31079839573317175,
+            "reflection_abs": 0.0031079689465550587
+          },
+          "value_nh": 0.49465100985965316
+        },
+        "quality": {
+          "checks": {
+            "aperture_source": {
+              "balance_abs": 2.220446049250313e-16,
+              "coarser_basis": {
+                "change_nh": 1.401181007046337e-05,
+                "fraction_change": 2.220446049250313e-16,
+                "relative_change": 5.706403553900641e-05
+              },
+              "energy_work_relative": 7.234332273300445e-16,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 3.447731679153393e-05,
+              "wrong_sign_peak": 0.0
+            },
+            "barrel_source": {
+              "balance_abs": 0.0,
+              "coarser_basis": {
+                "change_nh": 1.532546312077443e-11,
+                "fraction_change": 1.1102230246251565e-16,
+                "relative_change": 3.0982375079195145e-11
+              },
+              "energy_work_relative": 1.795565766326563e-16,
+              "order": 10,
+              "pair_exact_relative": null,
+              "residual": 4.440892098500626e-16,
+              "surface_limit": 0.002,
+              "surface_relative": 3.7945601561490945e-11,
+              "wrong_sign_peak": 0.0
+            }
+          },
+          "electrical_length": 0.0015722868359621695,
+          "electrical_limit": 0.05,
+          "max_fraction_change": 2.220446049250313e-16,
+          "max_relative_change": 5.706403553900641e-05,
+          "observed_change_nh": 1.532546312077443e-11,
+          "passed": true,
+          "reasons": [],
+          "span_mm": 2.3
+        },
+        "resolved": {
+          "antipad_radius_mm": 0.501937438,
+          "height_mm": 1.0,
+          "kind": "via",
+          "returns": [
+            {
+              "id": "3172a42e-35d5-5021-9d9b-eacbb0b15799",
+              "radius_mm": 0.15,
+              "x_mm": 125.0,
+              "y_mm": 77.0
+            },
+            {
+              "id": "f5a8612c-cc32-5659-8323-e367b16f058c",
+              "radius_mm": 0.15,
+              "x_mm": 125.0,
+              "y_mm": 75.0
+            }
+          ],
+          "signal": {
+            "id": "fe2844ae-bfac-5758-ac75-12c1bc1509d3",
+            "radius_mm": 0.15,
+            "x_mm": 125.0,
+            "y_mm": 76.0
+          }
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "height_scale": 1.0,
+        "id": "drill_as_tool",
+        "radius_scale": 0.8823529411764705
+      }
+    }
+  ],
+  "scope": "local_pec_external_inductance",
+  "scope_note": "Lower local inductance only. Finite scenarios and numerical changes are not error bounds.",
+  "status": "ok"
+}

@@ -1,0 +1,2099 @@
+[
+  {
+    "coarse_enclosure_sha256": "8aa3bb35fe1381145790cf436e3fc53c80fa727d4da1717841c49ea08783bbc2",
+    "contact": "center",
+    "enclosure": {
+      "available": true,
+      "base_reasons": [],
+      "cases": {
+        "analog_only": {
+          "currents_a": {
+            "analog": 0.1,
+            "power": 0.0
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              4.923924846155891e-06,
+              7.3472982914329005e-06
+            ],
+            "remote": [
+              0.0007075937502793981,
+              0.0007101275740786482
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864052558249462e-05,
+            9.87358383484303e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "analog_reversed": {
+          "currents_a": {
+            "analog": -0.1,
+            "power": 0.0
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -7.3472982914329005e-06,
+              -4.923924846155891e-06
+            ],
+            "remote": [
+              -0.0007101275740786482,
+              -0.0007075937502793981
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864052558249462e-05,
+            9.87358383484303e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "balanced": {
+          "currents_a": {
+            "analog": 0.1,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -2.2429923991910525e-06,
+              2.2425574778953872e-06
+            ],
+            "remote": [
+              0.0014092404315895932,
+              0.0014139304198592243
+            ]
+          },
+          "observation_sign": {
+            "local": null,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.0003603090774474482,
+            0.0003606356214891116
+          ],
+          "power_width_within_tolerance": true
+        },
+        "both": {
+          "currents_a": {
+            "analog": 0.02,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -6.309159790371356e-06,
+              -3.5082536409953415e-06
+            ],
+            "remote": [
+              0.0008430326143050446,
+              0.000845961177657336
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.00013519135457651613,
+            0.0001353186777625463
+          ],
+          "power_width_within_tolerance": true
+        },
+        "both_reversed": {
+          "currents_a": {
+            "analog": -0.02,
+            "power": -0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              3.5082536409953415e-06,
+              6.309159790371356e-06
+            ],
+            "remote": [
+              -0.000845961177657336,
+              -0.0008430326143050446
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.00013519135457651613,
+            0.0001353186777625463
+          ],
+          "power_width_within_tolerance": true
+        },
+        "opposed": {
+          "currents_a": {
+            "analog": -0.1,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -1.3210459347642448e-05,
+              -1.1332421848830801e-05
+            ],
+            "remote": [
+              -7.117715142283064e-06,
+              -5.15408212499181e-06
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": false
+          },
+          "power_interval_w": [
+            3.425203166810171e-05,
+            3.430927420893455e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "power_only": {
+          "currents_a": {
+            "analog": 0.0,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -7.35554748241741e-06,
+              -4.916110576467047e-06
+            ],
+            "remote": [
+              0.0007014494538523806,
+              0.0007040000732383908
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864002897528202e-05,
+            9.873660950059107e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "power_reversed": {
+          "currents_a": {
+            "analog": 0.0,
+            "power": -0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              4.916110576467047e-06,
+              7.35554748241741e-06
+            ],
+            "remote": [
+              -0.0007040000732383908,
+              -0.0007014494538523806
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864002897528202e-05,
+            9.873660950059107e-05
+          ],
+          "power_width_within_tolerance": true
+        }
+      },
+      "checks": {
+        "column_component": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "direct_gap_diagonal_ohm": [
+          9.658049468887137e-06,
+          9.53127353930254e-06,
+          6.735994009834173e-05,
+          6.161544212998606e-05
+        ],
+        "face_unknowns_including_gauges": 377451,
+        "hypercircle_mismatch_normalized": 8.597451904396599e-11,
+        "lower_roundoff_fraction_of_p1_loss": 1e-10,
+        "max_integrated_flux_residual_a": 4.368140744948068e-11,
+        "max_primal_residual_a": 3.1343504764597444e-11,
+        "p1_unknowns_including_gauges": 127721,
+        "triangles_including_walls": 253184,
+        "upper_roundoff_padding_ohm": [
+          2.9165480484156747e-12,
+          2.9165252696070756e-12,
+          7.092088723825948e-12,
+          5.081043388928342e-12
+        ]
+      },
+      "columns": [
+        {
+          "id": "power",
+          "kind": "port"
+        },
+        {
+          "id": "analog",
+          "kind": "port"
+        },
+        {
+          "id": "remote",
+          "kind": "observation"
+        },
+        {
+          "id": "local",
+          "kind": "observation"
+        }
+      ],
+      "enclosure_sha256": "3640a760beba2e5d9b1b815fa1beffb44cd8fc50f4306e6023453ab5fa0f5677",
+      "extra_levels": 1,
+      "format": "pcbphys.dc.enclosure/1",
+      "hardware_validation": "not_established",
+      "lower_ohm": [
+        [
+          0.009864002897528307,
+          0.00815142614448366,
+          0.0070244465628951985,
+          -6.142530494159452e-05
+        ],
+        [
+          0.00815142614448366,
+          0.009864052558249566,
+          0.007085880809523403,
+          6.143771712878659e-05
+        ],
+        [
+          0.0070244465628951985,
+          0.007085880809523403,
+          0.023942146606202322,
+          0.008569816815530838
+        ],
+        [
+          -6.142530494159452e-05,
+          6.143771712878659e-05,
+          0.008569816815530838,
+          0.017139712580713836
+        ]
+      ],
+      "method": "p1_hybrid_rt0",
+      "protocol": {
+        "cases": [
+          {
+            "currents_a": {
+              "power": 0.1
+            },
+            "id": "power_only"
+          },
+          {
+            "currents_a": {
+              "power": -0.1
+            },
+            "id": "power_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.1
+            },
+            "id": "analog_only"
+          },
+          {
+            "currents_a": {
+              "analog": -0.1
+            },
+            "id": "analog_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.02,
+              "power": 0.1
+            },
+            "id": "both"
+          },
+          {
+            "currents_a": {
+              "analog": -0.02,
+              "power": -0.1
+            },
+            "id": "both_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.1,
+              "power": 0.1
+            },
+            "id": "balanced"
+          },
+          {
+            "currents_a": {
+              "analog": -0.1,
+              "power": 0.1
+            },
+            "id": "opposed"
+          }
+        ],
+        "contacts": [
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "STAR",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                105.5,
+                76.5
+              ],
+              [
+                105.5,
+                77.5
+              ],
+              [
+                104.5,
+                77.5
+              ],
+              [
+                104.5,
+                76.5
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "POWER",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                151.5,
+                69.5
+              ],
+              [
+                151.5,
+                70.5
+              ],
+              [
+                150.5,
+                70.5
+              ],
+              [
+                150.5,
+                69.5
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "ANALOG",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                151.5,
+                83.5
+              ],
+              [
+                151.5,
+                84.5
+              ],
+              [
+                150.5,
+                84.5
+              ],
+              [
+                150.5,
+                83.5
+              ]
+            ],
+            "pad": null
+          }
+        ],
+        "format": "pcbphys.dc/1",
+        "layers": [
+          {
+            "id": "F.Cu",
+            "material": null,
+            "thickness_um": 30.0,
+            "z_mm": 0.0
+          },
+          {
+            "id": "B.Cu",
+            "material": null,
+            "thickness_um": 35.0,
+            "z_mm": 1.565
+          }
+        ],
+        "material": {
+          "alpha_per_k": 0.00393,
+          "rho20_ohm_m": 1.724e-08,
+          "source": "Nominal copper for a design-state comparison. No readings or fitted corrections."
+        },
+        "observations": [
+          {
+            "id": "remote",
+            "kelvin": null,
+            "negative": "REMOTE",
+            "positive": "ADC"
+          },
+          {
+            "id": "local",
+            "kelvin": null,
+            "negative": "LOCAL",
+            "positive": "ADC"
+          }
+        ],
+        "ports": [
+          {
+            "id": "power",
+            "negative": "STAR",
+            "positive": "POWER"
+          },
+          {
+            "id": "analog",
+            "negative": "STAR",
+            "positive": "ANALOG"
+          }
+        ],
+        "probes": [
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "REMOTE",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                114.75,
+                67.25
+              ],
+              [
+                114.75,
+                68.75
+              ],
+              [
+                113.25,
+                68.75
+              ],
+              [
+                113.25,
+                67.25
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "ADC",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                141.75,
+                85.25
+              ],
+              [
+                141.75,
+                86.75
+              ],
+              [
+                140.25,
+                86.75
+              ],
+              [
+                140.25,
+                85.25
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "LOCAL",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                141.75,
+                67.25
+              ],
+              [
+                141.75,
+                68.75
+              ],
+              [
+                140.25,
+                68.75
+              ],
+              [
+                140.25,
+                67.25
+              ]
+            ],
+            "pad": null
+          }
+        ],
+        "resistors": [],
+        "settings": {
+          "absolute_tolerance_ohm": 1e-07,
+          "levels": 3,
+          "max_edge_mm": 0.65,
+          "max_nodes": 250000,
+          "relative_tolerance": 0.01,
+          "via_sides": 48
+        },
+        "temperature_c": 20.0,
+        "vias": []
+      },
+      "provenance": {
+        "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+        "geometry_sha256": "6f699ce76eb5007c73293809a952c44ad19970613a8a8a3c15f10054c0cc196f",
+        "geos": "3.14.1",
+        "input_sha256": "fe55fe2018c03703b2ee66c276b1cfd03b122706287ecc471fa971901721b95c",
+        "numpy": "2.3.5",
+        "protocol_sha256": "f6d3d16b89942488fd4c7a9dcc5b2ce3ad41f038aab37551700c2a0c8fcb5bdb",
+        "python": "3.13.9",
+        "scipy": "1.16.3",
+        "shapely": "2.2.0",
+        "version": "0.6.0"
+      },
+      "reasons": [],
+      "result_sha256": "96a220fd6268bb2d7e61cf79023a7762069419858f393be7c13fb0f148356131",
+      "scope": "specified_continuum_sheet_and_shell_model_floating_point",
+      "status": "ok",
+      "unavailable_point_observations": [],
+      "upper_ohm": [
+        [
+          0.009873660950059,
+          0.008158158682004426,
+          0.007030048708012514,
+          -6.129127564725003e-05
+        ],
+        [
+          0.008158158682004426,
+          0.009873583834842922,
+          0.007091332434057058,
+          6.127451424710132e-05
+        ],
+        [
+          0.007030048708012514,
+          0.007091332434057058,
+          0.024009506555132152,
+          0.00860037633257237
+        ],
+        [
+          -6.129127564725003e-05,
+          6.127451424710132e-05,
+          0.00860037633257237,
+          0.017201328029575823
+        ]
+      ],
+      "warnings": [
+        "Ideal area contacts short the covered copper to a single potential",
+        "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+        "Check each interval width and sign before use. A valid interval may be too wide for a decision."
+      ]
+    },
+    "neck_mm": 1,
+    "original_budgets": {
+      "local": "undecided",
+      "remote": "exceeded"
+    },
+    "original_worst_abs_uv": {
+      "local": [
+        4.621143191632248,
+        10.109455790232696
+      ],
+      "remote": [
+        840.7016502451487,
+        848.3219633513389
+      ]
+    },
+    "refined_budgets": {
+      "local": "within",
+      "remote": "exceeded"
+    },
+    "refined_worst_abs_uv": {
+      "local": [
+        6.299178730393878,
+        8.426723956008336
+      ],
+      "remote": [
+        843.0326143050446,
+        845.961177657336
+      ]
+    },
+    "top_copper_um": 30
+  },
+  {
+    "coarse_enclosure_sha256": "aef76f83bee307e5b3e5fa3634343d37a45de5e6e073d226022952844a4a42cd",
+    "contact": "top",
+    "enclosure": {
+      "available": true,
+      "base_reasons": [],
+      "cases": {
+        "analog_only": {
+          "currents_a": {
+            "analog": 0.1,
+            "power": 0.0
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              4.923924872512679e-06,
+              7.347298305585283e-06
+            ],
+            "remote": [
+              0.0007075937502953836,
+              0.0007101275740816128
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864052558555953e-05,
+            9.87358383507594e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "analog_reversed": {
+          "currents_a": {
+            "analog": -0.1,
+            "power": 0.0
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -7.347298305585283e-06,
+              -4.923924872512679e-06
+            ],
+            "remote": [
+              -0.0007101275740816128,
+              -0.0007075937502953836
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864052558555953e-05,
+            9.87358383507594e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "balanced": {
+          "currents_a": {
+            "analog": 0.1,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -2.2423884079772802e-06,
+              2.240335666220282e-06
+            ],
+            "remote": [
+              0.001409241571664358,
+              0.001413928605338695
+            ]
+          },
+          "observation_sign": {
+            "local": null,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.00036084231289910636,
+            0.0003611684456392595
+          ],
+          "power_width_within_tolerance": true
+        },
+        "both": {
+          "currents_a": {
+            "analog": 0.02,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -6.3076957967481336e-06,
+              -3.5113354874872348e-06
+            ],
+            "remote": [
+              0.0008430346535879135,
+              0.0008459584639135425
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.0001357247802000049,
+            0.00013585169043343185
+          ],
+          "power_width_within_tolerance": true
+        },
+        "both_reversed": {
+          "currents_a": {
+            "analog": -0.02,
+            "power": -0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              3.5113354874872348e-06,
+              6.3076957967481336e-06
+            ],
+            "remote": [
+              -0.0008459584639135425,
+              -0.0008430346535879135
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.0001357247802000049,
+            0.00013585169043343185
+          ],
+          "power_width_within_tolerance": true
+        },
+        "opposed": {
+          "currents_a": {
+            "analog": -0.1,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -1.3207854683452503e-05,
+              -1.1336644414500419e-05
+            ],
+            "remote": [
+              -7.1144831863879885e-06,
+              -5.157988564551768e-06
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": false
+          },
+          "power_interval_w": [
+            3.478574255669222e-05,
+            3.4842569666516334e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "power_only": {
+          "currents_a": {
+            "analog": 0.0,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -7.353743409538253e-06,
+              -4.919532510316707e-06
+            ],
+            "remote": [
+              0.0007014518487166556,
+              0.0007039970039094011
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.917350214234147e-05,
+            9.926966930212682e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "power_reversed": {
+          "currents_a": {
+            "analog": 0.0,
+            "power": -0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              4.919532510316707e-06,
+              7.353743409538253e-06
+            ],
+            "remote": [
+              -0.0007039970039094011,
+              -0.0007014518487166556
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.917350214234147e-05,
+            9.926966930212682e-05
+          ],
+          "power_width_within_tolerance": true
+        }
+      },
+      "checks": {
+        "column_component": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "direct_gap_diagonal_ohm": [
+          9.616712929975543e-06,
+          9.53127351929578e-06,
+          6.735994009663288e-05,
+          6.161544211993711e-05
+        ],
+        "face_unknowns_including_gauges": 376783,
+        "hypercircle_mismatch_normalized": 8.3559593751121e-11,
+        "lower_roundoff_fraction_of_p1_loss": 1e-10,
+        "max_integrated_flux_residual_a": 4.222101140927137e-11,
+        "max_primal_residual_a": 3.0063008011553104e-11,
+        "p1_unknowns_including_gauges": 127501,
+        "triangles_including_walls": 252800,
+        "upper_roundoff_padding_ohm": [
+          2.8544562340687027e-12,
+          2.839106156872093e-12,
+          6.90382935136082e-12,
+          4.9461671801124816e-12
+        ]
+      },
+      "columns": [
+        {
+          "id": "power",
+          "kind": "port"
+        },
+        {
+          "id": "analog",
+          "kind": "port"
+        },
+        {
+          "id": "remote",
+          "kind": "observation"
+        },
+        {
+          "id": "local",
+          "kind": "observation"
+        }
+      ],
+      "enclosure_sha256": "2c1328fc5fb2aa8ae2d3323319dd53ac07750476178dbe18ac908b8c5a1dea7f",
+      "extra_levels": 1,
+      "format": "pcbphys.dc.enclosure/1",
+      "hardware_validation": "not_established",
+      "lower_ohm": [
+        [
+          0.00991735021423425,
+          0.008151414258560351,
+          0.007024443172374555,
+          -6.143343967224968e-05
+        ],
+        [
+          0.008151414258560351,
+          0.009864052558556059,
+          0.007085880809610822,
+          6.143771733851746e-05
+        ],
+        [
+          0.007024443172374555,
+          0.007085880809610822,
+          0.023942146606227253,
+          0.008569816815590653
+        ],
+        [
+          -6.143343967224968e-05,
+          6.143771733851746e-05,
+          0.008569816815590653,
+          0.017139712580857357
+        ]
+      ],
+      "method": "p1_hybrid_rt0",
+      "protocol": {
+        "cases": [
+          {
+            "currents_a": {
+              "power": 0.1
+            },
+            "id": "power_only"
+          },
+          {
+            "currents_a": {
+              "power": -0.1
+            },
+            "id": "power_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.1
+            },
+            "id": "analog_only"
+          },
+          {
+            "currents_a": {
+              "analog": -0.1
+            },
+            "id": "analog_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.02,
+              "power": 0.1
+            },
+            "id": "both"
+          },
+          {
+            "currents_a": {
+              "analog": -0.02,
+              "power": -0.1
+            },
+            "id": "both_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.1,
+              "power": 0.1
+            },
+            "id": "balanced"
+          },
+          {
+            "currents_a": {
+              "analog": -0.1,
+              "power": 0.1
+            },
+            "id": "opposed"
+          }
+        ],
+        "contacts": [
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "STAR",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                105.5,
+                76.5
+              ],
+              [
+                105.5,
+                77.5
+              ],
+              [
+                104.5,
+                77.5
+              ],
+              [
+                104.5,
+                76.5
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "POWER",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                151.5,
+                68.5
+              ],
+              [
+                151.5,
+                69.5
+              ],
+              [
+                150.5,
+                69.5
+              ],
+              [
+                150.5,
+                68.5
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "ANALOG",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                151.5,
+                83.5
+              ],
+              [
+                151.5,
+                84.5
+              ],
+              [
+                150.5,
+                84.5
+              ],
+              [
+                150.5,
+                83.5
+              ]
+            ],
+            "pad": null
+          }
+        ],
+        "format": "pcbphys.dc/1",
+        "layers": [
+          {
+            "id": "F.Cu",
+            "material": null,
+            "thickness_um": 30.0,
+            "z_mm": 0.0
+          },
+          {
+            "id": "B.Cu",
+            "material": null,
+            "thickness_um": 35.0,
+            "z_mm": 1.565
+          }
+        ],
+        "material": {
+          "alpha_per_k": 0.00393,
+          "rho20_ohm_m": 1.724e-08,
+          "source": "Nominal copper for a design-state comparison. No readings or fitted corrections."
+        },
+        "observations": [
+          {
+            "id": "remote",
+            "kelvin": null,
+            "negative": "REMOTE",
+            "positive": "ADC"
+          },
+          {
+            "id": "local",
+            "kelvin": null,
+            "negative": "LOCAL",
+            "positive": "ADC"
+          }
+        ],
+        "ports": [
+          {
+            "id": "power",
+            "negative": "STAR",
+            "positive": "POWER"
+          },
+          {
+            "id": "analog",
+            "negative": "STAR",
+            "positive": "ANALOG"
+          }
+        ],
+        "probes": [
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "REMOTE",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                114.75,
+                67.25
+              ],
+              [
+                114.75,
+                68.75
+              ],
+              [
+                113.25,
+                68.75
+              ],
+              [
+                113.25,
+                67.25
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "ADC",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                141.75,
+                85.25
+              ],
+              [
+                141.75,
+                86.75
+              ],
+              [
+                140.25,
+                86.75
+              ],
+              [
+                140.25,
+                85.25
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "LOCAL",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                141.75,
+                67.25
+              ],
+              [
+                141.75,
+                68.75
+              ],
+              [
+                140.25,
+                68.75
+              ],
+              [
+                140.25,
+                67.25
+              ]
+            ],
+            "pad": null
+          }
+        ],
+        "resistors": [],
+        "settings": {
+          "absolute_tolerance_ohm": 1e-07,
+          "levels": 3,
+          "max_edge_mm": 0.65,
+          "max_nodes": 250000,
+          "relative_tolerance": 0.01,
+          "via_sides": 48
+        },
+        "temperature_c": 20.0,
+        "vias": []
+      },
+      "provenance": {
+        "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+        "geometry_sha256": "6f699ce76eb5007c73293809a952c44ad19970613a8a8a3c15f10054c0cc196f",
+        "geos": "3.14.1",
+        "input_sha256": "ca18a27e9b35319447f5dcd7ab2dcf4c8614ad2a5703b1e8d71b493700408a96",
+        "numpy": "2.3.5",
+        "protocol_sha256": "d23c4eaa8484f2871df7f87cc81efa64c3a3548d10fc723b37e19faefa34008f",
+        "python": "3.13.9",
+        "scipy": "1.16.3",
+        "shapely": "2.2.0",
+        "version": "0.6.0"
+      },
+      "reasons": [],
+      "result_sha256": "7811d3c7f5f1b62a9ddfaac7548f7bd040207c025d83b17b22a02b720bb14645",
+      "scope": "specified_continuum_sheet_and_shell_model_floating_point",
+      "status": "ok",
+      "unavailable_point_observations": [],
+      "upper_ohm": [
+        [
+          0.009926966930212574,
+          0.00815814689931858,
+          0.007030045353886012,
+          -6.129931952629992e-05
+        ],
+        [
+          0.00815814689931858,
+          0.009873583835075833,
+          0.007091332434159142,
+          6.127451444246215e-05
+        ],
+        [
+          0.007030045353886012,
+          0.007091332434159142,
+          0.024009506554984815,
+          0.008600376332627885
+        ],
+        [
+          -6.129931952629992e-05,
+          6.127451444246215e-05,
+          0.008600376332627885,
+          0.01720132802957441
+        ]
+      ],
+      "warnings": [
+        "Ideal area contacts short the covered copper to a single potential",
+        "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+        "Check each interval width and sign before use. A valid interval may be too wide for a decision."
+      ]
+    },
+    "neck_mm": 1,
+    "original_budgets": {
+      "local": "undecided",
+      "remote": "exceeded"
+    },
+    "original_worst_abs_uv": {
+      "local": [
+        4.628254953142644,
+        10.103966472637781
+      ],
+      "remote": [
+        840.7062952950981,
+        848.3166420734682
+      ]
+    },
+    "refined_budgets": {
+      "local": "within",
+      "remote": "exceeded"
+    },
+    "refined_worst_abs_uv": {
+      "local": [
+        6.302987737526842,
+        8.424532817947709
+      ],
+      "remote": [
+        843.0346535879135,
+        845.9584639135426
+      ]
+    },
+    "top_copper_um": 30
+  },
+  {
+    "coarse_enclosure_sha256": "113bf5c17c92a590d2042ab5d86519076ad80020283d192645a5666b45588a47",
+    "contact": "bottom",
+    "enclosure": {
+      "available": true,
+      "base_reasons": [],
+      "cases": {
+        "analog_only": {
+          "currents_a": {
+            "analog": 0.1,
+            "power": 0.0
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              4.923924869173977e-06,
+              7.347298305957112e-06
+            ],
+            "remote": [
+              0.0007075937502924034,
+              0.0007101275740826775
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864052558533703e-05,
+            9.873583835075149e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "analog_reversed": {
+          "currents_a": {
+            "analog": -0.1,
+            "power": 0.0
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -7.347298305957112e-06,
+              -4.923924869173977e-06
+            ],
+            "remote": [
+              -0.0007101275740826775,
+              -0.0007075937502924034
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.864052558533703e-05,
+            9.873583835075149e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "balanced": {
+          "currents_a": {
+            "analog": 0.1,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -2.2419226331454795e-06,
+              2.243128986254185e-06
+            ],
+            "remote": [
+              0.0014092410342044718,
+              0.001413930501507096
+            ]
+          },
+          "observation_sign": {
+            "local": null,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.00036080492113935126,
+            0.0003611313926401142
+          ],
+          "power_width_within_tolerance": true
+        },
+        "both": {
+          "currents_a": {
+            "analog": 0.02,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -6.307949152017268e-06,
+              -3.5078230349788974e-06
+            ],
+            "remote": [
+              0.0008430333642216386,
+              0.0008459611119898644
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.0001356870053393358,
+            0.0001358142576182431
+          ],
+          "power_width_within_tolerance": true
+        },
+        "both_reversed": {
+          "currents_a": {
+            "analog": -0.02,
+            "power": -0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              3.5078230349788974e-06,
+              6.307949152017268e-06
+            ],
+            "remote": [
+              -0.0008459611119898644,
+              -0.0008430333642216386
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            0.0001356870053393358,
+            0.0001358142576182431
+          ],
+          "power_width_within_tolerance": true
+        },
+        "opposed": {
+          "currents_a": {
+            "analog": -0.1,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -1.3209077081923689e-05,
+              -1.1332162915229783e-05
+            ],
+            "remote": [
+              -7.116785762732269e-06,
+              -5.154327275861815e-06
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": false
+          },
+          "power_interval_w": [
+            3.474739304411805e-05,
+            3.4804567127243395e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "power_only": {
+          "currents_a": {
+            "analog": 0.0,
+            "power": 0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              -7.354281616121701e-06,
+              -4.915735205900682e-06
+            ],
+            "remote": [
+              0.000701450261516261,
+              0.0007039999498202259
+            ]
+          },
+          "observation_sign": {
+            "local": -1,
+            "remote": 1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.913563150639933e-05,
+            9.923214153292561e-05
+          ],
+          "power_width_within_tolerance": true
+        },
+        "power_reversed": {
+          "currents_a": {
+            "analog": 0.0,
+            "power": -0.1
+          },
+          "kelvin_error_interval_v": {},
+          "kelvin_error_sign": {},
+          "kelvin_width_within_tolerance": {},
+          "observation_interval_v": {
+            "local": [
+              4.915735205900682e-06,
+              7.354281616121701e-06
+            ],
+            "remote": [
+              -0.0007039999498202259,
+              -0.000701450261516261
+            ]
+          },
+          "observation_sign": {
+            "local": 1,
+            "remote": -1
+          },
+          "observation_width_within_tolerance": {
+            "local": false,
+            "remote": true
+          },
+          "power_interval_w": [
+            9.913563150639933e-05,
+            9.923214153292561e-05
+          ],
+          "power_width_within_tolerance": true
+        }
+      },
+      "checks": {
+        "column_component": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "direct_gap_diagonal_ohm": [
+          9.650999595786038e-06,
+          9.53127352008775e-06,
+          6.735994009669804e-05,
+          6.161544212035733e-05
+        ],
+        "face_unknowns_including_gauges": 376783,
+        "hypercircle_mismatch_normalized": 8.434451086183847e-11,
+        "lower_roundoff_fraction_of_p1_loss": 1e-10,
+        "max_integrated_flux_residual_a": 4.2700011929075465e-11,
+        "max_primal_residual_a": 3.2539558435672915e-11,
+        "p1_unknowns_including_gauges": 127501,
+        "triangles_including_walls": 252800,
+        "upper_roundoff_padding_ohm": [
+          2.881938063227037e-12,
+          2.867524235111338e-12,
+          6.972933341091822e-12,
+          4.995675919193048e-12
+        ]
+      },
+      "columns": [
+        {
+          "id": "power",
+          "kind": "port"
+        },
+        {
+          "id": "analog",
+          "kind": "port"
+        },
+        {
+          "id": "remote",
+          "kind": "observation"
+        },
+        {
+          "id": "local",
+          "kind": "observation"
+        }
+      ],
+      "enclosure_sha256": "2792643e597b6b698216947baa4a4a78021c2a61dfbcb0fa78cdbcb3ffd220dd",
+      "extra_levels": 1,
+      "format": "pcbphys.dc.enclosure/1",
+      "hardware_validation": "not_established",
+      "lower_ohm": [
+        [
+          0.009913563150640037,
+          0.008151438202380828,
+          0.007024450002190087,
+          -6.141705356723225e-05
+        ],
+        [
+          0.008151438202380828,
+          0.009864052558533808,
+          0.007085880809604493,
+          6.143771732333977e-05
+        ],
+        [
+          0.007024450002190087,
+          0.007085880809604493,
+          0.023942146606225425,
+          0.008569816815586344
+        ],
+        [
+          -6.141705356723225e-05,
+          6.143771732333977e-05,
+          0.008569816815586344,
+          0.017139712580847004
+        ]
+      ],
+      "method": "p1_hybrid_rt0",
+      "protocol": {
+        "cases": [
+          {
+            "currents_a": {
+              "power": 0.1
+            },
+            "id": "power_only"
+          },
+          {
+            "currents_a": {
+              "power": -0.1
+            },
+            "id": "power_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.1
+            },
+            "id": "analog_only"
+          },
+          {
+            "currents_a": {
+              "analog": -0.1
+            },
+            "id": "analog_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.02,
+              "power": 0.1
+            },
+            "id": "both"
+          },
+          {
+            "currents_a": {
+              "analog": -0.02,
+              "power": -0.1
+            },
+            "id": "both_reversed"
+          },
+          {
+            "currents_a": {
+              "analog": 0.1,
+              "power": 0.1
+            },
+            "id": "balanced"
+          },
+          {
+            "currents_a": {
+              "analog": -0.1,
+              "power": 0.1
+            },
+            "id": "opposed"
+          }
+        ],
+        "contacts": [
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "STAR",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                105.5,
+                76.5
+              ],
+              [
+                105.5,
+                77.5
+              ],
+              [
+                104.5,
+                77.5
+              ],
+              [
+                104.5,
+                76.5
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "POWER",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                151.5,
+                70.5
+              ],
+              [
+                151.5,
+                71.5
+              ],
+              [
+                150.5,
+                71.5
+              ],
+              [
+                150.5,
+                70.5
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "contact_ohm_mm2": null,
+            "edge_mm": null,
+            "holes_mm": [],
+            "id": "ANALOG",
+            "layer": "F.Cu",
+            "mode": "ideal",
+            "net": "GND",
+            "outline_mm": [
+              [
+                151.5,
+                83.5
+              ],
+              [
+                151.5,
+                84.5
+              ],
+              [
+                150.5,
+                84.5
+              ],
+              [
+                150.5,
+                83.5
+              ]
+            ],
+            "pad": null
+          }
+        ],
+        "format": "pcbphys.dc/1",
+        "layers": [
+          {
+            "id": "F.Cu",
+            "material": null,
+            "thickness_um": 30.0,
+            "z_mm": 0.0
+          },
+          {
+            "id": "B.Cu",
+            "material": null,
+            "thickness_um": 35.0,
+            "z_mm": 1.565
+          }
+        ],
+        "material": {
+          "alpha_per_k": 0.00393,
+          "rho20_ohm_m": 1.724e-08,
+          "source": "Nominal copper for a design-state comparison. No readings or fitted corrections."
+        },
+        "observations": [
+          {
+            "id": "remote",
+            "kelvin": null,
+            "negative": "REMOTE",
+            "positive": "ADC"
+          },
+          {
+            "id": "local",
+            "kelvin": null,
+            "negative": "LOCAL",
+            "positive": "ADC"
+          }
+        ],
+        "ports": [
+          {
+            "id": "power",
+            "negative": "STAR",
+            "positive": "POWER"
+          },
+          {
+            "id": "analog",
+            "negative": "STAR",
+            "positive": "ANALOG"
+          }
+        ],
+        "probes": [
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "REMOTE",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                114.75,
+                67.25
+              ],
+              [
+                114.75,
+                68.75
+              ],
+              [
+                113.25,
+                68.75
+              ],
+              [
+                113.25,
+                67.25
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "ADC",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                141.75,
+                85.25
+              ],
+              [
+                141.75,
+                86.75
+              ],
+              [
+                140.25,
+                86.75
+              ],
+              [
+                140.25,
+                85.25
+              ]
+            ],
+            "pad": null
+          },
+          {
+            "at_mm": null,
+            "holes_mm": [],
+            "id": "LOCAL",
+            "layer": "F.Cu",
+            "net": "GND",
+            "outline_mm": [
+              [
+                141.75,
+                67.25
+              ],
+              [
+                141.75,
+                68.75
+              ],
+              [
+                140.25,
+                68.75
+              ],
+              [
+                140.25,
+                67.25
+              ]
+            ],
+            "pad": null
+          }
+        ],
+        "resistors": [],
+        "settings": {
+          "absolute_tolerance_ohm": 1e-07,
+          "levels": 3,
+          "max_edge_mm": 0.65,
+          "max_nodes": 250000,
+          "relative_tolerance": 0.01,
+          "via_sides": 48
+        },
+        "temperature_c": 20.0,
+        "vias": []
+      },
+      "provenance": {
+        "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+        "geometry_sha256": "6f699ce76eb5007c73293809a952c44ad19970613a8a8a3c15f10054c0cc196f",
+        "geos": "3.14.1",
+        "input_sha256": "307010ad695b5ce7978e2d1ca21f9faab5a64a7a86ccbacb6e464b2e8ecb3ded",
+        "numpy": "2.3.5",
+        "protocol_sha256": "bd601d54d89c8221c44c0e41681b36378a20a8e218da2a2546d9f8bdcfa3adb2",
+        "python": "3.13.9",
+        "scipy": "1.16.3",
+        "shapely": "2.2.0",
+        "version": "0.6.0"
+      },
+      "reasons": [],
+      "result_sha256": "0124e1bc069c5ab15b0129fc5c5f7ba110d3529c2aabededd4494686b8371418",
+      "scope": "specified_continuum_sheet_and_shell_model_floating_point",
+      "status": "ok",
+      "unavailable_point_observations": [],
+      "upper_ohm": [
+        [
+          0.009923214153292453,
+          0.00815817063782177,
+          0.0070300521111747805,
+          -6.128311465299158e-05
+        ],
+        [
+          0.00815817063782177,
+          0.009873583835075042,
+          0.007091332434146315,
+          6.127451442797111e-05
+        ],
+        [
+          0.0070300521111747805,
+          0.007091332434146315,
+          0.024009506555046377,
+          0.008600376332623836
+        ],
+        [
+          -6.128311465299158e-05,
+          6.127451442797111e-05,
+          0.008600376332623836,
+          0.01720132802961401
+        ]
+      ],
+      "warnings": [
+        "Ideal area contacts short the covered copper to a single potential",
+        "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+        "Check each interval width and sign before use. A valid interval may be too wide for a decision."
+      ]
+    },
+    "neck_mm": 1,
+    "original_budgets": {
+      "local": "undecided",
+      "remote": "exceeded"
+    },
+    "original_worst_abs_uv": {
+      "local": [
+        4.620521890435763,
+        10.108430725601032
+      ],
+      "remote": [
+        840.7021653437138,
+        848.322134496241
+      ]
+    },
+    "refined_budgets": {
+      "local": "within",
+      "remote": "exceeded"
+    },
+    "refined_worst_abs_uv": {
+      "local": [
+        6.2988657070677805,
+        8.42539574998082
+      ],
+      "remote": [
+        843.0333642216386,
+        845.9611119898644
+      ]
+    },
+    "top_copper_um": 30
+  }
+]

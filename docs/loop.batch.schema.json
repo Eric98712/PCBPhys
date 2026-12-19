@@ -1,0 +1,498 @@
+{
+  "$defs": {
+    "Aperture": {
+      "additionalProperties": false,
+      "properties": {
+        "across_mm": {
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Across Mm",
+          "type": "number"
+        },
+        "along_mm": {
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Along Mm",
+          "type": "number"
+        },
+        "offset_mm": {
+          "default": 0,
+          "description": "Signed slot centre offset from the trace centre",
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Offset Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "along_mm",
+        "across_mm"
+      ],
+      "title": "Aperture",
+      "type": "object"
+    },
+    "Barrel": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "radius_mm": {
+          "description": "Outside conducting barrel radius, excluding annular pad",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Radius Mm",
+          "type": "number"
+        },
+        "x_mm": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "Y Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "x_mm",
+        "y_mm",
+        "radius_mm"
+      ],
+      "title": "Barrel",
+      "type": "object"
+    },
+    "BatchCase": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "task": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoopJob"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "BatchCase",
+      "type": "object"
+    },
+    "LoopJob": {
+      "additionalProperties": false,
+      "properties": {
+        "er": {
+          "description": "Used for the electrical-size screen only",
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "format": {
+          "const": "pcbphys.loop/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "geometry": {
+          "discriminator": {
+            "mapping": {
+              "slot": "#/$defs/Slot",
+              "slot_board": "#/$defs/SlotBoard",
+              "via": "#/$defs/Via",
+              "via_board": "#/$defs/ViaBoard"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Slot"
+            },
+            {
+              "$ref": "#/$defs/SlotBoard"
+            },
+            {
+              "$ref": "#/$defs/Via"
+            },
+            {
+              "$ref": "#/$defs/ViaBoard"
+            }
+          ],
+          "title": "Geometry"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "reference_ohm": {
+          "maximum": 100000.0,
+          "minimum": 0.01,
+          "title": "Reference Ohm",
+          "type": "number"
+        },
+        "settings": {
+          "$ref": "#/$defs/Settings"
+        },
+        "source": {
+          "description": "Basis for the geometry, idealizations and dielectric assumption",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "test_frequency_hz": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000.0,
+          "title": "Test Frequency Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "geometry",
+        "source",
+        "er",
+        "test_frequency_hz",
+        "reference_ohm"
+      ],
+      "title": "LoopJob",
+      "type": "object"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "properties": {
+        "fraction_change": {
+          "default": 0.01,
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "title": "Fraction Change",
+          "type": "number"
+        },
+        "refine_on_failure": {
+          "default": false,
+          "description": "Retry an unresolved discretization once at higher order without changing tolerances.",
+          "title": "Refine On Failure",
+          "type": "boolean"
+        },
+        "relative_change": {
+          "default": 0.015,
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "title": "Relative Change",
+          "type": "number"
+        },
+        "slot_order": {
+          "default": 12,
+          "maximum": 32,
+          "minimum": 6,
+          "multipleOf": 2,
+          "title": "Slot Order",
+          "type": "integer"
+        },
+        "via_order": {
+          "default": 10,
+          "maximum": 24,
+          "minimum": 6,
+          "multipleOf": 2,
+          "title": "Via Order",
+          "type": "integer"
+        }
+      },
+      "title": "Settings",
+      "type": "object"
+    },
+    "Slot": {
+      "additionalProperties": false,
+      "properties": {
+        "aperture": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Aperture"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Null is the unbroken control with zero excess L"
+        },
+        "height_mm": {
+          "description": "Spacing between ideal signal and return sheets",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "kind": {
+          "const": "slot",
+          "title": "Kind",
+          "type": "string"
+        },
+        "negative_mm": {
+          "description": "From trace centre to the negative transverse plane edge",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Negative Mm",
+          "type": "number"
+        },
+        "positive_mm": {
+          "description": "From trace centre to the positive transverse plane edge",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Positive Mm",
+          "type": "number"
+        },
+        "width_mm": {
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Width Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "width_mm",
+        "height_mm",
+        "negative_mm",
+        "positive_mm",
+        "aperture"
+      ],
+      "title": "Slot",
+      "type": "object"
+    },
+    "SlotBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "slot_board",
+          "title": "Kind",
+          "type": "string"
+        },
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "net",
+        "reference_net",
+        "kind"
+      ],
+      "title": "SlotBoard",
+      "type": "object"
+    },
+    "Via": {
+      "additionalProperties": false,
+      "properties": {
+        "antipad_radius_mm": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 0.001,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional alternative effective source boundary for plane spreading",
+          "title": "Antipad Radius Mm"
+        },
+        "height_mm": {
+          "description": "Uniform vertical section between facing reference planes",
+          "maximum": 1000,
+          "minimum": 0.001,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "kind": {
+          "const": "via",
+          "title": "Kind",
+          "type": "string"
+        },
+        "returns": {
+          "description": "All tied to the same reference",
+          "items": {
+            "$ref": "#/$defs/Barrel"
+          },
+          "maxItems": 12,
+          "title": "Returns",
+          "type": "array"
+        },
+        "signal": {
+          "$ref": "#/$defs/Barrel"
+        }
+      },
+      "required": [
+        "kind",
+        "height_mm",
+        "signal"
+      ],
+      "title": "Via",
+      "type": "object"
+    },
+    "ViaBoard": {
+      "additionalProperties": false,
+      "properties": {
+        "drill_basis": {
+          "enum": [
+            "finished",
+            "tool"
+          ],
+          "title": "Drill Basis",
+          "type": "string"
+        },
+        "kind": {
+          "const": "via_board",
+          "title": "Kind",
+          "type": "string"
+        },
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "plating_um": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 300,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plating Um"
+        },
+        "reference_layers": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 256,
+                "minLength": 1,
+                "pattern": "^\\S(?:.*\\S)?$",
+                "type": "string"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "One adjacent inner pair, in F-to-B order. Required when more than two inner planes exist.",
+          "title": "Reference Layers"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "net",
+        "reference_net",
+        "kind",
+        "drill_basis"
+      ],
+      "title": "ViaBoard",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/BatchCase"
+      },
+      "maxItems": 512,
+      "minItems": 1,
+      "title": "Cases",
+      "type": "array"
+    },
+    "format": {
+      "const": "pcbphys.loop.batch/1",
+      "title": "Format",
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "cases"
+  ],
+  "title": "BatchSpec",
+  "type": "object"
+}

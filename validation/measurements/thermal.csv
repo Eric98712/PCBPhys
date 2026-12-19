@@ -1,0 +1,5 @@
+case,width_mil,current_A,measured_trace_C,measured_via_C,author_TRM_trace_C,author_TRM_via_C
+a,27,4.75,66,64.5,72,70
+b,27,6.65,114,109,118,112
+c,200,4.75,30.5,31.5,30,31
+d,200,8.55,40.5,44.5,40,45

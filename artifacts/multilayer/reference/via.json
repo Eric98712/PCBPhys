@@ -1,0 +1,591 @@
+{
+  "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+  "format": "pcbphys.multilayer.via/1",
+  "frequency_hz": [
+    100000000.0,
+    200000000.0,
+    300000000.0,
+    400000000.0,
+    500000000.0
+  ],
+  "geometry_script_sha256": "504d83a47adc71a2b6cf2ab5a0d293ecfa2fea783ff857035aa03d792bb86002",
+  "helper_sha256": "22c48f821c2c172ad737eecb160e1cb15dfc8b00cc8f9096b57f305180ec1c9f",
+  "levels": {
+    "2": {
+      "cases": {
+        "double": {
+          "actual_time_s": 2.499990866597309e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 2.573345210906899,
+            "laplace_5_10": 2.5732811624039758,
+            "taper_5": 2.5734604665897303,
+            "taper_7": 2.5733953531380394,
+            "taper_9": 2.5734096364956236
+          },
+          "iterations": 35702,
+          "max_common_over_differential": {
+            "it": 1.8195745825761686e-05,
+            "ut": 0.00068481910178523
+          },
+          "metadata_sha256": "fbdb7f9a742b29d5b5569e3d60821e5ef5008eb227434fec6105f27f2db5b83a",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.00017930418575451412,
+          "tail_fraction": {
+            "port_it_1": 0.01754012822366377,
+            "port_it_2": 0.01619285970720647,
+            "port_ut_1": 0.028978626588540373,
+            "port_ut_2": 0.02594627022496267
+          },
+          "total_fixture_nh": 2.5733953531380394,
+          "truncation_nh": [
+            2.5713913107472735,
+            2.5737827189879425,
+            2.5736165470264565,
+            2.5734353026723684,
+            2.5733953531380394
+          ]
+        },
+        "far": {
+          "actual_time_s": 2.499990866597309e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 3.3741582677579065,
+            "laplace_5_10": 3.3713015370199377,
+            "taper_5": 3.378271665104859,
+            "taper_7": 3.3754281291976658,
+            "taper_9": 3.3780982821380436
+          },
+          "iterations": 35702,
+          "max_common_over_differential": {
+            "it": 8.519231623503067e-05,
+            "ut": 0.0012592507390543112
+          },
+          "metadata_sha256": "95bf0a3aa630b32d5d4b30a2bd42fc72edcd7a52295529fc7aacb6c154428023",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.006970128084921257,
+          "tail_fraction": {
+            "port_it_1": 0.030546561339835417,
+            "port_it_2": 0.022444768475577945,
+            "port_ut_1": 0.050691629994780066,
+            "port_ut_2": 0.03641499806246144
+          },
+          "total_fixture_nh": 3.3754281291976658,
+          "truncation_nh": [
+            3.3718180394759467,
+            3.356591308441195,
+            3.3689814632922346,
+            3.375371200415687,
+            3.3754281291976658
+          ]
+        },
+        "near": {
+          "actual_time_s": 2.499990866597309e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 2.8783093819980583,
+            "laplace_5_10": 2.8773756967000765,
+            "taper_5": 2.879657241734658,
+            "taper_7": 2.878889271623438,
+            "taper_9": 2.879156148199358
+          },
+          "iterations": 35702,
+          "max_common_over_differential": {
+            "it": 4.2305581592305344e-05,
+            "ut": 0.0009294864610963336
+          },
+          "metadata_sha256": "80c3d0b7232cd4078f0f7af4fe9400939d2f3ac1f7ef89994cc084592ecc3c8b",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.0022815450345814448,
+          "tail_fraction": {
+            "port_it_1": 0.028040315961091033,
+            "port_it_2": 0.02711391001776995,
+            "port_ut_1": 0.048095924899734833,
+            "port_ut_2": 0.045041252035268424
+          },
+          "total_fixture_nh": 2.878889271623438,
+          "truncation_nh": [
+            2.7936669261649087,
+            2.882614114075065,
+            2.8733442326045346,
+            2.8789741659828323,
+            2.878889271623438
+          ]
+        }
+      },
+      "cells": [
+        75,
+        89,
+        56
+      ],
+      "deltas": {
+        "far_minus_near": {
+          "nominal_nh": 0.4965388575742278,
+          "ranking_agrees": true,
+          "spread_nh": 0.005016293618824275,
+          "truncation_nh": [
+            0.578151113311038,
+            0.47397719436612995,
+            0.49563723068769994,
+            0.49639703443285477,
+            0.4965388575742278
+          ],
+          "truncation_ranking_agrees": true,
+          "values_nh": {
+            "laplace_4_9": 0.4958488857598482,
+            "laplace_5_10": 0.4939258403198612,
+            "taper_5": 0.498614423370201,
+            "taper_7": 0.4965388575742278,
+            "taper_9": 0.4989421339386855
+          }
+        },
+        "near_minus_double": {
+          "nominal_nh": 0.30549391848539864,
+          "ranking_agrees": true,
+          "spread_nh": 0.0021022408488269306,
+          "truncation_nh": [
+            0.2222756154176353,
+            0.30883139508712265,
+            0.29972768557807816,
+            0.30553886331046387,
+            0.30549391848539864
+          ],
+          "truncation_ranking_agrees": true,
+          "values_nh": {
+            "laplace_4_9": 0.3049641710911595,
+            "laplace_5_10": 0.3040945342961008,
+            "taper_5": 0.3061967751449277,
+            "taper_7": 0.30549391848539864,
+            "taper_9": 0.30574651170373457
+          }
+        }
+      },
+      "grid_sha256": "bbbe9997d94d98f4a8bc0a3e241a9b249df7386b5bc56edd6093ef98dab00f01"
+    },
+    "4": {
+      "cases": {
+        "double": {
+          "actual_time_s": 2.499998360532827e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 2.5659706466883168,
+            "laplace_5_10": 2.565906076799227,
+            "taper_5": 2.565968615604375,
+            "taper_7": 2.5659893475291646,
+            "taper_9": 2.565970492574797
+          },
+          "iterations": 58790,
+          "max_common_over_differential": {
+            "it": 4.6959427638201735e-05,
+            "ut": 0.000580453808744833
+          },
+          "metadata_sha256": "3c6413ae608c4ea3b66e844a5c11d75716ea7a6795a8aa17ae676fc50abf3a23",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 8.327072993763451e-05,
+          "tail_fraction": {
+            "port_it_1": 0.01525969086758249,
+            "port_it_2": 0.013107661532623006,
+            "port_ut_1": 0.025754333546674217,
+            "port_ut_2": 0.021666787792974866
+          },
+          "total_fixture_nh": 2.5659893475291646,
+          "truncation_nh": [
+            2.5642304223041,
+            2.5659662012193003,
+            2.566106418493437,
+            2.566033273170055,
+            2.5659893475291646
+          ]
+        },
+        "far": {
+          "actual_time_s": 2.499998360532827e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 3.3511045619506787,
+            "laplace_5_10": 3.348692826981878,
+            "taper_5": 3.354784566361993,
+            "taper_7": 3.352204989626549,
+            "taper_9": 3.3540587988410575
+          },
+          "iterations": 58790,
+          "max_common_over_differential": {
+            "it": 0.00011919239381859117,
+            "ut": 0.0011174889728712133
+          },
+          "metadata_sha256": "8e625f4d0a4931be1cf4f7efe59166ab284dc00add77cf7e4cce05e21fc6fe75",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.00609173938011498,
+          "tail_fraction": {
+            "port_it_1": 0.02875041305803163,
+            "port_it_2": 0.02311194963997368,
+            "port_ut_1": 0.04750300482088922,
+            "port_ut_2": 0.03754502110585865
+          },
+          "total_fixture_nh": 3.352204989626549,
+          "truncation_nh": [
+            3.289885276554135,
+            3.34489945727346,
+            3.344425194245579,
+            3.3527142008910507,
+            3.352204989626549
+          ]
+        },
+        "near": {
+          "actual_time_s": 2.499998360532827e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 2.8515981971330944,
+            "laplace_5_10": 2.8508575191681,
+            "taper_5": 2.8519355140461076,
+            "taper_7": 2.852288535692891,
+            "taper_9": 2.8521739330908447
+          },
+          "iterations": 58790,
+          "max_common_over_differential": {
+            "it": 7.179824323423304e-05,
+            "ut": 0.0007957331192176449
+          },
+          "metadata_sha256": "390151a43802d735ed2714d8dbda76c2c49ba3db1c3a461ba7dbac73a22314f5",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.0014310165247910511,
+          "tail_fraction": {
+            "port_it_1": 0.021828937065616373,
+            "port_it_2": 0.02174130392241153,
+            "port_ut_1": 0.038111524510582986,
+            "port_ut_2": 0.03676756093827341
+          },
+          "total_fixture_nh": 2.852288535692891,
+          "truncation_nh": [
+            2.7790943577749587,
+            2.8538371427392626,
+            2.8495733265839127,
+            2.8513630629360556,
+            2.852288535692891
+          ]
+        }
+      },
+      "cells": [
+        105,
+        137,
+        73
+      ],
+      "deltas": {
+        "far_minus_near": {
+          "nominal_nh": 0.499916453933658,
+          "ranking_agrees": true,
+          "spread_nh": 0.005013744502107453,
+          "truncation_nh": [
+            0.5107909187791764,
+            0.49106231453419724,
+            0.4948518676616662,
+            0.5013511379549951,
+            0.499916453933658
+          ],
+          "truncation_ranking_agrees": true,
+          "values_nh": {
+            "laplace_4_9": 0.49950636481758437,
+            "laplace_5_10": 0.4978353078137778,
+            "taper_5": 0.5028490523158853,
+            "taper_7": 0.499916453933658,
+            "taper_9": 0.5018848657502128
+          }
+        },
+        "near_minus_double": {
+          "nominal_nh": 0.28629918816372646,
+          "ranking_agrees": true,
+          "spread_nh": 0.0013477457948534166,
+          "truncation_nh": [
+            0.2148639354708588,
+            0.2878709415199623,
+            0.2834669080904759,
+            0.28532978976600054,
+            0.28629918816372646
+          ],
+          "truncation_ranking_agrees": true,
+          "values_nh": {
+            "laplace_4_9": 0.2856275504447776,
+            "laplace_5_10": 0.28495144236887304,
+            "taper_5": 0.28596689844173273,
+            "taper_7": 0.28629918816372646,
+            "taper_9": 0.2862034405160476
+          }
+        }
+      },
+      "grid_sha256": "05930ed7ee40805632d7987858c3c07250068f254511dc1c0ee4293aaea0f83b"
+    },
+    "6": {
+      "cases": {
+        "double": {
+          "actual_time_s": 2.499978752969804e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 2.5551970752222193,
+            "laplace_5_10": 2.555140892913739,
+            "taper_5": 2.555188671100561,
+            "taper_7": 2.555242457222541,
+            "taper_9": 2.555218177116145
+          },
+          "iterations": 84136,
+          "max_common_over_differential": {
+            "it": 4.421818078390509e-05,
+            "ut": 0.0005488858029540249
+          },
+          "metadata_sha256": "cc8a5ac8d36c9a1d287d45ca25de99072d3b55191fe3a4853a264567a583f610",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.00010156430880181588,
+          "tail_fraction": {
+            "port_it_1": 0.01386789366196972,
+            "port_it_2": 0.012576604391108347,
+            "port_ut_1": 0.02374243027116272,
+            "port_ut_2": 0.02111977019423821
+          },
+          "total_fixture_nh": 2.555242457222541,
+          "truncation_nh": [
+            2.5538118616296877,
+            2.555106805462842,
+            2.555300121192795,
+            2.5552746048089734,
+            2.555242457222541
+          ]
+        },
+        "far": {
+          "actual_time_s": 2.499978752969804e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 3.3330292377503947,
+            "laplace_5_10": 3.3308016835662206,
+            "taper_5": 3.336344330664932,
+            "taper_7": 3.3341914389519447,
+            "taper_9": 3.3355758674913307
+          },
+          "iterations": 84136,
+          "max_common_over_differential": {
+            "it": 0.00011444911948813786,
+            "ut": 0.0010792717823682888
+          },
+          "metadata_sha256": "1c806211f9c8fd77ba5e5acde67f2a19e01f04846df1f5056e20e61bc79c3951",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.0055426470987112175,
+          "tail_fraction": {
+            "port_it_1": 0.030432364909088263,
+            "port_it_2": 0.02318547468673821,
+            "port_ut_1": 0.05041192482066623,
+            "port_ut_2": 0.03778104704455274
+          },
+          "total_fixture_nh": 3.3341914389519447,
+          "truncation_nh": [
+            3.2543467441795744,
+            3.330289760030393,
+            3.3264527633506136,
+            3.334536824297583,
+            3.3341914389519447
+          ]
+        },
+        "near": {
+          "actual_time_s": 2.499978752969804e-09,
+          "csxcad": "0.7.0",
+          "estimates_nh": {
+            "laplace_4_9": 2.83168279407256,
+            "laplace_5_10": 2.8310365200863274,
+            "taper_5": 2.831790701219,
+            "taper_7": 2.8323460911068796,
+            "taper_9": 2.8322948330631155
+          },
+          "iterations": 84136,
+          "max_common_over_differential": {
+            "it": 6.766251985933298e-05,
+            "ut": 0.000755535232608938
+          },
+          "metadata_sha256": "fc0d9bedb234d55ad2fa57583ca95de2782fdf05207a0750e96b28000b395bee",
+          "openems": "0.37.0",
+          "reached_time_limit": true,
+          "spread_nh": 0.0013095710205521804,
+          "tail_fraction": {
+            "port_it_1": 0.024526274935143956,
+            "port_it_2": 0.023722913199560904,
+            "port_ut_1": 0.042944375224750225,
+            "port_ut_2": 0.04057521481920711
+          },
+          "total_fixture_nh": 2.8323460911068796,
+          "truncation_nh": [
+            2.769984299109735,
+            2.831937830273429,
+            2.8309927857925157,
+            2.83126574087227,
+            2.8323460911068796
+          ]
+        }
+      },
+      "cells": [
+        127,
+        183,
+        89
+      ],
+      "deltas": {
+        "far_minus_near": {
+          "nominal_nh": 0.5018453478450651,
+          "ranking_agrees": true,
+          "spread_nh": 0.0047884659660386575,
+          "truncation_nh": [
+            0.48436244506983916,
+            0.49835192975696385,
+            0.4954599775580979,
+            0.5032710834253131,
+            0.5018453478450651
+          ],
+          "truncation_ranking_agrees": true,
+          "values_nh": {
+            "laplace_4_9": 0.5013464436778348,
+            "laplace_5_10": 0.4997651634798932,
+            "taper_5": 0.5045536294459319,
+            "taper_7": 0.5018453478450651,
+            "taper_9": 0.5032810344282153
+          }
+        },
+        "near_minus_double": {
+          "nominal_nh": 0.2771036338843387,
+          "ranking_agrees": true,
+          "spread_nh": 0.0012080067117503646,
+          "truncation_nh": [
+            0.21617243748004755,
+            0.27683102481058697,
+            0.27569266459972086,
+            0.2759911360632965,
+            0.2771036338843387
+          ],
+          "truncation_ranking_agrees": true,
+          "values_nh": {
+            "laplace_4_9": 0.2764857188503407,
+            "laplace_5_10": 0.2758956271725883,
+            "taper_5": 0.27660203011843887,
+            "taper_7": 0.2771036338843387,
+            "taper_9": 0.2770766559469706
+          }
+        }
+      },
+      "grid_sha256": "8824ac725d3324082bc1b34bca7cd516cae8dea79c13f92c28820e99491ec9e5"
+    }
+  },
+  "result_sha256": "c12460d0a09d71b461d9c4a21e096b326f7c4fa5eba4b77c3b0563c5562b8a9c",
+  "scope": "Ranking of opposed-drive low-frequency changes on a cropped 10 x 13 mm six-layer fixture. Includes launches and omits the ground test pad and lead. No full-board claim or summed-window estimate.",
+  "script_sha256": "b2c1406632857e9855dcd6e38275141eb8cd953e37206faeff5d3d8e532a33f8",
+  "summary": {
+    "all_cut_rankings": true,
+    "all_wave_rankings": true,
+    "count": 9,
+    "largest_common_fraction": 0.0012592507390543112,
+    "local_ranking": true,
+    "max_case_cut_change_nh": 0.08522234545852925,
+    "max_delta_cut_change_nh": 0.08321830306776334,
+    "max_delta_estimator_spread_nh": 0.005016293618824275,
+    "max_delta_final_cut_change_nh": 0.0014346840213370626,
+    "max_delta_last_grid_change_nh": 0.009195554279387785,
+    "max_tail_fraction": 0.050691629994780066,
+    "time_limited": 9
+  },
+  "tail_length_ns": 0.25,
+  "truncation_end_ns": [
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5
+  ],
+  "windows": {
+    "double": [
+      {
+        "board_sha256": "b629ce7c1c2db993d5ef45b811df7d837f74a948a688c9638d731caf9997aac0",
+        "height_mm": 0.18,
+        "layers": [
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "value_nh": 0.08200582217398823
+      },
+      {
+        "board_sha256": "b629ce7c1c2db993d5ef45b811df7d837f74a948a688c9638d731caf9997aac0",
+        "height_mm": 0.3,
+        "layers": [
+          "In2.Cu",
+          "In3.Cu"
+        ],
+        "value_nh": 0.13667637028998036
+      },
+      {
+        "board_sha256": "b629ce7c1c2db993d5ef45b811df7d837f74a948a688c9638d731caf9997aac0",
+        "height_mm": 0.59,
+        "layers": [
+          "In3.Cu",
+          "In4.Cu"
+        ],
+        "value_nh": 0.2687968615702947
+      }
+    ],
+    "far": [
+      {
+        "board_sha256": "9b97036fad8f5a326f926a864110c98af166713d0fa97cab1057eba35418fac4",
+        "height_mm": 0.18,
+        "layers": [
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "value_nh": 0.20644865574847462
+      },
+      {
+        "board_sha256": "9b97036fad8f5a326f926a864110c98af166713d0fa97cab1057eba35418fac4",
+        "height_mm": 0.3,
+        "layers": [
+          "In2.Cu",
+          "In3.Cu"
+        ],
+        "value_nh": 0.34408109291412436
+      },
+      {
+        "board_sha256": "9b97036fad8f5a326f926a864110c98af166713d0fa97cab1057eba35418fac4",
+        "height_mm": 0.59,
+        "layers": [
+          "In3.Cu",
+          "In4.Cu"
+        ],
+        "value_nh": 0.6766928160644445
+      }
+    ],
+    "near": [
+      {
+        "board_sha256": "1f0a824e97ebc350e9729c64016be7bd196dc563e33f2dc222c033f0ac490d74",
+        "height_mm": 0.18,
+        "layers": [
+          "In1.Cu",
+          "In2.Cu"
+        ],
+        "value_nh": 0.12540361729659846
+      },
+      {
+        "board_sha256": "1f0a824e97ebc350e9729c64016be7bd196dc563e33f2dc222c033f0ac490d74",
+        "height_mm": 0.3,
+        "layers": [
+          "In2.Cu",
+          "In3.Cu"
+        ],
+        "value_nh": 0.20900602882766411
+      },
+      {
+        "board_sha256": "1f0a824e97ebc350e9729c64016be7bd196dc563e33f2dc222c033f0ac490d74",
+        "height_mm": 0.59,
+        "layers": [
+          "In3.Cu",
+          "In4.Cu"
+        ],
+        "value_nh": 0.4110451900277394
+      }
+    ]
+  }
+}

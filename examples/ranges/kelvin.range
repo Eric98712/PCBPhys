@@ -1,0 +1,9 @@
+{
+  "format": "pcbphys.dc.range/1",
+  "currents_a": {"drive": [-2, 2]},
+  "targets": [
+    {"kind": "observation", "id": "near"},
+    {"kind": "kelvin_error", "id": "near", "limit_v": 0.00005},
+    {"kind": "kelvin_error", "id": "far", "limit_v": 0.00005}
+  ]
+}

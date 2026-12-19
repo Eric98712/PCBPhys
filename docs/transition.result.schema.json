@@ -1,0 +1,619 @@
+{
+  "$defs": {
+    "Accepted": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates_mm": {
+          "title": "Coordinates Mm",
+          "type": "null"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "null"
+        },
+        "passed": {
+          "const": true,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "reasons",
+        "coordinates_mm",
+        "detail"
+      ],
+      "title": "Accepted",
+      "type": "object"
+    },
+    "Marker": {
+      "additionalProperties": false,
+      "properties": {
+        "at_mm": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "At Mm",
+          "type": "array"
+        },
+        "direct_returns": {
+          "items": {
+            "$ref": "#/$defs/Return"
+          },
+          "title": "Direct Returns",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "title": "Layers",
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "reference_probes": {
+          "items": {
+            "$ref": "#/$defs/Probe"
+          },
+          "title": "Reference Probes",
+          "type": "array"
+        },
+        "stubs": {
+          "items": {
+            "$ref": "#/$defs/Stub"
+          },
+          "title": "Stubs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "at_mm",
+        "layers",
+        "reference_probes",
+        "stubs",
+        "direct_returns",
+        "reasons"
+      ],
+      "title": "Marker",
+      "type": "object"
+    },
+    "Metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "exclusiveMinimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "longest_stub_mm": {
+          "minimum": 0,
+          "title": "Longest Stub Mm",
+          "type": "number"
+        },
+        "max_nearest_return_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Max Nearest Return Mm",
+          "type": "number"
+        },
+        "stub_count": {
+          "minimum": 0,
+          "title": "Stub Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "count",
+        "stub_count",
+        "longest_stub_mm",
+        "max_nearest_return_mm"
+      ],
+      "title": "Metrics",
+      "type": "object"
+    },
+    "Probe": {
+      "additionalProperties": false,
+      "properties": {
+        "at_mm": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "At Mm",
+          "type": "array"
+        },
+        "nets": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "title": "Nets",
+          "type": "array"
+        },
+        "reference_layer": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Layer",
+          "type": "string"
+        },
+        "signal_layer": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Signal Layer",
+          "type": "string"
+        },
+        "width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "signal_layer",
+        "reference_layer",
+        "at_mm",
+        "nets",
+        "width_mm"
+      ],
+      "title": "Probe",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "board_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Board Sha256",
+          "type": "string"
+        },
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "input_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_sha256",
+        "board_sha256",
+        "code_sha256"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Refusal": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "pcbphys.transition.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "markers": {
+          "items": {
+            "$ref": "#/$defs/Marker"
+          },
+          "title": "Markers",
+          "type": "array"
+        },
+        "metrics": {
+          "title": "Metrics",
+          "type": "null"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality": {
+          "$ref": "#/$defs/Rejected"
+        },
+        "result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "local_through_via_geometry",
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/TransitionTask"
+        },
+        "stackup": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stackup"
+        },
+        "status": {
+          "const": "abstain",
+          "title": "Status",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "scope",
+        "hardware_validation",
+        "markers",
+        "warnings",
+        "specification",
+        "provenance",
+        "result_sha256",
+        "status",
+        "stackup",
+        "metrics",
+        "quality"
+      ],
+      "title": "Refusal",
+      "type": "object"
+    },
+    "Rejected": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinates Mm"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "passed": {
+          "const": false,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "passed",
+        "reasons",
+        "coordinates_mm",
+        "detail"
+      ],
+      "title": "Rejected",
+      "type": "object"
+    },
+    "Return": {
+      "additionalProperties": false,
+      "properties": {
+        "at_mm": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "At Mm",
+          "type": "array"
+        },
+        "distance_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Distance Mm",
+          "type": "number"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "at_mm",
+        "distance_mm"
+      ],
+      "title": "Return",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Net",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Path",
+          "type": "string"
+        },
+        "probe_offset_mm": {
+          "description": "Distance along each arm to test the reference under a trace-width disk",
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Probe Offset Mm",
+          "type": "number"
+        },
+        "reference_net": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Reference Net",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "net",
+        "reference_net",
+        "probe_offset_mm"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Stub": {
+      "additionalProperties": false,
+      "properties": {
+        "centre_span_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Centre Span Mm",
+          "type": "number"
+        },
+        "face": {
+          "enum": [
+            "F.Cu",
+            "B.Cu"
+          ],
+          "title": "Face",
+          "type": "string"
+        },
+        "quarter_wave_cases_ghz": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Slow and fast uniform-er scenarios, not bounds on a physical resonance",
+          "title": "Quarter Wave Cases Ghz"
+        },
+        "tap": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Tap",
+          "type": "string"
+        },
+        "to_outer_face_mm": {
+          "exclusiveMinimum": 0,
+          "title": "To Outer Face Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "face",
+        "tap",
+        "centre_span_mm",
+        "to_outer_face_mm",
+        "quarter_wave_cases_ghz"
+      ],
+      "title": "Stub",
+      "type": "object"
+    },
+    "Success": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "pcbphys.transition.result/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "markers": {
+          "items": {
+            "$ref": "#/$defs/Marker"
+          },
+          "minItems": 1,
+          "title": "Markers",
+          "type": "array"
+        },
+        "metrics": {
+          "$ref": "#/$defs/Metrics"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "quality": {
+          "$ref": "#/$defs/Accepted"
+        },
+        "result_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scope": {
+          "const": "local_through_via_geometry",
+          "title": "Scope",
+          "type": "string"
+        },
+        "specification": {
+          "$ref": "#/$defs/TransitionTask"
+        },
+        "stackup": {
+          "additionalProperties": true,
+          "title": "Stackup",
+          "type": "object"
+        },
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "scope",
+        "hardware_validation",
+        "markers",
+        "warnings",
+        "specification",
+        "provenance",
+        "result_sha256",
+        "status",
+        "stackup",
+        "metrics",
+        "quality"
+      ],
+      "title": "Success",
+      "type": "object"
+    },
+    "TransitionTask": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "pcbphys.transition/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "kicad": {
+          "$ref": "#/$defs/Source"
+        },
+        "name": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "name",
+        "kicad"
+      ],
+      "title": "TransitionTask",
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/Success"
+    },
+    {
+      "$ref": "#/$defs/Refusal"
+    }
+  ]
+}

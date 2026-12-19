@@ -1,0 +1,18 @@
+{
+  "format": "pcbphys.loads.termination-plan/1",
+  "designs": ["partial-4", "partial-4-wide"],
+  "reference_ohm": 50,
+  "port_order": ["near1", "near2", "far1", "far2"],
+  "sweep": {"start_hz": 250000000, "stop_hz": 2000000000, "points": 141},
+  "near1_thevenin_ohm": [15, 50],
+  "far1_shunts": [{"r_ohm": 50, "c_pf": 0}, {"r_ohm": 1000000, "c_pf": 2}],
+  "near2_shunt_ohm": [50, 300, 10000],
+  "far2_shunt_ohm": 1000000,
+  "far2_shunt_pf": [0.5, 2, 5],
+  "max_change_v_per_v": 0.001,
+  "numerical_floor_v_per_v": 1e-12,
+  "design": "Full 2 x 2 x 3 x 3 factorial on previously selected spacing coupons. Hypothetical linear shunts. Each comparison fixes the same capacitance and all other loads for both layouts. Not device data.",
+  "primary": "Compare public LoadStudy sampled peak direction with an independent nodal solution of the four-drive networks. No retuning. Track all solver abstentions, unresolved reference directions, agreements and disagreements.",
+  "reference_rule": "Fine-grid candidate peak minus baseline peak. Widen on both sides by the sum over both designs of max |H_fine-H_medium| + max |H_fine-H_fine_cut| + floor. A window touching zero is unresolved. Coarse is diagnostic only.",
+  "scope": "Post-processing challenge defined after seeing matched-port coarse and medium results, before comparing the mismatched cases. Same two geometries, finite vertical ports, 141 correlated frequency samples. Not a blind hardware validation, continuous-frequency bound or independent population."
+}

@@ -1,0 +1,261 @@
+{
+  "assumptions": [
+    "Uniform cross sections and continuous ideal reference. Mirror symmetry for pairs.",
+    "Ideal abrupt junctions. No localized fringing, bends, launches, vias, radiation or mask.",
+    "Real reference impedances. Standard waves use matched ports. Nominal flight times exclude dispersion.",
+    "Additional victim voltages use passive RC ends, with the aggressor matched and victim sources off.",
+    "Numerical sensitivity checks are not error bounds or hardware qualification."
+  ],
+  "format": "pcbphys.si.result/1",
+  "geometry": {
+    "affected_reference": "In1.Cu",
+    "board_sha256": "5b6b8108359a18102b1f3cb766a6e52cfd41226bbb671e120fa3cce18c3ee402",
+    "clearance_mm": 2.0,
+    "net_names": [
+      "AGG",
+      "VIC"
+    ],
+    "port_inset_mm": 3.0,
+    "reference_layers": [
+      "In1.Cu",
+      "In3.Cu"
+    ],
+    "reference_net": "GND",
+    "resolved_stackup": {
+      "er": 4.4,
+      "height_mm": 0.3,
+      "kind": "stripline",
+      "lower_plies": [
+        {
+          "er": 4.4,
+          "height_mm": 0.3
+        }
+      ],
+      "side_er": 3.7,
+      "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+      "thickness_mm": 0.035,
+      "upper_plies": [
+        {
+          "er": 3.7,
+          "height_mm": 0.18
+        }
+      ]
+    },
+    "signal_layer": "In2.Cu",
+    "slices": [
+      [
+        {
+          "end_mm": [
+            150.0,
+            76.0
+          ],
+          "start_mm": [
+            100.0,
+            76.0
+          ],
+          "uuid": "0b9e5ff1-66cf-5c26-b149-1ede740ec8fd"
+        },
+        {
+          "end_mm": [
+            150.0,
+            77.0
+          ],
+          "start_mm": [
+            100.0,
+            77.0
+          ],
+          "uuid": "cbee8ea0-6e38-5af6-bfc3-37164ed63d05"
+        }
+      ]
+    ],
+    "stackup": {
+      "copper_count": 6,
+      "face_to_face_mm": 1.6,
+      "gaps": [
+        {
+          "above": "F.Cu",
+          "below": "In1.Cu",
+          "height_mm": 0.16,
+          "plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.16,
+              "material": "FR4",
+              "type": "prepreg"
+            }
+          ]
+        },
+        {
+          "above": "In1.Cu",
+          "below": "In2.Cu",
+          "height_mm": 0.18,
+          "plies": [
+            {
+              "er": 3.7,
+              "height_mm": 0.18,
+              "material": "FR4",
+              "type": "core"
+            }
+          ]
+        },
+        {
+          "above": "In2.Cu",
+          "below": "In3.Cu",
+          "height_mm": 0.3,
+          "plies": [
+            {
+              "er": 4.4,
+              "height_mm": 0.3,
+              "material": "FR4",
+              "type": "prepreg"
+            }
+          ]
+        },
+        {
+          "above": "In3.Cu",
+          "below": "In4.Cu",
+          "height_mm": 0.59,
+          "plies": [
+            {
+              "er": 4.2,
+              "height_mm": 0.59,
+              "material": "FR4",
+              "type": "core"
+            }
+          ]
+        },
+        {
+          "above": "In4.Cu",
+          "below": "B.Cu",
+          "height_mm": 0.16,
+          "plies": [
+            {
+              "er": 4.1,
+              "height_mm": 0.16,
+              "material": "FR4",
+              "type": "prepreg"
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": "F.Cu",
+          "thickness_um": 35.0,
+          "z_mm": 0.0
+        },
+        {
+          "id": "In1.Cu",
+          "thickness_um": 35.0,
+          "z_mm": 0.195
+        },
+        {
+          "id": "In2.Cu",
+          "thickness_um": 35.0,
+          "z_mm": 0.41
+        },
+        {
+          "id": "In3.Cu",
+          "thickness_um": 35.0,
+          "z_mm": 0.745
+        },
+        {
+          "id": "In4.Cu",
+          "thickness_um": 35.0,
+          "z_mm": 1.37
+        },
+        {
+          "id": "B.Cu",
+          "thickness_um": 35.0,
+          "z_mm": 1.565
+        }
+      ],
+      "nominal_mm": 1.6,
+      "warnings": []
+    },
+    "type": "kicad"
+  },
+  "hardware_validation": "not_established",
+  "metric_changes": null,
+  "metrics": null,
+  "name": "buried-6-gap",
+  "port_order": [
+    "near1",
+    "near2",
+    "far1",
+    "far2"
+  ],
+  "provenance": {
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "input_sha256": "c230e4dbd48fa6856875481ce24735a15767308687422419fe2f9db39cb03f53",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "quality": {
+    "coordinates_mm": [
+      125.0,
+      76.0
+    ],
+    "detail": "In1.Cu / GND does not cover the selected traces and margin",
+    "passed": false,
+    "reasons": [
+      "reference_gap"
+    ]
+  },
+  "reference_ohm": 50.0,
+  "result_sha256": "2b118ee11c21d50aa8bb27b171eab1aa1e579c80a00d696ce1be498aa11b8a2e",
+  "scope": "quasi_tem_passive_symmetric",
+  "specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 280.0,
+      "window_ps": 9000.0
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "path": "boards/buried-6-gap.kicad_pcb",
+      "port_inset_mm": 3.0,
+      "reference_net": "GND",
+      "side_er": 3.7,
+      "signal_layer": "In2.Cu"
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "buried-6-gap",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": "from_board",
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": {
+      "far": {
+        "capacitance_pf": 5.0,
+        "resistance_ohm": 1000000.0
+      },
+      "near": {
+        "capacitance_pf": 0.0,
+        "resistance_ohm": 50.0
+      },
+      "source": "Illustrative small-signal shunts, not an ADC device model"
+    }
+  },
+  "status": "abstain"
+}

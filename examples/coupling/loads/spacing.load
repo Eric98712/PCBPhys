@@ -1,0 +1,21 @@
+{
+  "format": "pcbphys.loads/1",
+  "source": "Assumed linear shunts, common unknown receiver capacitance",
+  "source_ohm": 50,
+  "far1": {
+    "r_ohm": 50,
+    "c_pf": 0
+  },
+  "receiver": "far2",
+  "other_victim": {
+    "r_ohm": 50,
+    "c_pf": 0
+  },
+  "unknown": {
+    "kind": "parallel_rc",
+    "r_ohm": 1000000,
+    "min_pf": 0.5,
+    "max_pf": 5
+  },
+  "max_change_v_per_v": 0.001
+}

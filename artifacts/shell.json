@@ -1,0 +1,690 @@
+[
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 90,
+    "orientation": "same",
+    "shell_ohm": 0.0011299696649604985,
+    "solid_ohm": 0.0011225698725113899,
+    "thin_ohm": 0.0010170435941123039,
+    "solid_over_shell_minus_one": -0.006548664693018402,
+    "last_order_change_rel": 7.85604914455007e-11,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.0011292747048200589,
+        "vs_shell_analytic_percent": -0.06150254843027003,
+        "vs_solid_percent": 0.5972752763860445,
+        "checks": {
+          "initial_matrix_residual_a": 2.414028720844341e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 2.414028720844341e-13,
+          "max_power_mismatch_normalized": 5.933338803535911e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0011292747048200589,
+          "min_driving_resistance_ohm": 0.0011292747048200589,
+          "passed": true,
+          "min_normalized_power_increment": 0.0014668331089356715
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 9728,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999998678,
+          "voltage_v": 0.0006543384163938474,
+          "loss_w": 0.0007128740407059326,
+          "nonuniform_loss_w": 5.85356243121717e-05
+        },
+        "flux_indicator": 0.005274514244110804,
+        "mesh_change_ohm": 1.6564575261136198e-06,
+        "result_sha256": "a6d0eff1b81c349c1f99882d4cccb0bcebe3e81c21af0cf47683e1458bdae0dd"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.0011297737556640367,
+        "vs_shell_analytic_percent": -0.01733757131159308,
+        "vs_solid_percent": 0.6417313816315495,
+        "checks": {
+          "initial_matrix_residual_a": 6.565410514509581e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 6.565410514509581e-13,
+          "max_power_mismatch_normalized": 1.900132916664842e-13,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0011297737556640367,
+          "min_driving_resistance_ohm": 0.0011297737556640367,
+          "passed": true,
+          "min_normalized_power_increment": 0.00043599232906012334
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 38688,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999996326,
+          "voltage_v": 0.0006543384163936936,
+          "loss_w": 0.0007129102165958673,
+          "nonuniform_loss_w": 5.857180020241409e-05
+        },
+        "flux_indicator": 0.0016140742230982723,
+        "mesh_change_ohm": 4.925726910429661e-07,
+        "result_sha256": "e476982829110af4680ab89722858565b0e170cd58e8cce86a23aeaa684370c5"
+      }
+    ]
+  },
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 90,
+    "orientation": "opposite",
+    "shell_ohm": 0.0011305438626823927,
+    "solid_ohm": 0.0011231113292036177,
+    "thin_ohm": 0.0010170435941123039,
+    "solid_over_shell_minus_one": -0.006574299082160451,
+    "last_order_change_rel": 7.85205234166142e-11,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.0011298509539898237,
+        "vs_shell_analytic_percent": -0.06128985486020255,
+        "vs_solid_percent": 0.6000851928886775,
+        "checks": {
+          "initial_matrix_residual_a": 2.5176436863018e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 2.5176436863018e-13,
+          "max_power_mismatch_normalized": 6.87071823728896e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0011298509539898237,
+          "min_driving_resistance_ohm": 0.0011298509539898237,
+          "passed": true,
+          "min_normalized_power_increment": 0.0014606188215194177
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 9728,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999998593,
+          "voltage_v": 0.0006543384163938419,
+          "loss_w": 0.0007128992269661787,
+          "nonuniform_loss_w": 5.8560810572428875e-05
+        },
+        "flux_indicator": 0.005279610716699255,
+        "mesh_change_ohm": 1.6502815689092062e-06,
+        "result_sha256": "a418d2274e55b82b5ad1e7e6d6af68c5067dccfdfc43bd5b1ea771edc4e5ca3c"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.0011303484435097654,
+        "vs_shell_analytic_percent": -0.017285412718415216,
+        "vs_solid_percent": 0.6443808479146496,
+        "checks": {
+          "initial_matrix_residual_a": 6.447057887277573e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 6.447057887277573e-13,
+          "max_power_mismatch_normalized": 1.7552905805645338e-13,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0011303484435097654,
+          "min_driving_resistance_ohm": 0.0011303484435097654,
+          "passed": true,
+          "min_normalized_power_increment": 0.0004344649344356487
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 38688,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999996444,
+          "voltage_v": 0.0006543384163937013,
+          "loss_w": 0.0007129358192006323,
+          "nonuniform_loss_w": 5.859740280716368e-05
+        },
+        "flux_indicator": 0.0016145255274638889,
+        "mesh_change_ohm": 4.910967623989078e-07,
+        "result_sha256": "3cb73ab7235f36bb495f528ff2e532e356b9f88526a3d2b6f561ddec9f2a3840"
+      }
+    ]
+  },
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 45,
+    "orientation": "same",
+    "shell_ohm": 0.0013475040471502182,
+    "solid_ohm": 0.0013388578095296423,
+    "thin_ohm": 0.0012086745248266403,
+    "solid_over_shell_minus_one": -0.006416483600818479,
+    "last_order_change_rel": 2.635123230732006e-10,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.0013455501250117983,
+        "vs_shell_analytic_percent": -0.14500306270338603,
+        "vs_solid_percent": 0.4998525933465059,
+        "checks": {
+          "initial_matrix_residual_a": 2.3810832727169315e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 2.3810832727169315e-13,
+          "max_power_mismatch_normalized": 4.915189058529936e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0013455501250117983,
+          "min_driving_resistance_ohm": 0.0013455501250117983,
+          "passed": true,
+          "min_normalized_power_increment": 0.0033088622157955707
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 9728,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999998691,
+          "voltage_v": 0.0006543384163938483,
+          "loss_w": 0.000725787775489965,
+          "nonuniform_loss_w": 7.144935909620233e-05
+        },
+        "flux_indicator": 0.014784775439053958,
+        "mesh_change_ohm": 4.452239968110545e-06,
+        "result_sha256": "30616a2760d2a50d813c0e2a2efdf1aab36e337a32e7c73efa23fa522f3f61eb"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.0013469419731414658,
+        "vs_shell_analytic_percent": -0.0417122315841012,
+        "vs_solid_percent": 0.6038104684666701,
+        "checks": {
+          "initial_matrix_residual_a": 6.43128369434481e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 6.43128369434481e-13,
+          "max_power_mismatch_normalized": 1.5325982689497718e-13,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0013469419731414658,
+          "min_driving_resistance_ohm": 0.0013469419731414658,
+          "passed": true,
+          "min_normalized_power_increment": 0.0010216312330868535
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 38688,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.999999999999639,
+          "voltage_v": 0.0006543384163936977,
+          "loss_w": 0.0007258081852224826,
+          "nonuniform_loss_w": 7.146976882902117e-05
+        },
+        "flux_indicator": 0.004486710043788445,
+        "mesh_change_ohm": 1.3760779889169551e-06,
+        "result_sha256": "eedc9e4d0b99a2235559e50b2b28d8ebdd8bbcbbda4193f288ea983b108600d8"
+      }
+    ]
+  },
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 45,
+    "orientation": "opposite",
+    "shell_ohm": 0.0013481767616591027,
+    "solid_ohm": 0.001339492165531755,
+    "thin_ohm": 0.0012086745248266403,
+    "solid_over_shell_minus_one": -0.006441734032457402,
+    "last_order_change_rel": 2.6338065062248006e-10,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.0013462255464861456,
+        "vs_shell_analytic_percent": -0.14472992180609712,
+        "vs_solid_percent": 0.5026816227564401,
+        "checks": {
+          "initial_matrix_residual_a": 2.478406612967457e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 2.478406612967457e-13,
+          "max_power_mismatch_normalized": 5.55701458026593e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0013462255464861456,
+          "min_driving_resistance_ohm": 0.0013462255464861456,
+          "passed": true,
+          "min_normalized_power_increment": 0.0033011603782001036
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 9728,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999998617,
+          "voltage_v": 0.0006543384163938434,
+          "loss_w": 0.0007258172951183711,
+          "nonuniform_loss_w": 7.147887872461817e-05
+        },
+        "flux_indicator": 0.014779418321281728,
+        "mesh_change_ohm": 4.4441064341808455e-06,
+        "result_sha256": "c34bd208f6cf820415cb8c61db63ea9174857ead6c5cf57c4bc4a6df978db06c"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.0013476226443181688,
+        "vs_shell_analytic_percent": -0.04110123810856514,
+        "vs_solid_percent": 0.606982182921989,
+        "checks": {
+          "initial_matrix_residual_a": 6.30582171629859e-13,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 6.30582171629859e-13,
+          "max_power_mismatch_normalized": 1.4191900383449538e-13,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0013476226443181688,
+          "min_driving_resistance_ohm": 0.0013476226443181688,
+          "passed": true,
+          "min_normalized_power_increment": 0.0010104331036901882
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 38688,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999996518,
+          "voltage_v": 0.0006543384163937062,
+          "loss_w": 0.0007258381146122194,
+          "nonuniform_loss_w": 7.149969821874111e-05
+        },
+        "flux_indicator": 0.004450828413004801,
+        "mesh_change_ohm": 1.3616825311015858e-06,
+        "result_sha256": "6bdfd178a0ffe8d30dc4473a8981e8dfc1c862df364187567fc20f503afff1fc"
+      }
+    ]
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 90,
+    "orientation": "same",
+    "shell_ohm": 0.00048517525152769767,
+    "solid_ohm": 0.00047977740955656946,
+    "thin_ohm": 0.00043169293407939224,
+    "solid_over_shell_minus_one": -0.011125550930579653,
+    "last_order_change_rel": 1.8296697490427505e-10,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.00048449565397015016,
+        "vs_shell_analytic_percent": -0.1400725934407432,
+        "vs_solid_percent": 0.9834236292912468,
+        "checks": {
+          "initial_matrix_residual_a": 4.179077602636111e-15,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 4.179077602636111e-15,
+          "max_power_mismatch_normalized": 4.1399215919938035e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.00048449565397015016,
+          "min_driving_resistance_ohm": 0.00048449565397015016,
+          "passed": true,
+          "min_normalized_power_increment": 0.0033066671919311885
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 1280,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 1.000000000000009,
+          "voltage_v": 6.898775636102242e-05,
+          "loss_w": 0.00010986742893905226,
+          "nonuniform_loss_w": 4.08796725780292e-05
+        },
+        "flux_indicator": 0.012881152779921214,
+        "mesh_change_ohm": 1.6020658836163413e-06,
+        "result_sha256": "27008f916800e5003b6df945fc9d8b09f1adb7b6517e75d8c7fc08f54ea4e1ee"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.00048498300640598206,
+        "vs_shell_analytic_percent": -0.039623851610381955,
+        "vs_solid_percent": 1.085002491931375,
+        "checks": {
+          "initial_matrix_residual_a": 1.4920253278856953e-14,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 1.4920253278856953e-14,
+          "max_power_mismatch_normalized": 2.4591013993915155e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.00048498300640598206,
+          "min_driving_resistance_ohm": 0.00048498300640598206,
+          "passed": true,
+          "min_normalized_power_increment": 0.0009915824938163615
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 4896,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 1.0000000000000124,
+          "voltage_v": 6.898775636102265e-05,
+          "loss_w": 0.0001098533265036328,
+          "nonuniform_loss_w": 4.086557014260928e-05
+        },
+        "flux_indicator": 0.0038805664571176283,
+        "mesh_change_ohm": 4.809006589506001e-07,
+        "result_sha256": "215495a748cd632662104009c8f650db5969b7e7ddaba472212af0d2f2e78c05"
+      }
+    ]
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 90,
+    "orientation": "opposite",
+    "shell_ohm": 0.0006042275447938687,
+    "solid_ohm": 0.0005923095227067993,
+    "thin_ohm": 0.00043169293407939224,
+    "solid_over_shell_minus_one": -0.019724393880678148,
+    "last_order_change_rel": 1.4691625693785682e-10,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.0006034726940157423,
+        "vs_shell_analytic_percent": -0.12492823020571198,
+        "vs_solid_percent": 1.8846854357377651,
+        "checks": {
+          "initial_matrix_residual_a": 1.3611480649197705e-14,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 1.3611480649197705e-14,
+          "max_power_mismatch_normalized": 8.803365417956072e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0006034726940157423,
+          "min_driving_resistance_ohm": 0.0006034726940157423,
+          "passed": true,
+          "min_normalized_power_increment": 0.0030163822308923666
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 1280,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999999994,
+          "voltage_v": 6.898775636102176e-05,
+          "loss_w": 0.00011356038407619776,
+          "nonuniform_loss_w": 4.457262771517604e-05
+        },
+        "flux_indicator": 0.013550664085835828,
+        "mesh_change_ohm": 1.8203043110578314e-06,
+        "result_sha256": "1536373da65a6cf6c6ab26951049ff21b824ea0f48ef44c80719eef901d00c84"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.0006040146481621248,
+        "vs_shell_analytic_percent": -0.035234512821902264,
+        "vs_solid_percent": 1.976183904968165,
+        "checks": {
+          "initial_matrix_residual_a": 3.058475375088479e-14,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 3.058475375088479e-14,
+          "max_power_mismatch_normalized": 1.974492495112371e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0006040146481621248,
+          "min_driving_resistance_ohm": 0.0006040146481621248,
+          "passed": true,
+          "min_normalized_power_increment": 0.0008974302196255064
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 4896,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 1.0000000000000124,
+          "voltage_v": 6.898775636102265e-05,
+          "loss_w": 0.00011364150038426937,
+          "nonuniform_loss_w": 4.465374402324585e-05
+        },
+        "flux_indicator": 0.00394711290357622,
+        "mesh_change_ohm": 5.420609983571587e-07,
+        "result_sha256": "1b72d76e0bb392317efc3da5f3ba5366151d9e6bcc9ef33d9c19db616997f8e2"
+      }
+    ]
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 45,
+    "orientation": "same",
+    "shell_ohm": 0.0006909992611573347,
+    "solid_ohm": 0.0006847949663832337,
+    "thin_ohm": 0.0006233238647937287,
+    "solid_over_shell_minus_one": -0.008978728520938728,
+    "last_order_change_rel": 5.138700576168276e-10,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.0006890288081311403,
+        "vs_shell_analytic_percent": -0.2851599324280141,
+        "vs_solid_percent": 0.6182641455832805,
+        "checks": {
+          "initial_matrix_residual_a": 3.791197499165844e-15,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 3.791197499165844e-15,
+          "max_power_mismatch_normalized": 3.147044534832141e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0006890288081311403,
+          "min_driving_resistance_ohm": 0.0006890288081311403,
+          "passed": true,
+          "min_normalized_power_increment": 0.00651840602225483
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 1280,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 1.0000000000000089,
+          "voltage_v": 6.89877563610224e-05,
+          "loss_w": 0.00011973014669891055,
+          "nonuniform_loss_w": 5.074239033788754e-05
+        },
+        "flux_indicator": 0.03063723189623821,
+        "mesh_change_ohm": 4.491369532429092e-06,
+        "result_sha256": "d6bac57dfdbfc7f85617f4d93ac766790b9528eb3ec1701ac4c90e083c4002b6"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.0006904311607704647,
+        "vs_shell_analytic_percent": -0.08221432623798375,
+        "vs_solid_percent": 0.8230484544883065,
+        "checks": {
+          "initial_matrix_residual_a": 1.520863750421094e-14,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 1.520863750421094e-14,
+          "max_power_mismatch_normalized": 1.8843914946288756e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0006904311607704647,
+          "min_driving_resistance_ohm": 0.0006904311607704647,
+          "passed": true,
+          "min_normalized_power_increment": 0.002018035004334987
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 4896,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 1.0000000000000124,
+          "voltage_v": 6.898775636102265e-05,
+          "loss_w": 0.00011969606515491903,
+          "nonuniform_loss_w": 5.070830879389551e-05
+        },
+        "flux_indicator": 0.009216955007255428,
+        "mesh_change_ohm": 1.3933142505184347e-06,
+        "result_sha256": "82dd6a5a4c216dc9c557fbe96b38a6c49743cc459a8a69f10dc1bf50d88e8b45"
+      }
+    ]
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 45,
+    "orientation": "opposite",
+    "shell_ohm": 0.000830770837380146,
+    "solid_ohm": 0.0008168962224001085,
+    "thin_ohm": 0.0006233238647937287,
+    "solid_over_shell_minus_one": -0.016700893141352147,
+    "last_order_change_rel": 4.2741521433242724e-10,
+    "fem": [
+      {
+        "sides": 48,
+        "edge_mm": 0.09,
+        "levels": 2,
+        "model_ohm": 0.0008287775407309704,
+        "vs_shell_analytic_percent": -0.23993339191605845,
+        "vs_solid_percent": 1.4544464774183252,
+        "checks": {
+          "initial_matrix_residual_a": 1.3290617792514198e-14,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 1.3290617792514198e-14,
+          "max_power_mismatch_normalized": 8.241624984955909e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0008287775407309704,
+          "min_driving_resistance_ohm": 0.0008287775407309704,
+          "passed": true,
+          "min_normalized_power_increment": 0.005497034500806071
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 1280,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 0.9999999999999998,
+          "voltage_v": 6.898775636102178e-05,
+          "loss_w": 0.00012401146455886245,
+          "nonuniform_loss_w": 5.502370819784068e-05
+        },
+        "flux_indicator": 0.02633907707129259,
+        "mesh_change_ohm": 4.555818734891352e-06,
+        "result_sha256": "0564507e3fd354fee0dd85d90b6e433019cccefe9fedd6e32aeea32dcbcfcad8"
+      },
+      {
+        "sides": 96,
+        "edge_mm": 0.045,
+        "levels": 2,
+        "model_ohm": 0.0008302050186577037,
+        "vs_shell_analytic_percent": -0.06810767747055246,
+        "vs_solid_percent": 1.6291905743538448,
+        "checks": {
+          "initial_matrix_residual_a": 3.384499711739375e-14,
+          "iterative_refinements": 0,
+          "max_kcl_a_per_unit_a": 3.384499711739375e-14,
+          "max_power_mismatch_normalized": 1.175350586069237e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 0.0008302050186577037,
+          "min_driving_resistance_ohm": 0.0008302050186577037,
+          "passed": true,
+          "min_normalized_power_increment": 0.0016805784762441388
+        },
+        "status": "ok",
+        "reasons": [],
+        "wall_triangles": 4896,
+        "wall": {
+          "id": "V",
+          "kind": "via",
+          "layers": [
+            "F",
+            "B"
+          ],
+          "current_a": 1.000000000000016,
+          "voltage_v": 6.89877563610229e-05,
+          "loss_w": 0.00012408868034531978,
+          "nonuniform_loss_w": 5.510092398429577e-05
+        },
+        "flux_indicator": 0.00778544539101335,
+        "mesh_change_ohm": 1.3952246852260005e-06,
+        "result_sha256": "e25e38ad73f181c6856b53576f2f5b9fc568e31268d8d5097415cfcde1ae5b43"
+      }
+    ]
+  }
+]

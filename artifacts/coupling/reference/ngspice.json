@@ -1,0 +1,175 @@
+{
+  "cases": {
+    "contiguous": [
+      {
+        "cells_per_mm": 1,
+        "max_fext_abs": 0.00011593281162819191,
+        "max_next_abs": 0.00015105356157994802,
+        "max_s_abs": 0.001538806863654032,
+        "points": 21
+      },
+      {
+        "cells_per_mm": 2,
+        "max_fext_abs": 2.894415753969361e-05,
+        "max_next_abs": 3.771920913771655e-05,
+        "max_s_abs": 0.0003844688039730605,
+        "points": 21
+      },
+      {
+        "cells_per_mm": 4,
+        "max_fext_abs": 7.233602347840397e-06,
+        "max_next_abs": 9.427044765903915e-06,
+        "max_s_abs": 9.610266028014204e-05,
+        "points": 21
+      }
+    ],
+    "inner-6": [
+      {
+        "cells_per_mm": 1,
+        "max_fext_abs": 1.950231186735199e-06,
+        "max_next_abs": 3.723983556538597e-06,
+        "max_s_abs": 0.0011534256634775479,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 2,
+        "max_fext_abs": 4.871228358750055e-07,
+        "max_next_abs": 9.302939796279847e-07,
+        "max_s_abs": 0.0002881398823734386,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 4,
+        "max_fext_abs": 1.21753546008974e-07,
+        "max_next_abs": 2.3252964790763455e-07,
+        "max_s_abs": 7.202144995367835e-05,
+        "points": 20
+      }
+    ],
+    "partial-4": [
+      {
+        "cells_per_mm": 1,
+        "max_fext_abs": 7.185117773872345e-05,
+        "max_next_abs": 8.623395590665918e-05,
+        "max_s_abs": 0.0011657445667573095,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 2,
+        "max_fext_abs": 1.7942446284849515e-05,
+        "max_next_abs": 2.153638319730349e-05,
+        "max_s_abs": 0.0002913742508317512,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 4,
+        "max_fext_abs": 4.484341370721886e-06,
+        "max_next_abs": 5.3827163256857816e-06,
+        "max_s_abs": 7.283969706490978e-05,
+        "points": 20
+      }
+    ],
+    "partial-4-wide": [
+      {
+        "cells_per_mm": 1,
+        "max_fext_abs": 2.6574190346623456e-05,
+        "max_next_abs": 3.7411126411669426e-05,
+        "max_s_abs": 0.001172858781114615,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 2,
+        "max_fext_abs": 6.635181115725835e-06,
+        "max_next_abs": 9.342261700876052e-06,
+        "max_s_abs": 0.00029315048943444615,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 4,
+        "max_fext_abs": 1.6582731027200484e-06,
+        "max_next_abs": 2.3349088567272365e-06,
+        "max_s_abs": 7.328361226872615e-05,
+        "points": 20
+      }
+    ],
+    "separated": [
+      {
+        "cells_per_mm": 1,
+        "max_fext_abs": 4.611107757401418e-05,
+        "max_next_abs": 5.008170160327016e-05,
+        "max_s_abs": 0.0015667540117704673,
+        "points": 21
+      },
+      {
+        "cells_per_mm": 2,
+        "max_fext_abs": 1.152350706469589e-05,
+        "max_next_abs": 1.250340883034675e-05,
+        "max_s_abs": 0.00039144370291965537,
+        "points": 21
+      },
+      {
+        "cells_per_mm": 4,
+        "max_fext_abs": 2.880610225258304e-06,
+        "max_next_abs": 3.124790462890781e-06,
+        "max_s_abs": 9.784564326195004e-05,
+        "points": 21
+      }
+    ],
+    "stepped-4": [
+      {
+        "cells_per_mm": 1,
+        "max_fext_abs": 0.00010127237067892836,
+        "max_next_abs": 4.0561687483418006e-05,
+        "max_s_abs": 0.001058790043833253,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 2,
+        "max_fext_abs": 2.5301507376652232e-05,
+        "max_next_abs": 1.0135872946145232e-05,
+        "max_s_abs": 0.0002646539874718505,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 4,
+        "max_fext_abs": 6.324341499019584e-06,
+        "max_next_abs": 2.5336845082114886e-06,
+        "max_s_abs": 6.616077979793235e-05,
+        "points": 20
+      }
+    ],
+    "varying": [
+      {
+        "cells_per_mm": 1,
+        "max_fext_abs": 0.00013527496450647478,
+        "max_next_abs": 0.00022341918312670042,
+        "max_s_abs": 0.0012071181815255425,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 2,
+        "max_fext_abs": 3.380557140212226e-05,
+        "max_next_abs": 5.582954623249741e-05,
+        "max_s_abs": 0.0003016017324833612,
+        "points": 20
+      },
+      {
+        "cells_per_mm": 4,
+        "max_fext_abs": 8.450570353294045e-06,
+        "max_next_abs": 1.395580898694167e-05,
+        "max_s_abs": 7.538933092295751e-05,
+        "points": 20
+      }
+    ]
+  },
+  "format": "pcbphys.coupling.ac-check/1",
+  "ngspice": "46",
+  "record_sha256": "33d3c24670c6e00807320a041e8bf1559800ac414e84f055920135eab0e43caa",
+  "result_sha256": "d56cb2aa61e16a161dc7738d4c422610d9d724415b3c63e1a94db8092bc2c35f",
+  "scope": "Physical-basis lumped LC ladders driven one port at a time. Shared L,C, no independent field validation or measurements.",
+  "summary": {
+    "max_fext_abs": 8.450570353294045e-06,
+    "max_next_abs": 1.395580898694167e-05,
+    "max_s_abs": 9.784564326195004e-05
+  }
+}

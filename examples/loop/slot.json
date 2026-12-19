@@ -1,0 +1,14 @@
+{
+  "format": "pcbphys.loop/1",
+  "er": 4.2,
+  "test_frequency_hz": 100000000,
+  "reference_ohm": 50,
+  "name": "横向 6 mm 开槽",
+  "geometry": {
+    "kind": "slot_board",
+    "path": "../si/boards/split.kicad_pcb",
+    "net": "SIG",
+    "reference_net": "GND"
+  },
+  "source": "合成 KiCad 直线试样。介质厚度作为两张理想薄片间距。"
+}

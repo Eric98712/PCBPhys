@@ -1,0 +1,925 @@
+{
+  "bridge_fresh_solves": [
+    {
+      "analytic_voltage_v": [
+        0.0,
+        -0.00010000000000000005
+      ],
+      "corner_intervals_v": [
+        [
+          0.0,
+          1.003497319547329e-09
+        ],
+        [
+          9.999999994732616e-05,
+          0.00010000000004119847
+        ]
+      ],
+      "direct_result_sha256": "7dc60085625f1a2c8ac37b870b34149775da497bb27567487eb33b75667943f7",
+      "direct_voltage_v": [
+        7.187921590399993e-18,
+        -9.99999999999943e-05
+      ],
+      "resistance_ohm": {
+        "RA": 0.0009,
+        "RB": 0.0009
+      }
+    },
+    {
+      "analytic_voltage_v": [
+        0.00010000000000000002,
+        -0.00010224071702944946
+      ],
+      "corner_intervals_v": [
+        [
+          9.999898740518678e-05,
+          0.00010000101257563755
+        ],
+        [
+          0.00010224071697610094,
+          0.0001022407170708395
+        ]
+      ],
+      "direct_result_sha256": "bf6dd248e96b8e68fa76acf52aec71275dacf259b0e8344382f43fafd67ba416",
+      "direct_voltage_v": [
+        9.999999999997415e-05,
+        -0.00010224071702944545
+      ],
+      "resistance_ohm": {
+        "RA": 0.0009,
+        "RB": 0.0011
+      }
+    },
+    {
+      "analytic_voltage_v": [
+        -0.00010000000000000002,
+        9.775928297055061e-05
+      ],
+      "corner_intervals_v": [
+        [
+          9.99989875162306e-05,
+          0.0001000010124630464
+        ],
+        [
+          9.775928293880068e-05,
+          9.77592829927029e-05
+        ]
+      ],
+      "direct_result_sha256": "48d96c2bddf1f55062fc9495adaf76cc8036393125623f274d2e742768242369",
+      "direct_voltage_v": [
+        -0.00010000000000003422,
+        9.775928297054716e-05
+      ],
+      "resistance_ohm": {
+        "RA": 0.0011,
+        "RB": 0.0009
+      }
+    },
+    {
+      "analytic_voltage_v": [
+        0.0,
+        0.00010000000000000005
+      ],
+      "corner_intervals_v": [
+        [
+          0.0,
+          1.0220574538511971e-09
+        ],
+        [
+          9.999999996773542e-05,
+          0.00010000000002221588
+        ]
+      ],
+      "direct_result_sha256": "ed03c8c06edb3b744ffa089e71d158c54883bc4a91f7404c90ffb0deaab6d665",
+      "direct_voltage_v": [
+        2.5019659195997523e-17,
+        9.999999999999419e-05
+      ],
+      "resistance_ohm": {
+        "RA": 0.0011,
+        "RB": 0.0011
+      }
+    },
+    {
+      "analytic_voltage_v": [
+        0.0,
+        0.0
+      ],
+      "corner_intervals_v": null,
+      "direct_result_sha256": "0c47d6ca928b860d62b02eca410cc6067802f397a96b186426e2be688946f0e8",
+      "direct_voltage_v": [
+        -3.0140820395097023e-17,
+        0.0
+      ],
+      "resistance_ohm": {
+        "RA": 0.001,
+        "RB": 0.001
+      }
+    },
+    {
+      "analytic_voltage_v": [
+        4.706327328674922e-05,
+        -5.355891403295081e-05
+      ],
+      "corner_intervals_v": null,
+      "direct_result_sha256": "760d2a8ec86daadec30160307b9244b57ef380d8e5e84547b5e631ef1c9bb310",
+      "direct_voltage_v": [
+        4.7063273286743936e-05,
+        -5.3558914032948495e-05
+      ],
+      "resistance_ohm": {
+        "RA": 0.000947,
+        "RB": 0.001041
+      }
+    },
+    {
+      "analytic_voltage_v": [
+        -7.09523047887145e-05,
+        7.282351812162125e-05
+      ],
+      "corner_intervals_v": null,
+      "direct_result_sha256": "933a777c93f938bef73729bb09780d54763711a0b2638ac72a39ab5a9bffb860",
+      "direct_voltage_v": [
+        -7.095230478871871e-05,
+        7.282351812161773e-05
+      ],
+      "resistance_ohm": {
+        "RA": 0.001074,
+        "RB": 0.000932
+      }
+    }
+  ],
+  "bridge_targets": [
+    "differential",
+    "arm_a Kelvin error"
+  ],
+  "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+  "device_only_control": {
+    "basis": {
+      "basis_sha256": "2305074867daa15659e762cb085d8cd3af0056ce49e50ecffc25e23c403e5dd1",
+      "enclosure": {
+        "available": true,
+        "base_reasons": [],
+        "cases": {
+          "reference": {
+            "currents_a": {
+              "drive": 20.0,
+              "pcbphys_resistor_0": 0.0
+            },
+            "kelvin_error_interval_v": {
+              "terminal": [
+                9.999999997240345e-05,
+                0.00010000000001742332
+              ]
+            },
+            "kelvin_error_sign": {
+              "terminal": 1
+            },
+            "kelvin_width_within_tolerance": {
+              "terminal": true
+            },
+            "observation_interval_v": {
+              "terminal": [
+                0.01009999999721274,
+                0.010100000001759741
+              ]
+            },
+            "observation_sign": {
+              "terminal": 1
+            },
+            "observation_width_within_tolerance": {
+              "terminal": true
+            },
+            "power_interval_w": [
+              1.0056007313280007,
+              1.0056007315303435
+            ],
+            "power_width_within_tolerance": true
+          }
+        },
+        "checks": {
+          "column_component": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "direct_gap_diagonal_ohm": [
+            1.3308439041791292e-27,
+            6.206708474033397e-29,
+            6.206708474033397e-29,
+            6.0818428696752274e-33
+          ],
+          "face_unknowns_including_gauges": 5856,
+          "hypercircle_mismatch_normalized": 1.5818817327344555e-12,
+          "lower_roundoff_fraction_of_p1_loss": 1e-10,
+          "max_integrated_flux_residual_a": 1.070317445783786e-12,
+          "max_primal_residual_a": 1.446620601086579e-13,
+          "p1_unknowns_including_gauges": 1982,
+          "triangles_including_walls": 3872,
+          "upper_roundoff_padding_ohm": [
+            2.583802702064134e-13,
+            5.190212472056342e-14,
+            5.190212472056342e-14,
+            5.087944781939368e-18
+          ]
+        },
+        "columns": [
+          {
+            "id": "drive",
+            "kind": "port"
+          },
+          {
+            "id": "pcbphys_resistor_0",
+            "kind": "port"
+          },
+          {
+            "id": "terminal",
+            "kind": "observation"
+          },
+          {
+            "id": "terminal",
+            "kind": "kelvin_error"
+          }
+        ],
+        "enclosure_sha256": "6855fe83c07e5da744deec76453cb33ecad8dc04ee09c254f89426699aac19be",
+        "extra_levels": 0,
+        "format": "pcbphys.dc.enclosure/1",
+        "hardware_validation": "not_established",
+        "lower_ohm": [
+          [
+            0.0025140018283200285,
+            0.0005049999999495,
+            0.0005049999999495,
+            4.9999999995000045e-06
+          ],
+          [
+            0.0005049999999495,
+            0.0005049999999495001,
+            0.0005049999999495001,
+            4.999999999500005e-06
+          ],
+          [
+            0.0005049999999495,
+            0.0005049999999495001,
+            0.0005049999999495001,
+            4.999999999500005e-06
+          ],
+          [
+            4.9999999995000045e-06,
+            4.999999999500005e-06,
+            4.999999999500005e-06,
+            4.950495049009908e-08
+          ]
+        ],
+        "method": "p1_hybrid_rt0",
+        "protocol": {
+          "cases": [
+            {
+              "currents_a": {
+                "drive": 20.0
+              },
+              "id": "reference"
+            }
+          ],
+          "contacts": [
+            {
+              "contact_ohm_mm2": null,
+              "edge_mm": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  5.0
+                ]
+              ],
+              "holes_mm": [],
+              "id": "F+",
+              "layer": "F.Cu",
+              "mode": "ideal",
+              "net": "BUS_IN",
+              "outline_mm": null,
+              "pad": null
+            },
+            {
+              "contact_ohm_mm2": null,
+              "edge_mm": [
+                [
+                  22.0,
+                  0.0
+                ],
+                [
+                  22.0,
+                  5.0
+                ]
+              ],
+              "holes_mm": [],
+              "id": "F-",
+              "layer": "F.Cu",
+              "mode": "ideal",
+              "net": "BUS_OUT",
+              "outline_mm": null,
+              "pad": null
+            },
+            {
+              "contact_ohm_mm2": null,
+              "edge_mm": [
+                [
+                  10.0,
+                  0.0
+                ],
+                [
+                  10.0,
+                  5.0
+                ]
+              ],
+              "holes_mm": [],
+              "id": "R+",
+              "layer": "F.Cu",
+              "mode": "ideal",
+              "net": "BUS_IN",
+              "outline_mm": null,
+              "pad": null
+            },
+            {
+              "contact_ohm_mm2": null,
+              "edge_mm": [
+                [
+                  12.0,
+                  0.0
+                ],
+                [
+                  12.0,
+                  5.0
+                ]
+              ],
+              "holes_mm": [],
+              "id": "R-",
+              "layer": "F.Cu",
+              "mode": "ideal",
+              "net": "BUS_OUT",
+              "outline_mm": null,
+              "pad": null
+            }
+          ],
+          "format": "pcbphys.dc/1",
+          "layers": [
+            {
+              "id": "F.Cu",
+              "material": null,
+              "thickness_um": 35.0,
+              "z_mm": 0.0
+            }
+          ],
+          "material": {
+            "alpha_per_k": 0.00393,
+            "rho20_ohm_m": 1.724e-08,
+            "source": "Nominal copper, linear temperature coefficient"
+          },
+          "observations": [
+            {
+              "id": "terminal",
+              "kelvin": {
+                "reference_ohm": 0.0005,
+                "resistor": "SHUNT"
+              },
+              "negative": "R-",
+              "positive": "R+"
+            }
+          ],
+          "ports": [
+            {
+              "id": "drive",
+              "negative": "F-",
+              "positive": "F+"
+            },
+            {
+              "id": "pcbphys_resistor_0",
+              "negative": "R-",
+              "positive": "R+"
+            }
+          ],
+          "probes": [],
+          "resistors": [
+            {
+              "id": "SHUNT",
+              "negative": "R-",
+              "positive": "R+",
+              "resistance_ohm": 0.000505,
+              "source": "ADI Optimize High-Current Sensing Accuracy, ULRG3-2512-0M50-FLFSLT, 0.5 mOhm +/-1%. No pads or solder in device model."
+            }
+          ],
+          "settings": {
+            "absolute_tolerance_ohm": 1e-07,
+            "levels": 2,
+            "max_edge_mm": 0.65,
+            "max_nodes": 250000,
+            "relative_tolerance": 0.01,
+            "via_sides": 48
+          },
+          "temperature_c": 25.0,
+          "vias": []
+        },
+        "provenance": {
+          "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+          "geometry_sha256": "7b31e3b45a5da7d574269c6c9e6ca021a12d3afff34adc92b37a5f923aa302c3",
+          "geos": "3.14.1",
+          "input_sha256": "8156cb7653e4584d156fbabd65b484baa33aa48d396769115b78d042c4a51448",
+          "numpy": "2.3.5",
+          "protocol_sha256": "b6678b7a767a3a21c541595b22675508371a747578af1e3a08e44c8abf039e11",
+          "python": "3.13.9",
+          "scipy": "1.16.3",
+          "shapely": "2.2.0",
+          "version": "0.6.0"
+        },
+        "reasons": [],
+        "result_sha256": "8ee7becfb3bbc338e40b9adb6765291ea6ad7f00d2bc4a69a3ed588fbb5483d5",
+        "scope": "specified_continuum_sheet_and_shell_model_floating_point",
+        "status": "ok",
+        "unavailable_point_observations": [],
+        "upper_ohm": [
+          [
+            0.002514001828825832,
+            0.0005049999999991242,
+            0.0005049999999991242,
+            4.999999999991335e-06
+          ],
+          [
+            0.0005049999999991242,
+            0.0005050000000516901,
+            0.000504999999999788,
+            4.999999999997906e-06
+          ],
+          [
+            0.0005049999999991242,
+            0.000504999999999788,
+            0.0005050000000516901,
+            4.999999999997906e-06
+          ],
+          [
+            4.999999999991335e-06,
+            4.999999999997906e-06,
+            4.999999999997906e-06,
+            4.9504950500116756e-08
+          ]
+        ],
+        "warnings": [
+          "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+          "Check each interval width and sign before use. A valid interval may be too wide for a decision."
+        ]
+      },
+      "format": "pcbphys.dc.resistor-basis/1",
+      "hardware_validation": "not_established",
+      "original_input_sha256": "2c703e36fa0f89a06198121fd4e89904a4b46d441b312ba321b55bf33d6e9a2d",
+      "original_resistance_ohm": {
+        "SHUNT": 0.0005
+      },
+      "ports": [
+        "drive"
+      ],
+      "reasons": [],
+      "reference_resistance_ohm": {
+        "SHUNT": 0.000505
+      },
+      "status": "ok",
+      "task_name": "ULRG3-2512-0M50-FLFSLT, ideal two-terminal null hypothesis only",
+      "virtual_ports": {
+        "SHUNT": "pcbphys_resistor_0"
+      }
+    },
+    "ideal_outer_interval_mv": [
+      9.899999997258425,
+      10.100000001760382
+    ],
+    "limits": {
+      "basis_sha256": "2305074867daa15659e762cb085d8cd3af0056ce49e50ecffc25e23c403e5dd1",
+      "corner_count": 2,
+      "corners": [
+        {
+          "resistance_ohm": {
+            "SHUNT": 0.000495
+          },
+          "targets": [
+            {
+              "evaluated_currents": 1,
+              "lower_bound_witness_a": {
+                "drive": 20.0
+              },
+              "method": "corners",
+              "signed_outer_interval_v": [
+                0.009899999997258425,
+                0.009900000001754502
+              ],
+              "witness_interval_v": [
+                0.009899999997258425,
+                0.009900000001754502
+              ],
+              "worst_abs_interval_v": [
+                0.009899999997258425,
+                0.009900000001754502
+              ]
+            },
+            {
+              "evaluated_currents": 1,
+              "lower_bound_witness_a": {
+                "drive": 20.0
+              },
+              "method": "corners",
+              "signed_outer_interval_v": [
+                -0.00010000000003394281,
+                -9.999999995567642e-05
+              ],
+              "witness_interval_v": [
+                -0.00010000000003394281,
+                -9.999999995567642e-05
+              ],
+              "worst_abs_interval_v": [
+                9.999999995567642e-05,
+                0.00010000000003394281
+              ]
+            }
+          ]
+        },
+        {
+          "resistance_ohm": {
+            "SHUNT": 0.000505
+          },
+          "targets": [
+            {
+              "evaluated_currents": 1,
+              "lower_bound_witness_a": {
+                "drive": 20.0
+              },
+              "method": "corners",
+              "signed_outer_interval_v": [
+                0.0100999999972121,
+                0.010100000001760381
+              ],
+              "witness_interval_v": [
+                0.0100999999972121,
+                0.010100000001760381
+              ],
+              "worst_abs_interval_v": [
+                0.0100999999972121,
+                0.010100000001760381
+              ]
+            },
+            {
+              "evaluated_currents": 1,
+              "lower_bound_witness_a": {
+                "drive": 20.0
+              },
+              "method": "corners",
+              "signed_outer_interval_v": [
+                9.999999997239711e-05,
+                0.00010000000001742967
+              ],
+              "witness_interval_v": [
+                9.999999997239711e-05,
+                0.00010000000001742967
+              ],
+              "worst_abs_interval_v": [
+                9.999999997239711e-05,
+                0.00010000000001742967
+              ]
+            }
+          ]
+        }
+      ],
+      "evaluation_sha256": "c21bca86a7048f3c3064e5697ec317269f686f9c9c318c49bccf175f5bcbd084",
+      "format": "pcbphys.dc.resistor-limits/1",
+      "hardware_validation": "not_established",
+      "method": "monotone_energy_update_and_resistor_vertices",
+      "reasons": [],
+      "scope": "worst_absolute_voltage_over_independent_positive_lumped_resistances_and_currents",
+      "specification": {
+        "format": "pcbphys.dc.resistor-range/1",
+        "operating": {
+          "currents_a": {
+            "drive": [
+              20.0,
+              20.0
+            ]
+          },
+          "format": "pcbphys.dc.range/1",
+          "targets": [
+            {
+              "id": "terminal",
+              "kind": "observation",
+              "limit_v": null
+            },
+            {
+              "id": "terminal",
+              "kind": "kelvin_error",
+              "limit_v": null
+            }
+          ]
+        },
+        "resistance_ohm": {
+          "SHUNT": [
+            0.000495,
+            0.000505
+          ]
+        },
+        "source": "ADI Optimize High-Current Sensing Accuracy, ULRG3-2512-0M50-FLFSLT, 0.5 mOhm +/-1%. No pads or solder in device model."
+      },
+      "status": "ok",
+      "targets": [
+        {
+          "budget": null,
+          "id": "terminal",
+          "kind": "observation",
+          "limit_v": null,
+          "lower_bound_witness_a": {
+            "drive": 20.0
+          },
+          "lower_bound_witness_ohm": {
+            "SHUNT": 0.000505
+          },
+          "signed_outer_interval_v": [
+            0.009899999997258425,
+            0.010100000001760381
+          ],
+          "witness_interval_v": [
+            0.0100999999972121,
+            0.010100000001760381
+          ],
+          "worst_abs_interval_v": [
+            0.0100999999972121,
+            0.010100000001760381
+          ]
+        },
+        {
+          "budget": null,
+          "id": "terminal",
+          "kind": "kelvin_error",
+          "limit_v": null,
+          "lower_bound_witness_a": {
+            "drive": 20.0
+          },
+          "lower_bound_witness_ohm": {
+            "SHUNT": 0.000505
+          },
+          "signed_outer_interval_v": [
+            -0.00010000000003394281,
+            0.00010000000001742967
+          ],
+          "witness_interval_v": [
+            9.999999997239711e-05,
+            0.00010000000001742967
+          ],
+          "worst_abs_interval_v": [
+            9.999999997239711e-05,
+            0.00010000000003394281
+          ]
+        }
+      ],
+      "warnings": [
+        "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+        "Check each interval width and sign before use. A valid interval may be too wide for a decision.",
+        "Exceedance establishes a violating combination, not failure at every resistance value.",
+        "The base mesh screen is evaluated only at the reference resistances. No parasitics are inferred."
+      ]
+    },
+    "outside_count": 8,
+    "paper": "https://www.analog.com/media/en/analog-dialogue/volume-46/number-2/articles/optimize-high-current-sensing-accuracy.pdf",
+    "readings": [
+      {
+        "footprint": "A",
+        "outside_ideal_range": true,
+        "published_mv": 9.55,
+        "sense": "Y",
+        "signed_distance_to_ideal_range_mv": -0.3499999972584238
+      },
+      {
+        "footprint": "A",
+        "outside_ideal_range": true,
+        "published_mv": 9.68,
+        "sense": "X",
+        "signed_distance_to_ideal_range_mv": -0.21999999725842478
+      },
+      {
+        "footprint": "B",
+        "outside_ideal_range": true,
+        "published_mv": 9.5,
+        "sense": "Y",
+        "signed_distance_to_ideal_range_mv": -0.3999999972584245
+      },
+      {
+        "footprint": "B",
+        "outside_ideal_range": true,
+        "published_mv": 9.55,
+        "sense": "X",
+        "signed_distance_to_ideal_range_mv": -0.3499999972584238
+      },
+      {
+        "footprint": "C",
+        "outside_ideal_range": true,
+        "published_mv": 9.8,
+        "sense": "Y",
+        "signed_distance_to_ideal_range_mv": -0.09999999725842379
+      },
+      {
+        "footprint": "C",
+        "outside_ideal_range": false,
+        "published_mv": 9.9,
+        "sense": "X",
+        "signed_distance_to_ideal_range_mv": 0.0
+      },
+      {
+        "footprint": "D",
+        "outside_ideal_range": false,
+        "published_mv": 10.06,
+        "sense": "X",
+        "signed_distance_to_ideal_range_mv": 0.0
+      },
+      {
+        "footprint": "E",
+        "outside_ideal_range": true,
+        "published_mv": 9.59,
+        "sense": "Y",
+        "signed_distance_to_ideal_range_mv": -0.30999999725842464
+      },
+      {
+        "footprint": "E",
+        "outside_ideal_range": true,
+        "published_mv": 9.6,
+        "sense": "X",
+        "signed_distance_to_ideal_range_mv": -0.29999999725842486
+      },
+      {
+        "footprint": "main",
+        "outside_ideal_range": true,
+        "published_mv": 12.28,
+        "sense": "no_kelvin",
+        "signed_distance_to_ideal_range_mv": 2.1799999982396177
+      }
+    ],
+    "scope": "Two-terminal device-only null hypothesis. No ADI layout reconstruction, fitting, measurement uncertainty or blind validation.",
+    "source_pdf_sha256": "f017781d6f3930cc1d52459849011d8d06829d5236112466d93346c4c3ae1413",
+    "table": "Table 1, previously transcribed as validation/results/kelvin.csv",
+    "table_sha256": "5e954efe6e839111e3622dfde203506d6c51df54f7159bd0e3239f53a7965c66",
+    "task": {
+      "cases": [
+        {
+          "currents_a": {
+            "drive": 20.0
+          },
+          "id": "reference"
+        }
+      ],
+      "contacts": [
+        {
+          "edge_mm": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "id": "F+",
+          "layer": "F.Cu",
+          "net": "BUS_IN"
+        },
+        {
+          "edge_mm": [
+            [
+              22,
+              0
+            ],
+            [
+              22,
+              5
+            ]
+          ],
+          "id": "F-",
+          "layer": "F.Cu",
+          "net": "BUS_OUT"
+        },
+        {
+          "edge_mm": [
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          "id": "R+",
+          "layer": "F.Cu",
+          "net": "BUS_IN"
+        },
+        {
+          "edge_mm": [
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              5
+            ]
+          ],
+          "id": "R-",
+          "layer": "F.Cu",
+          "net": "BUS_OUT"
+        }
+      ],
+      "copper": [
+        {
+          "layer": "F.Cu",
+          "net": "BUS_IN",
+          "outline_mm": [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "net": "BUS_OUT",
+          "outline_mm": [
+            [
+              12,
+              0
+            ],
+            [
+              22,
+              0
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              12,
+              5
+            ]
+          ]
+        }
+      ],
+      "format": "pcbphys.dc/1",
+      "layers": [
+        {
+          "id": "F.Cu",
+          "thickness_um": 35,
+          "z_mm": 0
+        }
+      ],
+      "name": "ULRG3-2512-0M50-FLFSLT, ideal two-terminal null hypothesis only",
+      "observations": [
+        {
+          "id": "terminal",
+          "kelvin": {
+            "reference_ohm": 0.0005,
+            "resistor": "SHUNT"
+          },
+          "negative": "R-",
+          "positive": "R+"
+        }
+      ],
+      "ports": [
+        {
+          "id": "drive",
+          "negative": "F-",
+          "positive": "F+"
+        }
+      ],
+      "probes": [],
+      "resistors": [
+        {
+          "id": "SHUNT",
+          "negative": "R-",
+          "positive": "R+",
+          "resistance_ohm": 0.0005,
+          "source": "ADI Analog Dialogue 46-06, Table 1 nominal"
+        }
+      ],
+      "settings": {
+        "levels": 2,
+        "max_edge_mm": 0.65
+      },
+      "temperature_c": 25
+    }
+  }
+}

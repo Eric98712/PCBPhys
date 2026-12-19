@@ -1,0 +1,20 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "20 mm x 6 mm copper, four-wire check",
+  "layers": [{"id": "F.Cu", "z_mm": 0, "thickness_um": 35}],
+  "copper": [
+    {"layer": "F.Cu", "net": "PWR", "outline_mm": [[0,0],[20,0],[20,6],[0,6]]}
+  ],
+  "contacts": [
+    {"id": "F+", "layer": "F.Cu", "net": "PWR", "edge_mm": [[0,0],[0,6]]},
+    {"id": "F-", "layer": "F.Cu", "net": "PWR", "edge_mm": [[20,0],[20,6]]}
+  ],
+  "probes": [
+    {"id": "S+", "layer": "F.Cu", "net": "PWR", "at_mm": [3,2]},
+    {"id": "S-", "layer": "F.Cu", "net": "PWR", "at_mm": [17,4]}
+  ],
+  "ports": [{"id": "drive", "positive": "F+", "negative": "F-"}],
+  "observations": [{"id": "sense", "positive": "S+", "negative": "S-"}],
+  "cases": [{"id": "load", "currents_a": {"drive": 2}}],
+  "settings": {"max_edge_mm": 0.8, "levels": 2}
+}

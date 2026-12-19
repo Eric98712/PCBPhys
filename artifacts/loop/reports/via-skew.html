@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>回流探针 · 单次报告</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f38;--muted:#546c74;--line:#d8e4e0;--green:#006d61;--light:#f1f6f4;--amber:#8e481b}
+body{margin:0;background:var(--light);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1190px;margin:auto;padding:0 32px}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.pair,.rail,.heading,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:62px}svg{display:block;width:100%}header svg{width:32px;flex-shrink:0}
+.badge,.mark{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-weight:650}
+.mark{font-size:19px}.badge{font-size:13px;background:#e4f4ee;padding:4px 10px;border-radius:6px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.1vw,36px);line-height:1.38;letter-spacing:-.025em}h2{font-size:18px}h3{font-size:15px}
+.heading{margin:25px 0 18px;flex-wrap:wrap}.sub,footer{font-size:14px;color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(305px,1fr);gap:17px;margin-bottom:17px}
+.card,details{min-width:0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:21px;box-shadow:0 3px 15px #123e3706}
+.badge{flex-shrink:0}.warn{background:#fff2df;color:var(--amber)}.wide{grid-column:1/-1}.heading>div:first-child,.pair>*{min-width:0}
+h1,p,.pair,code,pre,strong,span{overflow-wrap:anywhere}.plot{margin:16px 0 12px;border-radius:10px;overflow:hidden;background:#0d343d}
+.out{font:600 clamp(34px,4vw,47px)/1.25 "Segoe UI",sans-serif;margin:8px 0 13px;letter-spacing:-.02em}.out small{font-size:19px;font-weight:500}
+.pair{margin:5px 0;align-items:baseline}.pair span{font-size:14px;color:var(--muted)}.pair b{text-align:right}.note{border-left:3px solid #379184;border-radius:2px 7px 7px 2px;background:#edf6f3;padding:11px 13px;margin-top:14px;font-size:14px}
+.note.warn{border-color:#ca833b;background:#fff6e9}.sep{border-top:1px solid var(--line);margin:15px 0}
+.rail{margin:14px 0 3px;gap:9px;font-size:14px}.rail input{min-width:30px;flex:1;accent-color:var(--green);cursor:pointer}.rail output{min-width:79px;text-align:right;font-weight:600}.split{display:flex;background:#83b8b6;height:10px;border-radius:5px;overflow:hidden;margin:13px 0 5px}
+.split span{background:var(--green)}.row{border-top:1px solid var(--line);padding:6px 0 2px}.chosen{background:#f0f8f6;box-shadow:inset 3px 0 #399987;padding-left:10px;padding-right:7px}.row:first-child{border-top:none}
+.bar{margin:10px 0 14px;flex-wrap:wrap}select{color:var(--ink);background:white;border:1px solid #9fbab5;border-radius:7px;padding:5px 12px;font:inherit;font-size:14px;max-width:100%}
+label{color:var(--muted)}.tag{color:var(--green);font-weight:600;margin-bottom:4px;font-size:14px}.id{overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;color:var(--muted)}details{padding:15px 20px}
+summary{cursor:pointer;font-size:15px;font-weight:600}pre{white-space:pre-wrap;font:13px/1.6 Consolas,"Microsoft YaHei",monospace;margin-bottom:0}footer{padding:16px 0 28px}
+@media(max-width:900px){.wrap{padding:0 20px}.grid{grid-template-columns:1fr}.card{padding:18px}.heading{margin-top:17px}}
+@media(max-width:500px){.wrap{padding:0 12px}.card,details{padding:14px;border-radius:11px}header .wrap{min-height:54px}.mark{font-size:17px}.sub,footer{font-size:13px}.heading{gap:7px}.grid{gap:12px;margin-bottom:12px}.rail{gap:6px;font-size:13px}.rail output{min-width:52px}.pair{gap:8px}h2{font-size:17px}.badge{font-size:12px}.plot{margin-top:11px}.wrap .id{font-size:12px}}
+@media print{.grid{grid-template-columns:1fr 1fr}.card,details,.plot{break-inside:avoid;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:12px}.rail input{display:none}.wrap{padding:0}.card{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="mark"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#006d61"/><path d="M5 12H13V6H21V12H29M5 17H29M5 22H13V28H21V22H29" stroke="#ebfffb" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PCBPhys <span class="id" id="version"></span></div>
+<span class="badge" id="badge"></span>
+</div></header>
+<main class="wrap">
+<section class="heading"><div><h1 id="name"></h1><p class="sub" id="metadata"></p></div></section>
+<div id="body"></div>
+<details><summary>输入标识、坐标与数值检查</summary><pre id="detail"></pre></details>
+<footer>局部模型采用理想导体与电小结构假设。此报告没有对应的硬件精度保证。频点灵敏度以单个等效串联电感计算，不代表整条通道的反射。<p class="id" id="hash"></p></footer>
+</main>
+<script id="payload" type="application/json">{"name":"双地孔 · +1 / −2 mm","status":"ok","geometry":{"type":"kicad","net":"SIG","reference_net":"GND","board_sha256":"c10fa50ca7ded1df9a3f854d2f27069c8c2b8b8cc036ef0a0e9a37616ecb86d8","layers":["In1.Cu","In2.Cu"],"signal_centre_mm":[125.0,76.0],"trace_uuids":{"B.Cu":"4c59da92-6c42-5da7-8cf1-c7c662b672f5","F.Cu":"ccc01af6-4424-537c-ba39-0bd191215e90"},"layer_zone_uuids":{"In1.Cu":"fa3f7a7a-4f14-5880-8c93-4c9a805f04b5","In2.Cu":"2f65e31a-d23a-52a1-bd81-e88b60f23ada"}},"resolved":{"antipad_radius_mm":0.501937438,"height_mm":1.0,"kind":"via","returns":[{"id":"3172a42e-35d5-5021-9d9b-eacbb0b15799","radius_mm":0.17,"x_mm":125.0,"y_mm":77.0},{"id":"f5a8612c-cc32-5659-8323-e367b16f058c","radius_mm":0.17,"x_mm":125.0,"y_mm":74.0}],"signal":{"id":"fe2844ae-bfac-5758-ac75-12c1bc1509d3","radius_mm":0.17,"x_mm":125.0,"y_mm":76.0}},"metrics":{"alternative_aperture_source":{"observed_change_nh":8.677505389409479e-06,"return_fractions":{"3172a42e-35d5-5021-9d9b-eacbb0b15799":0.6608082713185013,"f5a8612c-cc32-5659-8323-e367b16f058c":0.33919172868149894},"value_nh":0.3054503680301407},"quantity":"via_section_nh","return_distances_mm":{"3172a42e-35d5-5021-9d9b-eacbb0b15799":1.0,"f5a8612c-cc32-5659-8323-e367b16f058c":2.0},"return_fractions":{"3172a42e-35d5-5021-9d9b-eacbb0b15799":0.6252859942199542,"f5a8612c-cc32-5659-8323-e367b16f058c":0.37471400578004554},"section_nh_per_mm":0.5373674521991326,"sensitivity":{"model":"isolated_series_L_between_equal_resistances","reactance_ohm":0.33763792802141185,"reflection_abs":0.0033763600351230474},"value_nh":0.5373674521991326},"fields":{"angle_deg":[0.703125,3.515625,6.328125,9.140625,11.953125,14.765625,17.578125,20.390625,23.203125,26.015625,28.828124999999996,31.640625,34.453125,37.265625,40.078125,42.890625,45.703125,48.515625,51.328125,54.140625,56.953125,59.765625,62.57812500000001,65.390625,68.203125,71.015625,73.828125,76.640625,79.453125,82.265625,85.078125,87.890625,90.703125,93.515625,96.328125,99.140625,101.953125,104.765625,107.578125,110.390625,113.203125,116.01562499999999,118.828125,121.640625,124.45312500000001,127.265625,130.078125,132.890625,135.703125,138.515625,141.328125,144.140625,146.953125,149.765625,152.578125,155.390625,158.203125,161.015625,163.828125,166.640625,169.453125,172.265625,175.078125,177.890625,180.703125,183.515625,186.328125,189.140625,191.953125,194.765625,197.578125,200.390625,203.203125,206.015625,208.828125,211.640625,214.453125,217.265625,220.078125,222.890625,225.703125,228.515625,231.328125,234.140625,236.95312499999997,239.76562499999997,242.57812500000003,245.390625,248.203125,251.015625,253.82812499999997,256.640625,259.453125,262.265625,265.078125,267.890625,270.703125,273.515625,276.328125,279.140625,281.953125,284.765625,287.578125,290.390625,293.203125,296.015625,298.828125,301.640625,304.453125,307.265625,310.078125,312.890625,315.703125,318.515625,321.328125,324.140625,326.953125,329.765625,332.578125,335.390625,338.203125,341.015625,343.828125,346.640625,349.453125,352.265625,355.078125,357.890625],"signed_current_per_rad":{"3172a42e-35d5-5021-9d9b-eacbb0b15799":[-0.09018404162419348,-0.08810885211996541,-0.0861121149995786,-0.0841942851497608,-0.08235546093011276,-0.08059543473837805,-0.0789137396039174,-0.07730969181491788,-0.0757824296561398,-0.07433094839045748,-0.0729541316618406,-0.07165077953128357,-0.07041963338111573,-0.06925939793724196,-0.06816876066338089,-0.06714640877700835,-0.0661910441249543,-0.0653013961396177,-0.06447623307716341,-0.06371437171942347,-0.06301468570361705,-0.062376112629624836,-0.0617976600835473,-0.06127841070781601,-0.060817526440731844,-0.060414252040297406,-0.06006791799721468,-0.05977794292923898,-0.05954383553390103,-0.05936519615993394,-0.05924171804111511,-0.059173188221308785,-0.05915948818757442,-0.05920059421987611,-0.059296577460880295,-0.05944760370642439,-0.05965393291479211,-0.05991591842914051,-0.06023400590082955,-0.06060873189126061,-0.06104072211628381,-0.06153068928126299,-0.06207943043802535,-0.06268782377882798,-0.06335682476846498,-0.06408746150433464,-0.06488082918542107,-0.06573808356364572,-0.06666043324332577,-0.06764913068489663,-0.06870546175641094,-0.06983073366024867,-0.07102626104363659,-0.0722933500816531,-0.07363328030276682,-0.07504728391227773,-0.0765365223607376,-0.07810205990437079,-0.07974483391378302,-0.08146562170625875,-0.08326500370580793,-0.08514332277412547,-0.08710063960578358,-0.08913668414441649,-0.09125080305675626,-0.09344190340255414,-0.0957083927655966,-0.09804811626883737,-0.10045829108858509,-0.10293543931015546,-0.10547532022921162,-0.10807286349489699,-0.11072210480536457,-0.11341612619282321,-0.1161470032601219,-0.1189057620375426,-0.1216823483971398,-0.12446561316967943,-0.1272433162296996,-0.13000215281813574,-0.13272780522802377,-0.13540502265571278,-0.13801773148964847,-0.14054917755043142,-0.14298210080124912,-0.14529894182626224,-0.14748207795742763,-0.1495140853736139,-0.15137802188063093,-0.15305772350964053,-0.15453810666225662,-0.1558054664068828,-0.15684776080934204,-0.15765487095887945,-0.1582188266934548,-0.15853398895918197,-0.1585971812331023,-0.1584077644224593,-0.15796765200906793,-0.15728126478128804,-0.15635542711480802,-0.15519920924889594,-0.1538237221917119,-0.1522418736395968,-0.15046809451408327,-0.1485180463572638,-0.14640831988085154,-0.14415613448210635,-0.1417790476034821,-0.13929468153107327,-0.13672047372143983,-0.13407345513921315,-0.13137005949036698,-0.12862596474058252,-0.1258559669834031,-0.12307388561236028,-0.12029249787482099,-0.1175235002428728,-0.11477749361300467,-0.11206398911663482,-0.10939143125750714,-0.10676723515799541,-0.1041978348639333,-0.10168873989886076,-0.09924459754890098,-0.09686925867752517,-0.09456584519706451,-0.09233681764585136],"f5a8612c-cc32-5659-8323-e367b16f058c":[-0.058222663782439774,-0.058969265755988966,-0.059729079523438956,-0.060500517163072136,-0.06128185153163751,-0.06207121368645402,-0.06286659158167544,-0.0636658302225538,-0.0644666334600161,-0.06526656760149281,-0.06606306700203261,-0.06685344178171262,-0.06763488779074509,-0.06840449891220296,-0.06915928175388197,-0.06989617273569888,-0.07061205752772517,-0.07130379273734794,-0.0719682296833687,-0.07260224003169483,-0.07320274300357349,-0.07376673380528352,-0.07429131287026135,-0.07477371545333665,-0.07521134107462325,-0.07560178228004426,-0.07594285216857198,-0.07623261013471108,-0.07646938528966542,-0.07665179705646323,-0.07677877248278814,-0.07684955987932389,-0.07686373846926581,-0.07682122382378473,-0.07672226895557581,-0.07656746104468001,-0.07635771387377585,-0.07609425615029751,-0.07577861598639142,-0.07541260189156254,-0.07499828070408582,-0.07453795294370383,-0.07403412610836872,-0.07348948646114681,-0.07290686985998439,-0.07228923217362986,-0.07163961980303518,-0.07096114079092711,-0.07025693695521201,-0.069530157426938,-0.0687839339132382,-0.06802135794251703,-0.06724546028545017,-0.0664591926832298,-0.0656654119556645,-0.06486686650765797,-0.06406618520429422,-0.06326586854294973,-0.062468282015902696,-0.06167565152888882,-0.06089006071978402,-0.06011345000669717,-0.059347617185695783,-0.05859421939452681,-0.05785477625932937,-0.05713067404574141,-0.056423170643257456,-0.05573340122151237,-0.05506238440871028,-0.05441102885511523,-0.053780140057868624,-0.053170427336970014,-0.05258251086569697,-0.05201692867176158,-0.051474143537884015,-0.050954549742045864,-0.050458479588354255,-0.049986209689135946,-0.04953796696755638,-0.04911393435772196,-0.048714256185897954,-0.0483390432221995,-0.047988377396947196,-0.04766231617988075,-0.047360896623667055,-0.04708413907569061,-0.04683205056404596,-0.04660462786503138,-0.04640186026033522,-0.04622373199257276,-0.04607022442792747,-0.04594131793442994,-0.045836993483917864,-0.04575723398500619,-0.04570202535349648,-0.04567135732560818,-0.04566522401825164,-0.045683624239316524,-0.04572656154964563,-0.04579404407702952,-0.04588608408121707,-0.04600269726761454,-0.04614390184606777,-0.04630971732991372,-0.046500163069379145,-0.04671525651242675,-0.0469550111853368,-0.04721943438470548,-0.04750852457217951,-0.047822268463178476,-0.04816063780113066,-0.04852358580941998,-0.04891104331436963,-0.04932291453423557,-0.0497590725314159,-0.05021935432797016,-0.05070355568815693,-0.0512114255761073,-0.05174266030202384,-0.0522968973764884,-0.05287370909962657,-0.05347259592004431,-0.05409297960763651,-0.054734196294551236,-0.05539548944972975,-0.056076002864442295,-0.05677477373896516,-0.05749072597380737],"fe2844ae-bfac-5758-ac75-12c1bc1509d3":[0.15249528894640352,0.15362565869650824,0.15481691649942259,0.15606815919193134,0.15737798907402517,0.15874447186218046,0.16016509435584575,0.16163672267341642,0.16315556213789228,0.1647171201269376,0.16631617343797106,0.16794674194494835,0.1696020705262892,0.17127462140720995,0.17295607916628736,0.17463737068461738,0.1763087022437268,0.17795961578208,0.17957906597783335,0.1811555193203713,0.18267707565654745,0.18413161185336335,0.18550694622693262,0.18679102128619424,0.18797210118586127,0.18903897915014053,0.18998118910251313,0.1907892149079668,0.19145469008919894,0.19197058069040207,0.19233134418115244,0.19253305793776768,0.19257351189400101,0.19245226136448682,0.1921706377272671,0.19173171649446383,0.19114024417566153,0.19040252711657402,0.18952628705534016,0.18852048938058277,0.18739515092937378,0.18616113459487788,0.18482993802448752,0.18341348331499402,0.18192391391424562,0.18037340399986507,0.17877398451478824,0.17713738888582595,0.17547492031553444,0.17379734148508544,0.17211478658419332,0.1704366948223413,0.16877176398506635,0.1671279221771024,0.1655123156274379,0.16393131029996705,0.16239050503450192,0.1608947540132018,0.15944819648511135,0.15805429186691852,0.15671585855426934,0.1554351150104837,0.15421372193601135,0.153052824552215,0.15195309424884448,0.150914769039733,0.149937692441857,0.14902135053720555,0.14816490709519972,0.1473672367276544,0.14662695612155136,0.145942453450706,0.14531191610906244,0.14473335693844164,0.14420463914372977,0.1437235000994082,0.14328757425298758,0.1428944153230417,0.14254151797206335,0.14222633910777827,0.14194631893213178,0.14169890181692496,0.14148155704158435,0.141291799384508,0.14112720951732324,0.1409854541131166,0.14086430554642557,0.1407616610349485,0.14067556105045823,0.14060420680898508,0.14054597663779145,0.1404994410091558,0.140463376029154,0.14043677517446088,0.1404188590827774,0.1404090832236605,0.14040714330648416,0.140412978320318,0.1404267711449924,0.14044894672100264,0.1404801678150925,0.14052132846515397,0.1405735452296147,0.14063814640064043,0.14071665936606403,0.14081079632175922,0.14092243854475603,0.1410536194387597,0.1412065065589626,0.14138338281296461,0.14158662701963992,0.1418186939878819,0.14208209425203688,0.1423793735702696,0.14271309225623308,0.14308580437403007,0.1435000367831,0.14395826797556371,0.1444629066063549,0.14501626957884417,0.14562055951794764,0.14627784144057485,0.14699001842058113,0.14775880604231928,0.14858570544320138,0.14947197476118756,0.15041859882810157,0.15142625698527837]}},"quality":{"checks":{"aperture_source":{"balance_abs":2.220446049250313e-16,"coarser_basis":{"change_nh":8.677505389409479e-06,"fraction_change":1.0978770496050672e-05,"relative_change":2.8408888309321713e-05},"energy_work_relative":1.4538833678786308e-16,"order":10,"pair_exact_relative":null,"residual":4.440892098500626e-16,"surface_limit":0.002,"surface_relative":6.395744304683202e-05,"wrong_sign_peak":0.0},"barrel_source":{"balance_abs":3.3306690738754696e-16,"coarser_basis":{"change_nh":3.6770586575585185e-11,"fraction_change":2.0296486713533568e-11,"relative_change":6.842726783154534e-11},"energy_work_relative":4.958497668297876e-16,"order":10,"pair_exact_relative":null,"residual":4.440892098500626e-16,"surface_limit":0.002,"surface_relative":1.6327299801357345e-10,"wrong_sign_peak":0.0}},"electrical_length":0.002283233927005933,"electrical_limit":0.05,"max_fraction_change":1.0978770496050672e-05,"max_relative_change":2.8408888309321713e-05,"observed_change_nh":3.6770586575585185e-11,"passed":true,"reasons":[],"span_mm":3.34},"settings":{"fraction_change":0.01,"refine_on_failure":false,"relative_change":0.015,"slot_order":12,"via_order":10},"test_frequency_hz":100000000.0,"reference_ohm":50.0,"er":4.2,"provenance":{"code_sha256":"84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16","input_sha256":"44d5bd4d3c5e752bcbaccad7fbdf0e8700896a1a0abced5219979e8a2b0448ab","numpy":"2.3.5","python":"3.13.9","scipy":"1.16.3","version":"0.6.0"},"result_sha256":"d3e09079a025a4dad4e2c185b99aa162575b813d2f526892fd233088cfcdee05","hardware_validation":"not_established"}</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const r=JSON.parse($('payload').textContent),g=r.resolved,f=r.fields,m=r.metrics,q=r.quality;
+const safe=s=>String(s).replace(/[&<>"]/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[t]));
+const num=(x,n=3)=>x!==0 && Math.abs(x)<Math.pow(10,-n)?x.toExponential(2):x.toFixed(n);
+const trim=x=>Number(x.toPrecision(4)).toString();
+const mm=x=>trim(x)+' mm',percent=x=>num(100*x,2)+'%';
+const pair=(a,b)=>'<div class="pair"><span>'+safe(a)+'</span><b>'+safe(b)+'</b></div>';
+const title=a=>'<h2>'+safe(a)+'</h2>';
+const hint=(text,warn=false)=>'<p class="note'+(warn?' warn':'')+'">'+safe(text)+'</p>';
+const sep='<div class="sep"></div>';
+const val=(label,value)=>'<div class="tag">'+safe(label)+'</div><div class="out" id="value">'+num(value,4)+' <small>nH</small></div>';
+const group=(left,right)=>'<div class="grid"><section class="card">'+left+'</section><section class="card">'+right+'</section></div>';
+const svg=(content,label)=>'<svg role="img" aria-label="'+safe(label)+'" viewBox="0 0 710 382">'+content+'</svg>';
+const slider=(label,step,max)=>'<div class="rail"><label for="pos">'+label+'</label><input type="range" id="pos" min="0" max="'+max+'" value="0" step="'+step+'"><output id="reading" for="pos"></output></div>';
+const chartBox='<div id="chart"></div><p id="tooltip" class="sub"></p>';
+const compact=()=>innerWidth<550;
+function plot(x,series,unit,marker=null){
+ const W=compact()?380:670,H=compact()?212:220,L=51,R=W-22,B=H-37,T=23;
+ const bounds=series.flatMap(([s])=>s),lo=Math.min(0,...bounds),hi=Math.max(...bounds,lo===0?1e-10:0);
+ const X=a=>L+(a-x[0])*(R-L)/(x[x.length-1]-x[0]),Y=b=>B-(b-lo)*(B-T)/(hi-lo);
+ let body='<g font-size="12" fill="#4a666d"><text x="3" y="15">'+safe(unit)+'</text>';
+ for(let j=0;j<=4;j++){
+  let y=lo+(hi-lo)*j/4,t=x[0]+(x[x.length-1]-x[0])*j/4;
+  body+='<path d="M'+L+' '+Y(y)+'H'+R+'" stroke="#d9e6e1"/><text text-anchor="end" x="'+(L-6)+'" y="'+(Y(y)+4)+'">'+Number(y.toPrecision(3))+'</text><text x="'+X(t)+'" text-anchor="middle" y="'+(B+19)+'">'+Number(t.toPrecision(3))+'</text>';
+ }
+ body+='</g>';
+ for(const [v,c,dashed] of series){
+  let pts=x.map((u,i)=>X(u)+','+Y(v[i])).join(' ');
+  body+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2.4" '+(dashed?'stroke-dasharray="6 4"':'')+'/>';
+ }
+ if(marker!==null)body+='<path d="M'+X(marker)+' '+T+'V'+B+'" stroke="#bf6a30" stroke-width="1.6" stroke-dasharray="4 4"/>';
+ $('chart').innerHTML='<svg role="img" aria-label="取样曲线" viewBox="0 0 '+W+' '+H+'">'+body+'</svg>';
+}
+function quality(){
+ let h=title('检查与适用范围')+pair('尺寸 / 介质波长',percent(q.electrical_length))+
+ pair('电感最大相对变化',percent(q.max_relative_change))+pair('分流最大绝对变化',num(q.max_fraction_change,5));
+ if(q.refinement)h+=pair('数值加密阶数',q.refinement.initial_order+' → '+q.refinement.final_order);
+ h+=sep+pair('测试频率',trim(r.test_frequency_hz/1e6)+' MHz')+
+ pair('参考阻抗',trim(r.reference_ohm)+' Ω')+pair('独立串联感抗',num(m.sensitivity.reactance_ohm)+' Ω')+
+ pair('独立串联反射幅值',num(m.sensitivity.reflection_abs,5));
+ h+=hint(g.kind==='slot'?'只计算局部开槽相对完整参考面的增量。未包含实际铜厚、焊盘、台阶和辐射。':'只计算两参考面之间的均匀导体段。未包含端部、焊盘、残桩和电容。',true);
+ return h;
+}
+function noField(){
+ return title('未附场分布')+hint('此报告只有标量指标。需要交互图时，请传入原始任务，或使用 loop --fields 生成包含场数据的结果。');
+}
+function line(x1,y1,x2,y2,color,w=1,extra=''){
+ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" '+extra+'/>';
+}
+function circle(x,y,r,fill,stroke,w=1,extra=''){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" '+extra+'/>';
+}
+function label(x,y,text,color='#d7eeeb',anchor='start'){
+ return '<text x="'+x+'" y="'+y+'" style="paint-order:stroke;stroke:#0d343d;stroke-width:3px" fill="'+color+'" text-anchor="'+anchor+'" font-size="'+(compact()?22:16)+'">'+safe(text)+'</text>';
+}
+function ruler(scale){
+ const v=Math.pow(10,Math.floor(Math.log10(120/scale))),a=[5,2,1].map(k=>k*v).find(k=>k*scale<=120),x=687-a*scale;
+ return line(x,362,687,362,'#b3d8d4',2)+line(x,358,x,366,'#b3d8d4',2)+line(687,358,687,366,'#b3d8d4',2)+label(x-9,368,mm(a),'#d7eeeb','end');
+}
+function drawSlot(){
+ const a=g.aperture,b=r.baseline,frameWidth=g.positive_mm+g.negative_mm;
+ let side=val('相对完整参考面的额外外电感',m.value_nh)+pair('线宽 / 介质厚度',mm(g.width_mm)+' / '+mm(g.height_mm))+
+ pair('参考面总宽度',mm(frameWidth))+pair('完整线外电感',num(m.straight_nh_per_mm,4)+' nH/mm');
+ if(a){
+  side+=sep+pair('槽口沿线 × 横向',mm(a.along_mm)+' × '+mm(a.across_mm))+pair('槽中心横向偏移',mm(a.offset_mm))+
+  '<div class="split"><span style="width:'+m.negative_fraction*100+'%"></span></div>'+
+  pair('−y 侧回流',percent(m.negative_fraction))+pair('+y 侧回流',percent(m.positive_fraction))+
+  pair('等效均匀线长度',mm(m.aperture_path.equivalent_straight_length_mm));
+ }else side+=hint('完整平面作为零点，均匀线仍有电感。图中只绘制完整参考面的解析基线。');
+ if(!b&&!f){$('body').innerHTML=group(side,quality())+'<section class="card">'+noField()+'</section>';return}
+ const y=b?b.y_mm:f.y_mm,G=b?b.return_cumulative:f.baseline_return_cumulative;
+ const x=b?[0,frameWidth]:f.x_mm;
+ const halfSpan=a?Math.min(x.at(-1),Math.max(1.28*frameWidth,0.8*a.along_mm)):frameWidth;
+ const scale=Math.min(330/halfSpan,290/frameWidth),X=t=>355+t*scale,Y=t=>188+(t+(g.negative_mm-g.positive_mm)/2)*scale;
+ let pic=label(20,26,'−y　参考面负侧')+label(689,26,'沿线方向 +x →','#ffbf84','end')+label(20,368,'+y　参考面正侧')+ruler(scale);
+ const sx=X(-halfSpan),sy=Y(-g.negative_mm),sw=halfSpan*scale*2,sh=frameWidth*scale;
+ pic+='<defs><clipPath id="crop"><rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'"/></clipPath></defs><rect x="'+sx+'" y="'+sy+'" width="'+sw+'" height="'+sh+'" fill="#145053" stroke="#73a4a4"/>';
+ if(a)pic+='<rect x="'+X(-a.along_mm/2)+'" y="'+Y(a.offset_mm-a.across_mm/2)+'" width="'+a.along_mm*scale+'" height="'+a.across_mm*scale+'" fill="#08252d" stroke="#86ada8"/>';
+ let path='';
+ for(let k=0;k<20;k++){
+  const level=(k+.5)/20;
+  if(b){
+   const j=G.findIndex(v=>v>=level),yy=Y(y[j-1]+(y[j]-y[j-1])*(level-G[j-1])/(G[j]-G[j-1]));
+   path+='M355 '+yy+'H'+X(halfSpan);continue;
+  }
+  const c=f.return_cumulative;
+  for(let i=0;i<x.length-1&&x[i]<halfSpan;i++)for(let j=0;j<y.length-1;j++){
+   const A=c[i][j],B=c[i+1][j],C=c[i+1][j+1],D=c[i][j+1];
+   if(Math.min(A,B,C,D)>level||Math.max(A,B,C,D)<=level)continue;
+   const points=[];
+   function edge(u,v,m,n,o,p){
+    if((u>level)!==(v>level)){const t=(level-u)/(v-u);points.push(X(m+(o-m)*t).toFixed(3)+' '+Y(n+(p-n)*t).toFixed(3))}
+   }
+   edge(A,B,x[i],y[j],x[i+1],y[j]);edge(B,C,x[i+1],y[j],x[i+1],y[j+1]);
+   edge(C,D,x[i+1],y[j+1],x[i],y[j+1]);edge(D,A,x[i],y[j+1],x[i],y[j]);
+   if(points.length===4&&((A>level)===((A+B+C+D)/4>level)))points.push(points.shift());
+   for(let t=0;t+1<points.length;t+=2)path+='M'+points[t]+'L'+points[t+1];
+  }
+ }
+ pic+='<g clip-path="url(#crop)"><path id="half" d="'+path+'" stroke="#8af3da" stroke-width="1.5" stroke-linecap="round" fill="none"/><use href="#half" transform="translate(710 0) scale(-1 1)"/>'+
+ line(sx,Y(0),sx+sw,Y(0),'#ffac6e',Math.max(2,scale*g.width_mm),'opacity=".78"')+
+ line(355,sy,355,sy+sh,'white',2,'id="slice" stroke-dasharray="6 4"')+'</g>';
+ const main=title('回流等流线与信号线投影')+'<p class="sub">青色为地层回流，橙色为信号投影。白色虚线标出取样位置。</p><div class="plot">'+svg(pic,'参考面和开槽的局部回流')+'</div>'+
+ (a?slider('沿线取样 x',1,1000):'')+'<p class="sub">局部等比例俯视。仅显示中心窗口，极窄的信号投影至少显示为两像素。</p>';
+ $('body').innerHTML=group(main,side)+group(title('横向累积回流 · 横轴 y / mm')+chartBox,quality());
+ const update=()=>{
+  const target=b?0:halfSpan*Number($('pos').value)/1000;
+  if(a){$('reading').textContent=mm(target);$('slice').setAttribute('transform','translate('+(target*scale)+' 0)')}
+  let values=G;
+  if(a){
+   let j=x.findIndex(v=>v>=target);
+   j=j===-1?x.length-1:Math.max(j,1);
+   let factor=(target-x[j-1])/(x[j]-x[j-1]);
+   values=y.map((_,i)=>(1-factor)*f.return_cumulative[j-1][i]+factor*f.return_cumulative[j][i]);
+  }
+  const curves=[[values.map(v=>v*100),'#007364']];
+  if(a)curves.push([G.map(v=>v*100),'#788b91',true]);
+  plot(y,curves,'%');
+  $('tooltip').textContent=(a&&target<=a.along_mm/2?'取样线穿过开槽。':'取样线位于连续参考面。')+(a?'实线为本次结果，虚线为完整平面。':'')+'曲线越陡，回流越集中。';
+ };
+ if(a)$('pos').oninput=update;
+ update();return update;
+}
+function drawVia(){
+ const posts=[g.signal,...g.returns],alt=m.alternative_aperture_source;
+ const tag=i=>i===0?'S':'G'+i;
+ const bounds=(key,sign)=>posts.map((p,i)=>p[key]+sign*(i===0&&g.antipad_radius_mm||p.radius_mm));
+ const left=Math.min(...bounds('x_mm',-1)),right=Math.max(...bounds('x_mm',1));
+ const up=Math.min(...bounds('y_mm',-1)),down=Math.max(...bounds('y_mm',1));
+ const scale=Math.min(570/(right-left),264/(down-up)),X=x=>355+(x-(left+right)/2)*scale,Y=y=>186+(y-(up+down)/2)*scale;
+ let side=val('孔筒均匀段外电感',m.value_nh)+pair('两参考面间距',mm(g.height_mm))+pair('信号孔筒半径',mm(g.signal.radius_mm))+
+  pair('单位长度外电感',num(m.section_nh_per_mm,4)+' nH/mm')+pair('回流孔数量',g.returns.length);
+ if(alt)side+=sep+pair('反焊盘等效半径',mm(g.antipad_radius_mm))+pair('替代源模型',num(alt.value_nh,4)+' nH')+
+  hint('替代源把信号孔筒半径换成反焊盘半径，用于检查结论对边界假设是否敏感。两值不能相加，也不能当作误差上下界。');
+ let list=title('各孔回流分配')+'<p class="sub">按输入顺序编号。距离取两孔的中心距。</p>';
+ posts.forEach((p,i)=>{
+  if(i===0)return;
+  list+='<div class="row" id="row'+i+'">'+pair(tag(i)+'  ·  '+mm(m.return_distances_mm[p.id]),percent(m.return_fractions[p.id]))+
+   '<div class="id">'+safe(p.id)+'</div></div>';
+ });
+ const select='<div class="bar"><label for="post">查看导体</label><select id="post">'+posts.map((p,i)=>
+ '<option value="'+i+'">'+tag(i)+' · '+safe(p.id)+'</option>').join('')+'</select></div>';
+ const main=title('信号孔与回流孔')+'<p class="sub">橙色为信号孔，青色为回流孔。'+(alt?'虚线圆为反焊盘等效边界。':'')+'</p><div class="plot" id="top"></div>'+
+  select+'<p id="focus" class="sub"></p>';
+ const chart=f?title('周向电流分布 · 横轴 θ / °')+chartBox+slider('角度 θ',.1,359.9)+
+  '<p class="sub">信号电流取 +1 A，回流为负。0° 沿 +x，90° 沿 +y，白点为当前周向取样点。曲线按原始角度周期插值。</p>':noField();
+ $('body').innerHTML=group(main,side)+group(chart,list+sep+quality());
+ $('post').value='1';
+ function update(){
+  const i=Number($('post').value),p=posts[i],px=X(p.x_mm),py=Y(p.y_mm),R=p.radius_mm*scale;
+  let pic=label(20,28,'+x →　+y ↓')+label(690,28,'等比例俯视','#d7eeeb','end')+ruler(scale);
+  if(i)pic+=line(X(g.signal.x_mm),Y(g.signal.y_mm),px,py,'#98babb',1.6,'stroke-dasharray="5 4"');
+  if(alt)pic+=circle(X(g.signal.x_mm),Y(g.signal.y_mm),g.antipad_radius_mm*scale,'none','#ffbb80',2,'stroke-dasharray="5 5"');
+  posts.forEach((v,j)=>{
+   const x=X(v.x_mm),y=Y(v.y_mm),d=v.radius_mm*scale;
+   pic+=circle(x,y,d,j?'#287d78':'#b55726',i===j?'#fff':j?'#89efd9':'#ffb67a',i===j?3:1.5,'class="barrel"');
+   if(d>=(compact()?25:18))pic+=label(x,y+(compact()?7:5),tag(j),'white','middle');
+  });
+  if(R<(compact()?25:18)){
+   const dir=px<355?-1:1,tx=px+dir*(R+23),ty=py-19;
+   pic+=line(px,py,tx,ty,'white',1.3)+label(tx+dir*3,ty,tag(i),'white',dir===1?'start':'end');
+  }
+  if(f){
+   const theta=Number($('pos').value),t=theta*Math.PI/180;
+   pic+=line(px,py,px+R*Math.cos(t),py+R*Math.sin(t),'white',1.7)+
+    circle(px+R*Math.cos(t),py+R*Math.sin(t),5,'white','#092d36',1.5,'id="marker"');
+   const angles=f.angle_deg,A=f.signed_current_per_rad[p.id];
+   function sample(deg){
+    let k=angles.findIndex(v=>v>=deg);
+    if(k===-1)k=0;
+    const j=(k+A.length-1)%A.length;
+    let lo=angles[j],hi=angles[k];
+    if(k===0){if(deg<=hi)lo-=360;else hi+=360}
+    return A[j]+(A[k]-A[j])*(deg-lo)/(hi-lo);
+   }
+   const x=[0,...angles.filter(v=>v>0&&v<360),360];
+   plot(x,[[x.map(sample),i?'#007364':'#bd5a20']], 'A/rad',theta);
+   $('reading').textContent=theta.toFixed(1)+'°';
+   $('tooltip').textContent=tag(i)+'  ·  '+num(sample(theta),5)+' A/rad  ·  '+(i?'回流占比 '+percent(m.return_fractions[p.id]):'信号电流 +1 A');
+  }
+  $('top').innerHTML=svg(pic,'均匀圆柱截面和关注导体');
+  $('focus').textContent=tag(i)+'  ·  半径 '+mm(p.radius_mm)+'  ·  坐标 ('+trim(p.x_mm)+', '+trim(p.y_mm)+') mm'+(i?'  ·  中心距 '+mm(m.return_distances_mm[p.id]):'');
+  for(let j=1;j<posts.length;j++)$('row'+j).classList.toggle('chosen',i===j);
+ }
+ if(f)$('pos').oninput=update;
+ $('post').onchange=update;
+ update();return update;
+}
+function refused(){
+ const reasons={
+  no_return_conductor:'缺少连接两参考面的回流孔。请核对参考网络和镀通孔连接。',
+  open_or_split_plane:'开槽已贯穿参考面边缘，电流可能离开局部区域。',
+  electrically_large:'局部结构超过介质波长的 5%，当前频率下需考虑传播效应。',
+  unsupported_strip_proportions:'线宽、介质厚度或参考面宽度之比超出模型范围。',
+  unsupported_aperture_proportions:'开槽的尺寸比例超出模型范围。',
+  aperture_not_fully_crossed:'信号线没有完全跨过开槽。',
+  narrow_return_neck:'槽边残留的回流通道过窄。',
+  nearby_step:'槽边到线宽变化处的均匀线段过短。',
+  step_at_aperture:'开槽处需要连续的等宽直线段。',
+  antipad_intersects_return:'反焊盘等效圆与回流孔相交。',
+  barrels_too_close:'孔筒之间的间隙过小，无法可靠分辨。',
+  unsupported_via_proportions:'孔筒半径与整体尺寸的比例超出范围。',
+  barrel_source_surface:'孔筒源的表面条件未达到数值要求。',
+  aperture_source_surface:'替代源的表面条件未达到数值要求。',
+  barrel_source_pair_reference:'孔筒源计算与双圆柱解析解不一致。',
+  aperture_source_pair_reference:'替代源计算与双圆柱解析解不一致。',
+  inductance_change:'改变数值分辨率后，电感变化超出设定阈值。',
+  current_split_change:'改变数值分辨率后，分流变化超出设定阈值。',
+  uniform_window_sensitivity:'附近线宽变化对局部计算的影响太大。',
+  straight_reference_resolution:'完整平面的参考解分辨率不足。',
+  numerical_failure:'求解器未通过数值检查。',
+  reference_net:'换层前后的参考网络不一致。',
+  layer_count:'铜层数量与所选的局部模型不匹配。',
+  stackup_er:'输入介电常数和板文件的叠层记录不一致。',
+  missing_stackup:'缺少必要的叠层参数。',
+  missing_fill:'找不到有效的参考面覆铜。请重新填充并保存。',
+  no_reference:'找不到需要的参考铜层。',
+  fill_mismatch:'已保存覆铜与设计边界不一致。',
+  plane_connection:'参考面连接方式超出当前模型范围。',
+  signal_transition_count:'当前模型要求一处信号过孔换层。',
+  near_plane_edge:'孔位靠近参考面外缘，不能忽略边缘效应。',
+  neighbour_copper:'附近还有会影响回流的其他导体。',
+ };
+ const xy=q.coordinates_mm;
+ let h=title('本次不提供物理评分');
+ for(const code of q.reasons)h+=hint(Object.hasOwn(reasons,code)?reasons[code]:'输入结构或计算条件超出当前支持范围。请在原始 JSON 中查看详细原因。',true)+'<div class="id">'+safe(code)+'</div>';
+ h+=sep+pair('提示坐标',xy?'('+xy.map(trim).join(', ')+') mm':'未指定');
+ if(q.refinement)h+=pair('已尝试的阶数',q.refinement.initial_order+' → '+q.refinement.final_order);
+ $('body').innerHTML=group(h,title('如何处理')+hint('请将本次结果保留为 abstain。缺少有效值时，应从物理量排序中单独列出，不能当作零电感或零风险。')+
+ '<p class="sub">请核对输入结构和坐标，必要时使用更完整的场仿真或实测。更改 KiCad 板后须重新铺铜、保存并执行 DRC。</p>');
+}
+const accepted=r.status==='ok',board=r.geometry,version=r.provenance.version;
+document.title=r.name+' · 回流探针';
+$('name').textContent=r.name;
+$('version').textContent='v'+version;
+$('badge').textContent=accepted?'通过局部数值检查':'不评分 · abstain';
+$('badge').classList.toggle('warn',!accepted);
+$('metadata').textContent=[
+ board.type==='kicad'?'KiCad 板文件':'显式几何',
+ g?(g.kind==='via'?'换层过孔':'参考面开槽与对照'):null,
+ board.net&&board.reference_net?board.net+' / '+board.reference_net:null,
+ Array.isArray(board.layers)?board.layers.join(' → '):null,
+ trim(r.test_frequency_hz/1e6)+' MHz',
+ 'εᵣ = '+trim(r.er)
+].filter(Boolean).join('  ·  ');
+$('hash').textContent='JSON 结果 SHA-256  '+r.result_sha256;
+$('detail').textContent=JSON.stringify({geometry:board,resolved:g,settings:r.settings,quality:q,provenance:r.provenance,hardware_validation:r.hardware_validation},null,2);
+if(!accepted)refused();
+else{
+ let narrow=compact();
+ const render=()=>g.kind==='slot'?drawSlot():drawVia();
+ render();
+ window.addEventListener('resize',()=>{
+  if(narrow===compact())return;
+  const pos=$('pos')?.value,post=$('post')?.value;
+  narrow=compact();
+  const update=render();
+  if(pos!=null)$('pos').value=pos;
+  if(post!=null)$('post').value=post;
+  if(update)update();
+ });
+}
+</script>
+</body>
+</html>

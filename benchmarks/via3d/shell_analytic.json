@@ -1,0 +1,82 @@
+[
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 90,
+    "orientation": "same",
+    "shell_ohm": 0.0011299696649604985,
+    "solid_ohm": 0.0011225698725113899,
+    "thin_ohm": 0.0010170435941123039,
+    "solid_over_shell_minus_one": -0.006548664693018402,
+    "last_order_change_rel": 7.85604914455007e-11
+  },
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 90,
+    "orientation": "opposite",
+    "shell_ohm": 0.0011305438626823927,
+    "solid_ohm": 0.0011231113292036177,
+    "thin_ohm": 0.0010170435941123039,
+    "solid_over_shell_minus_one": -0.006574299082160451,
+    "last_order_change_rel": 7.85205234166142e-11
+  },
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 45,
+    "orientation": "same",
+    "shell_ohm": 0.0013475040471502182,
+    "solid_ohm": 0.0013388578095296423,
+    "thin_ohm": 0.0012086745248266403,
+    "solid_over_shell_minus_one": -0.006416483600818479,
+    "last_order_change_rel": 2.635123230732006e-10
+  },
+  {
+    "height_mm": 1.565,
+    "aperture_deg": 45,
+    "orientation": "opposite",
+    "shell_ohm": 0.0013481767616591027,
+    "solid_ohm": 0.001339492165531755,
+    "thin_ohm": 0.0012086745248266403,
+    "solid_over_shell_minus_one": -0.006441734032457402,
+    "last_order_change_rel": 2.6338065062248006e-10
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 90,
+    "orientation": "same",
+    "shell_ohm": 0.00048517525152769767,
+    "solid_ohm": 0.00047977740955656946,
+    "thin_ohm": 0.00043169293407939224,
+    "solid_over_shell_minus_one": -0.011125550930579653,
+    "last_order_change_rel": 1.8296697490427505e-10
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 90,
+    "orientation": "opposite",
+    "shell_ohm": 0.0006042275447938687,
+    "solid_ohm": 0.0005923095227067993,
+    "thin_ohm": 0.00043169293407939224,
+    "solid_over_shell_minus_one": -0.019724393880678148,
+    "last_order_change_rel": 1.4691625693785682e-10
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 45,
+    "orientation": "same",
+    "shell_ohm": 0.0006909992611573347,
+    "solid_ohm": 0.0006847949663832337,
+    "thin_ohm": 0.0006233238647937287,
+    "solid_over_shell_minus_one": -0.008978728520938728,
+    "last_order_change_rel": 5.138700576168276e-10
+  },
+  {
+    "height_mm": 0.165,
+    "aperture_deg": 45,
+    "orientation": "opposite",
+    "shell_ohm": 0.000830770837380146,
+    "solid_ohm": 0.0008168962224001085,
+    "thin_ohm": 0.0006233238647937287,
+    "solid_over_shell_minus_one": -0.016700893141352147,
+    "last_order_change_rel": 4.2741521433242724e-10
+  }
+]

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCBPhys · 共用回流与差分取样</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#132f36;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1260px,94vw);margin:auto;padding:28px 0 35px}header,.row,.tools,.segments,.kpis,.ticks,.stat,.nav,.badges{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid #c9d5d2}.brand{font-weight:760;font-size:21px;letter-spacing:-.6px}.mark{display:inline-block;background:#14655e;width:22px;height:22px;margin-right:9px;vertical-align:-4px;border-radius:6px;position:relative}.mark:after{content:"";position:absolute;inset:5px;border:3px solid white;border-radius:50%}.sub,.mono,.axis,.num{font-family:Consolas,"Segoe UI",monospace;font-variant-numeric:tabular-nums}.sub{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#486b70}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.24;margin:26px 0 10px;letter-spacing:-1px}p{margin:0;line-height:1.75}.lead{color:#516467;font-size:15px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:16px;margin:24px 0 16px}.panel,.kpis{background:white;border:1px solid #dce3df;border-radius:14px}.panel{padding:22px}h2{font-size:17px;margin:0;font-weight:650}h3{font-size:14px;margin:0;font-weight:600}
+button{border:1px solid #cfdad7;background:#fff;color:#345358;border-radius:7px;cursor:pointer;font:inherit;font-size:13px;padding:8px 10px}button:hover{background:#ecf4f1}button.active{background:#145951;color:white;border-color:#145951}button:focus-visible,input:focus-visible{outline:3px solid #e5a354;outline-offset:3px}.segments{gap:3px;background:#eef3f1;border-radius:9px;padding:3px}.segments button{border:0;background:transparent;border-radius:6px;padding:7px 13px}.segments button.active{background:white;color:#0b5148;box-shadow:0 1px 4px #c1d2d0;font-weight:bold}
+.graph{position:relative;margin:12px 0 5px;width:100%;aspect-ratio:900/385;background:#f8faf9;border-radius:8px;overflow:hidden}.graph canvas{position:absolute;width:80%;height:77.9221%;left:8%;top:11.6883%}.graph svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.graph text{font:15px "Microsoft YaHei",system-ui,sans-serif;fill:#3a545a}.graph text.tick{font:13px Consolas,monospace;fill:#597478}.graph .tag{fill:white;font-weight:bold}.graph .pin{stroke:#fff;stroke-width:2;fill:#173644}.graph .leadline{stroke:#214955;fill:none;stroke-width:1.2}.graph .outline{fill:none;stroke:#0e4b4d;stroke-width:1.5;stroke-linejoin:round}.graph .bar{stroke:#163840;stroke-width:7}.graph .edge{fill:#f2f6f3}.legend{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;margin:0 4px}.ticks{font-size:12px;color:#50696b;gap:0}.ramp{height:9px;border-radius:3px;margin:6px 0}.hint{font-size:12px;color:#60787a}.subtitle{font-size:13px;color:#526d70;margin-top:12px}.box{margin-top:24px}.value{font:600 18px Consolas,monospace;color:#116c62}.slider{accent-color:#14645a;width:100%;margin:15px 0 0;cursor:pointer}.nav{justify-content:start;gap:6px;flex-wrap:wrap;margin-top:18px}.nav button{flex-grow:1;padding:8px}.key{padding-top:15px;border-top:1px solid #e1e7e3;margin-top:19px}.badge{font-size:12px;background:#dfefe7;color:#155f44;padding:5px 9px;border-radius:4px;font-weight:600;white-space:nowrap}.badge.warn{background:#fcebd5;color:#8f4d10}.note{color:#4a6466;font-size:13px;margin-top:10px;line-height:1.65}.note.warn{color:#8a4d16}.kpis{align-items:stretch;gap:0;padding:21px 0}.kpi{padding:0 25px;flex:1;border-right:1px solid #dfe6e3}.kpi:last-child{border:0}.num{font-size:clamp(26px,2.3vw,34px);font-weight:600;letter-spacing:-1px;margin:11px 0 4px}.unit{font-size:15px;color:#5d7777;letter-spacing:0}.muted{color:#587073}.line{height:1px;background:#e1e9e6;margin:20px 0 16px}.summary{margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.summary p{font-size:13px;margin-top:7px;color:#4e6b6d}.foot{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin:22px 0 8px;color:#5b7173}.chip{font-size:12px;color:#416567}.hidden{display:none}
+@media(max-width:1030px){.layout{grid-template-columns:minmax(0,1fr) 278px}.panel{padding:16px}.nav button{font-size:12px;padding:7px}.kpi{padding:0 16px}.graph{margin:30px 0 20px}.legend{gap:12px}}
+@media(max-width:870px){.layout{grid-template-columns:1fr}.graph{margin:15px 0}.kpis{display:grid;grid-template-columns:1fr 1fr;padding:0}.kpi{padding:15px;border-bottom:1px solid #e1e7e3}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(n+3){border-bottom:0}.controls{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.controltitle,.nav,.key{grid-column:1/-1}.sub{font-size:10px}.summary{grid-template-columns:1fr}.foot{flex-wrap:wrap}.hint{font-size:11px}.kpi .num{font-size:24px}.legend{grid-template-columns:1fr}.graph text{font-size:18px}.graph text.tick{font-size:16px}}
+@media(max-width:540px){main{width:96vw;padding:14px 0}header,.intro{padding-inline:8px}.panel{padding:12px}.tools{gap:5px}.segments button{font-size:12px;padding:7px}.sub{letter-spacing:0}.graph{margin:12px 0}.kpi{padding:12px}.kpi .num{font-size:21px}.unit{font-size:13px}.kpis h3{font-size:12px}.controls{column-gap:18px}.value{font-size:15px}.box .row{display:block}.box .value{display:block;margin-top:7px}.box{margin-top:15px}.lead{font-size:14px}.graph text{font-size:21px}.graph text.tick{font-size:18px}.foot{padding:0 6px}.layout{margin-top:15px}}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="mark"></span>PCBPhys</div><div class="sub">DC 01 &nbsp; / &nbsp; SHARED RETURN</div></header>
+<div class="intro"><h1>同一片地，取样能差多少？</h1>
+<p class="lead">两路电流共用一段窄铜。调节电流，比较 ADC 相对远端传感器和附近参考点的电压差。</p></div>
+<div class="layout">
+<section class="panel">
+<div class="tools"><h2>B.Cu 参考铜面</h2><div class="segments"><button id="pot" class="active" aria-pressed="true">电位</button><button id="density" aria-pressed="false">电流密度</button></div></div>
+<div class="graph">
+<canvas id="field" width="480" height="200" aria-label="由两组单位电流有限元场叠加的铜面场分布"></canvas>
+<svg viewBox="0 0 900 385" xmlns="http://www.w3.org/2000/svg">
+<path d="M72 45H312V105H432V45H792V345H432V225H312V345H72Z" class="outline"/>
+<path d="M72 45V345M792 45V135M792 255V345" class="bar"/>
+<text x="35" y="191" text-anchor="middle">星点</text><text x="35" y="216" text-anchor="middle" class="tick">0 mV</text>
+<text x="844" y="85" text-anchor="middle">功率</text><text x="844" y="108" id="i1" class="tick" text-anchor="middle"></text>
+<text x="844" y="293" text-anchor="middle">模拟</text><text x="844" y="316" id="i2" class="tick" text-anchor="middle"></text>
+<g class="tick" text-anchor="middle"><text x="72" y="29" class="tick">0</text><text x="192" y="29" class="tick">4</text><text x="312" y="29" class="tick">8</text><text x="432" y="29" class="tick">12</text><text x="552" y="29" class="tick">16</text><text x="672" y="29" class="tick">20</text><text x="792" y="29" class="tick">24 mm</text></g>
+<g transform="translate(192,285)"><circle r="6" class="pin"/><path d="M0 6V74" class="leadline"/><text y="92" text-anchor="middle">B · 远端</text></g>
+<g transform="translate(642,285)"><circle r="6" class="pin"/><path d="M0 6L-35 52V74" class="leadline"/><text x="-35" y="92" text-anchor="middle">C · 附近</text></g>
+<g transform="translate(672,285)"><circle r="6" class="pin"/><path d="M0 6L35 52V74" class="leadline"/><text x="35" y="92" text-anchor="middle">A · ADC</text></g>
+<text x="372" y="264" text-anchor="middle">共用段</text><text x="372" y="286" class="tick" text-anchor="middle">4 × 4 mm</text>
+</svg></div>
+<div class="legend"><div><div id="ramp" class="ramp"></div><div class="ticks mono"><span id="min"></span><span id="mid"></span><span id="max"></span></div></div><div id="units" class="hint"></div></div>
+<p class="subtitle">左端整条边为 0 mV 参考。右侧电流为正时流入铜面。三个圆点都是高阻观测点。</p>
+</section>
+<section class="panel controls"><div class="controltitle row"><h2>载流工况</h2><span class="chip">两端口 · 可反向</span></div>
+<div class="box"><div class="row"><label for="power">功率回流</label><output id="powerOut" class="value"></output></div>
+<input type="range" id="power" class="slider" min="-2" max="2" step="0.001" value="2"><div class="ticks mono"><span>−2 A</span><span>0</span><span>+2 A</span></div></div>
+<div class="box"><div class="row"><label for="analog">模拟回流</label><output id="analogOut" class="value"></output></div>
+<input type="range" id="analog" class="slider" min="-2" max="2" step="0.001" value="0"><div class="ticks mono"><span>−2 A</span><span>0</span><span>+2 A</span></div></div>
+<div class="nav"><button id="one" class="active">只开功率</button><button id="two">同时加载</button><button id="cancel">接近抵消</button></div>
+<div class="key"><div class="row"><h3>当前数值检查</h3><span id="status" class="badge"></span></div><p class="note" id="reason" aria-live="polite"></p></div>
+</section></div>
+<section class="kpis">
+<div class="kpi"><h3>远端取样 &nbsp; A − B</h3><div class="num"><span id="remote"></span> <span class="unit">µV</span></div><div class="hint" id="dRemote"></div></div>
+<div class="kpi"><h3>附近取样 &nbsp; A − C</h3><div class="num"><span id="local"></span> <span class="unit">µV</span></div><div class="hint" id="dLocal"></div></div>
+<div class="kpi"><h3>铜面总损耗</h3><div class="num"><span id="loss"></span> <span class="unit">mW</span></div><div class="hint" id="interval"></div></div>
+<div class="kpi"><h3>两路公共电阻</h3><div class="num"><span id="shared"></span> <span class="unit">mΩ</span></div><div class="hint">矩阵 Z 的非对角项</div></div>
+</section>
+<div class="summary"><section class="panel"><h2>换一个参考点会怎样？</h2><p id="story"></p></section>
+<section class="panel"><h2>这些数值能说明什么？</h2><p>模型只计算 20 °C、35 µm 铜面的稳态导电。损耗区间来自电位和电流两种计算，限于给定模型。网格变化不能替代测量不确定度，也无法判断 ADC 的实际转换误差。</p></section></div>
+<footer class="foot"><span id="mesh"></span><span class="mono" id="hash"></span></footer>
+</main>
+<script id="data" type="application/json">__PAYLOAD__</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el("data").textContent),text=(id,value)=>el(id).textContent=value;
+const buf=Uint8Array.from(atob(data.pixels),c=>c.charCodeAt(0)), fields=new Float32Array(buf.buffer);
+const ctx=el("field").getContext("2d"),image=ctx.createImageData(data.w,data.h),s=new Float32Array(data.w*data.h);
+const preset={one:[2,0],two:[2,.02],cancel:[2,-1.826]};
+const voltage=[[28,78,123],[30,132,154],[87,181,170],[198,217,148],[252,204,97]],density=[[24,55,90],[47,100,142],[77,170,164],[248,208,109],[207,78,50]];
+let mode="pot";
+const multiply=(m,a,b)=>m.map(r=>r[0]*a+r[1]*b),power=(m,a,b)=>{let u=multiply(m,a,b);return a*u[0]+b*u[1]};
+function draw(a,b){
+ let lo=Infinity,hi=-Infinity,current=mode==="density",colors=current?density:voltage;
+ for(let i=0;i<s.length;i++){let k=i*6,v=current?Math.hypot(fields[k+1]*a+fields[k+4]*b,fields[k+2]*a+fields[k+5]*b):fields[k]*a+fields[k+3]*b;
+ s[i]=v;if(Number.isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}}
+ if(current){lo=0;hi=Math.max(1e-8,Math.hypot(a,b)*11)}else{lo=Math.min(0,lo);hi=Math.max(0,hi)}
+ for(let i=0;i<s.length;i++){let k=i*4,v=s[i];if(!Number.isFinite(v)){image.data[k+3]=0;continue}
+ let t=4*Math.min(1,Math.max(0,(v-lo)/(hi-lo||1))),j=Math.min(3,t|0),f=t-j;
+ for(let c=0;c<3;c++)image.data[k+c]=colors[j][c]*(1-f)+colors[j+1][c]*f; image.data[k+3]=255}
+ ctx.putImageData(image,0,0);el("ramp").style.background="linear-gradient(to right,"+colors.map(c=>"rgb("+c.join(",")+")").join(",")+")";
+ const fmt=x=>x.toFixed(current?2:3);text("min",fmt(lo));text("mid",fmt((hi+lo)/2));text("max",(current&&a*a+b*b>0?"≥ ":"")+fmt(hi));
+ text("units",current?"电流密度  A/mm² · 高值截色":"电位  mV · 自动色阶")
+}
+function update(){
+ const a=+el("power").value,b=+el("analog").value;
+ for(let [id,x] of [["powerOut",a],["analogOut",b],["i1",a],["i2",b]])text(id,x.toFixed(3)+" A");
+ for(let id in preset)el(id).classList.toggle("active",a===preset[id][0]&&b===preset[id][1]);
+ const v=multiply(data.hmat,a,b),dv=multiply(data.dh,a,b),port=multiply(data.z,a,b),dp=multiply(data.dz,a,b),p=power(data.z,a,b),bounds=data.power.map(m=>power(m,a,b));
+ let sum=Math.abs(a)+Math.abs(b),atol=sum*data.abs,ptol=atol*sum+data.rel*Math.abs(p);
+ const stable=(r,d)=>r.every((x,k)=>Math.abs(d[k])<=atol+data.rel*Math.abs(x));
+ let ok=stable(v,dv)&&stable(port,dp)&&Math.abs(power(data.dz,a,b))<=ptol&&Math.abs(bounds[1]-bounds[0])<=ptol;
+ text("status",ok?"通过":"弃权");el("status").classList.toggle("warn",!ok);el("reason").classList.toggle("warn",!ok);
+ text("reason",ok?"当前工况通过网格变化和总功率区间检查。结果限于模型内的电阻压降。":"电流组合放大了离散误差。读数仅供诊断，请先加密网格再比较。");
+ text("remote",(v[0]*1e6).toFixed(2));text("local",(v[1]*1e6).toFixed(2));
+ for(let [k,id] of ["dRemote","dLocal"].entries()){
+   const reliable=ok&&Math.abs(v[k])>atol+Math.abs(dv[k]);
+   text(id,"网格变化 "+(dv[k]*1e6).toFixed(3)+" µV"+(reliable||!sum?"":" · 极性未定"));
+ }
+ text("loss",(p*1000).toFixed(4));text("interval","区间 "+(bounds[0]*1000).toFixed(4)+" – "+(bounds[1]*1000).toFixed(4)+" mW");
+ text("shared",(data.z[0][1]*1e3).toFixed(4));
+ let story="三个测点都在 GND 上。";
+ if(!ok){story+="选取相反方向的电流时，各路贡献可能相互抵消。此时绝对值很小的网格变化也会改变读数的符号，不能按显示值排序。"}
+ else if(!a&&!b){story+="没有电流流入，欧姆压降为零。可以从「只开功率」开始，观察不载流的模拟端如何受到公共回流影响。"}
+ else if(Math.abs(Math.abs(v[0])-Math.abs(v[1]))<=2*atol+Math.abs(dv[0])+Math.abs(dv[1])){story+="两处读数的绝对值之差接近数值分辨限，暂不据此优选参考点。"}
+ else{let best=Math.abs(v[0])>Math.abs(v[1])?"C":"B",diff=Math.abs(Math.abs(v[0])-Math.abs(v[1]))*1e6;
+ story+="此工况用 "+best+" 点作参考，差分电压绝对值小 "+diff.toFixed(2)+" µV。更换参考位置改变了纳入测量的铜面压降。"}
+ text("story",story);draw(a,b)
+}
+for(let id in preset)el(id).onclick=()=>{el("power").value=preset[id][0];el("analog").value=preset[id][1];update()};
+for(let id of ["power","analog"])el(id).oninput=update;
+for(let id of ["pot","density"])el(id).onclick=()=>{mode=id;for(let k of ["pot","density"]){el(k).classList.toggle("active",k===id);el(k).setAttribute("aria-pressed",k===id)}update()};
+text("mesh","三档网格 · "+data.nodes.toLocaleString("en-US")+" 节点 · "+data.triangles.toLocaleString("en-US")+" 三角形 · 图像为场采样");
+text("hash","PCBPhys 0.2  /  "+data.hash.slice(0,16));update();
+</script></body></html>

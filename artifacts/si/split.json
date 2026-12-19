@@ -1,0 +1,92 @@
+{
+  "assumptions": [
+    "Uniform cross sections and continuous ideal reference. Mirror symmetry for pairs.",
+    "Ideal abrupt junctions. No localized fringing, bends, launches, vias, radiation or mask.",
+    "Real reference impedances. Standard waves use matched ports. Nominal flight times exclude dispersion.",
+    "Numerical sensitivity checks are not error bounds or hardware qualification."
+  ],
+  "format": "pcbphys.si.result/1",
+  "geometry": {
+    "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
+    "type": "kicad"
+  },
+  "hardware_validation": "not_established",
+  "metric_changes": null,
+  "metrics": null,
+  "name": "20 mm narrow section over a ground slot",
+  "port_order": [
+    "near1",
+    "far1"
+  ],
+  "provenance": {
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "input_sha256": "63764470a99434219de7ee9e4ed4db2baeb8d41494727bba50362263f43a3d01",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "quality": {
+    "coordinates_mm": [
+      125.0,
+      76.0
+    ],
+    "detail": "B.Cu reference plane does not cover the signal corridor and declared clearance",
+    "passed": false,
+    "reasons": [
+      "reference_gap"
+    ]
+  },
+  "reference_ohm": 50.0,
+  "result_sha256": "1de42892c2511159c44cc7b2979d1889e56ea0504d77ac1759a20a98d0567f60",
+  "scope": "quasi_tem_passive_symmetric",
+  "specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 70.0,
+      "window_ps": null
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "SIG"
+      ],
+      "path": "boards/split.kicad_pcb",
+      "port_inset_mm": 0.0,
+      "reference_net": "GND",
+      "side_er": null,
+      "signal_layer": null
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "20 mm narrow section over a ground slot",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": {
+      "er": 4.2,
+      "height_mm": 0.2,
+      "kind": "microstrip",
+      "lower_plies": null,
+      "side_er": null,
+      "source": "Nominal SI test coupon, no mask or dielectric tolerance included",
+      "thickness_mm": 0.035,
+      "upper_plies": null
+    },
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": null
+  },
+  "status": "abstain"
+}

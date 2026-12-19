@@ -1,0 +1,70 @@
+{
+  "currents_a": {
+    "analog": [
+      -0.02,
+      0.02
+    ],
+    "power": [
+      0.5,
+      2.0
+    ]
+  },
+  "format": "pcbphys.dc.range.result/1",
+  "range_sha256": "bf29a4fecd3b54f237d4ee24d1438f3fd795615e595172e20d6178eb970632ee",
+  "reasons": [],
+  "result_sha256": "e12ca78c42a8b85298234bd1d3e6be046e98ff2f90580c32b0a1ce514ef31d83",
+  "scope": "selected_linear_outputs_on_two_discrete_meshes",
+  "status": "ok",
+  "targets": [
+    {
+      "budget": "exceeded",
+      "coarse_worst_abs_v": 0.0025267260464674614,
+      "id": "remote",
+      "kind": "observation",
+      "limit_v": 0.002,
+      "max_currents_a": {
+        "analog": 0.02,
+        "power": 2.0
+      },
+      "max_mesh_change_v": 2.220914057479051e-06,
+      "max_mesh_excess_v": -5.515718786693262e-06,
+      "max_v": 0.00252894696052494,
+      "mesh_passed": true,
+      "mesh_witness_a": {
+        "analog": -0.02,
+        "power": 0.5
+      },
+      "min_currents_a": {
+        "analog": -0.02,
+        "power": 0.5
+      },
+      "min_v": 0.0005979845547948073,
+      "worst_abs_v": 0.00252894696052494
+    },
+    {
+      "budget": "within",
+      "coarse_worst_abs_v": 6.671946882541306e-05,
+      "id": "local",
+      "kind": "observation",
+      "limit_v": 0.0001,
+      "max_currents_a": {
+        "analog": 0.02,
+        "power": 2.0
+      },
+      "max_mesh_change_v": 1.1094644502925217e-07,
+      "max_mesh_excess_v": -1.7401071782534662e-07,
+      "max_v": 6.661126429255903e-05,
+      "mesh_passed": true,
+      "mesh_witness_a": {
+        "analog": -0.02,
+        "power": 0.5
+      },
+      "min_currents_a": {
+        "analog": -0.02,
+        "power": 0.5
+      },
+      "min_v": 1.5077554614836976e-05,
+      "worst_abs_v": 6.661126429255903e-05
+    }
+  ]
+}

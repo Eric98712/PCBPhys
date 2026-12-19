@@ -1,0 +1,110 @@
+{
+  "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
+  "copper_count": 6,
+  "face_to_face_mm": 1.6,
+  "format": "pcbphys.stackup/1",
+  "gaps": [
+    {
+      "above": "F.Cu",
+      "below": "In1.Cu",
+      "height_mm": 0.16,
+      "plies": [
+        {
+          "er": 4.1,
+          "height_mm": 0.16,
+          "material": "FR4",
+          "type": "prepreg"
+        }
+      ]
+    },
+    {
+      "above": "In1.Cu",
+      "below": "In2.Cu",
+      "height_mm": 0.18,
+      "plies": [
+        {
+          "er": 3.7,
+          "height_mm": 0.18,
+          "material": "FR4",
+          "type": "core"
+        }
+      ]
+    },
+    {
+      "above": "In2.Cu",
+      "below": "In3.Cu",
+      "height_mm": 0.3,
+      "plies": [
+        {
+          "er": 4.4,
+          "height_mm": 0.3,
+          "material": "FR4",
+          "type": "prepreg"
+        }
+      ]
+    },
+    {
+      "above": "In3.Cu",
+      "below": "In4.Cu",
+      "height_mm": 0.59,
+      "plies": [
+        {
+          "er": 4.2,
+          "height_mm": 0.59,
+          "material": "FR4",
+          "type": "core"
+        }
+      ]
+    },
+    {
+      "above": "In4.Cu",
+      "below": "B.Cu",
+      "height_mm": 0.16,
+      "plies": [
+        {
+          "er": 4.1,
+          "height_mm": 0.16,
+          "material": "FR4",
+          "type": "prepreg"
+        }
+      ]
+    }
+  ],
+  "hardware_validation": "not_established",
+  "layers": [
+    {
+      "id": "F.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 0.0
+    },
+    {
+      "id": "In1.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 0.195
+    },
+    {
+      "id": "In2.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 0.41
+    },
+    {
+      "id": "In3.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 0.745
+    },
+    {
+      "id": "In4.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 1.37
+    },
+    {
+      "id": "B.Cu",
+      "thickness_um": 35.0,
+      "z_mm": 1.565
+    }
+  ],
+  "nominal_mm": 1.6,
+  "result_sha256": "d7132591756add03fbd395f2662a871f085c7f9fdb76e3f76c8c0afb3a352d79",
+  "status": "ok",
+  "warnings": []
+}

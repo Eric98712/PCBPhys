@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "CapRange": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "parallel_rc",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Max Pf",
+          "type": "number"
+        },
+        "min_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Min Pf",
+          "type": "number"
+        },
+        "r_ohm": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000.0,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Fixed parallel resistance. Explicit null means no resistive branch.",
+          "title": "R Ohm"
+        }
+      },
+      "required": [
+        "kind",
+        "r_ohm",
+        "min_pf",
+        "max_pf"
+      ],
+      "title": "CapRange",
+      "type": "object"
+    },
+    "FixedShunt": {
+      "additionalProperties": false,
+      "properties": {
+        "c_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "C Pf",
+          "type": "number"
+        },
+        "r_ohm": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.1,
+          "title": "R Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "r_ohm",
+        "c_pf"
+      ],
+      "title": "FixedShunt",
+      "type": "object"
+    },
+    "Passive": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "passive_disk",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_reflection": {
+          "description": "Radius about zero, at the task's real reference impedance",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Reflection",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "max_reflection"
+      ],
+      "title": "Passive",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "far1": {
+      "$ref": "#/$defs/FixedShunt"
+    },
+    "format": {
+      "const": "pcbphys.loads/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "max_change_v_per_v": {
+      "description": "Numerical perturbation screen, not a hardware tolerance",
+      "exclusiveMinimum": 0,
+      "maximum": 0.05,
+      "title": "Max Change V Per V",
+      "type": "number"
+    },
+    "other_victim": {
+      "$ref": "#/$defs/FixedShunt",
+      "description": "Shunt at the other end of line 2"
+    },
+    "receiver": {
+      "enum": [
+        "near2",
+        "far2"
+      ],
+      "title": "Receiver",
+      "type": "string"
+    },
+    "source": {
+      "description": "Provenance or explicit hypothesis for these terminations",
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$",
+      "title": "Source",
+      "type": "string"
+    },
+    "source_ohm": {
+      "description": "Thevenin series resistance on near1, open-circuit voltage 1 V",
+      "maximum": 1000000000000.0,
+      "minimum": 0.1,
+      "title": "Source Ohm",
+      "type": "number"
+    },
+    "unknown": {
+      "discriminator": {
+        "mapping": {
+          "parallel_rc": "#/$defs/CapRange",
+          "passive_disk": "#/$defs/Passive"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CapRange"
+        },
+        {
+          "$ref": "#/$defs/Passive"
+        }
+      ],
+      "title": "Unknown"
+    }
+  },
+  "required": [
+    "format",
+    "source",
+    "source_ohm",
+    "far1",
+    "receiver",
+    "other_victim",
+    "unknown",
+    "max_change_v_per_v"
+  ],
+  "title": "LoadCase",
+  "type": "object"
+}

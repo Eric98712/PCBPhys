@@ -1,0 +1,1114 @@
+{
+  "$defs": {
+    "Bad": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "enum": [
+            "invalid_request",
+            "line_too_long",
+            "invalid_geometry",
+            "processing_error"
+          ],
+          "title": "Error",
+          "type": "string"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "result": {
+          "title": "Result",
+          "type": "null"
+        },
+        "status": {
+          "const": "invalid",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "result",
+        "error"
+      ],
+      "title": "Bad",
+      "type": "object"
+    },
+    "CapRange": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "parallel_rc",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Max Pf",
+          "type": "number"
+        },
+        "min_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "Min Pf",
+          "type": "number"
+        },
+        "r_ohm": {
+          "anyOf": [
+            {
+              "maximum": 1000000000000.0,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Fixed parallel resistance. Explicit null means no resistive branch.",
+          "title": "R Ohm"
+        }
+      },
+      "required": [
+        "kind",
+        "r_ohm",
+        "min_pf",
+        "max_pf"
+      ],
+      "title": "CapRange",
+      "type": "object"
+    },
+    "CapacitorPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "c_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "C Pf",
+          "type": "number"
+        },
+        "frequency_hz": {
+          "minimum": 0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "peak_v_per_v": {
+          "minimum": 0,
+          "title": "Peak V Per V",
+          "type": "number"
+        },
+        "transfer_ri": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Transfer Ri",
+          "type": "array"
+        }
+      },
+      "required": [
+        "peak_v_per_v",
+        "frequency_hz",
+        "transfer_ri",
+        "c_pf"
+      ],
+      "title": "CapacitorPoint",
+      "type": "object"
+    },
+    "Change": {
+      "additionalProperties": false,
+      "properties": {
+        "combined_sensitivity_abs": {
+          "minimum": 0,
+          "title": "Combined Sensitivity Abs",
+          "type": "number"
+        },
+        "delta": {
+          "title": "Delta",
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "higher",
+            "lower",
+            "indeterminate"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "delta",
+        "combined_sensitivity_abs"
+      ],
+      "title": "Change",
+      "type": "object"
+    },
+    "Coating": {
+      "additionalProperties": false,
+      "description": "Uniform film on the substrate and a rectangular cap on each surface strip.",
+      "properties": {
+        "er": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Er",
+          "type": "number"
+        },
+        "model": {
+          "const": "rectangular_conformal",
+          "title": "Model",
+          "type": "string"
+        },
+        "source": {
+          "description": "Material record or an explicit scenario label",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "thickness_mm": {
+          "maximum": 300,
+          "minimum": 1e-05,
+          "title": "Thickness Mm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "model",
+        "thickness_mm",
+        "er",
+        "source"
+      ],
+      "title": "Coating",
+      "type": "object"
+    },
+    "Direction": {
+      "additionalProperties": false,
+      "properties": {
+        "delta_window_v_per_v": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Delta Window V Per V",
+          "type": "array"
+        },
+        "direction": {
+          "enum": [
+            "lower",
+            "higher"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "delta_window_v_per_v"
+      ],
+      "title": "Direction",
+      "type": "object"
+    },
+    "Dominance": {
+      "additionalProperties": false,
+      "properties": {
+        "critical_frequency_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Critical Frequency Hz",
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "never_higher",
+            "never_lower"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "smaller_over_larger_max": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Smaller Over Larger Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "direction",
+        "smaller_over_larger_max",
+        "critical_frequency_hz"
+      ],
+      "title": "Dominance",
+      "type": "object"
+    },
+    "Factor": {
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "enum": [
+            "never_higher",
+            "never_lower"
+          ],
+          "title": "Direction",
+          "type": "string"
+        },
+        "smaller_over_larger_max": {
+          "exclusiveMaximum": 1,
+          "minimum": 0,
+          "title": "Smaller Over Larger Max",
+          "type": "number"
+        }
+      },
+      "required": [
+        "direction",
+        "smaller_over_larger_max"
+      ],
+      "title": "Factor",
+      "type": "object"
+    },
+    "FixedShunt": {
+      "additionalProperties": false,
+      "properties": {
+        "c_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "C Pf",
+          "type": "number"
+        },
+        "r_ohm": {
+          "maximum": 1000000000000.0,
+          "minimum": 0.1,
+          "title": "R Ohm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "r_ohm",
+        "c_pf"
+      ],
+      "title": "FixedShunt",
+      "type": "object"
+    },
+    "Good": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "title": "Error",
+          "type": "null"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "result",
+        "error"
+      ],
+      "title": "Good",
+      "type": "object"
+    },
+    "Layout": {
+      "additionalProperties": false,
+      "properties": {
+        "affected_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Affected Reference"
+        },
+        "board_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Board Sha256"
+        },
+        "coordinates_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coordinates Mm"
+        },
+        "input_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Sha256",
+          "type": "string"
+        },
+        "load_sensitivity_v_per_v": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Load Sensitivity V Per V"
+        },
+        "readout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reading"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "board_sha256",
+        "input_sha256",
+        "coordinates_mm",
+        "affected_reference",
+        "reasons",
+        "readout",
+        "load_sensitivity_v_per_v"
+      ],
+      "title": "Layout",
+      "type": "object"
+    },
+    "LoadCase": {
+      "additionalProperties": false,
+      "properties": {
+        "far1": {
+          "$ref": "#/$defs/FixedShunt"
+        },
+        "format": {
+          "const": "pcbphys.loads/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "max_change_v_per_v": {
+          "description": "Numerical perturbation screen, not a hardware tolerance",
+          "exclusiveMinimum": 0,
+          "maximum": 0.05,
+          "title": "Max Change V Per V",
+          "type": "number"
+        },
+        "other_victim": {
+          "$ref": "#/$defs/FixedShunt",
+          "description": "Shunt at the other end of line 2"
+        },
+        "receiver": {
+          "enum": [
+            "near2",
+            "far2"
+          ],
+          "title": "Receiver",
+          "type": "string"
+        },
+        "source": {
+          "description": "Provenance or explicit hypothesis for these terminations",
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_ohm": {
+          "description": "Thevenin series resistance on near1, open-circuit voltage 1 V",
+          "maximum": 1000000000000.0,
+          "minimum": 0.1,
+          "title": "Source Ohm",
+          "type": "number"
+        },
+        "unknown": {
+          "discriminator": {
+            "mapping": {
+              "parallel_rc": "#/$defs/CapRange",
+              "passive_disk": "#/$defs/Passive"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CapRange"
+            },
+            {
+              "$ref": "#/$defs/Passive"
+            }
+          ],
+          "title": "Unknown"
+        }
+      },
+      "required": [
+        "format",
+        "source",
+        "source_ohm",
+        "far1",
+        "receiver",
+        "other_victim",
+        "unknown",
+        "max_change_v_per_v"
+      ],
+      "title": "LoadCase",
+      "type": "object"
+    },
+    "Passive": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "passive_disk",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_reflection": {
+          "description": "Radius about zero, at the task's real reference impedance",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Reflection",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "max_reflection"
+      ],
+      "title": "Passive",
+      "type": "object"
+    },
+    "Reading": {
+      "additionalProperties": false,
+      "properties": {
+        "frequency_hz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Frequency Hz"
+        },
+        "sensitivity_abs": {
+          "minimum": 0,
+          "title": "Sensitivity Abs",
+          "type": "number"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "sensitivity_abs",
+        "frequency_hz"
+      ],
+      "title": "Reading",
+      "type": "object"
+    },
+    "Rejected": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_evaluated": {
+          "title": "Candidate Evaluated",
+          "type": "boolean"
+        },
+        "candidate_input_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Candidate Input Sha256",
+          "type": "string"
+        },
+        "code_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "comparisons_sha256": {
+          "items": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "title": "Comparisons Sha256",
+          "type": "array"
+        },
+        "format": {
+          "const": "pcbphys.feedback.stream/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "load": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadCase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metric": {
+          "enum": [
+            "integrated_cm_pf",
+            "integrated_lm_nh",
+            "max_k_c",
+            "max_k_l",
+            "next",
+            "fext",
+            "loaded_peak",
+            "passive_transfer"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "metrics": {
+          "title": "Metrics",
+          "type": "null"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "reference_ohm": {
+          "anyOf": [
+            {
+              "maximum": 100000.0,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Ohm"
+        },
+        "resolution": {
+          "maximum": 32,
+          "minimum": 8,
+          "multipleOf": 2,
+          "title": "Resolution",
+          "type": "integer"
+        },
+        "result_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/Scenario"
+          },
+          "minItems": 1,
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "session_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Session Sha256",
+          "type": "string"
+        },
+        "sweep": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sweep"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "units": {
+          "enum": [
+            "1",
+            "pF",
+            "nH",
+            "V/V"
+          ],
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "hardware_validation",
+        "session_sha256",
+        "code_sha256",
+        "result_sha256",
+        "candidate_input_sha256",
+        "comparisons_sha256",
+        "resolution",
+        "metric",
+        "units",
+        "reference_ohm",
+        "sweep",
+        "load",
+        "scenarios",
+        "candidate_evaluated",
+        "reasons",
+        "metrics"
+      ],
+      "title": "Rejected",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/Layout"
+        },
+        "candidate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Layout"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Change"
+            },
+            {
+              "$ref": "#/$defs/Direction"
+            },
+            {
+              "$ref": "#/$defs/Dominance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change"
+        },
+        "coating": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Coating"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "witnesses": {
+          "items": {
+            "$ref": "#/$defs/Witness"
+          },
+          "title": "Witnesses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "coating",
+        "baseline",
+        "candidate",
+        "reasons",
+        "change",
+        "witnesses"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "properties": {
+        "delta_max": {
+          "title": "Delta Max",
+          "type": "number"
+        },
+        "delta_min": {
+          "title": "Delta Min",
+          "type": "number"
+        },
+        "direction": {
+          "enum": [
+            "lower",
+            "higher"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "delta_min",
+        "delta_max"
+      ],
+      "title": "Span",
+      "type": "object"
+    },
+    "Sweep": {
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "maximum": 16385,
+          "minimum": 2,
+          "title": "Points",
+          "type": "integer"
+        },
+        "start_hz": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Start Hz",
+          "type": "number"
+        },
+        "stop_hz": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000000.0,
+          "title": "Stop Hz",
+          "type": "number"
+        }
+      },
+      "required": [
+        "stop_hz",
+        "points"
+      ],
+      "title": "Sweep",
+      "type": "object"
+    },
+    "Unresolved": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "title": "Error",
+          "type": "null"
+        },
+        "id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/Rejected"
+        },
+        "status": {
+          "const": "abstain",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "result",
+        "error"
+      ],
+      "title": "Unresolved",
+      "type": "object"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_evaluated": {
+          "const": true,
+          "title": "Candidate Evaluated",
+          "type": "boolean"
+        },
+        "candidate_input_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Candidate Input Sha256",
+          "type": "string"
+        },
+        "code_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "comparisons_sha256": {
+          "items": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Comparisons Sha256",
+          "type": "array"
+        },
+        "format": {
+          "const": "pcbphys.feedback.stream/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "hardware_validation": {
+          "const": "not_established",
+          "title": "Hardware Validation",
+          "type": "string"
+        },
+        "load": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoadCase"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metric": {
+          "enum": [
+            "integrated_cm_pf",
+            "integrated_lm_nh",
+            "max_k_c",
+            "max_k_l",
+            "next",
+            "fext",
+            "loaded_peak",
+            "passive_transfer"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Span"
+            },
+            {
+              "$ref": "#/$defs/Direction"
+            },
+            {
+              "$ref": "#/$defs/Factor"
+            }
+          ],
+          "title": "Metrics"
+        },
+        "reasons": {
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "maxItems": 0,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "reference_ohm": {
+          "anyOf": [
+            {
+              "maximum": 100000.0,
+              "minimum": 0.1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference Ohm"
+        },
+        "resolution": {
+          "maximum": 32,
+          "minimum": 8,
+          "multipleOf": 2,
+          "title": "Resolution",
+          "type": "integer"
+        },
+        "result_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Result Sha256",
+          "type": "string"
+        },
+        "scenarios": {
+          "items": {
+            "$ref": "#/$defs/Scenario"
+          },
+          "minItems": 1,
+          "title": "Scenarios",
+          "type": "array"
+        },
+        "session_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Session Sha256",
+          "type": "string"
+        },
+        "sweep": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sweep"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "units": {
+          "enum": [
+            "1",
+            "pF",
+            "nH",
+            "V/V"
+          ],
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "hardware_validation",
+        "session_sha256",
+        "code_sha256",
+        "result_sha256",
+        "candidate_input_sha256",
+        "comparisons_sha256",
+        "resolution",
+        "metric",
+        "units",
+        "reference_ohm",
+        "sweep",
+        "load",
+        "scenarios",
+        "candidate_evaluated",
+        "reasons",
+        "metrics"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    },
+    "Witness": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/CapacitorPoint"
+        },
+        "c_pf": {
+          "maximum": 1000000.0,
+          "minimum": 0,
+          "title": "C Pf",
+          "type": "number"
+        },
+        "candidate": {
+          "$ref": "#/$defs/CapacitorPoint"
+        },
+        "delta_v_per_v": {
+          "title": "Delta V Per V",
+          "type": "number"
+        },
+        "delta_window_v_per_v": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Delta Window V Per V",
+          "type": "array"
+        },
+        "direction": {
+          "enum": [
+            "lower",
+            "higher"
+          ],
+          "title": "Direction",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "delta_window_v_per_v",
+        "c_pf",
+        "baseline",
+        "candidate",
+        "delta_v_per_v"
+      ],
+      "title": "Witness",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "abstain": "#/$defs/Unresolved",
+      "invalid": "#/$defs/Bad",
+      "ok": "#/$defs/Good"
+    },
+    "propertyName": "status"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Good"
+    },
+    {
+      "$ref": "#/$defs/Unresolved"
+    },
+    {
+      "$ref": "#/$defs/Bad"
+    }
+  ]
+}

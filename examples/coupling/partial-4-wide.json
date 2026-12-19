@@ -1,0 +1,21 @@
+{
+  "format": "pcbphys.coupling/1",
+  "name": "partial-4-wide",
+  "stackup": "from_board",
+  "kicad": {
+    "path": "boards/partial-4-wide.kicad_pcb",
+    "nets": [
+      "AGG",
+      "VIC"
+    ],
+    "reference_net": "GND",
+    "signal_layer": "F.Cu",
+    "clearance_mm": 1.5
+  },
+  "reference_ohm": 50,
+  "sweep": {
+    "start_hz": 0,
+    "stop_hz": 2000000000.0,
+    "points": 161
+  }
+}

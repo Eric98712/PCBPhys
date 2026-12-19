@@ -1,0 +1,88 @@
+{
+  "currents_a": {
+    "analog": [
+      -0.02,
+      0.02
+    ],
+    "power": [
+      0.05,
+      0.1
+    ]
+  },
+  "enclosure_sha256": "b07b7db8e2ea905dd684dc6e9633841f0da6e628d4aac4e0ac95e1f209951fc4",
+  "evaluation_sha256": "35dddf4d2acc5ed246b729dcd07e61bc4612f49d394ff7854ba4969110923d17",
+  "format": "pcbphys.dc.enclosed-ranges/1",
+  "hardware_validation": "not_established",
+  "range_sha256": "55ea963894718284e997fbc2920b789cf3c1138db038fd25df5d29af12eb6529",
+  "reasons": [],
+  "scope": "bounded_linear_observations_in_the_given_dc_model",
+  "status": "ok",
+  "targets": [
+    {
+      "budget": "exceeded",
+      "evaluated_currents": 4,
+      "id": "remote",
+      "kind": "observation",
+      "limit_v": 0.0005,
+      "lower_bound_witness_a": {
+        "analog": 0.02,
+        "power": 0.1
+      },
+      "method": "corners",
+      "signed_outer_interval_v": [
+        0.00017868382251338442,
+        0.0007269310879326141
+      ],
+      "width_check": {
+        "counterexample_a": {
+          "analog": -0.02,
+          "power": 0.05
+        },
+        "max_width_upper_v": 6.12866894576991e-06,
+        "min_tolerance_lower_v": 1.7918382251338443e-06,
+        "status": "counterexample"
+      },
+      "witness_interval_v": [
+        0.0007208024189868442,
+        0.0007269310879326141
+      ],
+      "worst_abs_interval_v": [
+        0.0007208024189868442,
+        0.0007269310879326141
+      ]
+    },
+    {
+      "budget": "within",
+      "evaluated_currents": 4,
+      "id": "local",
+      "kind": "observation",
+      "limit_v": 1e-05,
+      "lower_bound_witness_a": {
+        "analog": -0.02,
+        "power": 0.1
+      },
+      "method": "corners",
+      "signed_outer_interval_v": [
+        -8.45997159496504e-06,
+        9.744836174382929e-08
+      ],
+      "width_check": {
+        "counterexample_a": {
+          "analog": 0.02,
+          "power": 0.1
+        },
+        "max_width_upper_v": 5.839908837805351e-06,
+        "min_tolerance_lower_v": 5e-09,
+        "status": "counterexample"
+      },
+      "witness_interval_v": [
+        -8.45997159496504e-06,
+        -4.1660507798753764e-06
+      ],
+      "worst_abs_interval_v": [
+        4.1660507798753764e-06,
+        8.45997159496504e-06
+      ]
+    }
+  ]
+}

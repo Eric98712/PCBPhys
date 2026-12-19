@@ -1,0 +1,130 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "4-layer DC sharing, 2 inner taps (axial)",
+  "layers": "from_board",
+  "kicad": {
+    "path": "boards/supply-4.kicad_pcb",
+    "plating_um": 20,
+    "via_model": "axial"
+  },
+  "contacts": [
+    {
+      "id": "source",
+      "pad": "PIN.1"
+    },
+    {
+      "id": "sink",
+      "pad": "POUT.1"
+    },
+    {
+      "id": "in1",
+      "layer": "In1.Cu",
+      "net": "BUS",
+      "outline_mm": [
+        [
+          124.7,
+          73.5
+        ],
+        [
+          125.3,
+          73.5
+        ],
+        [
+          125.3,
+          74
+        ],
+        [
+          124.7,
+          74
+        ]
+      ]
+    },
+    {
+      "id": "in2",
+      "layer": "In2.Cu",
+      "net": "BUS",
+      "outline_mm": [
+        [
+          124.7,
+          73.5
+        ],
+        [
+          125.3,
+          73.5
+        ],
+        [
+          125.3,
+          74
+        ],
+        [
+          124.7,
+          74
+        ]
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "through",
+      "positive": "source",
+      "negative": "sink"
+    },
+    {
+      "id": "tap1",
+      "positive": "source",
+      "negative": "in1"
+    },
+    {
+      "id": "tap2",
+      "positive": "source",
+      "negative": "in2"
+    }
+  ],
+  "probes": [
+    {
+      "id": "entry",
+      "layer": "F.Cu",
+      "net": "BUS",
+      "at_mm": [
+        121,
+        76
+      ]
+    },
+    {
+      "id": "exit",
+      "layer": "B.Cu",
+      "net": "BUS",
+      "at_mm": [
+        129,
+        76
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "sense",
+      "positive": "entry",
+      "negative": "exit"
+    }
+  ],
+  "cases": [
+    {
+      "id": "load",
+      "currents_a": {
+        "through": 1.0
+      }
+    },
+    {
+      "id": "tapped",
+      "currents_a": {
+        "through": 1.0,
+        "tap1": 0.1,
+        "tap2": 0.1
+      }
+    }
+  ],
+  "settings": {
+    "max_edge_mm": 0.24,
+    "levels": 3
+  }
+}

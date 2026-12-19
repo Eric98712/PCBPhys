@@ -1,0 +1,453 @@
+{
+  "scope": "One Bx half-board. No matched half-board measurement or hardware error estimate.",
+  "source": "https://github.com/opm-martinos/opm_coils/tree/3a7d5fead86a9eb3120f1b81cd4e45369cc902d0/hardware/Bx_coil/first",
+  "source_sha256": {
+    "coil_template_first.kicad_pcb": "884126b96bf9df25484c5aa1bbc3e37f9bc9ef800deac561f26c3c98e1d4ca83",
+    "coil_template_first-PTH.drl": "c7058867e5908287302c7d490e2892663d078234cf337270ca6812c6c77d3470",
+    "coil_template_first-job.gbrjob": "b5dc07068787d8a7e3fa705792788d21a17e63f052e45a70a2eee349a1e5fe19"
+  },
+  "archived_stack_copper_um": {
+    "F.Cu": 35.0,
+    "B.Cu": 35.0
+  },
+  "segments_5mm": 3183,
+  "length_m": 58.28328348486381,
+  "assumptions": "Paper 70 um copper, 1.53 mm center spacing, assumed 25 um plating, 20 C, ideal pad contacts",
+  "kicad": {
+    "kicad_version": "10.0.8",
+    "drc_scope": "isolated PCB file, no project or external footprint library",
+    "drc_counts": {
+      "warning": 4
+    },
+    "violations": [
+      {
+        "type": "track_dangling",
+        "severity": "warning",
+        "items": [
+          {
+            "uuid": "f3c4c36a-20dd-4e6d-9621-f5f6d1f6cec9",
+            "xy_mm": [
+              315.374827,
+              735.788256
+            ]
+          }
+        ]
+      },
+      {
+        "type": "holes_co_located",
+        "severity": "warning",
+        "items": [
+          {
+            "uuid": "a7a330a4-1d2d-42c4-93c9-59498d9cd3ba",
+            "xy_mm": [
+              420.798021,
+              737.52251
+            ]
+          },
+          {
+            "uuid": "e3e07e46-e5c1-4466-953d-998abbdd2f93",
+            "xy_mm": [
+              420.798021,
+              737.52251
+            ]
+          }
+        ]
+      },
+      {
+        "type": "lib_footprint_issues",
+        "severity": "warning",
+        "items": [
+          {
+            "uuid": "426ce8a2-5647-4740-a00d-59f3175b5bd2",
+            "xy_mm": [
+              3.25,
+              726.625756
+            ]
+          }
+        ]
+      },
+      {
+        "type": "lib_footprint_issues",
+        "severity": "warning",
+        "items": [
+          {
+            "uuid": "c36a9de4-b6ad-4b8f-8246-e367edc19ac7",
+            "xy_mm": [
+              3.25,
+              748.789483
+            ]
+          }
+        ]
+      }
+    ],
+    "unconnected_items": 0,
+    "archived_and_exported_drill_hits_equal": true,
+    "drill_diameter_mm": 2,
+    "drill_commands": 16,
+    "unique_positions": 15,
+    "repeated_excellon_xy": {
+      "X420.798Y-737.523": 2
+    }
+  },
+  "as_supplied": {
+    "status": "invalid",
+    "detail": "Overlapping via barrels on F.Cu: V15, V11"
+  },
+  "variant": {
+    "assumption": "One physical barrel per unique XY position",
+    "kept": "a7a330a4-1d2d-42c4-93c9-59498d9cd3ba",
+    "removed": "e3e07e46-e5c1-4466-953d-998abbdd2f93",
+    "sha256": "7b90f707c4d5476d7603228b2ab041a2b2cb9725a8e807f65097d8b0cb1b6b1f"
+  },
+  "overlay_diagnostics": {
+    "F.Cu": {
+      "deleted_vertices": 151,
+      "max_removed_to_kept_vertex_mm": 2.0944620867697718e-11,
+      "max_removed_to_new_boundary_mm": 5.989562624147148e-13,
+      "symmetric_difference_mm2": 0.0,
+      "geos_equals": false,
+      "both_valid": true,
+      "before_after_islands": [
+        8,
+        8
+      ],
+      "before_after_holes": [
+        15,
+        15
+      ],
+      "before_after_min_gap_mm": [
+        1.6168130000000929,
+        1.6168130000000929
+      ]
+    },
+    "B.Cu": {
+      "deleted_vertices": 64,
+      "max_removed_to_kept_vertex_mm": 1.522048219001945e-11,
+      "max_removed_to_new_boundary_mm": 4.227524719894209e-13,
+      "symmetric_difference_mm2": 0.0,
+      "geos_equals": false,
+      "both_valid": true,
+      "before_after_islands": [
+        8,
+        8
+      ],
+      "before_after_holes": [
+        15,
+        15
+      ],
+      "before_after_min_gap_mm": [
+        3.351121000000034,
+        3.351121000000034
+      ]
+    }
+  },
+  "warnings": [
+    "F.Cu/Net-(J1-Pin_1): removed 151 near-coincident vertices after KiCad polygon overlay (distance threshold 1e-10 mm)",
+    "B.Cu/Net-(J1-Pin_1): removed 64 near-coincident vertices after KiCad polygon overlay (distance threshold 1e-10 mm)",
+    "Via barrels use equipotential circular rims and uniform axial resistance",
+    "Ideal area contacts short the covered copper to a single potential"
+  ],
+  "diagnostic_runs": [
+    {
+      "status": "abstain",
+      "reasons": [
+        "algebraic_consistency_failed",
+        "mesh_change_exceeds_tolerance",
+        "load_case_mesh_change_exceeds_tolerance"
+      ],
+      "max_edges_mm": [
+        10.0,
+        5.0
+      ],
+      "nodes": [
+        60353,
+        182415
+      ],
+      "checks": [
+        {
+          "initial_matrix_residual_a": 2.384185791015625e-07,
+          "iterative_refinements": 1,
+          "max_kcl_a_per_unit_a": 1.1123254556322237e-07,
+          "max_power_mismatch_normalized": 2.6642336719296047e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.8336540623267603,
+          "min_driving_resistance_ohm": 2.8336540623267603,
+          "passed": false
+        },
+        {
+          "initial_matrix_residual_a": 7.173689026886837e-07,
+          "iterative_refinements": 2,
+          "max_kcl_a_per_unit_a": 2.907442706645239e-07,
+          "max_power_mismatch_normalized": 2.345285138166383e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.8403105615375113,
+          "min_driving_resistance_ohm": 2.8403105615375113,
+          "passed": false,
+          "min_normalized_power_increment": 0.002343581473410313
+        }
+      ],
+      "resistance_ohm": [
+        2.8336540623267603,
+        2.8403105615375113
+      ],
+      "change_pct_of_fine": 0.2343581473410313,
+      "layer_loss_w_per_a2": {
+        "max_abs_change": 0.0043903973513947925,
+        "absolute_tolerance": 1e-07,
+        "worst_margin_index": [
+          1,
+          0,
+          0
+        ],
+        "change_at_index": 0.002266101859371289,
+        "limit_at_index": 0.001151827316081543,
+        "passed": false
+      },
+      "layer_loss_w": {
+        "F.Cu": 2.722650089624224,
+        "B.Cu": 0.11517273160815428
+      },
+      "flux_indicator": 0.024550823141822938,
+      "provenance": {
+        "input_sha256": "078dfc666c6826d7acce8438cfc8da70f4e65eb81e0240258e9754ba95aa21a2",
+        "kicad_sha256": "7b90f707c4d5476d7603228b2ab041a2b2cb9725a8e807f65097d8b0cb1b6b1f",
+        "geometry_sha256": "7de0323a7d8fe0e7e8d10679dc36636f74c73b5f6633ca465078a2052cf3e853",
+        "protocol_sha256": "523ef351ae3db84fa6c7869f2a3f3eac3e53ccf5a03361b3f3b3cb456aaa56d8",
+        "version": "0.1.0",
+        "code_sha256": "fe93ae82a7107ebb6c818ff4f9da5b2b0cf4877aab828269dae7623c51fc5669",
+        "python": "3.13.9",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "shapely": "2.2.0",
+        "geos": "3.14.1"
+      },
+      "result_sha256": "524a74314b7816d1d63ff03300a63936b1fc43d36bbd3d479181853e2f102f2a"
+    },
+    {
+      "status": "abstain",
+      "reasons": [
+        "algebraic_consistency_failed",
+        "mesh_change_exceeds_tolerance",
+        "load_case_mesh_change_exceeds_tolerance"
+      ],
+      "max_edges_mm": [
+        7.0,
+        3.5
+      ],
+      "nodes": [
+        79981,
+        250873
+      ],
+      "checks": [
+        {
+          "initial_matrix_residual_a": 5.526601795091679e-07,
+          "iterative_refinements": 1,
+          "max_kcl_a_per_unit_a": 6.776524064111555e-09,
+          "max_power_mismatch_normalized": 3.0052117924206704e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.8372419044227084,
+          "min_driving_resistance_ohm": 2.8372419044227084,
+          "passed": true
+        },
+        {
+          "initial_matrix_residual_a": 9.5367431640625e-07,
+          "iterative_refinements": 1,
+          "max_kcl_a_per_unit_a": 1.2599592717765784e-07,
+          "max_power_mismatch_normalized": 2.672083242161814e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.841949445516639,
+          "min_driving_resistance_ohm": 2.841949445516639,
+          "passed": false,
+          "min_normalized_power_increment": 0.0016564478658680022
+        }
+      ],
+      "resistance_ohm": [
+        2.8372419044227084,
+        2.841949445516639
+      ],
+      "change_pct_of_fine": 0.16564478658680024,
+      "layer_loss_w_per_a2": {
+        "max_abs_change": 0.003042450720351475,
+        "absolute_tolerance": 1e-07,
+        "worst_margin_index": [
+          1,
+          0,
+          0
+        ],
+        "change_at_index": 0.0016650903735887929,
+        "limit_at_index": 0.0011577305884062459,
+        "passed": false
+      },
+      "layer_loss_w": {
+        "F.Cu": 2.7236986463707984,
+        "B.Cu": 0.11576305884062459
+      },
+      "flux_indicator": 0.017586035137595997,
+      "provenance": {
+        "input_sha256": "7a6e1048d55f24f7cf88c9415ec00d4c9c76279ff9b7d29b991c9691a5b51440",
+        "kicad_sha256": "7b90f707c4d5476d7603228b2ab041a2b2cb9725a8e807f65097d8b0cb1b6b1f",
+        "geometry_sha256": "7de0323a7d8fe0e7e8d10679dc36636f74c73b5f6633ca465078a2052cf3e853",
+        "protocol_sha256": "7b427844ed2701283edfb2de5f0408fb2dc3b49ae6e81705ac03f78a2af0880a",
+        "version": "0.1.0",
+        "code_sha256": "fe93ae82a7107ebb6c818ff4f9da5b2b0cf4877aab828269dae7623c51fc5669",
+        "python": "3.13.9",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "shapely": "2.2.0",
+        "geos": "3.14.1"
+      },
+      "result_sha256": "1a5d31f366907718c78ba55a5b57bfa215558347afeac35a6932e99e29f31833"
+    },
+    {
+      "status": "abstain",
+      "reasons": [
+        "mesh_change_exceeds_tolerance",
+        "load_case_mesh_change_exceeds_tolerance"
+      ],
+      "max_edges_mm": [
+        6.0,
+        3.0
+      ],
+      "nodes": [
+        87959,
+        277275
+      ],
+      "checks": [
+        {
+          "initial_matrix_residual_a": 1.1920928955078125e-07,
+          "iterative_refinements": 1,
+          "max_kcl_a_per_unit_a": 9.553180507770875e-08,
+          "max_power_mismatch_normalized": 1.5647385319200659e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.838104902453752,
+          "min_driving_resistance_ohm": 2.838104902453752,
+          "passed": true
+        },
+        {
+          "initial_matrix_residual_a": 6.988355223461196e-07,
+          "iterative_refinements": 1,
+          "max_kcl_a_per_unit_a": 7.444923634525313e-08,
+          "max_power_mismatch_normalized": 3.796672402280894e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.8423226067314857,
+          "min_driving_resistance_ohm": 2.8423226067314857,
+          "passed": true,
+          "min_normalized_power_increment": 0.0014838935832775613
+        }
+      ],
+      "resistance_ohm": [
+        2.838104902453752,
+        2.8423226067314857
+      ],
+      "change_pct_of_fine": 0.14838935832775613,
+      "layer_loss_w_per_a2": {
+        "max_abs_change": 0.0026826326607878315,
+        "absolute_tolerance": 1e-07,
+        "worst_margin_index": [
+          1,
+          0,
+          0
+        ],
+        "change_at_index": 0.0015350716168427425,
+        "limit_at_index": 0.0011589189804202297,
+        "passed": false
+      },
+      "layer_loss_w": {
+        "F.Cu": 2.7239529683842156,
+        "B.Cu": 0.11588189804202295
+      },
+      "flux_indicator": 0.017899509200568896,
+      "provenance": {
+        "input_sha256": "01ccb32c06dc7fd816f6c47ad9532d3760e3f72c8e619adcdf897807df9cd079",
+        "kicad_sha256": "7b90f707c4d5476d7603228b2ab041a2b2cb9725a8e807f65097d8b0cb1b6b1f",
+        "geometry_sha256": "7de0323a7d8fe0e7e8d10679dc36636f74c73b5f6633ca465078a2052cf3e853",
+        "protocol_sha256": "2c250aa9a4d079768ae48aa4aa56bc8dc8a6f87c4f296c315cd9801ff7c9871b",
+        "version": "0.1.0",
+        "code_sha256": "fe93ae82a7107ebb6c818ff4f9da5b2b0cf4877aab828269dae7623c51fc5669",
+        "python": "3.13.9",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "shapely": "2.2.0",
+        "geos": "3.14.1"
+      },
+      "result_sha256": "0126a7cc4810f539af55d76056e61b8a7e1f6835399bb77a620e6225c01fbe68"
+    },
+    {
+      "status": "abstain",
+      "reasons": [
+        "algebraic_consistency_failed",
+        "mesh_change_exceeds_tolerance",
+        "load_case_mesh_change_exceeds_tolerance"
+      ],
+      "max_edges_mm": [
+        5.0,
+        2.5
+      ],
+      "nodes": [
+        100281,
+        318930
+      ],
+      "checks": [
+        {
+          "initial_matrix_residual_a": 2.384185791015625e-07,
+          "iterative_refinements": 1,
+          "max_kcl_a_per_unit_a": 5.461334542933294e-08,
+          "max_power_mismatch_normalized": 8.445816490401317e-15,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.839372292679768,
+          "min_driving_resistance_ohm": 2.839372292679768,
+          "passed": true
+        },
+        {
+          "initial_matrix_residual_a": 5.960464477539062e-07,
+          "iterative_refinements": 1,
+          "max_kcl_a_per_unit_a": 2.0604412802327499e-07,
+          "max_power_mismatch_normalized": 2.0776111782407298e-14,
+          "max_reciprocity_mismatch_normalized": 0.0,
+          "min_symmetric_eigenvalue_ohm": 2.8428738509229703,
+          "min_driving_resistance_ohm": 2.8428738509229703,
+          "passed": false,
+          "min_normalized_power_increment": 0.001231696665705194
+        }
+      ],
+      "resistance_ohm": [
+        2.839372292679768,
+        2.8428738509229703
+      ],
+      "change_pct_of_fine": 0.1231696665705194,
+      "layer_loss_w_per_a2": {
+        "max_abs_change": 0.00221888929871783,
+        "absolute_tolerance": 1e-07,
+        "worst_margin_index": [
+          1,
+          0,
+          0
+        ],
+        "change_at_index": 0.0012826689444501715,
+        "limit_at_index": 0.00116118551404736,
+        "passed": false
+      },
+      "layer_loss_w": {
+        "F.Cu": 2.7242775592130353,
+        "B.Cu": 0.11610855140473599
+      },
+      "flux_indicator": 0.014164993901173284,
+      "provenance": {
+        "input_sha256": "6a695a77a926ef2d84feaf257ef22fbce68b9c10c4da8c88f24a0030076ebf9d",
+        "kicad_sha256": "7b90f707c4d5476d7603228b2ab041a2b2cb9725a8e807f65097d8b0cb1b6b1f",
+        "geometry_sha256": "7de0323a7d8fe0e7e8d10679dc36636f74c73b5f6633ca465078a2052cf3e853",
+        "protocol_sha256": "04d0f9d2f7aecbc78c3b1ddd061f9e7a0d44c8ddd7a900f0420e7a24c94185e5",
+        "version": "0.1.0",
+        "code_sha256": "fe93ae82a7107ebb6c818ff4f9da5b2b0cf4877aab828269dae7623c51fc5669",
+        "python": "3.13.9",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "shapely": "2.2.0",
+        "geos": "3.14.1"
+      },
+      "result_sha256": "e7c1c0c9536ecdfb1b5a8c494579b16dcd979a0c3539d5988d1ae11a7890ef4d"
+    }
+  ],
+  "accepted_runs": 0,
+  "total_runs": 4
+}

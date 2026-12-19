@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PCBPhys · 共享回流试片与验证证据</title>
+<style>
+:root{--ink:#162f36;--muted:#4d686e;--line:#d5dfdc;--teal:#07675c;--orange:#a94b18;--paper:#f6f7f3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-size:15px}main{max-width:1290px;width:92%;margin:auto;padding:24px 0 32px}
+header,.row,.brand,.control,nav,.pillrow,.meter,.statline,footer{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding-bottom:20px;border-bottom:1px solid #cdd8d4}nav,.pillrow{flex-wrap:wrap;gap:20px}.brand{font-size:21px;font-weight:740;letter-spacing:-.5px}.logo{display:grid;place-items:center;width:24px;height:24px;background:var(--teal);border-radius:8px}.logo:after{content:"";border:3px solid #fff;border-radius:100%;width:8px;height:8px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#9f4c20}.muted,.small,p{color:var(--muted);line-height:1.75}.small,footer,nav{font-size:13px}.mono,output,b.num,.statline b,.tick,.number{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}.tag{font-size:12px;font-weight:650;background:#e3ece7;color:#175548;padding:5px 10px;border-radius:40px}.head{margin:26px 0 20px}.head .mono,.index{color:var(--teal);letter-spacing:1.5px;font-size:12px;font-weight:bold}h1{font-size:clamp(27px,3vw,41px);line-height:1.28;letter-spacing:-.04em;margin:8px 0}h2{margin:0;font-size:19px}h3{font-size:16px;margin:0}p{margin:8px 0 0}.head p{font-size:16px;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(355px,1fr);gap:16px}.card{background:white;border:1px solid var(--line);padding:22px;border-radius:15px;min-width:0}.board{background:#103a3a;color:#e8f3ee;border-color:#103a3a;display:flex;flex-direction:column;justify-content:space-between}.board .small,.board .mono{color:#bed9cf}.board .row,.endbox{gap:8px;flex-wrap:wrap}.board svg{display:block;width:100%;max-height:356px;overflow:visible;margin:7px auto 1px}.board .pillrow{justify-content:flex-start;gap:16px;border-top:1px solid #41645e;padding-top:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.boardText{fill:#e5f3ef;font-size:1.33px;font-weight:600;letter-spacing:.05px}.dim{fill:#a3c7bb;font-size:1.05px}.settings{display:flex;flex-direction:column;justify-content:space-between;gap:15px}.control{margin-top:14px;align-items:center}.control label,.control>span{flex:0 0 4.8em;color:#365354;font-size:14px}.segments{display:flex;gap:3px;border-radius:9px;background:#eef2ef;padding:4px;flex:1}.segments button{cursor:pointer;font:inherit;font-size:14px;min-height:34px;flex:1;border:none;background:transparent;color:#234a4c;border-radius:6px;white-space:nowrap}.segments button[aria-pressed=true]{background:var(--teal);color:white;font-weight:600}button:hover{box-shadow:inset 0 0 0 1px #84aca6}select{flex:1;min-width:0;max-width:100%;background:white;border:1px solid #cbdad5;border-radius:8px;font:inherit;font-size:14px;color:var(--ink);padding:9px 8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;padding-top:16px;border-top:1px solid var(--line);gap:12px}.kpis>div+div{border-left:1px solid var(--line);padding-left:16px}.kpis output{display:block;font-weight:680;font-size:clamp(24px,2.1vw,31px);letter-spacing:-.05em;margin:5px 0;color:var(--teal)}.kpis .near output{color:var(--orange)}.hint{font-size:13px;color:var(--muted);line-height:1.7;min-height:3.4em}.note{border-radius:8px;background:#f1f5f2;padding:10px 12px;line-height:1.7;color:#2e4f4c;font-size:14px}.compare{margin-top:16px}.compare .row{align-items:baseline;flex-wrap:wrap}.bars{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:15px 0}.meter{gap:12px;margin:11px 0}.meter .id{flex:0 0 40px;color:var(--muted);font-size:13px}.track{flex:1;height:12px;border-radius:2px;background:#ecf1ee}.track div{border-radius:2px;height:100%;background:#7cad9d}.chosen .track div{background:var(--teal)}.meter b{width:88px;text-align:right;font-size:14px}.meter.chosen .id{color:var(--teal);font-weight:bold}.local .track div{background:#d8a580}.local .chosen .track div{background:#ac571f}.axis{font-size:12px;color:var(--muted)}.bars p{font-size:13px}.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.evidence .index{margin-bottom:10px}.evidence p{font-size:14px}.statline{font-size:13px;gap:6px;padding:9px 0;border-bottom:1px solid #e2eae6;color:var(--muted)}.statline b{font-size:15px;color:var(--ink)}.table{margin:12px 0}.section{margin:32px 0 14px}.section p{font-size:14px}footer{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:24px;color:var(--muted);line-height:1.6}footer a{white-space:nowrap}.decision{font-size:14px;color:#a6491c}.sub{color:#5f7976}.reading{font-weight:650}.tight{margin-top:14px}.links{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}.lead{max-width:85ch}
+@media(max-width:950px){.two{grid-template-columns:1fr 1fr}.card{padding:17px}.control{gap:6px}.control label,.control>span{flex:0 0 4.4em}.evidence{grid-template-columns:1fr 1fr}.evidence .card:last-child{grid-column:1/-1}.kpis>div+div{padding-left:12px}.segments button{font-size:13px}.board svg{max-height:310px}}
+@media(max-width:775px){.two,.bars,.evidence{grid-template-columns:1fr;gap:14px}.evidence .card:last-child{grid-column:auto}nav{gap:12px}.tag{display:none}.head{margin:20px 0 15px}.head p{font-size:14px}.head h1{font-size:28px}.board .small{font-size:12px}.control{margin-top:12px}.board .row{font-size:12px}.board .pillrow{gap:11px}.evidence .statline{font-size:14px}.kpis output{font-size:26px}.brand{font-size:19px;gap:7px}.segments button{padding:4px 2px}.links{line-height:2}.control label,.control>span{font-size:13px}.card h2{font-size:17px}.hint{min-height:0}.board svg{max-height:360px}.board{padding:14px}.board .pillrow span{white-space:nowrap}.lead{line-height:1.6}main{padding-top:14px;width:94%}header{padding-bottom:14px}footer{gap:10px}}
+@media(max-width:410px){nav a:last-child{display:none}.kpis output{font-size:23px}.small{font-size:12px}.control label,.control>span{flex-basis:4.3em}.board .pillrow{gap:7px}.card{padding:14px}}
+.interval{font-size:13px;line-height:1.65;margin-top:6px;color:#355656;font-family:Consolas,monospace;font-weight:600;display:block}.unclear{color:#a94b18}.mini{font-size:12px;color:#486563;font-weight:500;line-height:1.6;display:block}.settings .control:first-child{margin-top:14px}.budget{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 0}.good{color:#006659}.bad{color:#a33b18}.budget b{font-size:20px}.budget .detail{margin-top:8px;font-variant-numeric:tabular-nums}.budget article{min-width:0;border-left:3px solid #9bbeb1;padding:0 15px}.budget p{font-size:14px}.budget .mono{font-size:17px;color:var(--ink)}.budget .tight{margin-top:10px}.budgethead{display:flex;gap:15px;align-items:baseline;flex-wrap:wrap}.budgethead span{font-size:13px;color:var(--muted)}.budgethead h2{margin-right:auto}.call{cursor:pointer;color:var(--teal);border:none;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:3px 0;font-family:inherit;font-size:13px}.hint{min-height:0}.settings{gap:13px}.settings .kpis{gap:5px}.settings .kpis>div{min-width:0}.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px}.switch button{display:block;padding:4px;font-size:14px}.mono.short{font-size:12px}.vline{margin:8px 0 0}.bars .track{position:relative}.bars .track i{display:block;position:absolute;top:1px;height:10px;border:1px solid #172f36;background:#ffffffb3;min-width:2px}.kpis .unit{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.kpis .unit .mini{font-size:13px}.kpis .small{white-space:nowrap}#hintBudget{min-height:1.4em}.axis{line-height:1.6}#vNote{font-size:12px;color:var(--muted);line-height:1.6}.board svg{max-height:400px}
+@media(max-width:950px){.interval{font-size:12px}.control{gap:4px}.switch button{font-size:13px}.settings .control label,.settings .control>span{flex-basis:4.2em}.kpis>div+div{padding-left:8px}.budget .mono{font-size:15px}}
+@media(max-width:775px){.budget{grid-template-columns:1fr;gap:15px}.switch{display:flex;flex-wrap:wrap}.switch button{min-width:70px}.board svg{max-height:350px}.interval{font-size:14px}.budgethead{gap:7px}.budget b{font-size:18px}}
+@media(max-width:465px){.switch{display:grid}.switch button{min-width:0}.interval{font-size:12px}.kpis .small{font-size:12px}.kpis .unit{gap:4px}.kpis .unit .mini{font-size:12px}.budget .mono{font-size:14px}.board svg{margin:10px 0}.settings .kpis>div+div{padding-left:7px}}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="logo"></span> PCBPhys</div>
+<nav><span class="tag">等温直流 · 数值试验</span><a href="shared-return.html">看电流分布 ↗</a><a href="#evidence">验证依据</a><a href="../README.md">使用说明</a></nav></header>
+<section class="head"><div class="mono">C0 &nbsp; / &nbsp; SHARED RETURN</div>
+<h1>加宽共享铜段，取样会更准吗？</h1>
+<p class="lead">电压表正端始终接 TP5。切换 100 mA 直流的方向、路径和铜厚，比较远端与附近两个参考点。</p>
+</section>
+<section class="two">
+<div class="board card"><div class="row"><h2>正面铜形与测试点</h2><span class="small mono">56 × 34 mm · F.Cu</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="99 59 58 36" role="img" aria-label="C0 板正面，可改变共享段宽度。左侧是公共回流端，右侧是两个注流端。">
+<rect x="100" y="60" width="56" height="34" rx=".9" fill="#154e49" stroke="#4e8175" stroke-width=".09"/>
+<path id="copper" fill="#c7a573" fill-rule="evenodd"/>
+<g id="pads"></g>
+<g class="boardText" text-anchor="middle"><text x="105" y="81.1">TP1</text><text x="105" y="82.9" class="dim">STAR</text>
+<text x="114" y="65.8">远端</text><text x="114" y="63.8" class="dim">TP4</text>
+<text x="141" y="65.8">附近</text><text x="141" y="63.8" class="dim">TP6</text>
+<text x="141" y="89.1">ADC</text><text x="141" y="90.8" class="dim">TP5</text>
+<text x="151" y="66.6">功率</text><text x="151" y="64.6" class="dim">TP2</text>
+<text x="151" y="88.2">模拟</text><text x="151" y="90" class="dim">TP3</text>
+<text x="125" y="71.5" class="dim">共用铜段</text><text x="125" y="73.7" id="wLabel">1 mm</text>
+<text x="125" y="83.4" id="sourceLabel">TP2 → TP1</text></g>
+<path d="M125 74.3V75.4" stroke="#d5ece5" stroke-width=".11"/>
+<path id="arrow" d="M128 77H122M123 76.55L122 77L123 77.45" stroke="#853d1a" stroke-width=".22" fill="none" stroke-linejoin="round"/>
+</svg>
+<div class="pillrow small"><span><i class="dot" style="background:#f9d679"></i>载流端</span><span><i class="dot" style="background:#ecf7f4"></i>取样端</span><span><i class="dot" style="background:#ed9057"></i>当前注流</span><span id="geometryNote">原始板形</span></div>
+</div>
+<div class="card settings"><div><div class="row"><h2>选定工况</h2><span class="small" id="count"></span></div>
+<div class="control"><span>注流方式</span><div class="segments switch" role="group" aria-label="注流方式" id="drive"><button data-v="0">功率 TP2</button><button data-v="1">模拟 TP3</button><button data-v="2">两路同向</button><button data-v="3">两路反向</button></div></div>
+<div class="control"><span>缩颈宽度</span><div class="segments" role="group" aria-label="缩颈宽度" id="width"><button data-v="1">1 mm</button><button data-v="2">2 mm</button><button data-v="3">3 mm</button></div></div>
+<div class="control"><span>铜厚</span><div class="segments" role="group" aria-label="铜厚" id="thickness"><button data-v="30">30 µm</button><button data-v="35">35 µm</button><button data-v="40">40 µm</button></div></div>
+<div class="control"><label for="contact">载流接触</label><select id="contact">
+<option value="ideal_pad">整焊盘等势</option><option value="uniform_pad">整焊盘均匀注流</option><option value="center">中心 1 × 1 mm</option><option value="top">小接触，TP2 上移 1 mm</option><option value="bottom">小接触，TP2 下移 1 mm</option>
+<option value="rho_0.0001">界面 0.0001 Ω·mm²</option><option value="rho_0.001">界面 0.001 Ω·mm²</option><option value="rho_0.003">界面 0.003 Ω·mm²</option>
+</select></div></div>
+<div aria-live="polite"><div class="kpis"><div><div class="unit"><h3>远端</h3><span class="mini">TP5 − TP4</span></div><output id="remote"></output><span id="remoteInterval" class="interval"></span><span class="mini" id="remoteSign"></span></div><div class="near"><div class="unit"><h3>附近</h3><span class="mini">TP5 − TP6</span></div><output id="local"></output><span id="localInterval" class="interval"></span><span class="mini" id="localSign"></span></div></div>
+<div class="vline" id="vNote">单位 µV。大字为细网格读数，下方为给定薄片模型的电压区间，不含制造和测量误差。</div></div>
+<div id="diagnosis" class="hint"></div></div>
+</section>
+<section class="card compare">
+<div class="row"><h2>同铜厚、同接触，比较三种线宽</h2><div class="small">彩条为读数绝对值，细框为绝对值区间，两图刻度独立</div></div>
+<div class="bars"><div><div class="row"><h3>远端取样</h3><span class="axis" id="remoteScale"></span></div><div id="remoteBars"></div></div><div class="local"><div class="row"><h3>附近取样</h3><span class="axis" id="localScale"></span></div><div id="localBars"></div></div></div>
+<div class="note" id="finding"></div>
+<div class="links"><a href="return_sweep.json">全部 72 组数据</a><a href="return_coupon.json">原板八种工况</a><a href="../docs/return-sweep.md">计算假设</a><a href="../examples/return_coupon/top.png">原板渲染</a><a href="../examples/return_coupon/return_coupon.kicad_pcb">KiCad 文件</a></div>
+</section>
+<section class="card compare">
+<div class="budgethead"><h2>电流连续变化时，能否满足预算？</h2><span id="budgetSetting"></span></div>
+<p>沿用上面选择的铜形、铜厚和接触。单独考察功率端 +50 至 +100 mA、模拟端 −20 至 +20 mA 的全部组合，求最坏绝对偏移。</p>
+<div class="budget" aria-live="polite">
+<article><h3>远端 · 500 µV 预算</h3><div class="detail"><b id="remoteBudget"></b></div><p class="mono" id="remoteWorst"></p></article>
+<article><h3>附近 · 10 µV 预算</h3><div class="detail"><b id="localBudget"></b></div><p class="mono" id="localWorst"></p></article>
+</div>
+<p id="hintBudget" class="small"></p><div class="links"><button id="showRefinement" class="call">查看需要加密的工况</button><a href="bounds/c0_refinements.json">三组加密记录</a><a href="../docs/enclosure.md">区间的计算方法</a><a href="bounds/compare_1uv.json">按 1 µV 门槛比较布局</a></div>
+</section>
+<section class="card compare" aria-live="polite">
+<div class="budgethead"><h2>把附近的预算收紧到 6 µV</h2><span id="highSetting"></span></div>
+<p id="highUnavailable" hidden>此接触模型含有限界面电阻。高阶方法尚不支持，沿用上方常规区间，不对 6 µV 预算作额外推断。</p>
+<div id="highResult">
+<div class="budget">
+<article><h3>单个工况 · 高阶薄片区间</h3><div class="table" id="highIntervals"></div>
+<p class="small" id="highRatio"></p></article>
+<article><h3>连续电流范围 · 附近最坏绝对偏移</h3><div class="detail"><b id="highDecision"></b></div><p class="mono" id="highWorst"></p>
+<p class="small" id="highWidth"></p></article></div>
+<p class="note" id="highMatch"></p>
+</div>
+<div class="links"><a href="../docs/adaptive.md">局部加密原理</a><a href="bounds/adaptive_summary.json">45 组配对结果</a><a href="bounds/return_limits_6uv_adaptive.json">原板 6 µV 判定</a><a href="../examples/return_coupon/wiring.md">单源测量接线</a></div>
+</section>
+<section class="section" id="evidence"><h2>结果能信到什么程度？</h2><p>解析解检查算法，独立三维解检查降维近似，公开测量检查特定工艺下的数量级。C0 仍是未加工的设计稿。</p></section>
+<section class="card"><div class="row endbox"><h2>把原板的注流位置移到焊盘顶面</h2><span class="small mono" id="solidSize"></span></div>
+<div class="budget"><article><h3>远端与附近 · 主程序薄片，单位 µV</h3><div id="solidData" class="table"></div><p>固定原板 1 mm 共享段、35 µm 铜和整焊盘接触。这两栏只展示原板，不随页面上方的虚拟改版变化。</p></article>
+<article><h3>远端与附近 · 独立三维线性单元，单位 µV</h3><div id="solidPairs" class="table"></div><p>两路同向时，附近读数随网格加密反复变号。其余六项都在常规加密薄片区间内，其中两项远端读数落在更窄的高阶区间外。</p></article></div>
+<div class="budget">
+<article><h3>高阶薄片 · 区间中点，单位 µV</h3><div id="highSheet" class="table"></div><p>高阶计算对电位采用二次插值，并在误差集中的区域细分网格。</p></article>
+<article><h3>独立三维二次单元 · 单位 µV</h3><div id="highSolid" class="table"></div><p id="highEvidence"></p></article>
+</div>
+<div class="links"><a href="../docs/c0-solid.md">三维线性单元</a><a href="../docs/c0-quadratic.md">三维二次单元</a><a href="../benchmarks/external/c0_quadratic.json">三维高阶数据</a><a href="bounds/return_coupon_adaptive.json">薄片高阶区间</a></div></section>
+<section class="card tight"><h2>只知道器件电阻范围时，哪些组合会漏掉？</h2>
+<div class="budget"><article><h3>合成电桥 · 两个上臂可独立变化</h3><p>两侧一起偏低或偏高，电桥依旧平衡。两个上臂取相反偏差，2 A 时差分读数达到 ±100 µV，超过 80 µV 预算。</p>
+<p id="shuntControl"></p></article>
+<article><h3>上臂 A / B（mΩ）与差分读数（µV）</h3><div id="cornerTable" class="table"></div><span class="small">表中为 2 A 时的闭式解。快速更新和独立重算均做过核对。</span></article></div>
+<div class="links"><a href="../docs/resistors.md">电阻范围与局限</a><a href="bounds/bridge_limits.json">四组极值区间</a><a href="bounds/resistor_check.json">七次独立求解与器件对照</a></div></section>
+<div class="evidence">
+<section class="card"><div class="index">01 &nbsp; / &nbsp; 取样极性</div><h3>读数接近零时，先检查符号</h3>
+<div class="table"><div class="statline">独立余弦级数<b>−5.000 nV</b></div><div class="statline">细网格读数<b id="tiny"></b></div><div class="statline">极性判断<span class="decision">未分辨</span></div></div>
+<p>另一张矩形铜片上，两路电流几乎相消。微小的离散误差已经足以翻转符号。</p><div class="links"><a href="analog.json">核对五档网格</a></div></section>
+<section class="card"><div class="index">02 &nbsp; / &nbsp; 过孔方向</div><h3>引出换到对侧，短过孔损耗增大</h3>
+<div class="table" id="viaRows"></div>
+<p>左值为同侧，右值为对侧，单位 µΩ。中心距 0.165 mm、90° 扇区注流的受控数值试验。</p><div class="links"><a href="shell.json">核对八组孔壁结果</a></div></section>
+<section class="card"><div class="index">03 &nbsp; / &nbsp; 公开低频测量</div><h3>螺旋铜线对材料假设很敏感</h3>
+<div class="table" id="windRows"></div>
+<p>九块样品，表中为相对 5–7 kHz 读数的平均绝对百分比误差。直流场解与简单公式在这组数据上表现相近。</p><div class="links"><a href="windings.json">核对九组读数</a><a href="../docs/windings.md">来源与局限</a></div></section>
+</div>
+<section class="card tight"><h2>分开看建模、复核与批量计算</h2><p id="intervalPerformance"></p><p id="performance"></p><div class="links"><a href="throughput.json">性能原始记录</a><a href="shared-return.html">试用连续电流滑块</a><a href="../docs/coupon.md">D0 四线试片</a><a href="../docs/validation.md">完整验证记录</a></div></section>
+<footer><span>PCBPhys 0.2 · 无源等温直流 · 预测仅在列出的假设内有效</span><span class="mono" id="version"></span></footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__, el=id=>document.getElementById(id), text=(id,s)=>el(id).textContent=s;
+const state={width:1,thickness:35,drive:0,contact:"ideal_pad"};
+function signed(x,d=3){return (x<0?"−":"+")+Math.abs(x).toFixed(d)}
+const magnitude=([l,u])=>[Math.max(l,-u,0),Math.max(Math.abs(l),Math.abs(u))];
+const pair=([l,u],d=2)=>"["+[Math.floor(l*10**d)/10**d,Math.ceil(u*10**d)/10**d].map(v=>v.toFixed(d).replace("-","−")).join(", ")+"]";
+const driveName=["power_only","analog_only","balanced","opposed"],amps=[[1,0],[0,1],[1,1],[1,-1]];
+function bars(id,values,intervals,cap){
+ text(id+"Scale","0 至 "+cap+" µV");
+ el(id+"Bars").innerHTML=values.map((v,i)=>{
+ const [l,u]=magnitude(intervals[i][id]);
+ return '<div class="meter '+(state.width===i+1?'chosen':'')+'"><span class="id">'+(i+1)+' mm</span><div class="track" title="'+pair([l,u],3)+' µV"><div style="width:'+100*Math.abs(v)/cap+'%"></div><i style="left:'+100*l/cap+'%;width:'+100*(u-l)/cap+'%"></i></div><b class="num">'+signed(v)+'</b></div>'}).join("");
+}
+function budgets(row){
+ const ref=data.refinements.find(r=>r.neck_mm===state.width&&r.contact===state.contact&&r.top_copper_um===state.thickness);
+ const verdicts=ref?ref.refined_budgets:row[12], bounds=ref?ref.refined_worst_abs_uv:row[11];
+ text("budgetSetting",state.width+" mm · "+state.thickness+" µm · "+el("contact").selectedOptions[0].textContent);
+ for(const id of ["remote","local"]){
+ const status=verdicts[id];
+ text(id+"Budget",({within:"满足预算",exceeded:"超过预算",undecided:"暂不能判断"})[status]);
+ el(id+"Budget").className=status==="within"?"good":"bad";
+ text(id+"Worst",pair(bounds[id],3)+" µV");
+ }
+ text("hintBudget",ref?"首次计算的附近区间为 "+pair(row[11].local,3)+" µV，跨过 10 µV。只加密这一组的复核网格后，得到上方结果。":"本组初次复核已能判断两项预算。72 组中，只有 3 组需要再加密一档。预算用于演示，可在任务文件中更改。");
+}
+function adaptive(row){
+ const matches=r=>r.contact===state.contact&&r.top_copper_um===state.thickness;
+ const high=data.adaptive.find(r=>matches(r)&&r.neck_mm===state.width);
+ el("highResult").hidden=!high;el("highUnavailable").hidden=!!high;
+ text("highSetting",high?"二次电势 · "+high.adaptive_steps+" 轮局部加密 · "+high.active_triangles.toLocaleString("zh-CN")+" 个导电三角形":"仅有常规复核");
+ if(!high)return;
+ const key=driveName[state.drive],values=high.intervals_uv[key],smooth=values.local;
+ el("highIntervals").innerHTML=line("远端",pair(values.remote,3)+" µV")+line("附近",pair(smooth,3)+" µV");
+ const prev=row[10][key].local, ratio=(prev[1]-prev[0])/(smooth[1]-smooth[0]);
+ text("highRatio","附近区间全宽约为常规复核的 1/"+ratio.toFixed(0)+"。"+(smooth[0]<=0&&smooth[1]>=0?"收紧后仍跨过零，方向未定。":"本项读数方向已分辨。"));
+ const qc=high.width_check.local;
+ text("highWidth",high.width_subboxes.length&&high.width_verified.local?"整体检查未定。把电流范围分成四块，复用同一矩阵复查，各块的区间全宽均达标。":({within:"在整个电流范围内，附近读数的数值区间全宽均达标。",counterexample:"至少一个电流组合的区间全宽超过数值容差。",undetermined:"尚不能确认所有电流组合的区间全宽都达标。"})[qc.status]);
+ text("highDecision",({within:"满足预算",exceeded:"超过预算",undecided:"暂不能判断"})[high.near_6uv]);
+ el("highDecision").className=high.near_6uv==="within"?"good":"bad";
+ text("highWorst",pair(high.worst_abs_uv.local,3)+" µV");
+ const group=data.matched.find(matches), diff=group.targets[1].difference_interval_v.map(x=>x*1e6);
+ const explain={equivalent:"两者在 1 µV 门槛下等效。",abstain:"在 1 µV 门槛下尚不能区分。",left_lower:"在 1 µV 门槛下，1 mm 偏移更小。",right_lower:"在 1 µV 门槛下，3 mm 偏移更小。"};
+ text("highMatch","铜厚和接触不变，附近最坏绝对偏移之差（1 mm 减 3 mm）为 "+pair(diff,3)+" µV。"+explain[group.targets[1].decision]);
+}
+function update(){
+ for(const key of ["width","thickness","drive"])for(const button of el(key).querySelectorAll("button"))button.setAttribute("aria-pressed",+button.dataset.v===state[key]);
+ const rows=data.rows.filter(r=>r[1]===state.thickness&&r[2]===state.contact).sort((a,b)=>a[0]-b[0]);
+ const [a,b]=amps[state.drive],remote=rows.map(r=>a*r[4]+b*r[6]),local=rows.map(r=>a*r[5]+b*r[7]),i=state.width-1;
+ const intervals=rows.map(r=>r[10][driveName[state.drive]]);
+ text("remote",signed(remote[i]));text("local",signed(local[i]));
+ for(const id of ["remote","local"]){
+  const d=intervals[i][id], sign=d[0]>0?1:d[1]<0?-1:0;
+  text(id+"Interval",pair(d));text(id+"Sign",sign===1?"正极性":sign===-1?"负极性":"跨零 · 极性未定");
+  el(id+"Sign").className="mini "+(sign?"":"unclear");
+ }
+ budgets(rows[i]);
+ adaptive(rows[i]);
+ el("copper").setAttribute("d",data.geometry[state.width]);text("wLabel",state.width+" mm");
+ text("geometryNote",state.width===1?"原始铜形":"虚拟改宽 · 未做 DRC");
+ text("sourceLabel",["TP2 → TP1","TP3 → TP1","TP2 + TP3 → TP1","TP2 → TP3"][state.drive]);
+ el("arrow").setAttribute("d",state.drive===3?"M145 73V81M144.5 80L145 81L145.5 80":"M128 77H122M123 76.55L122 77L123 77.45");
+ let out="";for(const [name,[x,y,w]] of Object.entries(data.pads)){
+ const picked=(a&&name==="POWER")||(b&&name==="ANALOG"),small=["top","bottom","center"].includes(state.contact)&&w===3;
+ const cy=y+((name==="POWER"&&small)?({top:-1,bottom:1,center:0}[state.contact]):0);
+ out+='<rect x="'+(x-w/2)+'" y="'+(y-w/2)+'" width="'+w+'" height="'+w+'" fill="'+(w===3?"#f9d679":"#ecf7f4")+'"/>';
+ if(small)out+='<rect x="'+(x-.5)+'" y="'+(cy-.5)+'" width="1" height="1" fill="#a85c2b"/>';
+ if(picked)out+='<circle cx="'+x+'" cy="'+cy+'" r="'+(small?1.1:2.35)+'" stroke="#ff9861" stroke-width=".33" fill="none"/>'}
+ el("pads").innerHTML=out;
+ text("diagnosis",["TP2 注入 100 mA，TP5 电位低于 TP6。切换至模拟端可观察极性反转。","TP3 注入 100 mA，TP5 电位高于 TP6。换回功率端时，电压表接法不变。","TP2、TP3 各注入 100 mA，由 TP1 流出。两路在附近取样处近乎相消，正负号无法分辨。","TP2 注入、TP3 流出各 100 mA，TP1 净电流为零。远端参考点的绝对偏移反而更小。"][state.drive]);
+ bars("remote",remote,intervals,[750,750,1500,10][state.drive]);bars("local",local,intervals,[10,10,10,16][state.drive]);
+ const L=intervals.map(x=>magnitude(x.local)),R=intervals.map(x=>magnitude(x.remote));
+ const apart=arr=>arr[0][0]>arr[2][1]||arr[2][0]>arr[0][1];
+ const first=apart(R)?"从 1 mm 加宽至 3 mm，远端偏移的细网读数减小 "+(100*(1-remote[2]/remote[0])).toFixed(2)+"%，两者区间分离。":"1 mm 与 3 mm 的远端区间重叠，无法按偏移可靠排序。";
+ text("finding",first+(apart(L)?"附近取样的绝对值区间也能分开。":"附近取样的绝对值区间重叠，无法分辨加宽带来的差别。"));
+}
+el("showRefinement").onclick=()=>{Object.assign(state,{width:1,thickness:30,contact:"center"});el("contact").value=state.contact;update()};
+for(const key of ["width","thickness","drive"])for(const button of el(key).querySelectorAll("button"))button.onclick=()=>{state[key]=+button.dataset.v;update()};
+el("contact").onchange=()=>{state.contact=el("contact").value;update()};
+text("count",data.rows.length+" 组已求解");
+let line=(k,v)=>'<div class="statline">'+k+'<b>'+v+'</b></div>';
+const cases3d=["power_only","analog_only","opposed"], caseLabels=["功率","模拟","两路反向"];
+text("solidSize",data.solid_nodes.toLocaleString("zh-CN")+" 个体节点");
+el("solidData").innerHTML=cases3d.map((k,i)=>line(caseLabels[i],data.main_sheet[k].map(x=>signed(x)).join(" / "))).join("");
+el("solidPairs").innerHTML=cases3d.map((k,i)=>line(caseLabels[i],data.solid[k].map(x=>signed(x)).join(" / "))).join("");
+el("highSheet").innerHTML=cases3d.map((k,i)=>line(caseLabels[i],data.sheet_high[k].map(x=>signed(x,4)).join(" / "))).join("");
+el("highSolid").innerHTML=cases3d.map((k,i)=>line(caseLabels[i],data.solid_high[k].map(x=>signed(x,4)).join(" / "))).join("");
+const maxDelta=Math.max(...cases3d.flatMap(k=>data.sheet_high[k].map((x,i)=>Math.abs(x-data.solid_high[k][i])*1000)));
+text("highEvidence",data.high_dofs.toLocaleString("zh-CN")+" 个体自由度，六项与高阶薄片中点最大差约 "+maxDelta.toFixed(2)+" nV。两路同向时附近极性仍未定。模型间的差异不代表实物精度。");
+text("shuntControl","另一组 ADI 公开试验中，"+data.device[1]+" 个读数有 "+data.device[0]+" 个超出理想两端器件的容差范围。该对照没有重建具体焊盘和焊料。");
+el("cornerTable").innerHTML=data.bridge.map(([a,b,v])=>line(a.toFixed(1)+" / "+b.toFixed(1),Math.abs(v)<1e-10?"0.000":signed(v))).join("");
+text("intervalPerformance","原板 C0 从文件建模的中位数 "+data.interval_time[0].toFixed(1)+" ms。常规与高阶区间复核分别额外用时 "+data.interval_time[1].toFixed(1)+" 和 "+data.accuracy_time[0].toFixed(1)+" ms。复用各自矩阵计算同一批 10 万组电流，用时 "+data.interval_time[2].toFixed(1)+" 和 "+data.accuracy_time[1].toFixed(1)+" ms。两个取样点的区间全宽都达标的分别为 "+data.accuracy_time[2].toLocaleString("zh-CN")+" 和 "+data.accuracy_time[3].toLocaleString("zh-CN")+" 组。");
+el("viaRows").innerHTML=["等势孔环","三维铜体","薄壳程序"].map((k,i)=>line(k,data.vias.map(row=>row[i].toFixed(2)).join(" → "))).join("");
+el("windRows").innerHTML=["二维场解","长宽公式","场解换默认铜"].map((k,i)=>line(k,data.coil[i].toFixed(2)+"%")).join("");
+text("tiny",signed(data.tiny)+" nV");
+text("performance","另一块 45,261 节点的共享回流示例，三档网格完整建模中位数 "+(data.timings[0]/1000).toFixed(2)+" 秒。固定版图后，计算十万组双端口电流的中位数 "+data.timings[1].toFixed(1)+" ms，其中 "+data.timings[2].toLocaleString("zh-CN")+" 组通过数值筛查。更改版图需要重新求解。该计时不含解释器启动、写出与绘图。");
+text("version","C0 / "+data.report.slice(0,12)+"   CODE / "+data.codes.slice(0,12));
+update();
+</script></body></html>

@@ -1,0 +1,291 @@
+{
+  "basis_sha256": "f434fa6ccd9663a220f570501f02eb6f91d3ed02e46d613761c9fa56c10609c5",
+  "corner_count": 4,
+  "corners": [
+    {
+      "resistance_ohm": {
+        "RA": 0.0009,
+        "RB": 0.0009
+      },
+      "targets": [
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 0.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            -1.0034965968913341e-09,
+            1.003497319547329e-09
+          ],
+          "witness_interval_v": [
+            0.0,
+            0.0
+          ],
+          "worst_abs_interval_v": [
+            0.0,
+            1.003497319547329e-09
+          ]
+        },
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 2.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            -0.00010000000004119847,
+            0.0
+          ],
+          "witness_interval_v": [
+            -0.00010000000004119847,
+            -9.999999994732616e-05
+          ],
+          "worst_abs_interval_v": [
+            9.999999994732616e-05,
+            0.00010000000004119847
+          ]
+        }
+      ]
+    },
+    {
+      "resistance_ohm": {
+        "RA": 0.0009,
+        "RB": 0.0011
+      },
+      "targets": [
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 2.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            0.0,
+            0.00010000101257563755
+          ],
+          "witness_interval_v": [
+            9.999898740518678e-05,
+            0.00010000101257563755
+          ],
+          "worst_abs_interval_v": [
+            9.999898740518678e-05,
+            0.00010000101257563755
+          ]
+        },
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 2.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            -0.0001022407170708395,
+            0.0
+          ],
+          "witness_interval_v": [
+            -0.0001022407170708395,
+            -0.00010224071697610094
+          ],
+          "worst_abs_interval_v": [
+            0.00010224071697610094,
+            0.0001022407170708395
+          ]
+        }
+      ]
+    },
+    {
+      "resistance_ohm": {
+        "RA": 0.0011,
+        "RB": 0.0009
+      },
+      "targets": [
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 2.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            -0.0001000010124630464,
+            0.0
+          ],
+          "witness_interval_v": [
+            -0.0001000010124630464,
+            -9.99989875162306e-05
+          ],
+          "worst_abs_interval_v": [
+            9.99989875162306e-05,
+            0.0001000010124630464
+          ]
+        },
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 2.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            0.0,
+            9.77592829927029e-05
+          ],
+          "witness_interval_v": [
+            9.775928293880068e-05,
+            9.77592829927029e-05
+          ],
+          "worst_abs_interval_v": [
+            9.775928293880068e-05,
+            9.77592829927029e-05
+          ]
+        }
+      ]
+    },
+    {
+      "resistance_ohm": {
+        "RA": 0.0011,
+        "RB": 0.0011
+      },
+      "targets": [
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 0.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            -1.022056631422863e-09,
+            1.0220574538511971e-09
+          ],
+          "witness_interval_v": [
+            0.0,
+            0.0
+          ],
+          "worst_abs_interval_v": [
+            0.0,
+            1.0220574538511971e-09
+          ]
+        },
+        {
+          "evaluated_currents": 2,
+          "lower_bound_witness_a": {
+            "drive": 2.0
+          },
+          "method": "corners",
+          "signed_outer_interval_v": [
+            0.0,
+            0.00010000000002221588
+          ],
+          "witness_interval_v": [
+            9.999999996773542e-05,
+            0.00010000000002221588
+          ],
+          "worst_abs_interval_v": [
+            9.999999996773542e-05,
+            0.00010000000002221588
+          ]
+        }
+      ]
+    }
+  ],
+  "evaluation_sha256": "6d2c9015e6d86b158c7908d7d66b62be31aabc7733c7bd919377af29603501cb",
+  "format": "pcbphys.dc.resistor-limits/1",
+  "hardware_validation": "not_established",
+  "method": "monotone_energy_update_and_resistor_vertices",
+  "reasons": [],
+  "scope": "worst_absolute_voltage_over_independent_positive_lumped_resistances_and_currents",
+  "specification": {
+    "format": "pcbphys.dc.resistor-range/1",
+    "operating": {
+      "currents_a": {
+        "drive": [
+          0.0,
+          2.0
+        ]
+      },
+      "format": "pcbphys.dc.range/1",
+      "targets": [
+        {
+          "id": "differential",
+          "kind": "observation",
+          "limit_v": 8e-05
+        },
+        {
+          "id": "arm_a",
+          "kind": "kelvin_error",
+          "limit_v": 0.00011
+        }
+      ]
+    },
+    "resistance_ohm": {
+      "RA": [
+        0.0009,
+        0.0011
+      ],
+      "RB": [
+        0.0009,
+        0.0011
+      ]
+    },
+    "source": "Synthetic 0.9 to 1.1 mOhm interval on each upper arm. Independent engineering test, no probability distribution."
+  },
+  "status": "ok",
+  "targets": [
+    {
+      "budget": "exceeded",
+      "id": "differential",
+      "kind": "observation",
+      "limit_v": 8e-05,
+      "lower_bound_witness_a": {
+        "drive": 2.0
+      },
+      "lower_bound_witness_ohm": {
+        "RA": 0.0011,
+        "RB": 0.0009
+      },
+      "signed_outer_interval_v": [
+        -0.0001000010124630464,
+        0.00010000101257563755
+      ],
+      "witness_interval_v": [
+        -0.0001000010124630464,
+        -9.99989875162306e-05
+      ],
+      "worst_abs_interval_v": [
+        9.99989875162306e-05,
+        0.00010000101257563755
+      ]
+    },
+    {
+      "budget": "within",
+      "id": "arm_a",
+      "kind": "kelvin_error",
+      "limit_v": 0.00011,
+      "lower_bound_witness_a": {
+        "drive": 2.0
+      },
+      "lower_bound_witness_ohm": {
+        "RA": 0.0009,
+        "RB": 0.0011
+      },
+      "signed_outer_interval_v": [
+        -0.0001022407170708395,
+        0.00010000000002221588
+      ],
+      "witness_interval_v": [
+        -0.0001022407170708395,
+        -0.00010224071697610094
+      ],
+      "worst_abs_interval_v": [
+        0.00010224071697610094,
+        0.0001022407170708395
+      ]
+    }
+  ],
+  "warnings": [
+    "Ideal area contacts short the covered copper to a single potential",
+    "Bounds assume this geometry, material and contact model. No guaranteed floating-point rounding.",
+    "Check each interval width and sign before use. A valid interval may be too wide for a decision.",
+    "Exceedance establishes a violating combination, not failure at every resistance value.",
+    "The base mesh screen is evaluated only at the reference resistances. No parasitics are inferred."
+  ]
+}

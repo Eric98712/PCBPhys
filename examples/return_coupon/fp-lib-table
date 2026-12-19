@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ReturnPads")(type "KiCad")(uri "${KIPRJMOD}/ReturnPads.pretty")(options "")(descr "Shared-return contact pads"))
+)

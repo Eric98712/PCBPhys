@@ -1,0 +1,193 @@
+{
+  "context": {
+    "affected_reference": null,
+    "coating": null,
+    "net_names": null,
+    "reference_layers": null,
+    "reference_net": null,
+    "signal_layer": null,
+    "type": "explicit"
+  },
+  "family": "coupling",
+  "format": "pcbphys.coupling.result/1",
+  "hardware_validation": "not_established",
+  "intervals": [
+    {
+      "cm_pf_per_m": 7.539433805661111,
+      "fext": null,
+      "gap_mm": 0.27,
+      "index": 0,
+      "k_c": 0.07014538395044774,
+      "k_l": 0.15961960130544472,
+      "length_mm": 12.0,
+      "lm_nh_per_m": 49.94525453432572,
+      "next": null,
+      "offsets_mm": [
+        0.0,
+        0.0
+      ],
+      "sensitivity_abs": {
+        "cm_pf_per_m": 0.00795930355717811,
+        "k_c": 7.170528780046925e-05,
+        "k_l": 0.0003105559467923291,
+        "lm_nh_per_m": 0.11285056276760486
+      },
+      "sources": [],
+      "widths_mm": [
+        0.4,
+        0.24
+      ]
+    }
+  ],
+  "metrics": {
+    "coupled_length_mm": 12.0,
+    "fext": null,
+    "integrated_cm_pf": 0.09047320566793333,
+    "integrated_lm_nh": 0.5993430544119086,
+    "line_lengths_mm": [
+      12.0,
+      12.0
+    ],
+    "max_k_c": 0.07014538395044774,
+    "max_k_l": 0.15961960130544472,
+    "next": null,
+    "sensitivity_abs": {
+      "integrated_cm_pf": 9.551164268613733e-05,
+      "integrated_lm_nh": 0.0013542067532112583,
+      "max_k_c": 7.170528780046925e-05,
+      "max_k_l": 0.0003105559467923291
+    }
+  },
+  "port_order": null,
+  "provenance": {
+    "board_sha256": null,
+    "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+    "input_sha256": "8cd2b70503f69fc17370915e844bc88bd0dea8973d58dfff5294a63e8c4f0d0e",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "shapely": "2.2.0",
+    "version": "0.6.0"
+  },
+  "quality": {
+    "coordinates_mm": null,
+    "detail": null,
+    "diagnostics": {
+      "extent_k_change": 0.00030219165603093123,
+      "extent_matrix_change": 0.0004059488454578551,
+      "max_field_residual": 3.7620107373995165e-15,
+      "mesh_k_change": 1.0275017833724642e-05,
+      "mesh_matrix_change": 9.31695775149043e-05,
+      "shortest_run_h": 60.0
+    },
+    "passed": true,
+    "reasons": [],
+    "section_index": null
+  },
+  "reference_ohm": null,
+  "resolved_stackup": {
+    "er": 4.2,
+    "height_mm": 0.2,
+    "kind": "microstrip",
+    "lower_plies": null,
+    "side_er": null,
+    "source": "user_specified_nominal",
+    "thickness_mm": 0.035,
+    "upper_plies": null
+  },
+  "result_sha256": "021b7e9039462f99fcad3aa850372bb16a1165df61325cbf5ead03ce608aaa9c",
+  "scope": "intrinsic_quasi_static",
+  "sections": [
+    {
+      "c0_f_m": [
+        [
+          4.109203334976171e-11,
+          -5.824321567300236e-12
+        ],
+        [
+          -5.824321567300236e-12,
+          3.2401164151387267e-11
+        ]
+      ],
+      "c_f_m": [
+        [
+          1.2445244814846484e-10,
+          -7.539433805661111e-12
+        ],
+        [
+          -7.539433805661111e-12,
+          9.282732326392265e-11
+        ]
+      ],
+      "field_residual": 3.7620107373995165e-15,
+      "geometry": {
+        "gap_mm": 0.27,
+        "kind": "pair",
+        "length_mm": 12.0,
+        "widths_mm": [
+          0.4,
+          0.24
+        ]
+      },
+      "index": 0,
+      "l_h_m": [
+        [
+          2.778494236710962e-07,
+          4.994525453432572e-08
+        ],
+        [
+          4.994525453432572e-08,
+          3.523761593984554e-07
+        ]
+      ],
+      "sources": []
+    }
+  ],
+  "specification": {
+    "coating": null,
+    "format": "pcbphys.coupling/1",
+    "kicad": null,
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "intrinsic",
+    "reference_ohm": null,
+    "sections": [
+      {
+        "gap_mm": 0.27,
+        "kind": "pair",
+        "length_mm": 12.0,
+        "widths_mm": [
+          0.4,
+          0.24
+        ]
+      }
+    ],
+    "settings": {
+      "coupling_atol": 0.001,
+      "extent_h": 96.0,
+      "matrix_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.01
+    },
+    "stackup": {
+      "er": 4.2,
+      "height_mm": 0.2,
+      "kind": "microstrip",
+      "lower_plies": null,
+      "side_er": null,
+      "source": "user_specified_nominal",
+      "thickness_mm": 0.035,
+      "upper_plies": null
+    },
+    "sweep": null
+  },
+  "status": "ok",
+  "sweep": null,
+  "warnings": [
+    "Ideal continuous reference, quasi-static fields. No conductor loss, end fringing, bends, vias, pads or active devices.",
+    "Bare conductors. Solder mask is omitted unless explicitly specified.",
+    "Integrated mutual terms are distributed geometry indicators, not lumped circuit elements.",
+    "Sensitivity reports changes under numerical checks. It excludes model error and material tolerances."
+  ]
+}

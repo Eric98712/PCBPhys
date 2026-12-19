@@ -1,0 +1,40 @@
+{
+  "actual_time_s": 2.499969938374562e-09,
+  "case": "buried-4-odd-dense",
+  "csxcad": "0.7.0",
+  "end_criteria": 1e-12,
+  "format": "pcbphys.multilayer.fdtd/1",
+  "geometry": {
+    "cells": [
+      205,
+      99,
+      56
+    ],
+    "centre_pitch_mm": 1.0,
+    "dx_mm": 0.15,
+    "half_mm": 15.0,
+    "layers": 4,
+    "lower_er": 4.2,
+    "lower_mm": 0.2,
+    "mesh": "dense",
+    "mode": "odd",
+    "probe_offsets_mm": [
+      3.0,
+      6.0
+    ],
+    "symmetry": "PEC",
+    "thickness_mm": 0.035,
+    "upper_and_side_er": 4.2,
+    "upper_mm": 0.2,
+    "wall_mm": 3.0,
+    "width_mm": 0.24
+  },
+  "iterations": 69780,
+  "npz_sha256": "aa8978fa610e572993d91d678d88928476249c9a27addc0dd25a7dc1ae25a30c",
+  "openems": "0.37.0",
+  "reached_time_limit": true,
+  "script_sha256": "2cb9c9a4d017e610cd6485501d9921ab804774ea96f0c94e757dbb9d1794f465",
+  "time_limit_s": 2.5e-09,
+  "time_step_s": 3.582645368837148e-14,
+  "xml_sha256": "93ea0459c7cf2b8b6a4ed190322a77b0690dbd39b2bddff52ba04f7e758216b7"
+}

@@ -1,0 +1,8 @@
+{
+  "format": "pcbphys.loop.compare/1",
+  "margin_nh": 0.05,
+  "scenarios": [
+    {"id": "thin", "height_scale": 0.9},
+    {"id": "copper_midplane", "height_scale": 1.175}
+  ]
+}

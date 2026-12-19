@@ -1,0 +1,1615 @@
+{
+  "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+  "fields_sha256": "b0da950def7038460114681a474ed1b8af9d99eadc8abff6afe3f7d72e1f1d4c",
+  "format": "pcbphys.feedback.reference/1",
+  "hardware_validation": "not_established",
+  "p2_expm": [
+    {
+      "bare": {
+        "baseline": {
+          "frequency_hz": 1850000000.0,
+          "peak_abs": 0.06393002580726799
+        },
+        "candidate": {
+          "frequency_hz": 2150000000.0,
+          "peak_abs": 0.04322235776264502
+        },
+        "delta": -0.02070766804462297
+      },
+      "coated": {
+        "baseline": {
+          "frequency_hz": 1850000000.0,
+          "peak_abs": 0.047739741649966014
+        },
+        "candidate": {
+          "frequency_hz": 2150000000.0,
+          "peak_abs": 0.07475101344339036
+        },
+        "delta": 0.027011271793424343
+      },
+      "n": 5,
+      "points": 961
+    },
+    {
+      "bare": {
+        "baseline": {
+          "frequency_hz": 1850000000.0,
+          "peak_abs": 0.06394947379865808
+        },
+        "candidate": {
+          "frequency_hz": 2150000000.0,
+          "peak_abs": 0.043138024346127554
+        },
+        "delta": -0.020811449452530523
+      },
+      "coated": {
+        "baseline": {
+          "frequency_hz": 1850000000.0,
+          "peak_abs": 0.047740489595809524
+        },
+        "candidate": {
+          "frequency_hz": 2150000000.0,
+          "peak_abs": 0.0747086147715912
+        },
+        "delta": 0.026968125175781676
+      },
+      "n": 9,
+      "points": 961
+    },
+    {
+      "bare": {
+        "baseline": {
+          "frequency_hz": 1850000000.0,
+          "peak_abs": 0.06395519093745299
+        },
+        "candidate": {
+          "frequency_hz": 2150000000.0,
+          "peak_abs": 0.04312003395271291
+        },
+        "delta": -0.020835156984740075
+      },
+      "coated": {
+        "baseline": {
+          "frequency_hz": 1850000000.0,
+          "peak_abs": 0.047742453087986754
+        },
+        "candidate": {
+          "frequency_hz": 2150000000.0,
+          "peak_abs": 0.07469925813566007
+        },
+        "delta": 0.026956805047673317
+      },
+      "n": 14,
+      "points": 961
+    }
+  ],
+  "result_sha256": "6b6f405e910a79518bd8d44aa9cad60eba2428e1f48877d1005cc14395dd4daa",
+  "reversal": [
+    {
+      "comparison": {
+        "additional_coatings": [
+          {
+            "er": 3.4,
+            "model": "rectangular_conformal",
+            "source": "Assumed 15 um",
+            "thickness_mm": 0.015
+          }
+        ],
+        "allow_length_change": false,
+        "baseline_input_sha256": "48169131cad75a828c74781751bf5814da710f1b7351a9bd3b7ffb50659617b8",
+        "candidate_conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 12,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 61,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "candidate_input_sha256": "a6db4658a26eab52bc66740dca9b084a3adf95ab4baf5e77127a4e80f578ae9b",
+        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 12,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 61,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "format": "pcbphys.coupling.comparison/1",
+        "hardware_validation": "not_established",
+        "metric": "next",
+        "metrics": null,
+        "quality": {
+          "passed": false,
+          "reasons": [
+            "scenario_reversal"
+          ]
+        },
+        "result_sha256": "cb0dd9d27c76eca79efdd035d2e7292a28aa08fd2bd3cbcb7cc40961cb9da56a",
+        "scenarios": [
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "48169131cad75a828c74781751bf5814da710f1b7351a9bd3b7ffb50659617b8",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 7.15702383914114e-05,
+                "value": 0.06392303577537856
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "a8324120f11175651b89ed4b9c00d059ca0af9cea97f864c2cae2976d89b7d8b",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "a6db4658a26eab52bc66740dca9b084a3adf95ab4baf5e77127a4e80f578ae9b",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 9.443781873799138e-05,
+                "value": 0.04315563911648309
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "02b1e6a77e58e31d0d0abf13bf452981ba9b2e2f2f7008d9f60aaa495788e645",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.00016600805712940276,
+              "delta": -0.020767396658895466,
+              "direction": "lower"
+            },
+            "coating": null,
+            "reasons": []
+          },
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "9f7eb9db10c3124491421072ee3c71798309662289becc37be7a05d379226dbe",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 0.0002451319109360657,
+                "value": 0.047703919035773076
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "a02c7fb3294bb083f7924e0df4ef9123b465dd703ba09970b685d952a72b1c8e",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "5a411aeb8d8aefb356d0e8d5552ad606a235756917ab45387ccb68e51bff8af1",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 0.00028188923693274665,
+                "value": 0.0747446076280346
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "5e5fa808b80c0985467e059e45cfebabebdc0980385aeb6c119c4a78909bc9fa",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.0005270211478688124,
+              "delta": 0.027040688592261525,
+              "direction": "higher"
+            },
+            "coating": {
+              "er": 3.4,
+              "model": "rectangular_conformal",
+              "source": "Assumed 15 um",
+              "thickness_mm": 0.015
+            },
+            "reasons": []
+          }
+        ],
+        "scope": "Candidate minus baseline, same stated assumptions. Only the finite listed scenarios were checked. Differences exceeding numerical sensitivity do not establish physical accuracy. Explicit geometry requires caller-verified path identity.",
+        "status": "abstain",
+        "units": "1"
+      },
+      "n": 12,
+      "points": 61
+    },
+    {
+      "comparison": {
+        "additional_coatings": [
+          {
+            "er": 3.4,
+            "model": "rectangular_conformal",
+            "source": "Assumed 15 um",
+            "thickness_mm": 0.015
+          }
+        ],
+        "allow_length_change": false,
+        "baseline_input_sha256": "4c730368e7573789bd9798c336edde57e6173d5f5598e2f2b701cac521c71299",
+        "candidate_conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 12,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 961,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "candidate_input_sha256": "38399e72329f604881c5f1de3b314dadc2856344a7543588d87873cb6a54ba46",
+        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 12,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 961,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "format": "pcbphys.coupling.comparison/1",
+        "hardware_validation": "not_established",
+        "metric": "next",
+        "metrics": null,
+        "quality": {
+          "passed": false,
+          "reasons": [
+            "scenario_reversal"
+          ]
+        },
+        "result_sha256": "c9b8e4bb29d8d21dd19e485c39584cf9e3866cd29e06dde6ba8d4f0f7031d346",
+        "scenarios": [
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "4c730368e7573789bd9798c336edde57e6173d5f5598e2f2b701cac521c71299",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 7.15702383914114e-05,
+                "value": 0.06392303577537856
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "a73efc804fec8fd853a49e9192fe2a6800c04dd9c17d8f9dff88504c640667af",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "38399e72329f604881c5f1de3b314dadc2856344a7543588d87873cb6a54ba46",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 9.443781873799138e-05,
+                "value": 0.04315563911648309
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "003146a634aa5a473f9a8f7c33bfcae553f0d931bfdf035541668cd7760d3d8a",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.00016600805712940276,
+              "delta": -0.020767396658895466,
+              "direction": "lower"
+            },
+            "coating": null,
+            "reasons": []
+          },
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "d9e200ae7328b6661ed07944e0bcf980048eb4b02e64f6bec08d4a1374a25e2d",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 0.0002451319109360657,
+                "value": 0.047703919035773076
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "1126a03f5c0260d2ab49b7d27f20f167dced189f293f3dba9932def491c7a6fa",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "5e5f882814dd4f75100ddee15a3d6161806effbc0c27c3d3c58ac144e645856e",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 0.00028188923693274665,
+                "value": 0.0747446076280346
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "cd20139f31c258d912bced94e9a14ed138debfef0bfde66a82640effa160dc4e",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.0005270211478688124,
+              "delta": 0.027040688592261525,
+              "direction": "higher"
+            },
+            "coating": {
+              "er": 3.4,
+              "model": "rectangular_conformal",
+              "source": "Assumed 15 um",
+              "thickness_mm": 0.015
+            },
+            "reasons": []
+          }
+        ],
+        "scope": "Candidate minus baseline, same stated assumptions. Only the finite listed scenarios were checked. Differences exceeding numerical sensitivity do not establish physical accuracy. Explicit geometry requires caller-verified path identity.",
+        "status": "abstain",
+        "units": "1"
+      },
+      "n": 12,
+      "points": 961
+    },
+    {
+      "comparison": {
+        "additional_coatings": [
+          {
+            "er": 3.4,
+            "model": "rectangular_conformal",
+            "source": "Assumed 15 um",
+            "thickness_mm": 0.015
+          }
+        ],
+        "allow_length_change": false,
+        "baseline_input_sha256": "8949ddb7a4a932546e04fd997a0f1b4f552d7e85a2004b0829167168f910b482",
+        "candidate_conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 18,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 961,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "candidate_input_sha256": "be98db1f6af24b2b61f55f3344bd18f70d7678b66e7fa62fdca0d761730308df",
+        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 18,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 961,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "format": "pcbphys.coupling.comparison/1",
+        "hardware_validation": "not_established",
+        "metric": "next",
+        "metrics": null,
+        "quality": {
+          "passed": false,
+          "reasons": [
+            "scenario_reversal"
+          ]
+        },
+        "result_sha256": "c027d46e189e72e04afc1e93b34ac4b43d5ab9cf6daa411b2b09ab8854b1a1ac",
+        "scenarios": [
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "8949ddb7a4a932546e04fd997a0f1b4f552d7e85a2004b0829167168f910b482",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 5.7433985153386233e-05,
+                "value": 0.06392347558078068
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "ca1e560cf1b86f29c5e690119a96f2abd2516ba3dce5a4e2eecf29b512cc7b34",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "be98db1f6af24b2b61f55f3344bd18f70d7678b66e7fa62fdca0d761730308df",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 8.021818201834927e-05,
+                "value": 0.04315453719838051
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "04a09e1fba1e50e4717efb17907591eb13f46ae8a1eda45ea990c614ba241f3d",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.0001376521671717355,
+              "delta": -0.020768938382400168,
+              "direction": "lower"
+            },
+            "coating": null,
+            "reasons": []
+          },
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "ab3bd72d8f0f21c26aab94b291de7943568d9871dfd221c1b965543681158c64",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 0.0001395473061830923,
+                "value": 0.04771100663147421
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "201cfb5b97ebcaef3627b0f7db451c4a57fbc81b980957efbc724c77c6cf7bf2",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "7a2b6f935762d859b0d19381e00c91688f6338d837df31606d270a87bd3cdcc9",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 0.0001677576623885691,
+                "value": 0.07473127390694534
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "6864ceb5c440fdec41dbe7b672d6587e4068aa2cdb4bf80c57a421f3e56b15c5",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.0003073049685716614,
+              "delta": 0.027020267275471126,
+              "direction": "higher"
+            },
+            "coating": {
+              "er": 3.4,
+              "model": "rectangular_conformal",
+              "source": "Assumed 15 um",
+              "thickness_mm": 0.015
+            },
+            "reasons": []
+          }
+        ],
+        "scope": "Candidate minus baseline, same stated assumptions. Only the finite listed scenarios were checked. Differences exceeding numerical sensitivity do not establish physical accuracy. Explicit geometry requires caller-verified path identity.",
+        "status": "abstain",
+        "units": "1"
+      },
+      "n": 18,
+      "points": 961
+    },
+    {
+      "comparison": {
+        "additional_coatings": [
+          {
+            "er": 3.4,
+            "model": "rectangular_conformal",
+            "source": "Assumed 15 um",
+            "thickness_mm": 0.015
+          }
+        ],
+        "allow_length_change": false,
+        "baseline_input_sha256": "afea3f4b7217fc0b053046c99b7af34080ccfcf84b9e81180aa8e0f422db7d7f",
+        "candidate_conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 28,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 3841,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "candidate_input_sha256": "a47c93cb235b3fab32df28d6c468e9c869b8c041d89b09e6ddfad4960ea25427",
+        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "conditions": {
+          "coating": null,
+          "format": "pcbphys.coupling/1",
+          "kicad": null,
+          "loss": {
+            "model": "lossless"
+          },
+          "reference_ohm": 50.0,
+          "settings": {
+            "coupling_atol": 0.001,
+            "extent_h": 96.0,
+            "matrix_rtol": 0.015,
+            "resolution": 28,
+            "scattering_atol": 0.01
+          },
+          "stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": null,
+            "side_er": null,
+            "source": "user_specified_nominal",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "sweep": {
+            "points": 3841,
+            "start_hz": 1850000000.0,
+            "stop_hz": 2150000000.0
+          }
+        },
+        "format": "pcbphys.coupling.comparison/1",
+        "hardware_validation": "not_established",
+        "metric": "next",
+        "metrics": null,
+        "quality": {
+          "passed": false,
+          "reasons": [
+            "scenario_reversal"
+          ]
+        },
+        "result_sha256": "51da8a238f235f691af11765a3be1cba18793f2d3f9cc2f11d6f1a8378bb174b",
+        "scenarios": [
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "afea3f4b7217fc0b053046c99b7af34080ccfcf84b9e81180aa8e0f422db7d7f",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 5.42021750527697e-05,
+                "value": 0.06392357603690661
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "cb60f6cd0f3c4d97e065ef4c39f129720f595a07f6c54f0cddcb1172074fd615",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": null,
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "a47c93cb235b3fab32df28d6c468e9c869b8c041d89b09e6ddfad4960ea25427",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 7.696253435931096e-05,
+                "value": 0.043154292061590764
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "1ac12b503e4678f0fcc9e8fea37151f2d51d171d3294a6d4aaa57b615c49c497",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.00013116470941208067,
+              "delta": -0.02076928397531585,
+              "direction": "lower"
+            },
+            "coating": null,
+            "reasons": []
+          },
+          {
+            "baseline": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "700e01bf01e48d0491a35d2477cdfbe2e2023cdfcd24f121b9ffd42b5063843a",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-44",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 1850000000.0,
+                "sensitivity_abs": 8.48273420791072e-05,
+                "value": 0.04771297204828337
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "21d4b9306f5953895a59c8e71f26a8f6458794f350e8ff9c4f0378b39340d74c",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "candidate": {
+              "affected_reference": null,
+              "board_sha256": null,
+              "context": {
+                "affected_reference": null,
+                "coating": {
+                  "er": 3.4,
+                  "model": "rectangular_conformal",
+                  "source": "Assumed 15 um",
+                  "thickness_mm": 0.015
+                },
+                "net_names": null,
+                "reference_layers": null,
+                "reference_net": null,
+                "signal_layer": null,
+                "type": "explicit"
+              },
+              "coordinates_mm": null,
+              "input_sha256": "bf2f66dafeee3cf822555cc1079ab6c13c6bc8031a2f9292949a5dd578159da8",
+              "line_lengths_mm": [
+                50.0,
+                80.0
+              ],
+              "name": "length-46",
+              "port_geometry": null,
+              "readout": {
+                "frequency_hz": 2150000000.0,
+                "sensitivity_abs": 0.00010867888378982343,
+                "value": 0.07472761633584661
+              },
+              "reasons": [],
+              "resolved_stackup": {
+                "er": 4.2,
+                "height_mm": 0.2,
+                "kind": "microstrip",
+                "lower_plies": null,
+                "side_er": null,
+                "source": "user_specified_nominal",
+                "thickness_mm": 0.035,
+                "upper_plies": null
+              },
+              "result_sha256": "b57d0f9044297f67d51da1ab1b9a379716f120b7d342030934b74405dfd1c3a9",
+              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "status": "ok"
+            },
+            "change": {
+              "combined_sensitivity_abs": 0.00019350622586893063,
+              "delta": 0.02701464428756324,
+              "direction": "higher"
+            },
+            "coating": {
+              "er": 3.4,
+              "model": "rectangular_conformal",
+              "source": "Assumed 15 um",
+              "thickness_mm": 0.015
+            },
+            "reasons": []
+          }
+        ],
+        "scope": "Candidate minus baseline, same stated assumptions. Only the finite listed scenarios were checked. Differences exceeding numerical sensitivity do not establish physical accuracy. Explicit geometry requires caller-verified path identity.",
+        "status": "abstain",
+        "units": "1"
+      },
+      "n": 28,
+      "points": 3841
+    }
+  ],
+  "scope": "Two constructed 50 ohm comparisons. The 44/46 mm example was selected from a grid search, not a prevalence estimate or hardware validation. Independent P2 plus exponentials share the piecewise line approximation.",
+  "spacing": {
+    "additional_coatings": [
+      {
+        "er": 3.4,
+        "model": "rectangular_conformal",
+        "source": "Assumed 15 um",
+        "thickness_mm": 0.015
+      }
+    ],
+    "allow_length_change": false,
+    "baseline_input_sha256": "b7bedd661abb6e60d302e2fb444da8ca65e80f572bf0f6233a9f0523c09e1349",
+    "candidate_conditions": {
+      "coating": null,
+      "format": "pcbphys.coupling/1",
+      "kicad": {
+        "clearance_mm": 1.5,
+        "nets": [
+          "AGG",
+          "VIC"
+        ],
+        "port_inset_mm": 0.0,
+        "reference_net": "GND",
+        "side_er": null,
+        "signal_layer": "F.Cu"
+      },
+      "loss": {
+        "model": "lossless"
+      },
+      "reference_ohm": 50.0,
+      "settings": {
+        "coupling_atol": 0.001,
+        "extent_h": 96.0,
+        "matrix_rtol": 0.015,
+        "resolution": 12,
+        "scattering_atol": 0.01
+      },
+      "stackup": "from_board",
+      "sweep": {
+        "points": 161,
+        "start_hz": 0.0,
+        "stop_hz": 2000000000.0
+      }
+    },
+    "candidate_input_sha256": "053b4335b6aa0e2cb0daca7c36a7486a9c194821e05b6b35410a66dc284365db",
+    "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+    "conditions": {
+      "coating": null,
+      "format": "pcbphys.coupling/1",
+      "kicad": {
+        "clearance_mm": 1.5,
+        "nets": [
+          "AGG",
+          "VIC"
+        ],
+        "port_inset_mm": 0.0,
+        "reference_net": "GND",
+        "side_er": null,
+        "signal_layer": "F.Cu"
+      },
+      "loss": {
+        "model": "lossless"
+      },
+      "reference_ohm": 50.0,
+      "settings": {
+        "coupling_atol": 0.001,
+        "extent_h": 96.0,
+        "matrix_rtol": 0.015,
+        "resolution": 12,
+        "scattering_atol": 0.01
+      },
+      "stackup": "from_board",
+      "sweep": {
+        "points": 161,
+        "start_hz": 0.0,
+        "stop_hz": 2000000000.0
+      }
+    },
+    "format": "pcbphys.coupling.comparison/1",
+    "hardware_validation": "not_established",
+    "metric": "next",
+    "metrics": {
+      "delta_max": -0.05661804619857781,
+      "delta_min": -0.0617714169090033,
+      "direction": "lower"
+    },
+    "quality": {
+      "passed": true,
+      "reasons": []
+    },
+    "result_sha256": "35c1dfbc0f03294208e5f2e4cce42a238f475dcc47842e8f891343f2555b58b8",
+    "scenarios": [
+      {
+        "baseline": {
+          "affected_reference": null,
+          "board_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
+          "context": {
+            "affected_reference": null,
+            "coating": null,
+            "net_names": [
+              "AGG",
+              "VIC"
+            ],
+            "reference_layers": [
+              "In1.Cu"
+            ],
+            "reference_net": "GND",
+            "signal_layer": "F.Cu",
+            "type": "kicad"
+          },
+          "coordinates_mm": null,
+          "input_sha256": "b7bedd661abb6e60d302e2fb444da8ca65e80f572bf0f6233a9f0523c09e1349",
+          "line_lengths_mm": [
+            12.0,
+            80.0
+          ],
+          "name": "partial-4",
+          "port_geometry": [
+            1.0,
+            0.0,
+            -34.0,
+            12.0,
+            46.0
+          ],
+          "readout": {
+            "frequency_hz": 2000000000.0,
+            "sensitivity_abs": 0.0001503027130265433,
+            "value": 0.08225380524110242
+          },
+          "reasons": [],
+          "resolved_stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
+          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "status": "ok"
+        },
+        "candidate": {
+          "affected_reference": null,
+          "board_sha256": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
+          "context": {
+            "affected_reference": null,
+            "coating": null,
+            "net_names": [
+              "AGG",
+              "VIC"
+            ],
+            "reference_layers": [
+              "In1.Cu"
+            ],
+            "reference_net": "GND",
+            "signal_layer": "F.Cu",
+            "type": "kicad"
+          },
+          "coordinates_mm": null,
+          "input_sha256": "053b4335b6aa0e2cb0daca7c36a7486a9c194821e05b6b35410a66dc284365db",
+          "line_lengths_mm": [
+            12.0,
+            80.0
+          ],
+          "name": "partial-4-wide",
+          "port_geometry": [
+            1.0,
+            0.0,
+            -34.0,
+            12.0,
+            46.0
+          ],
+          "readout": {
+            "frequency_hz": 2000000000.0,
+            "sensitivity_abs": 0.00014167092962304056,
+            "value": 0.025635759042524606
+          },
+          "reasons": [],
+          "resolved_stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
+          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "status": "ok"
+        },
+        "change": {
+          "combined_sensitivity_abs": 0.0002919736426495839,
+          "delta": -0.05661804619857781,
+          "direction": "lower"
+        },
+        "coating": null,
+        "reasons": []
+      },
+      {
+        "baseline": {
+          "affected_reference": null,
+          "board_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
+          "context": {
+            "affected_reference": null,
+            "coating": {
+              "er": 3.4,
+              "model": "rectangular_conformal",
+              "source": "Assumed 15 um",
+              "thickness_mm": 0.015
+            },
+            "net_names": [
+              "AGG",
+              "VIC"
+            ],
+            "reference_layers": [
+              "In1.Cu"
+            ],
+            "reference_net": "GND",
+            "signal_layer": "F.Cu",
+            "type": "kicad"
+          },
+          "coordinates_mm": null,
+          "input_sha256": "3bcc159b98739b757e904c2f7d3b295e31f8331e36e28748be775fa4d121e114",
+          "line_lengths_mm": [
+            12.0,
+            80.0
+          ],
+          "name": "partial-4",
+          "port_geometry": [
+            1.0,
+            0.0,
+            -34.0,
+            12.0,
+            46.0
+          ],
+          "readout": {
+            "frequency_hz": 2000000000.0,
+            "sensitivity_abs": 0.0002066264910439123,
+            "value": 0.08852703093921979
+          },
+          "reasons": [],
+          "resolved_stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "result_sha256": "8035ba5862dafd4e0fb094a17f318566e47a638163b00596520cd0132fd7fb3d",
+          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "status": "ok"
+        },
+        "candidate": {
+          "affected_reference": null,
+          "board_sha256": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
+          "context": {
+            "affected_reference": null,
+            "coating": {
+              "er": 3.4,
+              "model": "rectangular_conformal",
+              "source": "Assumed 15 um",
+              "thickness_mm": 0.015
+            },
+            "net_names": [
+              "AGG",
+              "VIC"
+            ],
+            "reference_layers": [
+              "In1.Cu"
+            ],
+            "reference_net": "GND",
+            "signal_layer": "F.Cu",
+            "type": "kicad"
+          },
+          "coordinates_mm": null,
+          "input_sha256": "895028a8c0098bfa71dd527c40f27dc7f32ad818efedf4654364653024b3efab",
+          "line_lengths_mm": [
+            12.0,
+            80.0
+          ],
+          "name": "partial-4-wide",
+          "port_geometry": [
+            1.0,
+            0.0,
+            -34.0,
+            12.0,
+            46.0
+          ],
+          "readout": {
+            "frequency_hz": 2000000000.0,
+            "sensitivity_abs": 0.00015849015227420752,
+            "value": 0.026755614030216496
+          },
+          "reasons": [],
+          "resolved_stackup": {
+            "er": 4.2,
+            "height_mm": 0.2,
+            "kind": "microstrip",
+            "lower_plies": [
+              {
+                "er": 4.2,
+                "height_mm": 0.2
+              }
+            ],
+            "side_er": null,
+            "source": "KiCad setup.stackup; dielectric plies listed outward from trace",
+            "thickness_mm": 0.035,
+            "upper_plies": null
+          },
+          "result_sha256": "9e37aa90013328f864a1f747c47590c5d80f725096233129d34395204dbaa44e",
+          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "status": "ok"
+        },
+        "change": {
+          "combined_sensitivity_abs": 0.0003651166433181198,
+          "delta": -0.0617714169090033,
+          "direction": "lower"
+        },
+        "coating": {
+          "er": 3.4,
+          "model": "rectangular_conformal",
+          "source": "Assumed 15 um",
+          "thickness_mm": 0.015
+        },
+        "reasons": []
+      }
+    ],
+    "scope": "Candidate minus baseline, same stated assumptions. Only the finite listed scenarios were checked. Differences exceeding numerical sensitivity do not establish physical accuracy. Explicit geometry requires caller-verified path identity.",
+    "status": "ok",
+    "units": "1"
+  },
+  "summary": {
+    "bare": {
+      "default_delta": -0.020767396658895466,
+      "default_vs_independent_max_peak_abs": 3.560516377017903e-05,
+      "independent_delta": -0.020835156984740075,
+      "independent_last_change_abs": 2.3707532209552018e-05,
+      "refined_delta": -0.02076928397531585
+    },
+    "coated": {
+      "default_delta": 0.027040688592261525,
+      "default_vs_independent_max_peak_abs": 4.534949237453012e-05,
+      "independent_delta": 0.026956805047673317,
+      "independent_last_change_abs": 1.1320128108359417e-05,
+      "refined_delta": 0.02701464428756324
+    }
+  }
+}

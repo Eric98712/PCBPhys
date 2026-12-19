@@ -1,0 +1,25 @@
+{
+  "agreement_tolerance_nh": 0.1,
+  "calibration": "Symmetric full-domain S matrix from U/I probes. Numerical replay only.",
+  "extraction_tolerance_nh": 0.01,
+  "format": "pcbphys.loop.observe/1",
+  "max_hz": 500000000.0,
+  "min_hz": 100000000.0,
+  "pairs": [
+    {
+      "id": "full_domain_2_cells",
+      "left": {
+        "path": "two_port_slot.s2p",
+        "sha256": "59ffb806692ef5d2aaede018c7eae3109c9ad75cef5ac1d05d3c3bb84eeac236"
+      },
+      "right": {
+        "path": "two_port_solid.s2p",
+        "sha256": "110934df337b3863f84afddd77ef645c1e88605b8b6e82dfd980a2e81de3323c"
+      }
+    }
+  ],
+  "prediction_sha256": "f03951f5b377f58d4e3133f170ee26f9c12d204a744312b7aec3edf6d9a17a93",
+  "provenance": "numerical",
+  "reference_planes": "50 ohm lumped terminals at x = +9 and -9 mm. No de-embedding.",
+  "source": "openEMS 0.37.0, symmetric 18 mm uniform synthetic fixture, 2 cells through substrate."
+}

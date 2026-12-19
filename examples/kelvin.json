@@ -1,0 +1,39 @@
+{
+  "format": "pcbphys.dc/1",
+  "name": "Kelvin take-off distance with two parallel resistors",
+  "layers": [{"id":"F.Cu","z_mm":0,"thickness_um":35}],
+  "copper": [
+    {"layer":"F.Cu","net":"BUS_IN","outline_mm":[[0,0],[10,0],[10,5],[0,5]]},
+    {"layer":"F.Cu","net":"BUS_OUT","outline_mm":[[12,0],[22,0],[22,5],[12,5]]}
+  ],
+  "contacts": [
+    {"id":"F+","layer":"F.Cu","net":"BUS_IN","edge_mm":[[0,0],[0,5]]},
+    {"id":"F-","layer":"F.Cu","net":"BUS_OUT","edge_mm":[[22,0],[22,5]]},
+    {"id":"R+","layer":"F.Cu","net":"BUS_IN","edge_mm":[[10,0],[10,5]]},
+    {"id":"R-","layer":"F.Cu","net":"BUS_OUT","edge_mm":[[12,0],[12,5]]}
+  ],
+  "resistors": [
+    {"id":"SHUNT","positive":"R+","negative":"R-","resistance_ohm":0.001,
+     "source":"Synthetic 1 mOhm reference, ideal end electrodes"},
+    {"id":"BYPASS","positive":"R+","negative":"R-","resistance_ohm":0.009,
+     "source":"Synthetic bypass to test actual shunt-current normalization"}
+  ],
+  "probes": [
+    {"id":"NEAR+","layer":"F.Cu","net":"BUS_IN","at_mm":[9.9,2.5]},
+    {"id":"NEAR-","layer":"F.Cu","net":"BUS_OUT","at_mm":[12.1,2.5]},
+    {"id":"FAR+","layer":"F.Cu","net":"BUS_IN","at_mm":[9,2.5]},
+    {"id":"FAR-","layer":"F.Cu","net":"BUS_OUT","at_mm":[13,2.5]}
+  ],
+  "ports": [{"id":"drive","positive":"F+","negative":"F-"}],
+  "observations": [
+    {"id":"terminal","positive":"R+","negative":"R-","kelvin":{"resistor":"SHUNT"}},
+    {"id":"near","positive":"NEAR+","negative":"NEAR-","kelvin":{"resistor":"SHUNT"}},
+    {"id":"far","positive":"FAR+","negative":"FAR-","kelvin":{"resistor":"SHUNT"}}
+  ],
+  "cases": [
+    {"id":"load","currents_a":{"drive":2}},
+    {"id":"reversal","currents_a":{"drive":-2}},
+    {"id":"zero","currents_a":{"drive":0}}
+  ],
+  "settings":{"max_edge_mm":0.65,"levels":2}
+}

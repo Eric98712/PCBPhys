@@ -1,0 +1,82 @@
+{
+  "currents_a": {
+    "drive": [
+      -2.0,
+      2.0
+    ]
+  },
+  "format": "pcbphys.dc.range.result/1",
+  "range_sha256": "f8663eb163eb388808c2cf0fc524871fef4519e19110df9a3224d003fccb6fca",
+  "reasons": [],
+  "result_sha256": "c30adf58155ad6a4e807a843ac45e23c110f432a5d287ce7d92bd4b8421407a7",
+  "scope": "selected_linear_outputs_on_two_discrete_meshes",
+  "status": "ok",
+  "targets": [
+    {
+      "budget": null,
+      "coarse_worst_abs_v": 0.0018394057142857433,
+      "id": "near",
+      "kind": "observation",
+      "limit_v": null,
+      "max_currents_a": {
+        "drive": 2.0
+      },
+      "max_mesh_change_v": 1.2858637765678083e-16,
+      "max_mesh_excess_v": 0.0,
+      "max_v": 0.0018394057142858719,
+      "mesh_passed": true,
+      "mesh_witness_a": {
+        "drive": 0.0
+      },
+      "min_currents_a": {
+        "drive": -2.0
+      },
+      "min_v": -0.0018394057142858719,
+      "worst_abs_v": 0.0018394057142858719
+    },
+    {
+      "budget": "within",
+      "coarse_worst_abs_v": 3.940571428571516e-05,
+      "id": "near",
+      "kind": "kelvin_error",
+      "limit_v": 5e-05,
+      "max_currents_a": {
+        "drive": 2.0
+      },
+      "max_mesh_change_v": 2.3852447794681098e-18,
+      "max_mesh_excess_v": 0.0,
+      "max_v": 3.940571428571755e-05,
+      "mesh_passed": true,
+      "mesh_witness_a": {
+        "drive": 0.0
+      },
+      "min_currents_a": {
+        "drive": -2.0
+      },
+      "min_v": -3.940571428571755e-05,
+      "worst_abs_v": 3.940571428571755e-05
+    },
+    {
+      "budget": "exceeded",
+      "coarse_worst_abs_v": 0.0003940571428571499,
+      "id": "far",
+      "kind": "kelvin_error",
+      "limit_v": 5e-05,
+      "max_currents_a": {
+        "drive": 2.0
+      },
+      "max_mesh_change_v": 2.42861286636753e-17,
+      "max_mesh_excess_v": 0.0,
+      "max_v": 0.0003940571428571742,
+      "mesh_passed": true,
+      "mesh_witness_a": {
+        "drive": 0.0
+      },
+      "min_currents_a": {
+        "drive": -2.0
+      },
+      "min_v": -0.0003940571428571742,
+      "worst_abs_v": 0.0003940571428571742
+    }
+  ]
+}

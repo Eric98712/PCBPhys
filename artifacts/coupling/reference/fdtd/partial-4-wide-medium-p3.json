@@ -1,0 +1,74 @@
+{
+  "actual_time_s": 3.749977233732108e-09,
+  "case": "partial-4-wide",
+  "csxcad": "0.7.0",
+  "driven_port": 3,
+  "end_criteria": 1e-10,
+  "format": "pcbphys.coupling.extra-drive/1",
+  "geometry": {
+    "er": 4.2,
+    "grid_points": [
+      345,
+      80,
+      32
+    ],
+    "height_mm": 0.2,
+    "mesh": "medium",
+    "pitch_mm": 0.99,
+    "ports_mm": [
+      [
+        -6.0,
+        0.0
+      ],
+      [
+        -40.0,
+        0.99
+      ],
+      [
+        6.0,
+        0.0
+      ],
+      [
+        40.0,
+        0.99
+      ]
+    ],
+    "reference_ohm": 50.0,
+    "thickness_mm": 0.035,
+    "traces_mm": [
+      [
+        -6.0,
+        6.0,
+        0.0,
+        0.4
+      ],
+      [
+        -40.0,
+        -27.0,
+        0.99,
+        0.4
+      ],
+      [
+        -27.0,
+        27.0,
+        0.99,
+        0.24
+      ],
+      [
+        27.0,
+        40.0,
+        0.99,
+        0.4
+      ]
+    ]
+  },
+  "geometry_script_sha256": "755813ee4652e2070408732ef056d35d694c2babab6b482defbb2e7e625ad15e",
+  "iterations": 47276,
+  "npz_sha256": "aa2def66a7c9a0993af89487008ace3efc9c8c77663754b8aa223b172c87c8bc",
+  "openems": "0.37.0",
+  "reached_time_limit": true,
+  "script_sha256": "52a76ed409193215067e7825067aa93e44a4ca8c26aa033abac26085feb89c3d",
+  "time_limit_s": 3.75e-09,
+  "time_step_s": 7.932095003240772e-14,
+  "xml_sha256": "b886097d801c8c7bcf11b056c93489143e983e2011fe73ba41e6625b83ca649f"
+}

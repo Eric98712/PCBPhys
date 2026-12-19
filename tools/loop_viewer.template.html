@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="在相同叠层下查看参考面开槽和换层过孔的回流，复核 PCBPhys 计算与 openEMS 三维时域对照。">
+<title>回流探针 · PCBPhys 局部电磁实验台</title>
+<style>
+*{box-sizing:border-box}html{--ink:#142e35;--muted:#546c74;--edge:#d3dfdd;--sub:#f3f7f6;--sea:#006d64;--amber:#ab4c15;--dark:#0b3037;--shadow:0 3px 14px #1f424906;scroll-behavior:smooth}
+body{margin:0;background:#f2f5f4;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:#006c63;text-decoration:none}a:hover{text-decoration:underline}svg{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,37px);font-weight:690;letter-spacing:-.04em;line-height:1.35}h2{font-size:19px;line-height:1.53}h3{font-size:16px}strong{font-weight:650}small,.sub{color:var(--muted);font-size:13px}strong,span{overflow-wrap:anywhere}button,input{font:inherit}button{color:var(--ink);background:none;cursor:pointer;border:0}button:focus-visible,input:focus-visible,a:focus-visible,svg:focus-visible{outline:3px solid #db8d48;outline-offset:3px}
+.wrap{max-width:1290px;margin:0 auto;padding:0 34px}.mast{background:#fff;border-bottom:1px solid var(--edge)}.bar,.brand,.nav,.heading,.controls,.tabs,.choices,.label,.links,.legend,.kicker,.numline,.datum,.rail,.plotlabel{display:flex;align-items:center}.bar,.heading,.controls,.numline,.datum,.rail,.plotlabel{justify-content:space-between}
+.bar{min-height:64px;gap:14px}.brand{gap:10px;font-size:20px;font-weight:700;letter-spacing:-.025em}.brand svg{width:34px}.brand small{font:500 12px/1.4 Consolas,monospace;background:#e7f1ee;color:#245d56;padding:3px 7px;border-radius:4px;letter-spacing:0}.nav{font-size:14px;gap:24px;flex-wrap:wrap}.nav a{color:#38585c}.heading{margin:28px 0 22px;gap:12px}.heading p{color:var(--muted);margin-top:6px}.label{gap:7px;font-size:13px;background:#fffaf0;color:#815119;border:1px solid #efdcbb;border-radius:30px;padding:5px 12px;white-space:nowrap}.dot{width:7px;height:7px;background:#b87827;border-radius:50%;display:inline-block}
+.controls{gap:14px;margin:0 0 17px;flex-wrap:wrap}.tabs,.choices,.legend,.links,.kicker{flex-wrap:wrap;gap:6px}.tabs{background:#e2eae8;padding:4px;border-radius:11px;gap:2px}.tabs button{display:flex;align-items:center;gap:7px;justify-content:center;padding:7px 15px;border-radius:8px;font-size:15px;font-weight:600;color:#45616a}.tabs button[aria-pressed=true]{background:#fff;color:#075b56;box-shadow:0 1px 4px #10282218}.tabs svg{width:18px}.choices{gap:7px}.choices button,.secondary{padding:6px 13px;background:white;border:1px solid #c6d6d4;border-radius:7px;font-size:14px;color:#284c55}.choices button:hover,.secondary:hover{border-color:var(--sea);color:var(--sea)}.choices button[aria-pressed=true],.secondary[aria-pressed=true]{background:#075f59;color:#fff;border-color:#075f59}.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(325px,1fr);gap:18px;align-items:stretch}.card{min-width:0;background:white;border:1px solid var(--edge);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.pad{padding:22px 23px}.chart-top{padding:18px 22px 15px}.plotlabel{gap:10px;flex-wrap:wrap}.legend{gap:13px;color:var(--muted);font-size:13px;margin-top:5px}.legend span{display:inline-flex;align-items:center;gap:6px}.line{display:inline-block;width:19px;height:3px;border-radius:3px;background:var(--sea)}.line.copper{background:#dc8441}.line.dim{background:#8e9f9e}.view{background:#0c3037;margin:0 15px;border-radius:10px;color:#fff;position:relative;overflow:hidden}.view svg{width:100%;aspect-ratio:738/396}.view text,.chart text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}.rail{gap:14px;padding:15px 22px 20px}.rail label{white-space:nowrap;font-size:14px;font-weight:600}.rail output{min-width:80px;color:var(--sea);text-align:right;font:600 15px Consolas,"Segoe UI",monospace}input[type=range]{flex:1;min-width:48px;accent-color:var(--sea);cursor:pointer}
+.kicker{gap:8px;font-size:13px;font-weight:600;color:var(--sea);letter-spacing:.02em}.kicker i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#209887;box-shadow:0 0 0 4px #e0f3ef}.hero{font:600 clamp(37px,3.7vw,50px)/1.1 "Segoe UI",sans-serif;letter-spacing:-.04em;margin:8px 0}.hero small{font-size:20px;letter-spacing:normal;font-weight:500;margin-left:7px}.delta{display:inline-block;background:#eaf5f1;color:var(--sea);font-size:13px;border-radius:5px;padding:4px 9px;margin-top:4px}.sep{border-top:1px solid #deE7e5;margin:17px 0}.datum{align-items:baseline;gap:14px;padding:4px 0}.datum span{font-size:14px;color:var(--muted)}.datum b{font:600 16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;text-align:right}.meter{height:10px;display:flex;border-radius:4px;overflow:hidden;margin:10px 0 6px;background:#dce6e5}.meter span{background:#04776b;height:100%}.meter span+span{background:#75b5b0;border-left:2px solid white}.numline{gap:8px;color:#3d5c63;font-size:13px}.brief{font-size:14px;margin-top:14px;line-height:1.75;padding:12px 14px;background:var(--sub);border-left:3px solid #3e8e82;border-radius:2px 8px 8px 2px}.brief.warn{background:#fff7eb;border-color:#cb873e}.links{gap:16px;font-size:13px;margin-top:14px}.links a{font-weight:600}.lower{margin-top:18px}.chart{width:100%;display:block}.chartbox{padding:12px 0 0}.caption{font-size:13px;color:var(--muted);margin-top:9px}.foot{margin:20px 0 28px;font-size:13px;color:var(--muted)}.foot a{font-weight:600}.foot div{margin-top:4px}.detail{display:grid;gap:9px;margin-top:16px}.step{font-size:14px;padding:10px 12px;border-radius:7px;background:#f1f6f4;display:flex;justify-content:space-between;gap:8px;align-items:center}.step strong{white-space:nowrap}.step.active{background:#def1ec;color:#005a52}.subline{font-size:13px;color:var(--muted);margin-top:5px}.title-accent{font-weight:600;color:#06695f}.figcount{font:600 12px/1.4 Consolas,monospace;letter-spacing:.07em;color:var(--sea);margin-right:9px}.status{padding:3px 8px;background:#e8f4ed;color:#1d6551;border-radius:5px;font-size:12px}.status.unclear{background:#fff0d8;color:#905514}.report-box{padding:11px 0}.report-box+ .report-box{border-top:1px solid var(--edge)}.right{display:flex;flex-direction:column}.right>.links{margin-top:auto;padding-top:15px}.selected{background:#eef6f4}.lead{font-size:15px;margin:8px 0 14px;color:var(--muted)}.axiscode{font-family:Consolas,monospace;font-size:12px;letter-spacing:.025em}.tablebox{overflow:auto;margin:8px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;text-align:right;white-space:nowrap;border-bottom:1px solid #e0e8e6}th:first-child,td:first-child{text-align:left}th{font-weight:550;color:#44636a;background:#f4f8f7}tbody tr:last-child td{border-bottom:0}.full{grid-column:1/-1}
+@media(max-width:1050px){.wrap{padding:0 22px}.grid{gap:14px;grid-template-columns:minmax(0,1.68fr) minmax(300px,1fr)}.pad{padding:18px}.chart-top{padding:16px 17px 11px}.view{margin:0 11px}.rail{padding:13px 16px 17px}.heading{margin:22px 0 17px}.tabs button{padding:7px 11px}.controls{gap:12px}.legend{gap:8px}.choices{gap:5px}.choices button{padding:6px 10px}.nav{gap:17px}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.wrap{max-width:760px}.right{display:block}.right>.links{margin-top:0}.controls{align-items:flex-start}.heading{align-items:flex-start}.label{margin-top:7px}.bar{min-height:57px}.brief{margin-top:11px}.nav{gap:13px}.view svg{max-height:410px}.tabs button{flex:1}.tabs{width:100%}.rail{gap:9px}.choices button{font-size:14px}.pad{padding:17px 18px}.lower{margin-top:14px}}
+@media(max-width:600px){.wrap{padding:0 13px}.bar{padding:12px 0;flex-wrap:wrap;gap:8px}.heading{flex-wrap:wrap;gap:5px;margin:18px 0 13px}.heading p{font-size:14px}.nav{font-size:13px}.brand{font-size:18px}.brand small{font-size:11px}.brand svg{width:29px}.tabs button{padding:7px 5px;font-size:14px;gap:4px}.tabs svg{width:16px}.choices button{font-size:13px;padding:5px 10px}.label{font-size:12px;margin-top:4px;padding:3px 8px}.pad,.chart-top{padding:14px}.chart-top{padding-bottom:11px}.legend{font-size:12px}.view{margin:0 7px}.rail{padding:12px 11px}.rail output{min-width:65px;font-size:13px}.rail label{font-size:13px}.datum{padding:3px 0}.legend span{gap:4px}.line{width:14px}.controls{margin-bottom:12px;gap:9px}.card{border-radius:12px}.grid{gap:12px}.secondary{font-size:12px;padding:5px 9px}h2{font-size:17px}.sub,.caption{font-size:13px}.nav a:first-child{display:none}.step{font-size:13px}.links{gap:12px}.chart{min-height:140px}th,td{padding:7px 6px;font-size:13px}}
+@media(max-width:390px){.tabs svg{display:none}.brand small{display:none}.nav{gap:9px}.nav a{font-size:12px}.view{margin:0 6px}.choices button{padding:5px 8px}.numline{font-size:12px}.heading h1{font-size:25px}}
+@media(max-width:510px){.tabs svg{display:none}.tabs button{white-space:nowrap;min-width:0;font-size:13px;padding:8px 1px}.tabs{display:grid;grid-template-columns:1.14fr 1fr 1fr 1fr}.choices{display:flex;width:100%}.choices button{flex:auto}.chart-top .status{letter-spacing:-.03em}}@media(max-width:360px){.tabs button{font-size:12px}.choices button{font-size:12px}.chart-top{padding:11px}.bar .nav{gap:8px}}
+.legend .line.blue{border-color:#446bb2;background:#446bb2}
+@media(max-width:510px){.choices:has([data-key="vna"]){display:grid;grid-template-columns:repeat(3,1fr)}}
+.matrix{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}.matrix button{border-radius:5px;background:#ddf0ed;color:#075a54;font:600 13px/1.45 "Segoe UI",sans-serif;padding:6px 0;border:1px solid transparent}.matrix .reject{background:#ffead6;color:#904a17}.matrix .uncertain{background:#e1ebff;color:#24498c}.matrix button:hover{border-color:#075d57}.matrix [aria-pressed="true"]{background:#103a41;color:#fff;outline:2px solid #103a41;outline-offset:1px}.matrix [aria-pressed="true"]:focus-visible{outline-color:#c26825}h3{font-size:14px;color:#415e65;margin:15px 0 7px;font-weight:600}
+@media(max-width:1100px){.matrix{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.surveySwitch{display:flex;gap:2px;padding:3px;border-radius:8px;background:#e7eeec}.surveySwitch button{font-size:13px;padding:5px 8px;color:#2a5557;border-radius:6px}.surveySwitch button[aria-pressed="true"]{background:#075f59;color:#fff}.surveySwitch button:focus-visible{outline:2px solid #cc6624}.plotlabel:has(.surveySwitch){flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006b62"/><path d="M6 13H13V7H23V13H30M6 23H13V29H23V23H30" fill="none" stroke="#b4ecdf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 18H30" stroke="#ffba78" stroke-width="2.8" stroke-linecap="round"/></svg>PCBPhys <small id="version"></small></div>
+<nav class="nav" aria-label="其他工具"><a href="../index.html">直流评测</a><a href="../si/index.html">信号完整性</a><a href="../stream/index.html">采样窗口</a><a href="../multilayer/index.html">多层板 ↗</a><a href="../../docs/loop.md">使用说明 ↗</a></nav>
+</div></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>回流探针<span style="font-weight:300;color:#adbdba"> / </span>局部电磁实验台</h1><p>看清回流在哪里绕行，比较改版前后的外电感变化。</p></div><span class="label"><i class="dot"></i>数值验证 · 未做实板签核</span></div>
+<section class="controls" aria-label="实验选择"><div class="tabs" id="tabs"></div><div class="choices" id="choices"></div></section>
+<div id="lab"></div>
+<footer class="foot"><strong>适用范围</strong>　理想导体、低频电小结构。局部增量、孔筒段外电感与完整端口电感各有自己的测量边界，不能直接相加。
+<div><a href="../../docs/loop-physics.md">场方程与端口约定</a>　·　<a href="../../docs/loop-validation.md">独立验证记录</a>　·　<a href="batch.json">12 个任务的批量结果</a>　·　<a href="timing.json">本机计时</a></div>
+<div>单次报告　<a href="reports/slot-offset.html">偏置开槽</a>　·　<a href="reports/via-skew.html">非对称地孔</a>　·　<a href="reports/via-missing.html">缺少地孔</a></div></footer>
+</main>
+<script>
+"use strict";
+const data=@@LOOP_DATA@@;
+const $=id=>document.getElementById(id),R=data.reports,T=data.trials,EM=data.em;
+const num=(x,n=3)=>Number(x).toFixed(n), pct=(x,n=1)=>num(100*x,n)+'%', sign=(x,n=3)=>(x>0?'+':'')+num(x,n), small=()=>window.innerWidth<600;
+const datum=(k,v)=>`<div class="datum"><span>${k}</span><b>${v}</b></div>`;
+const stat=(k,v,u='nH')=>`<div class="kicker"><i></i>${k}</div><div class="hero" id="metric" aria-live="polite">${num(v)}<small>${u}</small></div>`;
+const note=(s,w=false)=>`<div class="brief ${w?'warn':''}">${s}</div>`;
+const link=(k,path)=>`<a href="${path}">${k} ↗</a>`;
+const tabNames=[["slot","参考面开槽","M2 8H8V3H16V8H22 M2 16H8V21H16V16H22 M2 12H22"],["via","换层过孔","M5 4H19M5 20H19M8 4V20M16 4V20M3 12H8M16 12H21"],["em","独立对照","M3 3V21H21 M5 15L9 11L13 14L21 4"],["quality","判断边界","M12 2L22 6V12Q21 18 12 22Q3 18 2 12V6Z M8 12L11 15L17 8"]];
+const options={slot:[['slot','原槽 6 mm'],['slot-short','短槽 3 mm'],['slot-offset','偏移 2 mm'],['slot-solid','完整平面']],via:[['via-far','单孔 3 mm'],['via-near','单孔 1 mm'],['via-double','对称双孔'],['via-skew','非对称双孔'],['via-ring','四孔环绕']],em:[['base6','原槽'],['short_slot','短槽'],['longer','远端口'],['coupon','阶跃线'],['via','过孔改版'],['vna','实测直线'],['pulse','换激励复核']],quality:[['via-uncertain','门槛分歧'],['slot-open','开槽贯穿'],['slot-hf','电尺寸过大'],['via-missing','无回流孔'],['survey','几何扫描']]};
+let mode='slot',chosen={slot:'slot',via:'via-skew',em:'base6',quality:'via-uncertain'},probe=0,angle=0;
+function controls(){
+ $('version').textContent='v'+data.version;
+ $('tabs').innerHTML=tabNames.map(([k,v,path])=>`<button data-key="${k}" aria-pressed="${k===mode}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${v}</button>`).join('');
+ $('choices').innerHTML=options[mode].map(([k,v])=>`<button data-key="${k}" aria-pressed="${k===chosen[mode]}">${v}</button>`).join('');
+}
+function title(s,tag=''){return `<div class="plotlabel"><h2>${s}</h2>${tag}</div>`}
+function legend(lines){return '<div class="legend">'+lines.map(([s,c])=>`<span><i class="line ${c||''}"></i>${s}</span>`).join('')+'</div>'}
+function layout(main,details,chart,aside){$('lab').innerHTML=`<div class="grid"><section class="card">${main}</section><section class="card pad right">${details}</section></div><div class="grid lower"><section class="card pad">${chart}</section><section class="card pad">${aside}</section></div>`}
+function slider(name,unit,limit,step,value){return `<div class="rail"><label for="cursor">${name}</label><input type="range" min="0" max="${limit}" step="${step}" value="${value}" id="cursor"><output id="cursorValue" for="cursor">${value} ${unit}</output></div>`}
+function table(columns,rows){return `<div class="tablebox"><table><thead><tr>${columns.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`}
+function plot(series,xlim,ylim,unitX,unitY,opts={}){
+ const W=small()?420:690,H=small()?232:220,u=small()?14:13,L=46,B=H-38,A=23,F=W-16;
+ const X=x=>L+(x-xlim[0])*(F-L)/(xlim[1]-xlim[0]),Y=y=>B-(y-ylim[0])*(B-A)/(ylim[1]-ylim[0]);
+ let svg=`<svg class="chart" role="img" aria-label="${opts.label||'曲线'}" viewBox="0 0 ${W} ${H}"><g font-size="${u}" fill="#45636b"><text x="4" y="14">${unitY}</text>`;
+ for(let i=0;i<=4;i++){
+  const y=ylim[0]+i*(ylim[1]-ylim[0])/4,yy=Y(y);
+  svg+=`<path d="M${L} ${yy}H${F}" stroke="#d7e3e1"/><text x="${L-9}" text-anchor="end" y="${yy+5}">${Number(y.toFixed(opts.yDigits??2))}</text>`;
+ }
+ for(let i=0;i<=4;i++){
+  const x=xlim[0]+(xlim[1]-xlim[0])*i/4,xx=X(x);
+  svg+=`<text x="${xx}" text-anchor="middle" y="${B+18}">${Number(x.toFixed(2))}</text>`;
+ }
+ svg+=`<text x="${F}" y="${H-1}" text-anchor="end">${unitX}</text></g>`;
+ for(const [points,color,dashed] of series){
+  svg+=`<polyline points="${points.map(([x,y])=>num(X(x),2)+','+num(Y(y),2)).join(' ')}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" ${dashed?'stroke-dasharray="6 4"':''}/>`;
+  if(opts.dots) svg+=points.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="3.6" stroke="white" stroke-width="1" fill="${color}"/>`).join('');
+ }
+ if(opts.marker!==undefined)svg+=`<path d="M${X(opts.marker)} ${A}V${B}" stroke="#b5612d" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+ if(opts.band)svg+=`<rect x="${X(opts.band[0])}" width="${X(opts.band[1])-X(opts.band[0])}" y="${A}" height="${B-A}" fill="#9b7459" opacity=".11"/>`;
+ return svg+'</svg>';
+}
+
+const cx=369,cy=185,scale=25.4,X=x=>cx+x*scale,Y=y=>cy+y*scale;
+const vector=(x1,y1,x2,y2,color)=>`<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${color}" stroke-width="2.4" marker-end="url(#arr)" fill="none"/>`;
+const frame=(text,content)=>`<svg viewBox="0 0 738 396" role="img" aria-label="${text}"><title>${text}</title>
+<defs><pattern id="mesh" width="25.4" height="25.4" x="369" y="185" patternUnits="userSpaceOnUse"><path d="M0 25.4V0H25.4" fill="none" stroke="#88c4bd" stroke-opacity=".14" stroke-width="1.4"/></pattern><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="9" height="9" fill="#09262e"/><line y2="9" stroke="#32616b" stroke-width="2"/></pattern>
+<marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L12 6L0 12L3 6Z" fill="#ffb175"/></marker>
+<clipPath id="window"><rect x="22" y="32.6" width="694" height="330.2" rx="3"/></clipPath></defs>
+<rect x="0" y="0" width="738" height="396" fill="#0c3037"/><rect x="22" y="32.6" width="694" height="330.2" rx="4" fill="#10474b"/><rect x="22" y="32.6" width="694" height="330.2" fill="url(#mesh)" rx="3"/>${content}</svg>`;
+function svgLabel(x,y,s,color='#d2ede9',anchor='start',size=15){
+ return `<text style="paint-order:stroke;stroke:#103e45;stroke-width:3px;stroke-linejoin:round" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${small()?size*1.34:size}" font-weight="500" fill="${color}">${s}</text>`
+}
+const streamCache={};
+function streams(key,fg){
+ const id=key+(small()?'m':'d');if(streamCache[id])return streamCache[id];
+ const {x_mm:x,y_mm:y,return_cumulative:A}=fg;
+ let out='';
+ // Follow every level crossing. Do not assume monotonic cumulative return away from the centre.
+ for(let n=0;n<24;n++){
+  const level=(n+.5)/24;
+  let d='';
+  for(let i=0;i<x.length-1;i++) for(let j=0;j<y.length-1;j++){
+   let a=A[i][j],b=A[i+1][j],c=A[i+1][j+1],e=A[i][j+1];
+   if(Math.min(a,b,c,e)>level||Math.max(a,b,c,e)<=level)continue;
+   const p=[];
+   const edge=(u,v,x1,y1,x2,y2)=>{if((u>level)!==(v>level)){let t=(level-u)/(v-u);p.push([X(x1+(x2-x1)*t),Y(y1+(y2-y1)*t)])}};
+   edge(a,b,x[i],y[j],x[i+1],y[j]);edge(b,c,x[i+1],y[j],x[i+1],y[j+1]);
+   edge(c,e,x[i+1],y[j+1],x[i],y[j+1]);edge(e,a,x[i],y[j+1],x[i],y[j]);
+   if(p.length===4&&((a>level)===((a+b+c+e)/4>level)))p.push(p.shift());
+   for(let k=0;k+1<p.length;k+=2)d+=`M${p[k].map(t=>num(t,2)).join(' ')}L${p[k+1].map(t=>num(t,2)).join(' ')}`;
+  }
+  out+=`<path d="${d}" fill="none" stroke="#7fe7d2" stroke-linecap="round" stroke-width="${small()?1.75:1.2}" opacity=".85"/>`;
+ }
+ streamCache[id]=`<g clip-path="url(#window)"><g id="half">${out}</g><use href="#half" transform="translate(738 0) scale(-1 1)"/></g>`;
+ return streamCache[id];
+}
+function solidLines(f){
+ const y=f.y_mm,a=f.baseline_return_cumulative;
+ return Array.from({length:24},(_,i)=>{
+  const g=(i+.5)/24,j=a.findIndex(v=>v>=g),yy=Y(y[j-1]+(y[j]-y[j-1])*(g-a[j-1])/(a[j]-a[j-1]));
+  return `<path d="M22 ${yy}H716" stroke="#7fe7d2" stroke-width="1.4" opacity=".87"/>`;
+ }).join('');
+}
+function slotPicture(key,f,g){
+ const p=g.aperture,lo=p?p.offset_mm-p.across_mm/2:0,hi=p?lo+p.across_mm:0;
+ let s=svgLabel(23,23,'B.Cu   /   GND','#cbe5e2','start',14)+svgLabel(714,23,'俯视 · 局部坐标','#abcac8','end',14);
+ if(p)s+=`<rect x="${X(-p.along_mm/2)}" y="${Y(lo)}" width="${p.along_mm*scale}" height="${p.across_mm*scale}" fill="url(#hatch)" stroke="#78afa9" stroke-width="1.1"/>`;
+ s+=p?streams(key,f):solidLines(f);
+ s+=`<path d="M22 ${cy}H716" stroke="#f4a15e" stroke-width="5" opacity=".96"/><path d="M679 177L693 185L679 193" stroke="#ffbf89" stroke-width="4" fill="none"/>`;
+ s+=svgLabel(696,159,'信号 →','#ffbd83','end',16);
+ s+=svgLabel(43,65,'← 回流　−y 侧','#8be8d4','start',16)+svgLabel(43,340,'← 回流　+y 侧','#8be8d4','start',16);
+ if(p){
+  const x=X(p.along_mm/2)+29, ty=Y(lo)+(Y(hi)-Y(lo))*(p.offset_mm>0?.68:.21);
+  s+=`<g stroke="#bae1dd" fill="none" stroke-width="1.3"><path d="M${x-6} ${Y(lo)}h12m-6 0V${Y(hi)}m-6 0h12"/></g>`;
+  s+='<rect x="'+(x+6)+'" y="'+(ty-15)+'" width="'+(small()?100:78)+'" height="30" rx="6" fill="#0a343c" opacity=".96"/>'+svgLabel(x+14,ty+6,num(p.across_mm,1)+' mm','#e4f6f3','start',16);
+ }
+ s+=`<g id="slice"><path d="M369 33V363" stroke="#f9ffff" stroke-width="1.7" stroke-dasharray="4 6"/><path d="M362 34h14l-7 8zM362 362h14l-7 -8z" fill="#e6f5f3"/></g>`;
+ s+=svgLabel(24,385,'F.Cu   /   SIG','#ffbb84','start',14)+`<path d="M633 380v5m0-2h50.8m0-3v5" stroke="#bfdbd8" stroke-width="2"/>`+svgLabel(621,387,'2 mm','#c7dfde','end',14);
+ return frame('信号向右，单位回流在地平面上的等流线向左',s);
+}
+function slotPage(){
+ const key=chosen.slot,d=R[key],m=d.metrics,g=d.resolved,f=d.fields||R.slot.fields,p=g.aperture;
+ const model=m.aperture_path,hasBoard=!!d.geometry.board_sha256;
+ let main=`<div class="chart-top">${title('地平面上的回流路径','<span class="status">等流线 · 1 A 归一化</span>')}${legend([['信号线投影','copper'],['地层回流'],['白色虚线为取样位置','dim']])}</div><div class="view">${slotPicture(key,f,g)}</div>${slider('沿线取样 x','mm',8,.1,probe)}`;
+ let gain=(R.slot.metrics.value_nh-m.value_nh)/R.slot.metrics.value_nh;
+ let side=stat('相对完整平面的额外外电感',m.value_nh)+`<div class="sub">${hasBoard?'KiCad · SIG → B.Cu / GND':'显式几何 · 与原槽同尺寸'}　·　h = 0.20 mm</div>`;
+ if(gain>0)side+=`<span class="delta">较原槽减少 ${pct(gain)}</span>`;
+ side+='<div class="sep"></div>';
+ if(p){
+  side+=`<h3>槽两端怎样分流</h3><div class="meter"><span style="width:${m.negative_fraction*100}%"></span><span style="flex:1"></span></div><div class="numline"><span>−y 侧　${pct(m.negative_fraction,2)}</span><span>+y 侧　${pct(m.positive_fraction,2)}</span></div><div class="sep"></div>`;
+  side+=datum('槽长 × 槽宽',num(p.across_mm,1)+' × '+num(p.along_mm,1)+' mm')+datum('等效均匀线长度',num(model.equivalent_straight_length_mm,2)+' mm')+datum('网格等复核最大变化',pct(d.quality.max_relative_change,2));
+ }else side+=datum('均匀段外电感',num(m.straight_nh_per_mm,4)+' nH/mm')+datum('线宽','0.20 mm');
+ side+=note(!p?'完整参考面是增量的零点。均匀线仍有电感，回流主要集中在走线下方。':key==='slot-offset'?'槽向 +y 偏移后，更多回流从离走线较近的 −y 侧通过。这里展示的是几何假设。':key==='slot-short'?'只缩短横向开槽，保留 2 mm 的沿线宽度。两侧绕行减小，外部磁场储能随之降低。':'槽内没有回流铜。回流从两侧绕开，主要集中在槽边。等效长度只表示同等电感，不代表实际绕行距离。');
+ side+=`<div class="links">${link('计算报告',key+'.json')}${link('输入几何','../../examples/loop/'+key+'.json')}${hasBoard?link('板文件','../../examples/loop/' + ({'slot':'../si/boards/split','slot-short':'boards/slot-short','slot-solid':'../si/boards/step'}[key])+'.kicad_pcb'):''}</div>`;
+ const chart=title('取样截面的累积回流','<span class="sub" id="probeText"></span>')+legend([['当前参考面'],['完整参考面','dim']])+'<div id="curve" class="chartbox"></div><p class="caption">从 −y 板边累加到当前位置。曲线越陡，回流越集中。槽内没有铜，对应一段水平线。</p>';
+ let aside=title('改版能带来多大变化')+`<p class="subline">横向槽长从 6 mm 减至 3 mm，比较三种层距假设。</p><div class="detail">${T['slot-compare'].rows.map((row,i)=>`<div class="step ${i===0?'active':''}"><span>${['名义间距 0.200 mm','介质较薄 0.180 mm','铜中面 0.235 mm'][i]}</span><strong>−${num(row.delta)} nH</strong></div>`).join('')}</div><p class="caption">三种假设均超过示例的 0.05 nH 改善门槛。不能从局部增量推断整板反射或眼图。</p>`;
+ layout(main,side,chart,aside);
+ const update=()=>{
+  probe=+$('cursor').value;$('cursorValue').textContent=num(probe,1)+' mm';
+  $('slice').setAttribute('transform','translate('+(probe*scale)+' 0)');
+  const j=Math.max(1,f.x_mm.findIndex(v=>v>=probe)),a=(probe-f.x_mm[j-1])/(f.x_mm[j]-f.x_mm[j-1]);
+  const ref=f.y_mm.map((y,i)=>[y,f.baseline_return_cumulative[i]*100]);
+  const ys=f.y_mm.map((y,i)=>[y,100*((1-a)*f.return_cumulative[j-1][i]+a*f.return_cumulative[j][i])]);
+  const masked=p&&probe<=p.along_mm/2;
+  $('curve').innerHTML=plot([[p?ys:ref,'#08776b'],[ref,'#809792',true]],[-6,7],[0,100], 'y / mm','%',{label:'累积回流分布',band:masked?[model.negative_exit_mm,model.positive_exit_mm]:null});
+  $('probeText').textContent=masked?'穿过开槽':'参考铜连续';
+ };
+ $('cursor').oninput=update;update()
+}
+
+function viaPage(){
+ const key=chosen.via,d=R[key],m=d.metrics,g=d.resolved,f=d.fields;
+ const all=[g.signal,...g.returns];
+ const shifted=all.map(w=>[w.x_mm-g.signal.x_mm,w.y_mm-g.signal.y_mm]);
+ const minY=Math.min(...shifted.map(p=>p[1])),maxY=Math.max(...shifted.map(p=>p[1]));
+ const sc=Math.min(117,251/Math.max(2,maxY-minY)),px=i=>cx+sc*shifted[i][0],py=i=>197+sc*(shifted[i][1]-(minY+maxY)/2);
+ const count=f.angle_deg.length;
+ const rad=f.angle_deg.map(t=>t*Math.PI/180);
+ const series=all.map(w=>f.signed_current_per_rad[w.id].map(t=>Math.abs(t)));
+ const peak=Math.max(...series.flat());
+ let body=svgLabel(22,23,'In1.Cu　↕　In2.Cu','#cde3e0','start',14)+svgLabel(716,23,'沿孔轴俯视','#cde3e0','end',14);
+ body+=`<circle cx="${px(0)}" cy="${py(0)}" r="${sc*g.antipad_radius_mm}" fill="#0c3037" fill-opacity=".45" stroke="#82a7a5" stroke-dasharray="4 5" stroke-width="1.6"/>`;
+ for(let i=1;i<all.length;i++){
+  body+=`<path d="M${px(0)} ${py(0)}L${px(i)} ${py(i)}" fill="none" stroke="#a8ccc4" stroke-dasharray="4 5" stroke-width="1.6"/>`;
+ }
+ all.forEach((w,i)=>{
+  const x=px(i),y=py(i),r=w.radius_mm*sc,clr=i?'#85ecd1':'#ffb378',side=shifted[i][0]<0||(!i&&all.length!==5)?-1:1;
+  const pts=rad.map((theta,k)=>{const outer=r+5+series[i][k]/peak*19;return num(x+outer*Math.cos(theta),2)+','+num(y+outer*Math.sin(theta),2)}).join(' ');
+  body+=`<polygon points="${pts}" fill="${clr}" fill-opacity=".22" stroke="${clr}" stroke-width="1.5"/>
+  <circle cx="${x}" cy="${y}" r="${r}" fill="#092b32" stroke="${clr}" stroke-width="3"/>
+  <g stroke="${clr}" stroke-width="2.6" fill="${clr}">${i?`<path d="M${x-5} ${y-5}l10 10m-10 0l10 -10"/>`:`<circle cx="${x}" cy="${y}" r="3"/>`}</g>
+  <line id="theta${i}" x1="${x}" y1="${y}" x2="${x+r}" y2="${y}" stroke="#fff" stroke-width="2" opacity=".9"/>`;
+  const lineEnd=(i?side: -1)* (all.length===5?188:104)+cx;
+  const anchor=lineEnd>cx?'start':'end',end=lineEnd+(lineEnd>cx?9:-9);
+  const ty=all.length===5&&!i?y+62:y;
+  const start=all.length===5&&!i?x-23:x+(lineEnd>cx?1:-1)*(r+18);
+  const yy=all.length===5&&!i?y+23:y;
+  body+=`<path d="M${start} ${yy}L${lineEnd} ${ty}" stroke="${clr}" stroke-width="1.3" opacity=".8"/>`;
+  body+=svgLabel(end,ty+5,i?'G'+i+'　'+pct(m.return_fractions[w.id],1):'SIG　+1 A',clr,anchor,16);
+ });
+ body+=svgLabel(23,386,'0° → +x　　90° ↓ +y','#b7ddda','start',14);
+ const barLength=sc;body+=`<path d="M${705-barLength} 380v5m0-2h${barLength}m0-3v5" stroke="#bfdbd8" stroke-width="2"/>`+svgLabel(694-barLength,387,'1 mm','#c7dfde','end',14);
+ const main=`<div class="chart-top">${title('孔壁电流怎样分布','<span class="status">均匀段 · 高度 1 mm</span>')}${legend([['信号孔','copper'],['回流地孔'],['虚线圆为反焊盘','dim']])}</div><div class="view">${frame('孔筒截面与归一化周向电流大小',body)}</div>${slider('孔壁角度 θ','°',359,1,angle)}`;
+ const alt=m.alternative_aperture_source;
+ let side=stat('两参考面间的孔筒段外电感',m.value_nh)+'<div class="sub">'+(d.geometry.board_sha256?'四层 KiCad · 成品孔径 0.30 mm':'显式理想圆柱 · 等角分布')+'</div>';
+ if(key!=='via-far')side+=`<span class="delta">较 3 mm 单地孔减少 ${pct(1-m.value_nh/R['via-far'].metrics.value_nh)}</span>`;
+ side+='<div class="sep"></div><h3>每个地孔分到多少回流</h3>';
+ for(const [i,w] of g.returns.entries())side+=datum('G'+(i+1)+' · 中心距 '+num(m.return_distances_mm[w.id],1)+' mm',pct(m.return_fractions[w.id],2));
+ side+='<div class="sep"></div>'+datum('假设源扩展至反焊盘',num(alt.value_nh)+' nH');
+ side+=note(key==='via-skew'?'近孔承担更多回流，远孔也有贡献。换用另一种源边界时，分流和电感都会改变。':'外轮廓的额外半径按孔壁电流绝对值绘制，轮廓越宽，局部电流越集中。两种源边界的结果不能相加。');
+ side+=`<div class="links">${link('计算报告',key+'.json')}${link('输入几何','../../examples/loop/'+key+'.json')}${d.geometry.board_sha256?link('板文件','../../examples/loop/boards/'+key+'.kicad_pcb'):''}</div>`;
+ const prep=i=>f.angle_deg.map((t,j)=>[t,series[i][j]]);
+ const ymax=Math.ceil(peak*20)/20;
+ const chart=title('周向电流的绝对值','<span class="sub" id="readPhi"></span>')+legend([['SIG','copper'],['G1'],...(g.returns.length>1?[['G2','dim']]:[])])+'<div id="curve" class="chartbox"></div><p class="caption">纵轴是单位弧度电流。沿一周积分可得到该孔承载的电流。四孔示例仅画前两个地孔，其他两个可由旋转得到。</p>';
+ const aside=title('回流结构对比')+'<div class="detail">'+options.via.map(([k,s])=>`<div class="step ${k===key?'active':''}"><span>${s}</span><strong>${num(R[k].metrics.value_nh)} nH</strong></div>`).join('')+'</div><p class="caption">同一信号孔，两参考面间距 1 mm，孔筒外半径 0.17 mm。这里不含起止端和焊盘的三维局部场。</p>';
+ layout(main,side,chart,aside);
+ const update=()=>{
+  angle=+$('cursor').value;
+  $('cursorValue').textContent=angle+'°';
+  const q=angle*count/360-.25,k=(Math.floor(q)+count)%count,w=q-Math.floor(q);
+  const sample=i=>(1-w)*series[i][k]+w*series[i][(k+1)%count];
+  $('readPhi').textContent='G1 · '+num(sample(1),4)+' A/rad';
+  all.forEach((w,i)=>{
+   const t=angle*Math.PI/180,len=w.radius_mm*sc+5+19*sample(i)/peak;
+   $('theta'+i).setAttribute('x2',px(i)+len*Math.cos(t));$('theta'+i).setAttribute('y2',py(i)+len*Math.sin(t));
+  });
+  const lines=[[prep(0),'#c06927'],[prep(1),'#00776a']];
+  if(all.length>2)lines.push([prep(2),'#7f919a',true]);
+  $('curve').innerHTML=plot(lines,[0,360],[0,ymax],'θ / °','A/rad',{label:'孔壁周向电流',marker:angle,yDigits:3});
+ };
+ $('cursor').oninput=update;update();
+}
+function panel(s){return '<div class="pad">'+s+'</div>'}
+function vnaPage(){
+ const v=EM.vna,t=v.calibrations.TUG,n=v.calibrations.NIST,f=t.fits,cf=n.fits;
+ const a=k=>num(f[k].intercept_ps,4), b=k=>num(cf[k].intercept_ps,4);
+ const cases=[['odd','奇模阻抗斜率'],['forward_phase','S21 相位差'],['reverse_phase','S12 相位差'],['chain_eigenphase','级联矩阵特征相位'],['calibration_gamma','校准传播常数 × 5 mm']];
+ const points=k=>v.frequency_hz.map((x,i)=>[x*1e-6,f[k].values_ps[i]]);
+ const main=panel(title('同一对实测线，三种读法','<span class="status">公开 VNA 数据</span>')+
+ '<p class="lead">用 0、2.5 和 50 mm 参考线校准，把 15 mm 和 10 mm 留作测试。图中比较两根线之差，采用 TUG 校准。</p>'+
+ legend([['奇模归一化斜率'],['级联矩阵特征相位','copper'],['S21 相位差','blue']])+
+ '<div class="chartbox">'+plot([[points('odd'),'#06776a'],[points('chain_eigenphase'),'#bf682f'],[points('forward_phase'),'#446bb2',true]],[100,500],[31,37],'f / MHz','ps',{dots:true,yDigits:1,label:'归一化斜率和相位时延差随频率变化'})+'</div>'+
+ '<p class="caption">匹配无损均匀线在低频极限下，这三项才应当相同。曲线是各频点的表观值，表内为向零频外推的截距。</p>');
+ const side=stat('奇模斜率与特征相位的截距差',t.odd_minus_chain_ps,'ps')+
+ datum('两种校准的奇模截距差',num(v.odd_intercept_spread_ps,5)+' ps')+
+ datum('最大反射幅值',num(t.peak_reflection,5))+
+ datum('令反射为零时，奇模值减少',num(f.reflection_effect.intercept_ps)+' ps')+
+ note('置零只用来诊断结果对反射的敏感性。不能据此删除真实反射或校正实测值。两种校准使用同一批原始数据。',true)+
+ '<div class="links">'+link('完整计算','reference/vna-lines.json')+link('原始数据清单','../../validation/measurements/mtrl/provenance.json')+'</div>';
+ const chart=title('低频外推 · 单位 ps')+table(['提取量','TUG','NIST'],cases.map(([k,s])=>[s,a(k),b(k)]));
+ const aside=title('这项检查能说明什么')+datum('理想匹配线的已知差值',num(v.matched_control.known_delta_ps)+' ps')+datum('用奇模斜率恢复',num(v.matched_control.odd_ps,6)+' ps')+
+ note('校准结果接近，仍不能证明被测量定义合适。此处测的是直线，开槽和过孔仍缺成对实测。')+'<div class="links">'+link('测量与零差对照','../../docs/loop-observe.md')+'</div>';
+ layout(main,side,chart,aside);
+}
+function pulsePage(){
+ const trial=EM.pulse, waves=trial.near_port_1_voltage_db,changes=trial.changes;
+ const names=[['far-near','远孔 → 近孔'],['near-double','近孔 → 对称双孔'],['near-skew','近孔 → 非对称双孔'],['skew-double','非对称 → 对称双孔'],['uniform','等宽线开槽'],['stepped','阶跃线开槽']];
+ const values=Object.values(changes),runs=Object.values(trial.cases);
+ const maxDiff=Math.max(...values.map(r=>Math.abs(r.moment_minus_short_pulse_nh)));
+ const duration=Math.ceil(trial.cases.near2.reference.actual_time_s*1e9);
+ const main=panel(title('换一条激励，观察尾部振铃','<span class="status">同一过孔 · 2 格</span>')+
+ '<p class="lead">单地孔中心距 1 mm。两次仿真保持网格、端口与边界不变，用不同带宽的高斯脉冲激励。图中为第一端口电压的峰值包络。</p>'+
+ legend([['900 MHz 慢脉冲'],['10 GHz 原脉冲','copper']])+
+ '<div class="chartbox">'+plot([[waves.slow,'#06776a'],[waves.wide,'#bf682f']],[0,duration],[-100,0],'t / ns','dB',{label:'同一网格下两次脉冲的电压峰值包络'})+'</div>'+
+ '<p class="caption">各自以峰值为 0 dB，分 160 段取最大绝对值，图示下限 −100 dB。曲线终点为各自记录的末段。计算使用原始电压和电流。</p>');
+ const ok=values.filter(c=>c.within_repeatability_target).length;
+ const side=stat('两次激励的差值最大相差',maxDiff*1000,'pH')+
+ datum('满足复查条件的差值',ok+' / '+values.length)+
+ datum('慢脉冲在时限前停止',runs.filter(r=>r.reference.stop==='before_cap').length+' / '+runs.length)+
+ datum('缩短时窗或更换提取方法',num(Math.max(...values.map(c=>c.max_method_change_nh))*1000,3)+' pH')+
+ note('每组都使用相同的粗网格，单独检查时间截断和提取方法。它无法检验网格误差或硬件精度。',true)+
+ '<div class="links">'+link('双脉冲复核','reference/pulse.json')+link('慢脉冲探针','reference/slow-fdtd/near2.json')+'</div>';
+ const chart=title('两次计算的改版差值 · 单位 nH')+
+ table(['改动','原方法','慢脉冲一阶矩','后者减前者'],names.map(([k,v])=>[v,num(changes[k].short_pulse_nh,5),num(changes[k].moment_nh,5),sign(changes[k].moment_minus_short_pulse_nh,5)]))+
+ '<p class="caption">地孔取修改前减修改后。开槽取有槽减完整地。表中六个差值共用八条慢脉冲记录。</p>'+
+ note('未通过复核的工况　'+(names.filter(([k])=>!changes[k].within_repeatability_target).map(([k,v])=>v).join('、')||'无'),ok<values.length);
+ const aside=title('如何交叉检查')+'<p class="lead">对慢脉冲直接计算电压、电流的零阶矩和一阶矩，得到零频斜率。缩短记录并另做频带拟合，检查变化量。</p>'+
+ datum('换方法的容限',num(trial.extraction_tolerance_nh*1000,1)+' pH')+
+ datum('换激励的容限',num(trial.cross_pulse_tolerance_nh*1000,1)+' pH')+
+ '<div class="links">'+link('提取公式与限制','../../docs/loop-validation.md')+'</div>';
+ layout(main,side,chart,aside);
+ const tail=EM.tail,d=tail.trace,ref=tail.short_pulse_nh;
+ const curve=key=>d.map(r=>[r.end_ns,1000*(r[key]-ref)]);
+ const series=[[curve('moment_nh'),'#06776a'],[curve('frequency_nh'),'#bf682f']];
+ const ys=series.flatMap(([p])=>p.map(x=>x[1])),min=Math.floor(Math.min(0,...ys)-.5),max=Math.ceil(Math.max(0,...ys)+.5);
+ const ext=title('等宽开槽 · 观察时间加长后')+
+ '<p class="lead">另做两次 900 MHz 仿真，只将时间上限改为 30 ns。横轴是同一对记录的截断时刻，纵轴为两种提取结果相对原 10 GHz 结果的差值。虚线标出 10 ns。</p>'+
+ legend([['时域一阶矩'],['频带拟合','copper']])+
+ '<div class="chartbox">'+plot(series,[4,Math.ceil(tail.common_end_ns)],[min,max],'记录止于 / ns','差值 / pH',{label:'等宽开槽差值对截断时刻的敏感性',marker:10})+'</div>';
+ const change=title('从 10 ns 到 '+num(tail.common_end_ns,2)+' ns')+
+ datum('一阶矩变化',sign(1000*tail.moment_drift_nh,3)+' pH')+
+ datum('频带拟合变化',sign(1000*tail.frequency_drift_nh,3)+' pH')+
+ note('一阶矩会给晚到的微弱残留更大权重。延长试验用于解释敏感性，保留原来的复核判定。',true)+
+ '<div class="links">'+link('延长试验记录','reference/tail.json')+'</div>';
+ $('lab').insertAdjacentHTML('beforeend','<div id="tail" class="grid lower"><section class="card pad">'+ext+'</section><section class="card pad">'+change+'</section></div>');
+}
+function emPage(){
+ if(chosen.em==='pulse'){pulsePage();return}
+ if(chosen.em==='vna'){vnaPage();return}
+ const key=chosen.em;
+ if(key==='coupon'){
+  const h=EM.holdout,q=h.cases,r=q.thick8,thin=q.sheet8;
+  const rows=[['thick2','35 µm · 2 格'],['thick4','35 µm · 4 格'],['thick8','35 µm · 8 格'],['sheet4','理想薄片 · 4 格'],['sheet8','理想薄片 · 8 格']];
+  const main=panel(title('把两次线宽变化放回试样','<span class="status">50 mm · 阶跃线</span>')+
+  '<p class="lead">走线宽度为 0.4 / 0.2 / 0.4 mm。每次只改变参考面是否开槽，用同一网格下的两次计算相减。</p>'+
+  table(['导体及介质网格','全波增量 / nH','提取变化 / nH'],rows.map(([k,v])=>[v,num(q[k].excess_nh,4),num(q[k].max_extraction_change_nh,5)]))+
+  note('35 µm 表示理想导体的几何厚度。没有引入铜损，端口仍为理想激励，未模拟真实连接器和阻焊。')+'<div class="links">'+link('原板几何','../../examples/si/boards/split.kicad_pcb')+link('三维输入','reference/coupon-fdtd/thick8_slot.xml')+'</div>');
+  let side=stat('35 µm 铜厚 · 8 格全波外推',r.excess_nh);
+  side+=datum('原快速模型',num(r.fast_nh)+' nH')+datum('快速值相对三维值',r.stable_extraction?sign(r.fast_relative_difference*100,2)+'%':'未确定')+datum('35 µm · 4 格减 2 格',sign(h.thick_mesh_4_minus_2_nh,4)+' nH')+datum('35 µm · 8 格减 4 格',sign(h.thick_mesh_8_minus_4_nh,4)+' nH')+datum('8 格 · 有厚度减薄片',sign(h.thickness_change_nh['8'],4)+' nH')+note(h.all_extractions_stable?'这是 10 GHz 激励下的结果。2 格阶跃线换激励和提取方法后'+(EM.pulse.changes.stepped.within_repeatability_target?'通过':'未通过')+'重复性检查，详见“换激励复核”。':'截窗或频带敏感，当前数值仅作诊断。',true);
+  const points=k=>q[k].fit_hz.map((f,i)=>[f*1e-6,q[k].effective_series_change_nh[i]]);
+  const all=[...r.effective_series_change_nh,...thin.effective_series_change_nh],min=Math.floor((Math.min(...all)-.025)*10)/10,max=Math.ceil((Math.max(...all)+.025)*10)/10;
+  const graph=title('改变铜厚，保持端口和 8 格网格一致')+legend([['35 µm 铜厚'],['理想薄片','copper']])+'<div class="chartbox">'+plot([[points('thick8'),'#06776a'],[points('sheet8'),'#bf682f']],[0,250],[min,max],'f / MHz','nH',{dots:true,label:'阶跃线表观电感'})+'</div>';
+  const aside=title('为什么改用更低的频带')+'<p class="lead">端口距槽中心 25 mm，传播相位更明显。在 25–250 MHz 按频率平方外推，并复核低频子带与三个截断时间。</p>'+datum('低频子带截距',num(r.narrower_band_nh,4)+' nH')+'<div class="links">'+link('试算说明','../../docs/loop-validation.md')+'</div>';
+  layout(main,side,graph,aside);return
+ }
+ if(key==='via'){
+  const ref=EM.via,fine=ref.levels['6'].changes,mid=ref.levels['4'].changes,coarse=ref.levels['2'].changes;
+  const labels=['远孔 → 近孔','近孔 → 对称双孔','近孔 → 非对称双孔','非对称 → 对称双孔'];
+  const keys=['far-near','near-double','near-skew','skew-double'];
+  const rows=keys.map((k,i)=>[labels[i],num(fine[k].barrel_delta_nh,4),num(coarse[k].fdtd_delta_nh,4),num(mid[k].fdtd_delta_nh,4),num(fine[k].fdtd_delta_nh,4)]);
+  const agreed=keys.filter(k=>ref.controls[k].direction_agrees===true).length;
+  const main=panel(title('改动地孔前后，电感减少多少')+'<p class="lead">单位 nH。三维对照保留两端引线、平面和焊盘，表内仅比较同一夹具的改版差值。</p>'+table(['修改','孔筒段','2 格','4 格','6 格'],rows)+note('0.2 mm 外层介质分别用 2、4 和 6 格。同一分辨率的四种孔位共用一套网格。圆柱边界会随网格变化，不假设误差单调缩小。')+'<div class="links">'+link('原始对照','reference/fullwave.json')+link('三维几何','reference/via-fdtd/near6.xml')+'</div>');
+  let side=stat('地孔从 3 mm 移到 1 mm · 6 格',fine['far-near'].fdtd_delta_nh);
+  side+=datum('快速孔筒模型',num(fine['far-near'].barrel_delta_nh)+' nH')+datum('方向一致的对照',agreed+' / 4')+note('改变地孔数量时，端部磁场和地平面电流也会变化。方向一致仍可能伴随明显幅度差。',true);
+  const chart=title('比较幅度偏差')+table(['修改','孔筒段减 6 格','网格极差','方向'],keys.map((k,i)=>[labels[i],sign(fine[k].barrel_delta_nh-fine[k].fdtd_delta_nh,4)+' nH',num(ref.controls[k].mesh_range_nh,4)+' nH',ref.controls[k].direction_agrees===null?'未定':ref.controls[k].direction_agrees?'一致':'相反']));
+  const aside=title('处理长时间振铃')+'<p class="lead">平滑截窗之后求端口斜率，再用实轴拉普拉斯变换核对。若多种提取方法的结果分歧过大，保留未定。</p>'+datum('各档五种提取的最大偏离',num(Math.max(...keys.map(k=>ref.controls[k].max_extraction_change_nh)),4)+' nH');
+  layout(main,side,chart,aside);return
+ }
+ const em=EM.slot,rows=em.cases,r=rows[key],delta=r.fast_relative_difference;
+ const curve=em.frequency_hz.map((f,i)=>[f*1e-6,r.effective_series_change_nh[i]]).filter(([v])=>v<=1000);
+ const min=Math.floor((Math.min(r.fast_nh,r.excess_nh)-.03)*10)/10;
+ const max=Math.ceil((Math.max(...curve.map(p=>p[1]),r.fast_nh)+.04)*10)/10;
+ const main=panel(title('端口读数随频率变化','<span class="status">openEMS · 3D FDTD</span>')+legend([['全波端口的表观电感'],['快速静磁结果','copper']])+
+ '<div class="chartbox">'+plot([[[[0,r.fast_nh],[1000,r.fast_nh]],'#c36b29',true],[[[0,r.excess_nh],...curve],'#00776a']],[0,1000],[min,max],'f / MHz','nH',{dots:true,label:'端口表观电感和静磁局部增量',band:[100,500]})+'</div>'+
+ '<p class="caption">阴影为 100–500 MHz 外推窗口。0 MHz 点是外推截距。高频曲线包含端口到开槽之间的传播效应，不能用于直接读取局部电感。</p>');
+ const side=stat('全波低频外推 · 开槽增量',r.excess_nh)+datum('快速模型',num(r.fast_nh)+' nH')+datum('快速值相对全波值',sign(delta*100,2)+'%')+datum('端口到槽中心',num(r.slot.geometry.port_offset_mm,0)+' mm')+datum('改变截窗的最大偏差',num(r.max_window_change_nh,5)+' nH')+note('两者都采用理想导体。原槽 2 格换激励和提取方法后'+(EM.pulse.changes.uniform.within_repeatability_target?'通过':'未通过')+'重复性检查。见“换激励复核”。',true)+'<div class="links">'+link('探针数据','reference/fdtd/'+key+'_slot.json')+link('几何与网格','reference/fdtd/'+key+'_slot.xml')+'</div>';
+ const content=title('七组全波配对试算')+table(['配对设置','外推 / nH','快速值 / nH','相对差'],[['base2','介质 2 格'],['base4','介质 4 格'],['base6','介质 6 格'],['larger_box','扩大空气域'],['longer','端口外移'],['short_slot','横向短槽'],['two_port','完整双端口']].map(([k,s])=>[s,num(rows[k].excess_nh,4),num(rows[k].fast_nh,4),sign(rows[k].fast_relative_difference*100,2)+'%']));
+ const proof=title('从同一试验的双端口文件复算')+'<p class="lead">读取开槽和完整试样各一份 .s2p，按奇模阻抗差的低频斜率提取电感。</p>'+datum('端口文件提取',num(data.observation.observed_delta_nh,4)+' nH')+datum('快速模型预测',num(data.observation.predicted_delta_nh,4)+' nH')+note('本例文件由 openEMS 的全域探针生成，按几何对称性恢复两端口。开槽试样尚未做实板 VNA 测量。')+'<div class="links">'+link('开槽 S2P','observation/two_port_slot.s2p')+link('完整 S2P','observation/two_port_solid.s2p')+link('复算记录','observation/result.json')+'</div>';
+ layout(main,side,content,proof);
+}
+
+let surveyIndex=0, showRefined=false;
+function surveyPage(){
+ const {retries,rows:initial}=data.survey;
+ const rows=initial.map(r=>showRefined?(retries[r.input.name]||r):r),summary=showRefined?data.survey.summary_after_refinement:data.survey.summary;
+ const pairCount=summary.barrel.accepted+summary.slot.accepted;
+ const toggle='<div class="surveySwitch" role="group" aria-label="复算设置">'+['默认阶数','弃权后加密'].map((s,i)=>'<button data-retry="'+i+'" aria-pressed="'+(Boolean(i)===showRefined)+'">'+s+'</button>').join('')+'</div>';
+ const groups=[['slot','开槽 · 加密复算'],['barrel','孔筒 · 独立配点'],['aperture','替代源 · 独立配点']];
+ const sample=rows[surveyIndex],g=sample.input.geometry,slot=g.kind==='slot',usable=sample.status==='ok';
+ const units=x=>x===0?'0':x<1e-5?x.toExponential(2):pct(x,4);
+ function grid(kind,label){
+  let buttons='';
+  rows.forEach((r,i)=>{
+   if(r.input.geometry.kind!==kind)return;
+   const valid=r.status==='ok',stable=valid&&(kind==='slot'?r.slot.reference_resolved:r.barrel.reference_resolved&&r.aperture.reference_resolved);
+   const tag=!valid?'弃权':stable?'已复核':'参考未定';
+   const caption=r.input.name+' · '+tag;
+   buttons+='<button class="'+(!valid?'reject':stable?'ok':'uncertain')+'" data-index="'+i+'" aria-label="'+caption+'" title="'+caption+'" aria-pressed="'+(i===surveyIndex)+'">'+Number(r.input.name.slice(-3))+'</button>';
+  });
+  return '<h3>'+label+'</h3><div class="matrix">'+buttons+'</div>';
+ }
+ const main=panel(title('几何变化时，哪些结果可复核',toggle)+'<p class="lead">共 '+rows.length+' 组，有 '+pairCount+' 组给出指标。点选编号，查看尺寸、判定及参考差异。</p>'+
+ '<div class="legend"><span><i class="line"></i>已复核</span><span><i class="line copper"></i>快速模型弃权</span>'+(rows.some(r=>r.status==='ok'&&(r.slot?!r.slot.reference_resolved:!r.barrel.reference_resolved||!r.aperture.reference_resolved))?'<span><i class="line blue"></i>参考未定</span>':'')+'</div>'+
+ grid('slot','开槽 · '+summary.slot.generated+' 组')+grid('via','过孔 · '+summary.barrel.generated+' 组')+
+ '<p class="caption">有限的几何扫描，未按真实板库的出现频率加权。每种过孔版图都检查孔筒和替代源两种假设。打开完整记录可查看原始输入。</p>');
+ let side=usable?stat(sample.input.name+' · '+(slot?'开槽增量':'孔筒段外电感'),(slot?sample.slot:sample.barrel).primary.inductance_nh):
+  '<div class="kicker">'+sample.input.name+'</div><h2 id="metric" style="margin:10px 0">本例弃权</h2>';
+ side+=datum('层间距离',num(g.height_mm)+' mm');
+ if(slot){
+  side+=datum('线宽',num(g.width_mm)+' mm')+datum('沿线 × 横向',num(g.aperture.along_mm,2)+' × '+num(g.aperture.across_mm,2)+' mm')+datum('槽中心偏移',sign(g.aperture.offset_mm,2)+' mm');
+ }else{
+  side+=datum('回流孔数量',g.returns.length)+datum('信号孔外半径',num(g.signal.radius_mm)+' mm')+datum('反焊盘半径',num(g.antipad_radius_mm)+' mm');
+ }
+ if(sample.refinement)side+=datum('自动复算阶数',sample.refinement.initial_order+' → '+sample.refinement.final_order);
+ const reasonLabels={inductance_change:'电感随离散变化过大',current_split_change:'分流比例不稳定',barrel_source_surface:'孔筒表面势检查失败',aperture_source_surface:'替代源表面势检查失败',straight_reference_resolution:'基线分辨率不足',numerical_failure:'数值检查未通过',aperture_source_pair_reference:'替代源双孔解析对照超限',barrel_source_pair_reference:'孔筒双孔解析对照超限'};
+ if(usable){
+  for(const [k,desc] of (slot?[[sample.slot,'开槽']]:[[sample.barrel,'孔筒'],[sample.aperture,'替代源']])){
+   side+=datum(desc+' · 电感相对差绝对值',k.reference_resolved?units(Math.abs(k.relative_difference)):'参考未定');
+  }
+  const steps=slot?sample.slot.reference.map(r=>r.order).join(' 和 '):sample.aperture.reference.map(r=>r.sources_per_circle).join('、');
+  side+=note(slot?'用阶数 '+steps+' 复算，后者扩大了计算窗口。两次仍使用同一套场方程。':'独立配点法复核均匀孔筒。替代源按每圆 '+steps+' 个线源复查，取最后两档判断稳定性。');
+ }else{
+  side+=note(sample.reasons.map(s=>reasonLabels[s]||s).join('，')+'。该例不参加差异统计。',true)+'<div class="axiscode" style="overflow-wrap:anywhere;margin:8px 0">'+sample.reasons.join(' · ')+'</div>';
+ }
+ side+='<div class="links">'+link('112 组输入与复核结果','reference/survey.json')+'</div>';
+ const tableRows=groups.map(([k,label])=>{const t=summary[k],d=t.relative_difference;return [small()?label.split(' · ')[0]:label,t.accepted+' / '+t.generated,t.reference_resolved,units(d.p95_abs),units(d.max_abs)]});
+ const chart=title('通过快速筛查后，电感差异有多大')+
+ table(small()?['结构','结果','复核','P95','最大']:['复核方式','有结果 / 总数','可复核','95 分位','最大值'],tableRows)+
+ '<p class="caption">相对差取绝对值。P95 为快速求解和对照都稳定的样本的第 95 百分位数。科学计数法表示无量纲比值。</p>';
+ const aside=title('解读限制')+note('abstain 表示这一组输入没有可用指标。参考未定表示对照计算本身未达到预设稳定性，不能据此判断快速值是否准确。',true)+
+ '<p class="caption">只加密未通过数值筛查的案例，容差保持不变。扫描结果不能换算成整板通过率或实物误差区间。</p>';
+ layout(main,side,chart,aside);
+}
+function qualityPage(){
+ if(chosen.quality==='survey'){surveyPage();return}
+ const key=chosen.quality,trial=T['via-uncertain'],both=trial.rows[0],margin=trial.margin;
+ const states={
+ 'via-uncertain':['是否改善至少 0.22 nH？','源边界影响结论','在 1 mm 单地孔旁增加对称地孔。把源放在实际孔筒外壁，改善量超过门槛。把源边界扩展到反焊盘，改善量落到门槛以内。','两种边界对应不同的局部假设。保留结论分歧，进一步做三维对照或成对测量。'],
+ 'slot-open':['开槽贯穿参考面','回流拓扑已改变','指定横向开槽长度为 14 mm，平面总宽只有 13 mm。跨出板边的开口不满足两侧仍有导体的条件。','确认真实的桥接结构、连接器及返回导体。没有闭合路径时，不能套用单个矩形孔的外电感。'],
+ 'slot-hf':['频率超过局部模型范围','电尺寸过大','在 2 GHz 下，13 mm 的参考面宽度约为介质波长的 '+pct(R['slot-hf'].quality.diagnostics.electrical_length)+'，超过本模型 5% 的电尺寸门槛。','若目标频段必须覆盖 2 GHz，应改用带实际端口和边界的三维场解。不能直接把低频电感延用到这个频点。'],
+ 'via-missing':['没有指定回流地孔','缺少回流导体','一个信号孔无法定义完整的回路。模型不知道电流通过其他地孔、旁路电容还是外部电缆返回。','确认同一物理参考网上的贯通孔和两侧连接。通过电容跨参考网的情况需要独立建模。']};
+ const [heading,reason,why,next]=states[key],pair=key==='via-uncertain';
+ const status=pair?trial.reason:R[key].quality.reasons[0];
+ const main=panel(title(heading,'<span class="status unclear">abstain · 弃权</span>')+'<p class="lead">'+why+'</p>'+
+ (pair?table(['边界假设','改善量','达到门槛'],[['孔筒外壁',num(both.delta,4)+' nH',both.delta>margin?'是':'否'],['反焊盘半径',num(both.alt,4)+' nH',both.alt>margin?'是':'否']]):'')+note(next,true)+'<div class="links">'+link('完整判定',key+'.json')+link('输入任务','../../examples/loop/'+key+'.json')+'</div>');
+ const side='<div class="kicker">当前判定</div><h2 id="metric" style="margin:8px 0">'+reason+'</h2><span class="axiscode">'+status+'</span><div class="sep"></div>'+datum('可作为确定排序的依据','否')+datum('命令退出码','3')+note('总是先查 status。未确定的结果不参与评分，批量统计保留弃权率。');
+ let chart=title('12 个局部案例的覆盖情况')+table(['任务类型','通过筛查','弃权'],[['参考面开槽','4','2'],['换层过孔','5','1'],['合计','9','3']])+'<p class="caption">示例集专门包含三项越界输入。75% 只表示这个示例批次的覆盖率，不能推断真实板库的通过率。</p>';
+ const aside=title('用同一套条件比较')+'<p class="lead">在每种层距和孔径假设下，同时求解两版设计。仅当所有情形都支持相同的判断，才输出较低的一版或等效结论。</p><div class="links">'+link('0.05 nH 门槛','via-add.json')+link('0.22 nH 门槛','via-uncertain.json')+'</div>';
+ layout(main,side,chart,aside)
+}
+function render(){
+ controls();({slot:slotPage,via:viaPage,em:emPage,quality:qualityPage})[mode]();
+}
+for(const group of ['tabs','choices']){
+ $(group).addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
+ const code=b.dataset.key;if(group==='tabs')mode=code;else chosen[mode]=code;
+ render();$(group).querySelector('[data-key="'+code+'"]').focus({preventScroll:true});
+ });
+}
+$('lab').addEventListener('click',e=>{
+ const toggle=e.target.closest('button[data-retry]');
+ if(toggle){showRefined=toggle.dataset.retry==='1';surveyPage();$('lab').querySelector('.surveySwitch button[aria-pressed="true"]').focus({preventScroll:true});return}
+ const btn=e.target.closest('button[data-index]');
+ if(!btn)return;
+ surveyIndex=Number(btn.dataset.index);surveyPage();
+ $('lab').querySelector('[data-index="'+surveyIndex+'"]').focus({preventScroll:true});
+});
+let prev=small();window.addEventListener('resize',()=>{if(prev!==small()){prev=small();render()}});
+render();
+</script>
+</body>
+</html>

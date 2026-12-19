@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "contiguous": {
+      "max_s_abs": 0.0,
+      "points": 61,
+      "sha256": "a0a709c36bc8d3225bf37f97e877fc6d4432ff8bc47e1cdae053c198f8328818"
+    },
+    "inner-6": {
+      "max_s_abs": 0.0,
+      "points": 161,
+      "sha256": "a5af5fcd13dcf9f6a01fd1cac2ffab2ae9ef4b1ae4d204f83f67d8a822605d06"
+    },
+    "partial-4": {
+      "max_s_abs": 0.0,
+      "points": 161,
+      "sha256": "d308b1c9650353bdd94cf35d76f1b551985e8a5e5db265da197ec1647f16950a"
+    },
+    "partial-4-wide": {
+      "max_s_abs": 0.0,
+      "points": 161,
+      "sha256": "f72a3113ac0b69d5a649c007b154d40f5c663c21418ac208fc2b96bbbc494cef"
+    },
+    "separated": {
+      "max_s_abs": 0.0,
+      "points": 61,
+      "sha256": "8441f03bf25635c4f1d2ac032b98fab1fa2861204cc5a1d980e79faae97ec427"
+    },
+    "stepped-4": {
+      "max_s_abs": 0.0,
+      "points": 161,
+      "sha256": "c5f4be855d68772d09b42f42e9c34169aed6b1d5296bebf6b696d0c86ec7d279"
+    },
+    "varying": {
+      "max_s_abs": 0.0,
+      "points": 161,
+      "sha256": "77b4551bbdec28cdd0f9a3e70a4bba8092c061f9ca1a9810c89bd8341fe84013"
+    }
+  },
+  "format": "pcbphys.coupling.interchange/1",
+  "result_sha256": "284992b9bd3a1ff962fc5037c347d18e9cc55170266636802877e192e07ae9ed",
+  "skrf": "2.3.0"
+}

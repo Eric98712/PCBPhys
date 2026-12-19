@@ -1,0 +1,559 @@
+{
+  "decision": "right_lower",
+  "format": "pcbphys.si.comparison/1",
+  "geometry": {
+    "left": {
+      "board_sha256": "72cfaf559b1aaf4a82c8c664e839659472ba26879acdf609b9681df45a6ed531",
+      "clearance_mm": 2.0,
+      "net_names": [
+        "SIG"
+      ],
+      "reference_net": "GND",
+      "slices": [
+        [
+          {
+            "end_mm": [
+              115.0,
+              76.0
+            ],
+            "start_mm": [
+              100.0,
+              76.0
+            ],
+            "uuid": "0ff47f07-0c7e-5790-bc75-0a1f31bf5dfa"
+          }
+        ],
+        [
+          {
+            "end_mm": [
+              135.0,
+              76.0
+            ],
+            "start_mm": [
+              115.0,
+              76.0
+            ],
+            "uuid": "c40440b8-2bdb-5dc3-8026-286a912e6ce7"
+          }
+        ],
+        [
+          {
+            "end_mm": [
+              150.0,
+              76.0
+            ],
+            "start_mm": [
+              135.0,
+              76.0
+            ],
+            "uuid": "4f6d9b36-e5a5-5e0f-95d1-a1b92b098b00"
+          }
+        ]
+      ],
+      "stackup_hint": {
+        "er": 4.2,
+        "height_mm": 0.2,
+        "thickness_mm": 0.035
+      },
+      "type": "kicad",
+      "warnings": [
+        "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+        "Port planes are endpoint centres. End caps, mask and local step fringing are excluded."
+      ]
+    },
+    "right": {
+      "board_sha256": "2b2af52a7aa4cf3e0b25340e493f97942a9c975dba9ff0bfcb5fb10f2a5962a8",
+      "clearance_mm": 2.0,
+      "net_names": [
+        "SIG"
+      ],
+      "reference_net": "GND",
+      "slices": [
+        [
+          {
+            "end_mm": [
+              150.0,
+              76.0
+            ],
+            "start_mm": [
+              100.0,
+              76.0
+            ],
+            "uuid": "0ff47f07-0c7e-5790-bc75-0a1f31bf5dfa"
+          }
+        ]
+      ],
+      "stackup_hint": {
+        "er": 4.2,
+        "height_mm": 0.2,
+        "thickness_mm": 0.035
+      },
+      "type": "kicad",
+      "warnings": [
+        "KiCad uses saved filled_polygon data. Refill zones (B) and save before import.",
+        "Port planes are endpoint centres. End caps, mask and local step fringing are excluded."
+      ]
+    }
+  },
+  "hardware_validation": "not_established",
+  "left_specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 70.0,
+      "window_ps": null
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "SIG"
+      ],
+      "path": "boards/step.kicad_pcb",
+      "port_inset_mm": 0.0,
+      "reference_net": "GND",
+      "side_er": null,
+      "signal_layer": null
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "50 mm line with 20 mm narrow section",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": {
+      "er": 4.2,
+      "height_mm": 0.2,
+      "kind": "microstrip",
+      "lower_plies": null,
+      "side_er": null,
+      "source": "Nominal SI test coupon, no mask or dielectric tolerance included",
+      "thickness_mm": 0.035,
+      "upper_plies": null
+    },
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": null
+  },
+  "margin": 0.01,
+  "metric": "max_s11_abs",
+  "name": "50 mm line with 20 mm narrow section",
+  "provenance": {
+    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "input_sha256": "76d3f3d42856f398bc4d3d3400b488f1e83e4678aee0b22c1cf5ab43a2f73d2e",
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "scipy": "1.16.3",
+    "version": "0.6.0"
+  },
+  "result_sha256": "d6f47cabc2ba1cd8f73cb2880c857b031e6e7e5baa38f991419d156893b8e27b",
+  "right_input_sha256": "d43bf13f038dba4b2b803b8fea06f56f1dbc7a2bb7f9911f195b9f8918932336",
+  "right_name": "KiCad same-width control",
+  "right_specification": {
+    "edge": {
+      "incident_v": 1.0,
+      "rise_ps": 70.0,
+      "window_ps": null
+    },
+    "format": "pcbphys.si/1",
+    "kicad": {
+      "clearance_mm": 2.0,
+      "nets": [
+        "SIG"
+      ],
+      "path": "boards/control.kicad_pcb",
+      "port_inset_mm": 0.0,
+      "reference_net": "GND",
+      "side_er": null,
+      "signal_layer": null
+    },
+    "loss": {
+      "model": "lossless"
+    },
+    "name": "KiCad same-width control",
+    "reference_ohm": 50.0,
+    "segments": null,
+    "settings": {
+      "extent_h": 48.0,
+      "modal_rtol": 0.015,
+      "resolution": 12,
+      "scattering_atol": 0.02,
+      "step_atol": 0.01
+    },
+    "stackup": {
+      "er": 4.2,
+      "height_mm": 0.2,
+      "kind": "microstrip",
+      "lower_plies": null,
+      "side_er": null,
+      "source": "Nominal SI test coupon, no mask or dielectric tolerance included",
+      "thickness_mm": 0.035,
+      "upper_plies": null
+    },
+    "sweep": {
+      "points": 301,
+      "start_hz": 0.0,
+      "stop_hz": 6000000000.0
+    },
+    "victim": null
+  },
+  "rows": [
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "max_flight_ps": 0.1812362539403125,
+          "max_insertion_loss_db": 0.004021316256000551,
+          "max_reflected_fraction": 0.00041781676845301097,
+          "max_s11_abs": 0.0010586337903839005,
+          "max_through_v": 0.00015541825250853236,
+          "max_z_deviation_ohm": 0.05547133184025199,
+          "mode_skew_ps": 0.0
+        },
+        "metrics": {
+          "max_flight_ps": 289.77155189098806,
+          "max_insertion_loss_db": 0.6621883215495638,
+          "max_reflected_fraction": 0.14886357660353838,
+          "max_s11_abs": 0.3760574542576512,
+          "max_through_v": 1.0068981688559646,
+          "max_z_deviation_ohm": 17.59430854272844,
+          "mode_skew_ps": 0.0
+        },
+        "quality": {
+          "extent_relative_change": 0.0009747604122773978,
+          "extent_s_change_abs": 0.006375547133413117,
+          "frequency_step_times_flight": 0.005795431037819761,
+          "highest_model_frequency_hz": 31428571428.57143,
+          "interleaved_loss_change_db": 3.826388272332171e-05,
+          "max_singular_value": 1.0000000000000009,
+          "max_transverse_wavelength_fraction": 0.08593865935693845,
+          "mesh_relative_change": 8.962314568128349e-05,
+          "mesh_s_change_abs": 0.00021191813236286198,
+          "midpoint_interpolation_change_abs": 0.00017937191355466277,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 75.0,
+          "time": {
+            "dt_ps": 1.09375,
+            "extent_step_change_abs": 0.002453224746746474,
+            "frequency_step_hz": 75249853.0276308,
+            "highest_bin_hz": 31379188712.522045,
+            "mesh_step_change_abs": 8.435773256865176e-05,
+            "peak_sampling_changes": {
+              "max_reflected_fraction": 1.5273557973927154e-08,
+              "max_through_v": 2.9134687995480135e-09
+            },
+            "period_ps": 13289.0625,
+            "precursor_max_abs": 3.041709621372582e-09,
+            "samples_per_rise": 64,
+            "wrap_change_abs": 3.2067615229891544e-10
+          },
+          "unitarity_max_abs": 1.7763568394002505e-15
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.3259585407112743,
+      "observed_change_sum": 0.002124897610414331,
+      "right": {
+        "metric_changes": {
+          "max_flight_ps": 0.20104911822909344,
+          "max_insertion_loss_db": 0.0004610254415532908,
+          "max_reflected_fraction": 0.000531628297633039,
+          "max_s11_abs": 0.0010662638200304303,
+          "max_through_v": 2.6365853944554374e-10,
+          "max_z_deviation_ohm": 0.05061645058025732,
+          "mode_skew_ps": 0.0
+        },
+        "metrics": {
+          "max_flight_ps": 293.81603163380447,
+          "max_insertion_loss_db": 0.010914064494021792,
+          "max_reflected_fraction": 0.025065840744715392,
+          "max_s11_abs": 0.05009891354637692,
+          "max_through_v": 0.9999999991233749,
+          "max_z_deviation_ohm": 2.445290795990445,
+          "mode_skew_ps": 0.0
+        },
+        "quality": {
+          "extent_relative_change": 0.0009747604122773978,
+          "extent_s_change_abs": 0.007320444090829669,
+          "frequency_step_times_flight": 0.0058763206326760895,
+          "highest_model_frequency_hz": 31428571428.57143,
+          "interleaved_loss_change_db": 5.34476290510455e-07,
+          "max_singular_value": 1.0000000000000004,
+          "max_transverse_wavelength_fraction": 0.08593865935693845,
+          "mesh_relative_change": 8.962314568128349e-05,
+          "mesh_s_change_abs": 0.00024434941344104923,
+          "midpoint_interpolation_change_abs": 0.00017125672614686375,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 1.09375,
+            "extent_step_change_abs": 0.0028276709592094385,
+            "frequency_step_hz": 74404761.90476191,
+            "highest_bin_hz": 31398809523.809525,
+            "mesh_step_change_abs": 9.61082878692121e-05,
+            "peak_sampling_changes": {
+              "max_reflected_fraction": 3.6737626829541625e-13,
+              "max_through_v": 3.582911745070305e-12
+            },
+            "period_ps": 13440.0,
+            "precursor_max_abs": 2.955973248510227e-09,
+            "samples_per_rise": 64,
+            "wrap_change_abs": 2.5903623690481936e-10
+          },
+          "unitarity_max_abs": 8.881784197001252e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "id": "nominal"
+      }
+    },
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "max_flight_ps": 0.17187892157039641,
+          "max_insertion_loss_db": 0.0035430127579337833,
+          "max_reflected_fraction": 0.00041971994900885656,
+          "max_s11_abs": 0.0010259861690160577,
+          "max_through_v": 0.0001703580033363128,
+          "max_z_deviation_ohm": 0.05782994143497433,
+          "mode_skew_ps": 0.0
+        },
+        "metrics": {
+          "max_flight_ps": 280.7054475516443,
+          "max_insertion_loss_db": 0.5659345992437159,
+          "max_reflected_fraction": 0.16445879287999254,
+          "max_s11_abs": 0.3495394685275556,
+          "max_through_v": 1.0020034125440396,
+          "max_z_deviation_ohm": 19.722226663558487,
+          "mode_skew_ps": 0.0
+        },
+        "quality": {
+          "extent_relative_change": 0.0009878768058411147,
+          "extent_s_change_abs": 0.006084299685118381,
+          "frequency_step_times_flight": 0.005614108951032886,
+          "highest_model_frequency_hz": 31428571428.57143,
+          "interleaved_loss_change_db": 2.9179965722492263e-05,
+          "max_singular_value": 1.000000000000001,
+          "max_transverse_wavelength_fraction": 0.08281256428003232,
+          "mesh_relative_change": 8.828373830227498e-05,
+          "mesh_s_change_abs": 0.00018354106642907848,
+          "midpoint_interpolation_change_abs": 0.0001663721699818769,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 75.0,
+          "time": {
+            "dt_ps": 1.09375,
+            "extent_step_change_abs": 0.0023370547373126604,
+            "frequency_step_hz": 76190476.1904762,
+            "highest_bin_hz": 31390476190.47619,
+            "mesh_step_change_abs": 7.617467474541062e-05,
+            "peak_sampling_changes": {
+              "max_reflected_fraction": 4.162473807300948e-08,
+              "max_through_v": 8.498398873513224e-09
+            },
+            "period_ps": 13125.0,
+            "precursor_max_abs": 2.807219578321307e-09,
+            "samples_per_rise": 64,
+            "wrap_change_abs": 3.479485588542275e-10
+          },
+          "unitarity_max_abs": 1.9984014443252818e-15
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.33169609276687784,
+      "observed_change_sum": 0.0021013793278949477,
+      "right": {
+        "metric_changes": {
+          "max_flight_ps": 0.19054840705172182,
+          "max_insertion_loss_db": 0.00016252157127929503,
+          "max_reflected_fraction": 0.000537798115907609,
+          "max_s11_abs": 0.00107539315887889,
+          "max_through_v": 4.6022874400364344e-10,
+          "max_z_deviation_ohm": 0.05285632322369338,
+          "mode_skew_ps": 0.0
+        },
+        "metrics": {
+          "max_flight_ps": 284.47829389533905,
+          "max_insertion_loss_db": 0.0013829532515756112,
+          "max_reflected_fraction": 0.0089224186218127,
+          "max_s11_abs": 0.01784337576067771,
+          "max_through_v": 1.0000000010561865,
+          "max_z_deviation_ohm": 0.8843513067393047,
+          "mode_skew_ps": 0.0
+        },
+        "quality": {
+          "extent_relative_change": 0.0009878768058411147,
+          "extent_s_change_abs": 0.006954144598752642,
+          "frequency_step_times_flight": 0.005689565877906781,
+          "highest_model_frequency_hz": 31428571428.57143,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000004,
+          "max_transverse_wavelength_fraction": 0.08281256428003232,
+          "mesh_relative_change": 8.828373830227498e-05,
+          "mesh_s_change_abs": 0.00022346933806249427,
+          "midpoint_interpolation_change_abs": 0.00015984273928368182,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 1.09375,
+            "extent_step_change_abs": 0.0026924596385274335,
+            "frequency_step_hz": 76190476.1904762,
+            "highest_bin_hz": 31390476190.47619,
+            "mesh_step_change_abs": 8.684050869073312e-05,
+            "peak_sampling_changes": {
+              "max_reflected_fraction": 3.042288643229085e-13,
+              "max_through_v": 4.544364884395691e-12
+            },
+            "period_ps": 13125.0,
+            "precursor_max_abs": 2.0742539734441845e-09,
+            "samples_per_rise": 64,
+            "wrap_change_abs": 4.0932990330588837e-10
+          },
+          "unitarity_max_abs": 8.881784197001252e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "er": 3.9,
+        "id": "er-low"
+      }
+    },
+    {
+      "decision": "right_lower",
+      "left": {
+        "metric_changes": {
+          "max_flight_ps": 0.19011579476125462,
+          "max_insertion_loss_db": 0.004317981236500512,
+          "max_reflected_fraction": 0.0004160194789852578,
+          "max_s11_abs": 0.0010400760757351968,
+          "max_through_v": 0.00014138395963003703,
+          "max_z_deviation_ohm": 0.05339037445803285,
+          "mode_skew_ps": 0.0
+        },
+        "metrics": {
+          "max_flight_ps": 298.5520036244255,
+          "max_insertion_loss_db": 0.763480847856107,
+          "max_reflected_fraction": 0.1341380937771228,
+          "max_s11_abs": 0.4015128475738757,
+          "max_through_v": 1.0110429553606413,
+          "max_z_deviation_ohm": 15.652662938266488,
+          "mode_skew_ps": 0.0
+        },
+        "quality": {
+          "extent_relative_change": 0.0009635152553923998,
+          "extent_s_change_abs": 0.0066601093989191,
+          "frequency_step_times_flight": 0.005971040072488509,
+          "highest_model_frequency_hz": 31428571428.57143,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000009,
+          "max_transverse_wavelength_fraction": 0.08895496355741667,
+          "mesh_relative_change": 9.086552614601118e-05,
+          "mesh_s_change_abs": 0.0002398741590303562,
+          "midpoint_interpolation_change_abs": 0.00019384766781595586,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 75.0,
+          "time": {
+            "dt_ps": 1.09375,
+            "extent_step_change_abs": 0.0025618001139610658,
+            "frequency_step_hz": 73142857.14285713,
+            "highest_bin_hz": 31378285714.28571,
+            "mesh_step_change_abs": 9.234582474720865e-05,
+            "peak_sampling_changes": {
+              "max_reflected_fraction": 5.104374189990324e-08,
+              "max_through_v": 2.40144379937135e-08
+            },
+            "period_ps": 13671.875000000002,
+            "precursor_max_abs": 3.81911760896636e-09,
+            "samples_per_rise": 64,
+            "wrap_change_abs": 3.5536484865872353e-10
+          },
+          "unitarity_max_abs": 1.9984014443252818e-15
+        },
+        "status": "ok"
+      },
+      "left_minus_right": 0.321238917198101,
+      "observed_change_sum": 0.002089809770852602,
+      "right": {
+        "metric_changes": {
+          "max_flight_ps": 0.21101617414569773,
+          "max_insertion_loss_db": 0.0007326344824670102,
+          "max_reflected_fraction": 0.0005261184101641933,
+          "max_s11_abs": 0.0010497336951174052,
+          "max_through_v": 4.43424630347522e-10,
+          "max_z_deviation_ohm": 0.048644036629760024,
+          "mode_skew_ps": 0.0
+        },
+        "metrics": {
+          "max_flight_ps": 302.85649615169785,
+          "max_insertion_loss_db": 0.028076076283400357,
+          "max_reflected_fraction": 0.04020204044587413,
+          "max_s11_abs": 0.08027393037577467,
+          "max_through_v": 1.0000000005787404,
+          "max_z_deviation_ohm": 3.864829972730597,
+          "mode_skew_ps": 0.0
+        },
+        "quality": {
+          "extent_relative_change": 0.0009635152553923998,
+          "extent_s_change_abs": 0.00768079336230616,
+          "frequency_step_times_flight": 0.006057129923033957,
+          "highest_model_frequency_hz": 31428571428.57143,
+          "interleaved_loss_change_db": 0.0,
+          "max_singular_value": 1.0000000000000007,
+          "max_transverse_wavelength_fraction": 0.08895496355741667,
+          "mesh_relative_change": 9.086552614601118e-05,
+          "mesh_s_change_abs": 0.0002630667177545324,
+          "midpoint_interpolation_change_abs": 0.00018339441164432008,
+          "passed": true,
+          "reasons": [],
+          "reciprocity_max_abs": 0.0,
+          "shortest_uniform_run_h": 250.0,
+          "time": {
+            "dt_ps": 1.09375,
+            "extent_step_change_abs": 0.0029549892409929113,
+            "frequency_step_hz": 73142857.14285713,
+            "highest_bin_hz": 31378285714.28571,
+            "mesh_step_change_abs": 0.00010512504267645717,
+            "peak_sampling_changes": {
+              "max_reflected_fraction": 2.379617336512041e-12,
+              "max_through_v": 3.1084024243455133e-12
+            },
+            "period_ps": 13671.875000000002,
+            "precursor_max_abs": 4.824168713590468e-09,
+            "samples_per_rise": 64,
+            "wrap_change_abs": 3.858160457781423e-10
+          },
+          "unitarity_max_abs": 6.661338147750939e-16
+        },
+        "status": "ok"
+      },
+      "scenario": {
+        "er": 4.5,
+        "id": "er-high"
+      }
+    }
+  ],
+  "scope": "quasi_tem_passive_symmetric",
+  "scope_note": "Lower is preferred. Nominal and finite paired scenarios only. Observed changes are not error bounds.",
+  "spec_sha256": "467465081f61b587f07a1ec0a4ceec7e12ae014dfc59d57471077a1355409f45",
+  "status": "ok"
+}

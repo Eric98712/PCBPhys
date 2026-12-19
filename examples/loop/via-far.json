@@ -1,0 +1,16 @@
+{
+  "format": "pcbphys.loop/1",
+  "er": 4.2,
+  "test_frequency_hz": 100000000,
+  "reference_ohm": 50,
+  "name": "单地孔 · 3 mm",
+  "geometry": {
+    "kind": "via_board",
+    "path": "boards/via-far.kicad_pcb",
+    "net": "SIG",
+    "reference_net": "GND",
+    "drill_basis": "finished",
+    "plating_um": 20
+  },
+  "source": "合成四层试样。0.30 mm 按成品孔径解释，假设径向孔铜 20 μm。只计算内参考面之间的均匀段。"
+}
