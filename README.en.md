@@ -1,57 +1,58 @@
 # PCBPhys · 回流探针
 
-**Fast, local SI/PI feedback for PCB layout tools and AI agents.** [中文](README.md) · [Releases](https://github.com/Eric98712/PCBPhys/releases) · [GPL-3.0-only](LICENSE)
+**Fast PCB physics evaluation for AI design loops and open-source EDA**
 
-Does another 0.4 mm of clearance reduce crosstalk? Does that recommendation survive uncertainty in the receiver capacitance?
+[中文](README.md) · [Download v0.7.0](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) · [Quick start](#quick-start) · [Agent API](#connect-an-agent) · [Guide](GUIDE.md) · [Validation notes](docs/v0.7.md) · [GPL-3.0-only](LICENSE)
 
-PCBPhys reads supported KiCad layouts, EasyEDA Pro folder projects or explicit geometry and evaluates passive electrical and steady-state thermal models. A Python API and newline-delimited JSON interface report physical quantities, changes from a fixed design, and reasons for withholding a decision. Reports can locate a missing reference plane, an impedance violation or the observation port where a limit was exceeded. The solver leaves PCB files unchanged.
+Does splitting 12 mm of parallel routing into two shorter sections reduce interference? With a 0.5 pF receiver, the change **raises the peak by 59%** in the example below. With 5 pF, the same edit **lowers it by 28%**.
 
-## PCBPhys 0.7.0
+PCBPhys builds passive networks from copper, traces and vias on supported EasyEDA Pro and KiCad boards or from explicit geometry. It evaluates signal and power integrity, return paths and steady-state heating. Send candidate layouts through Python or newline-delimited JSON to get physical quantities, coordinates and a comparison against the original. **If the model assumptions fail or a plausible load reverses the ranking, the solver returns `abstain` with evidence.** It leaves the board untouched.
 
-![Four-layer coupon with S parameters, DC drop, PRBS7 eye and PDN impedances](docs/mixed.png)
+![SPI_CLK reaches 78.33 Ω on the narrow section. The eye height is 0.880 V, the 2 A drop is 36.9 mV and the peak transfer impedance at SENSE is 281.4 mΩ.](docs/board-feedback.svg)
 
-Unzip the [complete release](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) and open `artifacts/physics/mixed.html` locally. The [four analyses](docs/board.md) share one board and report separate limits and coordinates. The sample has 36.943 mV of drop at 2 A, an eye height of 0.88005 V at 5 Gb/s and a peak transfer impedance of 281.41 mΩ at the sense port. Seven markers locate the relevant geometry and observations. The [offline viewer](artifacts/review/index.html) compares five synthetic EasyEDA Pro boards and nine component assumptions.
+On this synthetic four-layer board, the C++17 backend took **84.70 ms** on our test machine to read the board and run all four analyses (median of five warm runs). All four completed (`status=ok`) and exceeded their limits (`verdict=fail`), producing seven markers.
 
-The [new analyses and validation notes](docs/v0.7.md) cover candidate net discovery, S2P and S4P export, [polygonal PDN and resonance sensitivity](docs/planes.md), [thermal resistance and electrothermal iteration](docs/thermal.md), [ground bounce and radiation estimates](docs/transients.md), [component models](docs/devices.md) and [measurement holdouts](docs/calibration.md).
+[Report preview](docs/mixed.png) · [Source data](artifacts/physics/mixed.json) · Open `artifacts/physics/mixed.html` in the extracted release. The drawing overlays layers and exaggerates trace widths.
 
-Use 64-bit Python 3.11+ in the source directory. External tools and a compiler are optional for these commands.
+| Design step | Question | Typical use |
+| --- | --- | --- |
+| EDA DRC | Do gaps, nets and drills meet the rules? | Catch layout errors |
+| **PCBPhys** | Which edits help under the same load and limits? | Rank edits and flag missing data |
+| 3D EM and lab tests | How do finite planes, launches and real parts alter the result? | Check critical features and model limits |
 
-```sh
-python -m pip install .
-python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
-python -m pcbphys.physics --root examples examples/physics.jsonl
-```
+## When a single score would be misleading
 
-Omit the final input path in the last command to process one JSON request per line on stdin. Check each [response](artifacts/physics/responses.jsonl). `status=ok` means the computation finished. Read `verdict` and `markers` for budget failures, inspect individual analyses for `partial` results and preserve the reason for each `abstain`.
+**A · The better layout depends on the receiver.** Keep the trace lengths at 50 and 80 mm and the edge gap at 0.27 mm. Split a 12 mm coupled section into two 6 mm sections with 16 mm of ideal isolation in between. Each row uses **the same load for both layouts**. The percentages are peak victim voltage relative to the open-circuit source over 61 frequencies from 1.85 to 2.15 GHz.
 
-### Eye and PDN examples
+| Load | 1 × 12 mm | 2 × 6 mm | Effect |
+| --- | ---: | ---: | --- |
+| 1 MΩ ∥ 0.5 pF | 8.17% | 13.00% | Higher |
+| 1 MΩ ∥ 2 pF | 8.25% | 6.02% | Lower |
+| 1 MΩ ∥ 5 pF | 2.10% | 1.52% | Lower |
 
-```sh
-python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/step.json --html run/step.html
-python -m pcbphys.jlceda solve examples/jlceda/plane.jlc -o run/plane.json --html run/plane.html
-python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --stats
-```
+Receiver capacitance changes the phase of the reflections. Contributions from the two sections can reinforce or cancel each other. Given only a 0.5–5 pF range, PCBPhys reports `load_reversal` and returns two opposing examples without an overall ranking. [Terminations](docs/loads.md) · [Sweep data](artifacts/coupling/loads.json)
 
-At 5 Gb/s the uniform and stepped traces give eye heights of 0.95954 V and 0.88005 V. The stepped trace has a 78.33 Ω section. The shared supply example reaches 281.41 mΩ at the sense port near 13.071 MHz against a 25 mΩ target. A port marker locates an observation. Identifying the responsible component requires further evidence. The last command reads [seven requests](examples/jlceda/review.jsonl) and returns [three passes, three failures and one abstention](artifacts/review/review.jsonl). The missing reference plane produces exit code 3.
+![A shows the two transfer curves crossing. In B the 0.30 mm gap exceeds 1 mV near 2.79 pF despite passing at all three marked test values.](docs/receiver-sweeps.svg)
 
-## KiCad coupling comparison
+**B · Three passing spot checks can miss a violation.** In a separate analog sampling study, the 0.30 mm gap stays below 1 mV at 2, 5 and 10 pF. Searching the full 2–10 pF range reveals **1.056 mV** near 2.79 pF in the 3.15–3.25 ns sampling window. Widening the gap to 0.80 mm brings the worst case down to **0.394 mV**. [Range search and circuit checks](artifacts/stream/caprange-check.json)
 
-![Near-end crosstalk on a four-layer coupon with two different gaps. Solid curves are from PCBPhys and circles are fine-grid openEMS samples.](docs/spacing.svg)
+The wider gap wins on worst-case error. At exactly 5 pF the narrower gap performs better.
 
-The two surface traces overlap for 12 mm. Increasing the edge gap from 0.27 to 0.67 mm reduces peak NEXT from **8.225% to 2.564%** in the fast model and **8.545% to 2.636%** in the fine-grid openEMS model. The comparison uses 50 Ω ports and 141 common samples from 0.25 to 2 GHz. Markers show every tenth openEMS sample. Both are simulations. [Boards](examples/coupling/boards/) · [Four-port data](artifacts/coupling/reference/) · [Figure source](tools/readme_figure.py)
+**What if no vendor model is available?** Extract the board response and leave the receiver variable. With a known RC range, compare both layouts under the same load. With only passivity known, check the allowed reflection region at the specified frequencies. A measured S1P can support a single-resonance fit. The catalog includes one documented DC shunt and five illustrative models. Unknown package parasitics remain unknown.
 
-## Run your first comparison
+## Quick start
 
-Use a clean 64-bit Python 3.11+ environment. Installation needs access to the dependencies or a local cache. The example runs offline without KiCad or an external field solver.
+Use a fresh 64-bit Python 3.11+ environment with access to dependencies or a local cache. These examples run offline after installation, without an EDA application, external field solver or C++ compiler.
 
 ```sh
 git clone https://github.com/Eric98712/PCBPhys.git
 cd PCBPhys
 python -m pip install .
+python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
 python examples/compare_routes.py
 ```
 
-The [example](examples/compare_routes.py) reads two KiCad revisions, then solves three explicit routing proposals. It computes the following results locally.
+Open `run/mixed.html` to inspect the [four-layer coupon](examples/board/mixed.json). The [comparison script](examples/compare_routes.py) evaluates five candidates on your machine.
 
 ```text
 wide  ok  NEXT 8.225% -> 2.564% (lower)
@@ -61,13 +62,55 @@ segmented  abstain  load_reversal
 wider  ok  receiver peak lower
 ```
 
-**Why abstain?** The slot interrupts the reference plane at the reported coordinate. For the segmented case, splitting 12 mm of overlap into two 6 mm sections increases peak receiver voltage from 8.17% to 13.00% with 0.5 pF. With 5 pF, the same edit reduces the peak from 2.10% to 1.52%. Both layouts see the same 1 MΩ parallel RC load in each comparison. Voltage is relative to the open-circuit source over 1.85–2.15 GHz. [Input assumptions](examples/coupling/loads/band.load) · [Results and witnesses](artifacts/coupling/candidates/sections.jsonl)
+The slot on `In1.Cu` breaks the continuous-reference assumption. The solver reports the location and withholds the channel result. A separate model can estimate the local inductance added by a rectangular slot.
 
-For the interactive viewer, unzip the [full release](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) and open `artifacts/coupling/index.html` in a browser. The local viewer and detailed modeling notes are in Chinese.
+## Connect an agent
 
-## Use it from Python
+### Compare one board revision at a time
 
-From the repository root, keep the baseline, material assumptions and load fixed. Only the candidate geometry changes.
+Start a [persistent comparison session](docs/candidates.md) with a fixed baseline, frequency band and near-end crosstalk metric. Each candidate is compared with the original, even after a successful change.
+
+```sh
+python -m pcbphys.feedback.stream examples/coupling/partial-4.json --boards examples/coupling/boards --metric next
+```
+
+Write one UTF-8 JSON line to stdin, flush and read one line from stdout. These two requests are followed by selected fields from their actual responses, formatted for readability.
+
+```jsonl
+{"id":"wider-gap","board":"partial-4-wide.kicad_pcb"}
+{"id":"slot","board":"partial-4-slot.kicad_pcb"}
+```
+
+```json
+{
+  "id": "wider-gap", "status": "ok",
+  "result": {
+    "metric": "next", "units": "1", "metrics": {"direction": "lower"},
+    "scenarios": [{
+      "baseline": {"readout": {"value": 0.08225380524110242}},
+      "candidate": {"readout": {"value": 0.025635759042524606}}
+    }]
+  }
+}
+```
+
+```json
+{
+  "id": "slot", "status": "abstain",
+  "result": {
+    "metrics": null, "reasons": ["candidate_abstained"],
+    "scenarios": [{"candidate": {
+      "reasons": ["reference_gap"], "affected_reference": "In1.Cu",
+      "coordinates_mm": [125.0, 76.0]
+    }}]
+  }
+}
+```
+
+Read `result.metrics.direction` only for `ok`. Here `next` is an amplitude ratio, so 0.02564 means about 2.56%. Preserve the reason, location or conflicting loads for an abstention. In board reports, distinguish a trace violation from an observation port. A marker at a receiver alone cannot identify the cause.
+
+<details>
+<summary>Python API, batch input and exit codes</summary>
 
 ```python
 import json
@@ -76,58 +119,162 @@ from pcbphys.feedback.stream import CandidateStudy
 
 base = Path("examples/coupling")
 study = CandidateStudy(
-    json.loads((base / "contiguous.json").read_bytes()),
-    load=json.loads((base / "loads/band.load").read_bytes()),
+    json.loads((base / "partial-4.json").read_bytes()),
+    base_dir=base,
+    boards=base / "boards",
+    metric="next",
 )
-for line in (base / "candidates/sections.jsonl").read_bytes().splitlines():
-    reply = study.evaluate(line)
-    if reply["status"] == "ok":
-        print(reply["id"], reply["result"]["metrics"]["direction"])
-    elif reply["status"] == "abstain":
-        print(reply["id"], reply["result"]["reasons"])
+for line in (base / "candidates/boards.jsonl").read_bytes().splitlines():
+    row = study.evaluate(line)
+    result = row["result"]
+    if row["status"] == "ok":
+        print(row["id"], result["metrics"]["direction"])
+    elif row["status"] == "abstain":
+        print(row["id"], result["reasons"])
     else:
-        print(reply["id"], reply["error"])
+        print(row.get("id"), row["error"])
 ```
 
-The equivalent command below expects three input lines. For a long-lived process, omit `--input`, write one UTF-8 JSON line to stdin and flush, then read a complete response line from stdout. The example exits with code 3 because one design cannot be ranked. Code 0 means all proposals were ranked. Code 2 indicates invalid input or an empty batch.
+[Request schema](docs/feedback.stream.request.schema.json) · [Response schema](docs/feedback.stream.result.schema.json) · [Responses with opposing load scenarios](artifacts/coupling/candidates/sections.jsonl)
+
+Use `--input` to read a file and `--stats` to send statistics to stderr. Both batches below include an abstention and exit with code 3.
 
 ```sh
 python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examples/coupling/loads/band.load --input examples/coupling/candidates/sections.jsonl --stats
+python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --stats
 ```
 
-[Request schema](docs/feedback.stream.request.schema.json) · [Response schema](docs/feedback.stream.result.schema.json) · [Board proposals](examples/coupling/candidates/boards.jsonl) · [Candidate API](docs/candidates.md)
-
-| Question | Interface |
+| Exit code | `feedback.stream` and `review` |
 | --- | --- |
-| PRBS7 eye height, width and impedance limits | [`pcbphys.eye`](docs/eye.md) |
-| Multiport PDN impedance against a target curve | [`pcbphys.pdn`](docs/pdn.md), [C++17 backend](docs/native.md) |
-| Read-only EasyEDA Pro extraction or mixed eye and PDN jobs | [`pcbphys.jlceda`](docs/jlceda.md), [`pcbphys.review`](docs/review.md) |
-| DC drop, shared returns, Kelvin sensing or bounded currents | [`solve`](docs/contract.md), [`ranges`](docs/ranges.md) |
-| Impedance, TDR, coupled traces or sampling windows | [`si`](docs/si.md), [`coupling`](docs/coupling.md) |
-| Reference gaps, layer changes or return vias | [`loop`](docs/loop.md), [`transition`](docs/multilayer.md) |
-| Unknown parallel RC or passive one-port receivers | [`pcbphys.loads`](docs/loads.md) |
-| Mixed tasks or external four-port evidence | [`pcbphys.stream`](docs/stream.md), [`pcbphys.s4p`](docs/s4p.md) |
+| 0 | All rows completed. A budget may still be exceeded. |
+| 3 | Valid input with one or more abstentions |
+| 2 | Invalid input or an empty batch |
 
-## Performance and scope
+</details>
 
-The [unified C++17 library](docs/native-core.md) accelerates sparse DC, electrostatic cross sections, RLGC, symmetric and unequal line cascades, step responses, TDR, crosstalk, loaded sampling windows and uncertain terminations. It also provides PRBS7, PDN, sparse thermal, transient and harmonic field calculations. Python still handles task validation, CAD semantics, initial planar triangulation, quality gates and reporting. Omit `--core` to run the reference path.
+### Mix different physics tasks in one process
 
-With a C++17 compiler installed, run the following from the source root. The first command allows a verified Eigen 3.4.0 download. Use `--eigen DIR` for local headers and substitute the printed library path on Linux or macOS.
+```sh
+python -m pcbphys.physics --root examples examples/physics.jsonl
+```
 
-~~~sh
+[Eight requests](examples/physics.jsonl) exercise seven task types. Omit the final file argument to read stdin. This interface reports errors per row. Inspect [each reply](artifacts/physics/responses.jsonl) even if the process exits successfully. `status=ok` means the computation finished. For tasks with limits, read `result.verdict` for a budget decision. For `partial` reports, inspect `result.analyses` individually and preserve missing values.
+
+## What you can evaluate
+
+### Five EasyEDA Pro test boards
+
+Open `artifacts/review/index.html` in the full release to switch boards, locate trace and pad IDs and compare nine component assumptions.
+
+| Board | Limit or setup | Result |
+| --- | --- | --- |
+| Four-layer uniform trace | 5 Gb/s, eye height ≥ 0.94 V | 0.960 V, pass |
+| Four-layer width step | Same eye target, 50 ± 7 Ω | [78.33 Ω and 0.880 V](artifacts/review/step.png). Marks the 20.32 mm narrow section and the receiver. |
+| Shared supply | Transfer impedance from digital load to sense port ≤ 25 mΩ | [281.4 mΩ near 13.07 MHz at SENSE](artifacts/review/plane.png) |
+| Six-layer buried pair | 2.5 Gb/s on L3, referenced to L2 and L4 | 0.975 V, pass |
+| Four-layer reference slot | Continuous reference copper required | Gap on L2 at (34.29, 24.13) mm. Eye calculation withheld. |
+
+[Batch responses](artifacts/review/review.jsonl) · [S2P](artifacts/physics/mixed.s2p) · [S4P](artifacts/physics/kicad.s4p)
+
+### KiCad traces compared with openEMS
+
+![Near-end crosstalk on a four-layer coupon. Lines show PCBPhys and circles show fine-grid openEMS samples.](docs/spacing.svg)
+
+With 12 mm of overlap and 50 Ω terminations, increasing the gap from 0.27 to 0.67 mm reduces peak NEXT from **8.225% to 2.564%** in PCBPhys and **8.545% to 2.636%** in fine-grid openEMS. Both are simulations normalized to the incident wave. The comparison covers 141 shared frequencies from 0.25 to 2 GHz. Circles mark every tenth sample. [Boards](examples/coupling/boards/) · [Four-port data](artifacts/coupling/reference/)
+
+### How heat redistributes current
+
+![Two parallel copper strips carry 8 A. Applying another 100 mW to strip A increases current in B by about 64 mA. Peak temperature reaches 58.21 °C.](docs/copper-heating.svg)
+
+Apply another 100 mW to strip A in the [parallel copper example](examples/thermal/electrothermal.thermal). Each iteration updates resistance with temperature, solves for branch currents and feeds Joule heating back into the thermal model. With total current held at 8 A, strip B goes from **3.922 A to 3.986 A**. Electrical losses in the strips and connecting resistors increase by about 8.8 mW.
+
+<details>
+<summary>Recompute the temperature field and explore three additional design decisions</summary>
+
+```sh
+python -m pcbphys.thermal examples/thermal/electrothermal.thermal --field -o run/thermal.json
+```
+
+- **Sense polarity.** Injecting 1 A at port B of a [shared copper sheet](docs/analog.md) gives −31.68 µV nearby and +7.98 µV farther away. Keeping the sign matters for differential measurements.
+- **Sampling time.** In a [different sampling study](docs/sampling.md), increasing capacitance from 2 to 10 pF reduces the full waveform peak from 68.58 to 31.55 mV. The worst error in the 1.95–2.05 ns window rises from 0.020 to 1.594 mV.
+- **Adding a return via.** Replacing one return via with a symmetric pair reduces local inductance by 0.241 or 0.192 nH under two boundary assumptions. Both meet a 0.05 nH improvement target. Raising the target to [0.22 nH](artifacts/loop/via-uncertain.json) leads to an abstention.
+
+</details>
+
+## Models and interfaces
+
+```mermaid
+flowchart LR
+    A["EasyEDA Pro · KiCad · JSON"] --> B["Extract geometry and ports<br/>Check assumptions"]
+    B --> C["Python or C++17<br/>Reuse fields, meshes and channels"]
+    C --> D["Check numerical sensitivity<br/>Compare scenarios and limits"]
+    B -->|Unsupported| E["Reason and location"]
+    D -->|Unresolved| E
+    D --> F["Metrics and markers<br/>JSON · HTML · S2P / S4P"]
+```
+
+| Task | API | Outputs |
+| --- | --- | --- |
+| Net selection | [`board`](docs/board.md) · [`jlceda`](docs/jlceda.md) | Net ranking, board digest, source IDs and markers |
+| TDR and eyes | [`si`](docs/si.md) · [`eye`](docs/eye.md) | Impedance, RLGC, S parameters, step response, TDR, PRBS7 eye height and width |
+| Coupling and ADC inputs | [`coupling`](docs/coupling.md) · [`caprange`](docs/caprange.md) | Mutual C and L, NEXT/FEXT, worst sample error and its load |
+| DC and Kelvin sensing | [`solve`](docs/contract.md) · [`ranges`](docs/ranges.md) | Voltage drop, loss, current density, signed errors and worst cases over load ranges |
+| Returns and vias | [`loop`](docs/loop.md) · [`transition`](docs/multilayer.md) | Slot and via inductance, return current split, planes and stubs |
+| PDN | [`pdn`](docs/pdn.md) · [`planes`](docs/planes.md) | Self and transfer impedance, excess bands and peak shifts with R/L/C |
+| Heat and DC feedback | [`thermal`](docs/thermal.md) | Layer maps, thermal resistance matrix, hot spots and current split |
+| Ground bounce and EMI | [`bounce` / `emi`](docs/transients.md) | Peak bounce for given R/L paths and drives, far fields from small loops and short common-mode wires |
+| Load models | [`loads`](docs/loads.md) · [`devices`](docs/devices.md) | Shared RC or passive one-port loads, model cards with sources and single-resonance S1P fits |
+| Data checks | [`s4p`](docs/s4p.md) · [`calibration`](docs/calibration.md) | Four-port checks, group holdouts, per-sample errors and limits on reuse |
+
+## How fast is each iteration?
+
+**Change the operating point.** The DC solver reduces a layered copper and via-wall model to port impedance $Z$ and sensing matrix $H$. With geometry, materials, loads and probes fixed, a new current vector $I$ gives port drops $ZI$, sense offsets $HI$ and loss $I^{\mathsf{T}} Z I$. Extracting the shared-return example took about 1.22 s. Reusing its matrices for [100,000 current combinations](artifacts/throughput.json) took **33.2 ms**. Numerical checks accepted 82,528 rows and withheld the rest. All rows used the same board.
+
+**Change the geometry.** A 2D field solve supplies cross-section parameters for a cascade of transmission lines. Editing one length in a 64-section balanced cascade reuses 63 sections and recomputes six merges. Changing a width needs a new field solution. A different board triggers connectivity and reference checks. The [C++17 library](docs/native-core.md) runs the numerical kernels. Python handles CAD interpretation, dispatch, calibration and reporting.
+
+| Task | Python | C++17 | Scope |
+| --- | ---: | ---: | --- |
+| [Move sample window](artifacts/core/signal.json) | 1.085 ms | **0.834 ms** | Reuse channel, 31 trials |
+| Edit one section width | 20.24 ms | **14.82 ms** | Reuse other sections, 31 trials |
+| [PDN, 5 ports, 587 points](artifacts/pdn/backend.json) | 8.00 / 10.83 ms | **2.31 / 4.75 ms** | Reuse / rebuild, 61 runs each |
+| [EasyEDA Pro, four checks](artifacts/physics/reference.json) | 111.37 ms | **84.70 ms** | Read and solve, 5 runs |
+| KiCad, S4P and DC | 333.35 ms | **109.86 ms** | Read and solve, 5 runs |
+| Six-layer DC and heat | 15.95 s | **4.81 s** | Mesh and solve, one run |
+
+Windows x86-64, single-threaded linear algebra. Repeated timings in the table are warm medians for the specified coupons and exclude startup and file output. [JSON round trips](docs/review.md) are measured separately.
+
+<details>
+<summary>Build the optional C++17 backend or call it directly</summary>
+
+```sh
 python tools/build_core.py --fetch-eigen
-python -m pcbphys.stream --core build/core/pcbphys_core.dll --root examples --input examples/sampling-windows.jsonl --stats
-~~~
+python -m pcbphys.physics --core build/core/pcbphys_core.dll --root examples examples/physics.jsonl
+```
 
-- The paired in-process measurements cover [signal paths and edits](artifacts/core/signal.json), [fields](artifacts/core/field.json), [loads](artifacts/core/loads.json) and [DC](artifacts/core/dc.json). Separate round trips include JSON transport for [layout edits](artifacts/coupling/candidates-timing.json), [receiver changes](artifacts/coupling/loads-timing.json) and [EasyEDA Pro review](docs/review.md).
-- The [C++17 SI library](docs/native-si.md) evaluates two- and four-port S matrices, cascades and full PRBS7 periods. The [adaptive PDN sweep](docs/native.md) reduced the median warm evaluation from 8.00 to 2.31 ms for five ports and 587 frequencies. Rebuilding geometry on every call took 10.83 ms with NumPy and 4.75 ms with C++.
-- The standalone [C++17 API](native/pdn/adaptive.hpp) computes impedance peaks, sampled excess bands and observation coordinates without Python. [100 synthetic tasks](artifacts/pdn/adaptive.json) matched the NumPy verdicts, with 106,258 pointwise checks and 125 marker comparisons. The [standalone example](artifacts/pdn/standalone.json) also compares nine capacitor and mounting inductance scenarios. These checks have no hardware calibration.
-- Examples cover two-, four- and six-layer boards. PCB import needs a saved stackup and copper fills. The regular DC solver assumes uniform temperature. Electrothermal tasks require explicit cooling conditions. The coupled-line solver uses quasi-TEM transmission lines with locally straight, parallel conductors and continuous ideal references. Channel eyes support lossless and broadband loss models. The matched NRZ eye excludes random jitter, active I/O, BER and protocol qualification. The rectangular and polygonal PDN solvers require two intact, coincident planes and explicit terminations. The EasyEDA Pro reader supports controlled coupons with saved solid copper.
-- The three [ngspice eye comparisons](docs/eye.md) share extracted line parameters. The largest waveform deviation at the finest sampling level was 19.05 µV. The [independent PDN finite-volume calculation](docs/pdn-reference.md) differed by at most 0.0635% across 490 complex impedance values, rounded. Both checks compare simulations.
-- Of [192 fixed comparisons](artifacts/coupling/reference/survey-results.json), the default model ranked 146, agreeing in direction with a separate numerical implementation under the same quasi-TEM assumptions. Refinement resolved 3 more. The others remained unranked.
-- On a [published set of winding measurements](docs/calibration.md), the mean absolute percentage error on the held-out seven-turn group went from 4.08% to 1.84%. The fit is specific to the given experiment. The custom coupons have no corresponding hardware measurements.
-- Independent checks include ngspice and 24 openEMS port excitations. The 3D cases include finite launches without de-embedding and stopped at about 3.75 ns before reaching the −100 dB residual energy criterion. Frequency sampling can miss narrow peaks. [Public measurements](validation/README.md) concern other structures. No matching hardware measurements are available for this pair. These comparisons do not establish hardware accuracy or design sign-off.
+The first command allows a verified Eigen 3.4.0 download. Use `--eigen DIR` for local headers. On Linux or macOS, use the library path printed by the build. Omit `--core` for the Python reference implementation. C++17 and C99 interfaces are also available. [Standalone example](native/core/examples/line.cpp)
+
+</details>
+
+## What has been verified?
+
+| Check | Reference | Finding |
+| --- | --- | --- |
+| Numerical | [192 layout comparisons](docs/coupling-validation.md) under shared quasi-TEM assumptions | The default model ranked 146, all in agreement. Refining the mesh resolved 3 more of the 46 abstentions with matching directions. |
+| 3D EM | [24 openEMS port excitations](artifacts/coupling/reference/multiport.json) | Two gaps and three mesh levels. Both the fine-grid and fast models show lower NEXT at the wider gap. |
+| Circuit | ngspice eyes and sampling windows | Shared line parameters. At most 19.05 µV pointwise difference across three eyes at the finest sampling. All 24 window budget decisions agree. |
+| Grid | [Finite-volume rectangular PDN](docs/pdn-reference.md) | About 0.0635% maximum relative difference over 490 complex impedances |
+| Backend | [C++ versus NumPy](artifacts/pdn/adaptive.json) | 100 synthetic tasks, 106,258 matching pointwise decisions and 125 matching markers |
+| Bench data | Printed coils by turn count | MAPE on three held-out seven-turn coils fell from 4.08% to 1.84%. Error rose on the three-turn training group. |
+| Bench data | [Public mTRL kit](validation/README.md), held-out 50 mm line | Mean absolute S₂₁ error of 0.023 dB in magnitude and 1.60° in wrapped phase at 0.1–6 GHz |
+
+### Scope and limits
+
+- **Hardware.** Bench data cover specific structures and observables. Our own coupons have no corresponding bench measurements. Results cannot establish hardware sign-off or accuracy across board families.
+- **CAD.** Examples span two, four and six layers. Candidate net identification is heuristic. Confirm ports, stackup, copper thickness and excitation. EasyEDA Pro support covers controlled geometries. Complex packages and arbitrary whole-board pours remain outside its scope.
+- **Channels.** Eyes assume straight, piecewise quasi-TEM lines, continuous references and matched ports. Full layer-changing channels, active I/O, random jitter and protocol qualification are excluded.
+- **Power and emissions.** Projected ports in board reports require an adjacent rectangular EasyEDA Pro plane pair. Standalone polygon tasks accept two coincident planes without holes. Sensitivity indicates local change. Radiation results only screen risk.
+- **Sampling.** Discrete frequency sweeps can miss narrow peaks. The coupled-line openEMS cases retained the launches and stopped at about 3.75 ns with the −100 dB residual energy criterion still unmet.
 
 [Reproduction guide](docs/release.md) · [Software checks](artifacts/quality.json) · [Evidence audit](artifacts/checks.json) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/Eric98712/PCBPhys/issues)
 
-Copyright © 2026 PCBPhys contributors. Distributed under [GNU GPL version 3 only](LICENSE), without warranty. [Third-party material](THIRD_PARTY.md) retains its original terms.
+Copyright © 2026 PCBPhys contributors. Original code, examples and documentation are distributed under GNU GPL v3.0 only, without warranty. [Third-party material](THIRD_PARTY.md) retains its original terms.
