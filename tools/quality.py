@@ -25,6 +25,7 @@ from pcbphys.jlceda import _code_hash as jlceda_code_hash
 from pcbphys.loads import code_hash as loads_code_hash
 from pcbphys.loops.evaluate import loop_code_hash
 from pcbphys.pdn.analysis import _code_hash as pdn_code_hash
+from pcbphys.physics import code_hash as physics_code_hash
 from pcbphys.review import code_hash as review_code_hash
 from pcbphys.s4p import code_hash as s4p_code_hash
 from pcbphys.si.analysis import si_code_hash
@@ -114,6 +115,7 @@ def run(kicad=None):
         "s4p_code_sha256": s4p_code_hash(),
         "eye_code_sha256": eye_code_hash(),
         "pdn_code_sha256": pdn_code_hash(),
+        "physics_code_sha256": physics_code_hash(),
         "jlceda_code_sha256": jlceda_code_hash(),
         "review_code_sha256": review_code_hash(),
         "python": platform.python_version(),

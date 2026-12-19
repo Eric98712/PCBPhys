@@ -17,7 +17,7 @@
     "adaptive.hpp": "e775c3b198caf36357a6bff170bbc4d57d813737217d6d39776fbd1d5497cef4",
     "example_plane.cpp": "a563e7b4f1d0e036f74cbda63ab249664449920d3769ee003cfbb04c7a3ae418"
   },
-  "binary_sha256": "0ce42cf933a2a8318eace2a60fc9dbf1c7086898c03f2a6546890177e65a7a72",
+  "binary_sha256": "38533b619e9c36a688d5e953fc8e15be1106182228c313eccea5f3f9a979978c",
   "cases": {
     "shared": {
       "task_sha256": "bd2432ab548fa0675fdf302fd3727e30822eb9953ef7df196502160679b56431",
@@ -227,5 +227,5 @@
       }
     }
   },
-  "result_sha256": "9f15f95741f8a6c6e9fd2d9db60aaed009212253fe7be93169e03e05e19611c6"
+  "result_sha256": "ae83e575691582481da24006bc75aa35f2b480a99d9dfdfe03dd49a200831559"
 }

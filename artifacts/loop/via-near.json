@@ -505,12 +505,12 @@
   },
   "name": "单地孔 · 1 mm",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "f881dc0f6f721e11fe1eb1140df3637451c131a37f397412aa445d62e7ae29a7",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -573,7 +573,7 @@
       "y_mm": 76.0
     }
   },
-  "result_sha256": "8f2f1b68a943210799210e353a6565b1790fa5d6065b3956cf20df3ef7d40542",
+  "result_sha256": "0cf6f87ba068f0a0f5845f8c14182ae674a246d28c9cb7c6c7f38d57032bac1c",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

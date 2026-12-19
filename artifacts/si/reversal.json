@@ -60,14 +60,14 @@
   "metric": "max_s11_abs",
   "name": "50 mm same-width control",
   "provenance": {
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "1d7a9e34a70525e53fb21711719ae829ca0bb2a7458d05daf17d928d4f64ba9c",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
-  "result_sha256": "5a84fc52aacac153f173998b362ee8dbf90afd515b37e233862c71e67dfb38f4",
+  "result_sha256": "e7d232e87150025f45c19946e3eb86a6367d8d5f7c37b42321402ad4f5618917",
   "right_input_sha256": "853e019f3c804b3c9b0ed316b56d81f2384c1529fc47d26d36a6ae0728e80c3f",
   "right_name": "0.32 mm single microstrip",
   "right_specification": {

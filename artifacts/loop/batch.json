@@ -4,14 +4,14 @@
   "format": "pcbphys.loop.batch-result/1",
   "hardware_validation": "not_established",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "ceb37a6b29425d104764c458d7c4239e51ef38cf6c4f34d743a8e48fc82e5886",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
-  "result_sha256": "7c299e8a3321d480150e20bf6cee30a837bd988f18e1acaf54aa9c1744f9330d",
+  "result_sha256": "878d8fffeb5572fcc222ed8797d69d9810628bf41de228d0b5e952aa60f7c307",
   "rows": [
     {
       "board_sha256": "c6268c2f3093aa5c668f00f785bbc0773b59ef9fd6535acba603b55d296df084",
@@ -74,7 +74,7 @@
         "reasons": [],
         "span_mm": 13.0
       },
-      "result_sha256": "25579d4f12f4496f03a6b1e069724fcec5dc5d2d823a583200cc8cac91b738f7",
+      "result_sha256": "ca48d832b80a009bc21760134b67ea48a929b6d8de4c44b315c27650351afa14",
       "status": "ok"
     },
     {
@@ -116,7 +116,7 @@
         "reasons": [],
         "span_mm": 13.0
       },
-      "result_sha256": "425a17761378b65ab82fed630f38931474adb2164a0f74b190935aa526a09e40",
+      "result_sha256": "ec37acf358d50267d96fd71bd70c580e4d0df920a1d2d726b60b4f5e97832bc2",
       "status": "ok"
     },
     {
@@ -175,7 +175,7 @@
         "reasons": [],
         "span_mm": 13.0
       },
-      "result_sha256": "6f726a231bdfbf7037bdd5c45f4f6fa1b040663ba80c2df5beef60532674c282",
+      "result_sha256": "06f92d467e64d52ec90acfbad912760389728de3e821cf806aec8396743a0e1a",
       "status": "ok"
     },
     {
@@ -234,7 +234,7 @@
         "reasons": [],
         "span_mm": 13.0
       },
-      "result_sha256": "f333545972bf5d84f857106a00e006f48258f2c9f386229dd60554eb7e28f2f2",
+      "result_sha256": "55c647efc528b0377411bedbfcb9e8f1b8463ccb21fb5274e35a346c2df19f7b",
       "status": "ok"
     },
     {
@@ -307,7 +307,7 @@
         "reasons": [],
         "span_mm": 3.671937438
       },
-      "result_sha256": "d7d29ddb058a4b99f50e7a5ea2f1821dc10e29bdc1121a0f645c768a0a98ec1c",
+      "result_sha256": "8a998bade78ec7fc9fb6c5a93a1267e7ffce37c62533b92528deefdedfbac765",
       "status": "ok"
     },
     {
@@ -380,7 +380,7 @@
         "reasons": [],
         "span_mm": 1.671937438
       },
-      "result_sha256": "b3b2d17e010be6aecb80f19ee12b0d10dadf9a6cfaf2a7989f1f1dfe1d168a0a",
+      "result_sha256": "ac9ee95fa03b905a55b9f931cd6cfd8ff20aa502523d436293638439b1f6af91",
       "status": "ok"
     },
     {
@@ -456,7 +456,7 @@
         "reasons": [],
         "span_mm": 2.34
       },
-      "result_sha256": "2eaa30bd9a79404712f0f37264e963e9806658a7bc1857103063a3c63e1e9d5e",
+      "result_sha256": "59876d829c861f2161a4fbb6821517b42c989ae296c0de4d9369e8ebba58ecf9",
       "status": "ok"
     },
     {
@@ -532,7 +532,7 @@
         "reasons": [],
         "span_mm": 3.34
       },
-      "result_sha256": "7838b3ec55e500125c4e562906ea95a6d735db4ab514097dadd2fd63469f7e70",
+      "result_sha256": "6303192ad4c9ce8d4dcec373fd1267c8fd7b8ae101996b2300101413b453ec3c",
       "status": "ok"
     },
     {
@@ -614,7 +614,7 @@
         "reasons": [],
         "span_mm": 2.34
       },
-      "result_sha256": "7c78d609a37e2f0ee9ea81015428364ba33ff7753dcca8cb6833f7ba3be51baf",
+      "result_sha256": "b9323bfc3facd590516807c0a2492a42e2c86837b5fc09a638d5d235fa5c549f",
       "status": "ok"
     },
     {
@@ -632,7 +632,7 @@
           "open_or_split_plane"
         ]
       },
-      "result_sha256": "957ad028f9285a772c9ce0ef26e738df27587dcdb492fb9a42da6f3f118aef5d",
+      "result_sha256": "bc493c30940162e498166b108ac3224dbb2baf638f22b49badb9a5135d5475ed",
       "status": "abstain"
     },
     {
@@ -654,7 +654,7 @@
           "electrically_large"
         ]
       },
-      "result_sha256": "d6f4325cc7c8b3ee2adb225d65f7d99d6e10d07a9381d3f6e4794a8393768fd9",
+      "result_sha256": "19120385ec0d2668a10e643f92ba282c91f9001c6553c11406d492796ee9687d",
       "status": "abstain"
     },
     {
@@ -675,7 +675,7 @@
           "no_return_conductor"
         ]
       },
-      "result_sha256": "d8b41ad5e1e5eeb7adc2400b6307e1d1cecdcf6d10df47b3181d0038a4dd32a4",
+      "result_sha256": "53d33e34eff5a58b1356844153012c029f15eb5b3cba3896d3fb9e6b980b1f9e",
       "status": "abstain"
     }
   ],

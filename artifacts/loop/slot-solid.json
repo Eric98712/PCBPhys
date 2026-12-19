@@ -80,12 +80,12 @@
   },
   "name": "完整参考平面",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "864d5c8f57e3bc8508f42a55ff2464d73c99004d8d768a862dcc2e093ef0cb40",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -116,7 +116,7 @@
     "positive_mm": 7.0,
     "width_mm": 0.2
   },
-  "result_sha256": "425a17761378b65ab82fed630f38931474adb2164a0f74b190935aa526a09e40",
+  "result_sha256": "ec37acf358d50267d96fd71bd70c580e4d0df920a1d2d726b60b4f5e97832bc2",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

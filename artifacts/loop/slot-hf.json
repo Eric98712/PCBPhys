@@ -18,12 +18,12 @@
   "metrics": null,
   "name": "电尺寸过大",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "6f08405f6ee5475407ea6f63a9e2993d79f7f464a62ecaad1c76ba59b3b9565e",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "coordinates_mm": null,
@@ -50,7 +50,7 @@
     "positive_mm": 7.0,
     "width_mm": 0.2
   },
-  "result_sha256": "d6f4325cc7c8b3ee2adb225d65f7d99d6e10d07a9381d3f6e4794a8393768fd9",
+  "result_sha256": "19120385ec0d2668a10e643f92ba282c91f9001c6553c11406d492796ee9687d",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

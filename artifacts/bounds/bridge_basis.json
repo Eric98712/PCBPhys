@@ -1,5 +1,5 @@
 {
-  "basis_sha256": "63a81f6c00588803e9f3fc3dac501cd840c6e3c2c1c5da515aec1fc9c2bd5025",
+  "basis_sha256": "e09082f80d109eb7e09dde22485272007115d887e0bcaebef0e1aa900a3565f1",
   "enclosure": {
     "available": true,
     "base_reasons": [],
@@ -148,7 +148,7 @@
         "kind": "kelvin_error"
       }
     ],
-    "enclosure_sha256": "184c19e713130d470b803fd80ebd2ba505523c459aa9db76c579bc35be716b4c",
+    "enclosure_sha256": "d5cdbda55add0570963a1e0ba5278fe696dbd242649777d5fd75789928147f7d",
     "extra_levels": 0,
     "format": "pcbphys.dc.enclosure/1",
     "hardware_validation": "not_established",
@@ -500,7 +500,7 @@
       "vias": []
     },
     "provenance": {
-      "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
+      "code_sha256": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
       "geometry_sha256": "5b480037983c5b65c391faa118fffd94e04c9e79c2e5c69791f4ffa32556ac20",
       "geos": "3.14.1",
       "input_sha256": "f01bd30adde48533c159df492f5528cf6d75d2bdd8a46a04fb449b323db04c1c",
@@ -509,10 +509,10 @@
       "python": "3.13.9",
       "scipy": "1.16.3",
       "shapely": "2.2.0",
-      "version": "0.6.0"
+      "version": "0.7.0"
     },
     "reasons": [],
-    "result_sha256": "2671389ccd9db31810448aa8e5701a7fdff6a57dfe9bfd51824658db40debde1",
+    "result_sha256": "5db59e4da154a7c78902652b6e6cd2704868742d6cc5b4e57a54d3dd49db1d9c",
     "scope": "specified_continuum_sheet_and_shell_model_floating_point",
     "status": "ok",
     "unavailable_point_observations": [],

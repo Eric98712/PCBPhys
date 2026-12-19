@@ -61,7 +61,7 @@
   "name": "transition-barrel-6-far",
   "provenance": {
     "board_sha256": "9b97036fad8f5a326f926a864110c98af166713d0fa97cab1057eba35418fac4",
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "1ac030731d2ba32a7fa3605744c53de50f2e30066b05db1067ead4f1e1c9e7bc"
   },
   "quality": {
@@ -70,7 +70,7 @@
     "passed": true,
     "reasons": []
   },
-  "result_sha256": "af1648409c700acabece29210a56f6216ac0a32f84e1616fcb44b94bb92afffe",
+  "result_sha256": "49464fc33ede9725ade86cc1aa71e011eff622f9ff5482021585d982bceddf3f",
   "scope": "local_through_via_geometry",
   "specification": {
     "format": "pcbphys.transition/1",

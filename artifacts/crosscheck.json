@@ -1,6 +1,6 @@
 {
   "scope": "Numerical cross-check only; neither method is hardware ground truth",
-  "provenance": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
+  "provenance": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
   "fixtures": {
     "strip": {
       "fem": [

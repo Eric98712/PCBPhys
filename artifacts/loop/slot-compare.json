@@ -140,15 +140,15 @@
     "zone_uuid": "e2628626-1b15-511a-8219-0d249b588df9"
   },
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "a34f57a41cb0f2e7fd94587de205d4d18ef9209f706f793e441047987bf8bfad",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "reason": null,
-  "result_sha256": "c162ff39cad8444566084a48a97849f3942ad43566323c728dc204534ea9bdc1",
+  "result_sha256": "65726690fa892f1260b41cf4a7d5675dcc0684d2a65c63afbe9fae786ec7a904",
   "right_geometry": {
     "along_unit": [
       1.0,

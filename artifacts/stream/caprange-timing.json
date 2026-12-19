@@ -2,34 +2,34 @@
   "cases": {
     "pair": {
       "durations_ms": [
-        168.1237,
-        159.8153,
-        163.634,
-        164.3918,
-        170.3425,
-        163.006,
-        161.0217
+        224.9169,
+        218.3571,
+        215.3482,
+        221.2236,
+        224.7387,
+        231.6025,
+        226.5524
       ],
-      "median_ms": 163.634,
-      "result_sha256": "ef27e987adc9b7a1b9ab778a5f643040dac5868ea60a1aca9a2914dba7a2b51b"
+      "median_ms": 224.7387,
+      "result_sha256": "2fc2d88becd159a5e189fcb91db74e3ffb6e749fcca5a610ffe47a1fba98be61"
     },
     "wide": {
       "durations_ms": [
-        199.3639,
-        236.4196,
-        206.0302,
-        196.1398,
-        211.4371,
-        224.9376,
-        218.4458
+        289.6535,
+        272.5668,
+        392.0881,
+        288.706,
+        305.8277,
+        277.7933,
+        269.4274
       ],
-      "median_ms": 211.4371,
-      "result_sha256": "50303af85c2be97f155e7e5a48671d3613112853615a256ade88f00851ae6995"
+      "median_ms": 288.706,
+      "result_sha256": "3ed6481f83961ff68be99ecb3f8416a4ea024c454fe773f0389529caf9a03f86"
     }
   },
-  "code_sha256": "6ffcab984697babcd3bbfad0d1f00f67cbf027b04afc7dc497eb9350f709b938",
+  "code_sha256": "899c9726acdc45afe63b04b543d3e7c2b66ab379ab9a73c5916aab0f64328c23",
   "format": "pcbphys.caprange.timing/1",
-  "result_sha256": "2301b84a0d375cb6c0a53a0bb865219f1cc0785ab0cd29dc99f82b26193a0175",
+  "result_sha256": "1341f5d2763834bd94ae0b95542e9d7caa4ef2ed92f494b573f7a8dda713646d",
   "scope": "Warm process, fresh section cache, file and board input through full Python result, no process startup, JSON export or file output.",
   "script_sha256": "15d88088a18899cfa8d8521e0d331653ff32de22a6d36a1e404eafaf75186e12",
   "thread_limits": {

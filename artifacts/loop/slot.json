@@ -15909,12 +15909,12 @@
   },
   "name": "横向 6 mm 开槽",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "3578671310de657ce534ec6972182be60ddb9e8fdd7eea60a0470145c53fb8c5",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -15965,7 +15965,7 @@
     "positive_mm": 7.0,
     "width_mm": 0.2
   },
-  "result_sha256": "afa71cb459f590e49e76f083d8bff64525ad1136ee905067ec650a50aa33bd17",
+  "result_sha256": "e308748481322abe4ca74a5de9e7059918fdf56bd08783fc85798d7ccca080a0",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

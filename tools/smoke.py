@@ -880,12 +880,106 @@ def run(core=None) -> dict:
             blank = next(csv.DictReader(stream))
         check(blank["prediction_sha256"] == frozen["prediction_sha256"])
         check(not blank["voltage_plus_uV"] and not blank["voltage_minus_uV"])
-        extra = {}
+
+        def batch_physics(label, *options):
+            output = call(
+                label,
+                python,
+                "-I",
+                "-m",
+                "pcbphys.physics",
+                "--root",
+                examples,
+                examples / "physics.jsonl",
+                *options,
+            )
+            records = [json.loads(line) for line in output.splitlines()]
+            check(len(records) == 8 and all(v["status"] == "ok" for v in records))
+            check(len({v["physics_sha256"] for v in records}) == 1)
+            items = {v["id"]: v["result"] for v in records}
+            check(len(items["mixed"]["markers"]) == 7 and items["mixed"]["verdict"] == "fail")
+            check(len(items["polygon"]["probes"]) == 2)
+            check(len(items["sensitivity"]["sensitivity"]["variables"]) == 3)
+            check(58 < items["heating"]["peak"]["temperature_c"] < 59)
+            check(items["return"]["markers"][0]["port"] == "ADC.GND")
+            check(items["radiation"]["compliance"] == "not_assessed")
+            check(len(items["capacitor"]["variants"]) == 9)
+            check(
+                items["windings"]["holdout"]["specimens"] == 3
+                and items["windings"]["verdict"] == "improved"
+            )
+            return records
+
+        physics_rows = batch_physics("physics_batch")
+        board_cli = (python, "-I", "-m", "pcbphys.board")
+        whole = load(
+            "single_board",
+            *board_cli,
+            examples / "board/mixed.json",
+            "--html",
+            work / "mixed.html",
+            "--touchstone",
+            work / "mixed.s2p",
+        )
+        check(whole["status"] == "ok" and len(whole["analyses"]) == 4)
+        check((work / "mixed.html").is_file() and (work / "mixed.s2p").is_file())
+        model = load(
+            "device_card",
+            python,
+            "-I",
+            "-m",
+            "pcbphys.devices.fit",
+            examples / "devices/reference.s1p",
+            "--identifier",
+            "sample.fit",
+            "--revision",
+            "1",
+            "--source",
+            "Synthetic analytic impedance",
+            "--origin",
+            "illustrative",
+            "--package",
+            "sample",
+            "--reference-plane",
+            "mounted_port",
+            "--temperature-c",
+            "20",
+            "--bias-v",
+            "0",
+        )
+        check(model["holdout_max_relative_error"] < 1e-9)
+        for family in ("board", "planes", "thermal", "bounce", "emi", "devices", "calibration"):
+            schema = load(
+                "physics_schema_" + family,
+                python,
+                "-I",
+                "-m",
+                "pcbphys." + family,
+                "--schema",
+                "request",
+            )
+            check(schema["properties"]["format"]["const"] == "pcbphys." + family + "/1")
+        extra = {"physics_code_sha256": physics_rows[0]["physics_sha256"]}
         if core is not None:
             library = core.resolve(strict=True)
             identity = "cpp17/core1:" + sha256(library.read_bytes()).hexdigest()
             extra["core_backend"] = identity
             flags = ("--core", library)
+            compiled = batch_physics("core_physics_batch", *flags)
+            check(all(row["backend"] == identity for row in compiled if row["kind"] != "calibration"))
+            check(
+                [(x["status"], x["result"].get("verdict"), x["solver_sha256"]) for x in physics_rows]
+                == [(x["status"], x["result"].get("verdict"), x["solver_sha256"]) for x in compiled]
+            )
+            board4 = load(
+                "core_board_four_port",
+                *board_cli,
+                examples / "board/kicad.json",
+                *flags,
+                "--touchstone",
+                work / "coupled.s4p",
+            )
+            check(board4["status"] == "ok" and (work / "coupled.s4p").is_file())
             for label, module, source, status, count in (
                 ("sampling", "stream", "sampling-windows.jsonl", 0, 6),
                 ("mixed", "stream", "evaluations.jsonl", 3, 9),

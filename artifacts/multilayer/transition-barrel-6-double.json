@@ -69,7 +69,7 @@
   "name": "transition-barrel-6-double",
   "provenance": {
     "board_sha256": "b629ce7c1c2db993d5ef45b811df7d837f74a948a688c9638d731caf9997aac0",
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "19f595d12515254ccba6e93faf4027e3bf458bda18bf5620579ef22faeef705c"
   },
   "quality": {
@@ -78,7 +78,7 @@
     "passed": true,
     "reasons": []
   },
-  "result_sha256": "ba4739ed307468884b16626513aef10d8aed368700876b5a4a0d5c4191fd5161",
+  "result_sha256": "fd03d955dc381e10a6e5f38cb6659a0f244498fa9e1a5fdee539b6eb85d1dd8e",
   "scope": "local_through_via_geometry",
   "specification": {
     "format": "pcbphys.transition/1",

@@ -1,0 +1,8 @@
+{"id":"mixed","task":"board/mixed.json"}
+{"id":"polygon","task":"planes/polygon.json"}
+{"id":"sensitivity","task":"planes/sensitivity.json"}
+{"id":"heating","task":"thermal/electrothermal.thermal"}
+{"id":"return","task":"bounce/shared.json"}
+{"id":"radiation","task":"emi/return.json"}
+{"id":"capacitor","task":"devices/decap.json"}
+{"id":"windings","task":"calibration/windings.json"}

@@ -722,11 +722,11 @@
       "receiver": 2
     }
   },
-  "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
+  "code_sha256": "f455f4e9c3079fd6a855573a654bc8c5a66d4bfa174b3180632e2e4862881836",
   "format": "pcbphys.loads.ac/1",
   "hardware_validation": "not_established",
   "ngspice": "46",
-  "result_sha256": "02201ea90637c487952ab6fb1b4edf3142d3fb4476412ea7bb8e5a4a3608001d",
+  "result_sha256": "221d8ecefea622e20d5ea1a77bfbe03f9be533742e25814f9a49e4c9e5853406",
   "scope": "Loaded voltage normalized to an open-circuit Thevenin source. Same distributed L,C, explicit LC ladders. Selected C and inductive witnesses are checked at their physical values. No measurement.",
   "script_sha256": "88357c0d0e7f9c479e85774cc1c2f8bce9d6bd18bafc13c9607254db1f36a679",
   "summary": {

@@ -660,12 +660,12 @@
   },
   "name": "barrel-6-double In2–In3",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "1ac9fee1ba709efd6d63eefb22ac4d5ebd5ddd183f5a151491ade140f1451a5c",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -734,7 +734,7 @@
       "y_mm": 76.0
     }
   },
-  "result_sha256": "e3e607f409c2cef08e7e1ee1ed00cdb70a2be81cbcaa1644f3a6cf0af49d7c8d",
+  "result_sha256": "b4dd6427ba6ff367edc824f62d85fbc49914ca0bf9230606f6b9421d77da7fa6",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.4,

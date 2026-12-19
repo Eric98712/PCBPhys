@@ -6,18 +6,37 @@
 
 PCBPhys 读取支持的嘉立创 EDA 专业版、KiCad 工程或显式几何，返回带单位的结果、超标位置和适用条件。可用 Python 或逐行 JSON 接入 AI 设计循环。**只读原板，标记保存在独立报告中。** 模型无法给出可靠结论时返回 `abstain` 和原因。
 
-**开发版 · #嘉立创EDA AI生态热身赛**　[打开离线演示](artifacts/review/index.html) · [PDN 截图](artifacts/review/plane.png) · [五板复算](docs/jlceda.md) · [统一 C++17 求解器与性能](docs/native-core.md)
+**v0.7.0 · #嘉立创EDA AI生态热身赛**　[下载完整包](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) · [13 项能力与验证依据](docs/v0.7.md) · [C++17 求解器](docs/native-core.md) · [公开实测对照](docs/calibration.md)
 
-![四层试板的接收端眼图与超标位置。中段为 78.33 Ω，右端红圈是眼高观测点。](artifacts/review/step.png)
+![四层试板同一版图的 S 参数、直流压降、PRBS7 眼图与电源阻抗。四项完成，均超过示例预算。](docs/mixed.png)
 
-下载含上述文件的源码，解压后用浏览器打开 `artifacts/review/index.html`，无需安装。可切换五块合成试板、查看走线与焊盘 ID、比较九组器件假设。GitHub 文件页只显示网页源码。已发布的 [v0.6.0](https://github.com/Eric98712/PCBPhys/releases/tag/v0.6.0) 早于以下眼图、目标阻抗和嘉立创接入功能。
+解压完整包后，用浏览器打开 `artifacts/physics/mixed.html` 查看[同板报告](artifacts/physics/mixed.html)。同一块四层试板在 2 A 下压降 **36.943 mV**，5 Gb/s 下眼高 **0.88005 V**，采样端在 13.071 MHz 附近的转移阻抗达到 **281.41 mΩ**。四项独立计算共标出 7 个位置。另可打开 `artifacts/review/index.html` 对照[五块合成试板](docs/jlceda.md)和九组器件假设。两份页面均可离线查看，GitHub 文件页只显示 HTML 源码。
 
-## 复算眼图、目标阻抗和位置
+## 先跑一块板，再接入 AI 评测循环
 
 在这份源码的根目录使用 64 位 Python 3.11+。首次安装需联网或准备好依赖缓存。常规求解无需编译器、嘉立创客户端或商业软件。
 
 ```sh
 python -m pip install .
+python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
+python -m pcbphys.physics --root examples examples/physics.jsonl
+```
+
+第一条求解命令输出 [JSON](artifacts/physics/mixed.json)、HTML 和 [Touchstone](artifacts/physics/mixed.s2p)。第二条处理 [8 条请求](examples/physics.jsonl)，省略末尾的文件路径即可改为常驻进程，逐行读写 JSON。[回复样例](artifacts/physics/responses.jsonl)中，`status=ok` 表示计算完成。判断是否达标请读 `verdict`，定位超限请读 `markers`。同板部分完成时逐项检查，遇到 `abstain` 请保留原因。
+
+| 评测对象 | 入口和适用条件 |
+| --- | --- |
+| 嘉立创与 KiCad | [同板评测](docs/board.md)筛选候选网络，按指定端口算 S 参数、压降等，导出 S2P 或 S4P |
+| 非矩形电源平面 | [多边形平面对](docs/planes.md)求多端口阻抗与谐振灵敏度，要求一对同轮廓无孔平面 |
+| 温升与铜耗 | [稳态热和双向电热求解](docs/thermal.md)输出温度、热阻矩阵与电流重分布 |
+| 地弹与辐射 | [瞬态和远场估计](docs/transients.md)使用指定的回流网络与电流，供风险筛查 |
+| 参数与可信度 | [器件模型卡](docs/devices.md)标明来源和假设，[分组留出](docs/calibration.md)检查已测结构上的误差 |
+
+## 复算眼图、目标阻抗和位置
+
+![四层试板的接收端眼图与超标位置，中段为 78.33 Ω。](artifacts/review/step.png)
+
+```sh
 python -m pcbphys.jlceda solve examples/jlceda/control.jlc -o run/control.json --html run/control.html
 python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/step.json --html run/step.html
 python -m pcbphys.jlceda solve examples/jlceda/plane.jlc -o run/plane.json --html run/plane.html
@@ -64,7 +83,7 @@ wider  ok  receiver peak lower
 - **跨槽**　第二条改线在 `In1.Cu` 的 (125, 76) mm 处失去连续参考面。程序返回位置，停止对该段使用均匀传输线模型。
 - **负载反转**　把连续的 12 mm 平行段拆成两段各 6 mm。接收端为 1 MΩ 并联 0.5 pF 时，远端电压峰值由 8.17% 升到 13.00%。两版都换成 5 pF 时，峰值由 2.10% 降到 1.52%。这组结果按开路源幅值归一化，频带为 1.85–2.15 GHz。[查看反例与端接](docs/loads.md)
 
-**只想看图**　下载[完整发布包](https://github.com/Eric98712/PCBPhys/releases/download/v0.6.0/PCBPhys-0.6.0.zip)，解压后用浏览器打开 `artifacts/coupling/index.html`。可切换 195 个预计算布局、改变接收端、查看高阻漏峰，或复制当前 JSON 请求。GitHub 文件页显示 HTML 源码。
+**只想看图**　下载[完整发布包](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip)，解压后用浏览器打开 `artifacts/coupling/index.html`。可切换 195 个预计算布局、改变接收端、查看高阻漏峰，或复制当前 JSON 请求。GitHub 文件页显示 HTML 源码。
 
 ## 接到你的工具里
 
@@ -103,12 +122,13 @@ python -m pcbphys.stream --core build/core/pcbphys_core.dll --root examples --in
 ## 速度与可信度
 
 - **眼图与 S 参数**　[通道计算](docs/native-si.md)从截面参数得到二端口或四端口响应及完整 PRBS7 波形。使用统一库时，首次截面的二维场解也由 C++ 完成。[嘉立创往返计时](docs/review.md)包含读板、求解与 JSON 传输。
-- **自适应扫频**　[六组 PDN 测试](docs/native.md)分别记录复用与重建几何的开销。五端口 587 点的摘要评测从 7.84 ms 降到 2.27 ms，每次重建几何为 10.62 → 4.55 ms。
+- **自适应扫频**　[六组 PDN 测试](docs/native.md)分别记录复用与重建几何的开销。五端口 587 点的摘要评测从 8.00 ms 降到 2.31 ms，每次重建几何为 10.83 → 4.75 ms。
 - **独立 C++ 求解**　[`pcbphys::sweep`](native/pdn/adaptive.hpp) 无需 Python 即可从几何、材料和支路参数得到峰值、超标频段和观测坐标。[100 个合成任务](artifacts/pdn/adaptive.json)的判定与 NumPy 一致，共核对 106,258 次逐点判限和 125 个标记。[独立程序](artifacts/pdn/standalone.json)还比较了九组电容和安装电感假设。上述对照尚未覆盖实板测量。
-- **适用范围**　已覆盖两层、四层和六层试样。直流模型假设等温欧姆导电。眼图采用连续参考面上的直线准 TEM 通道和匹配端接，未包含真实收发器、随机抖动或协议合规判定。PDN 限于完整重合的相邻矩形平面对和显式端接。嘉立创适配器目前面向受控试样，不能直接求解带复杂封装、过孔和任意铺铜的整板。
+- **同板评测**　使用统一库时，[本机试片计时](artifacts/physics/reference.json)中嘉立创同板四项的预热后中位耗时为 84.70 ms，KiCad 双线与直流为 109.86 ms。各重复 5 次，包含读板，不含启动与写文件。六层稳态电热算例单次耗时 4.81 s。
+- **适用范围**　已覆盖两层、四层和六层试样。常规直流入口假设等温欧姆导电，电热迭代需另给散热条件。眼图采用连续参考面上的直线准 TEM 通道和匹配端接，未包含真实收发器、随机抖动或协议合规判定。矩形 PDN 与多边形求解均要求重合的完整平面对和显式端接。嘉立创适配器目前面向受控试样，不能直接求解带复杂封装、过孔和任意铺铜的整板。
 - **新模型复核**　[眼图与 ngspice 对照](docs/eye.md)共用提取出的传输线参数，最细档三例波形逐点最大差 19.05 µV。[PDN 与独立有限体积网格对照](docs/pdn-reference.md)包含 490 个复阻抗值，最大相对差约 0.0635%。两项均未做对应实板测量。
 - **独立数值对照**　在[固定的 192 项改版比较](docs/coupling-validation.md)中，默认设置给出 146 项方向，均与共享准 TEM 假设的独立数值解同向。46 项弃权中，加密后新增 3 项同向。另有 ngspice 及 24 次 openEMS 端口激励对照。
-- **证据边界**　三维试样保留端头，达到约 3.75 ns 时限时尚未满足 −100 dB 剩余能量判据。离散扫频可能遗漏窄峰。项目含[第三方公开测量复算](validation/README.md)，上图这组双线尚无实板测量。请勿把数值一致率当成硬件准确率或签核结论。
+- **证据边界**　三维试样保留端头，达到约 3.75 ns 时限时尚未满足 −100 dB 剩余能量判据。离散扫频可能遗漏窄峰。在公开线圈的 7 匝留出组上，[平均绝对百分比误差](docs/calibration.md)从 4.08% 降到 1.84%。[第三方测量](validation/README.md)只覆盖对应结构，自建试板尚无同板实测。请勿把数值一致率当成硬件准确率或签核结论。
 
 ## 复现与贡献
 

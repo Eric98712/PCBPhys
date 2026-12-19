@@ -18,7 +18,10 @@ pdn/adaptive.cpp
 pdn/pcbphys_pdn.cpp
 pdn/plane_pair.cpp
 pdn/scan_api.cpp
+planes/planes.cpp
 si/api.cpp
 si/channel.cpp
 si/eye.cpp
 si/period.cpp
+thermal/thermal.cpp
+transients/transients.cpp

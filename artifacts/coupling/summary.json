@@ -26,7 +26,7 @@
         "signal_layer": "In2.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "86b35968d030a0d6cd4a3442266ad0260ccb20f89ca80009c86148181edbdcd2",
+      "evaluation_sha256": "ab0306a4c0df9fb2f203eb7e00e5a8c9d74062f2c863733ea55a79d0e2078337",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -42,7 +42,7 @@
       ],
       "provenance": {
         "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "e71047a825de932dbe527089e68368eb7c6cb0382621c437c22f2552f361bfce",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -50,7 +50,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -100,7 +100,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "3701057977bd776d7cf3ca9550d1a487692aca35db265dcd57b1df367a12db51",
+      "evaluation_sha256": "954d86630e20725e1e8c9ff7a5e4ccfbafdb40c185774b425b89aa487d84a4a5",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -272,7 +272,7 @@
       ],
       "provenance": {
         "board_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "383b5b8a4e3115c44e13fddec255041b4375bf52ee005607aebc8d820e2bf284",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -280,7 +280,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -346,7 +346,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "827b2ae15e06c6b793974f4a1b0a26a03e46e0e0e0f197c0abe600f68c724aa3",
+      "evaluation_sha256": "7be5f90e370fe3c8ee7bda53e8ca6a1444cc52f69c0fb82e072c9a6014506b4b",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -518,7 +518,7 @@
       ],
       "provenance": {
         "board_sha256": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "c9e07acfece21b762d0dc9611afb4b881490a88e90e598896d5bb4c25ea2449b",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -526,7 +526,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -573,7 +573,7 @@
       ]
     }
   },
-  "code": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+  "code": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
   "curves": {
     "contiguous": {
       "fext": [
@@ -7044,8 +7044,8 @@
       "trials": 20
     },
     "resident": {
-      "median_ms": 2.2516499999999997,
-      "p95_ms": 2.9910799999999997
+      "median_ms": 2.7188,
+      "p95_ms": 3.9762199999999996
     },
     "shared_passive": {
       "critical_frequency_hz": 1668750000.0,
@@ -8903,7 +8903,7 @@
               ]
             },
             "passive": {
-              "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
+              "code_sha256": "f455f4e9c3079fd6a855573a654bc8c5a66d4bfa174b3180632e2e4862881836",
               "conditions": {
                 "far1": {
                   "c_pf": 0.0,
@@ -8970,8 +8970,8 @@
                   "thickness_mm": 0.035,
                   "upper_plies": null
                 },
-                "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
-                "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+                "result_sha256": "f6158dc7d330fca7671a0c39cf3f5333affe15241d2745146869fbfe8cf2359d",
+                "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
                 "status": "ok"
               },
               "format": "pcbphys.loads.result/1",
@@ -9016,7 +9016,7 @@
                 "reasons": []
               },
               "reference_ohm": 50.0,
-              "result_sha256": "9f1075c4b3b012a6db572d5277dfc986a25854187acf6782ba91b3d07a2eea45",
+              "result_sha256": "dbfc124ce8c6f4516a1d4a071c4268e00964cc80ba74ca2ee01797b7142be22e",
               "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
               "status": "ok",
               "sweep": {
@@ -9587,7 +9587,7 @@
               ]
             },
             "passive": {
-              "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
+              "code_sha256": "f455f4e9c3079fd6a855573a654bc8c5a66d4bfa174b3180632e2e4862881836",
               "conditions": {
                 "far1": {
                   "c_pf": 0.0,
@@ -9654,8 +9654,8 @@
                   "thickness_mm": 0.035,
                   "upper_plies": null
                 },
-                "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
-                "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+                "result_sha256": "cf4bccaeb6963e30dfcc5473564a72311925ef776ec3f8d58f88eb20e7c33332",
+                "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
                 "status": "ok"
               },
               "format": "pcbphys.loads.result/1",
@@ -9700,7 +9700,7 @@
                 "reasons": []
               },
               "reference_ohm": 50.0,
-              "result_sha256": "f078c3e4859b8060cf56e0d103dbecfc63f615830afcc9fa67a1d094f52aafc9",
+              "result_sha256": "629248d74f260eb8f09cf1977221941acd5b3329a70bf25330ef5d1e16532a48",
               "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
               "status": "ok",
               "sweep": {
@@ -10081,20 +10081,20 @@
     },
     "timing": {
       "compare": {
-        "median_ms": 2.1350499999999997,
-        "p95_ms": 3.51547
+        "median_ms": 2.8602,
+        "p95_ms": 4.694525
       },
       "disk": {
-        "median_ms": 0.23085,
-        "p95_ms": 0.40281999999999996
+        "median_ms": 0.30369999999999997,
+        "p95_ms": 0.6286449999999997
       },
       "range": {
-        "median_ms": 0.5665,
-        "p95_ms": 0.8144449999999999
+        "median_ms": 0.7856,
+        "p95_ms": 1.30755
       },
       "shunts": {
-        "median_ms": 1.592,
-        "p95_ms": 2.5345199999999997
+        "median_ms": 2.11535,
+        "p95_ms": 3.2985749999999996
       }
     }
   },
@@ -19466,10 +19466,10 @@
       }
     },
     "timing": {
-      "gap": 80.2484,
-      "gap_rc": 96.7758,
-      "gap_rc_film_24": 1260.6975,
-      "move": 10.5955
+      "gap": 107.0736,
+      "gap_rc": 137.87744999999998,
+      "gap_rc_film_24": 1775.0614999999998,
+      "move": 15.458499999999999
     }
   },
   "public": [
@@ -19707,7 +19707,7 @@
         }
       },
       "candidate_input_sha256": "a6db4658a26eab52bc66740dca9b084a3adf95ab4baf5e77127a4e80f578ae9b",
-      "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
+      "code_sha256": "01bd5ed5ed5f8a7844251f3f8662508c1096534fcca67e7788c4e6682aff1196",
       "conditions": {
         "coating": null,
         "format": "pcbphys.coupling/1",
@@ -19749,7 +19749,7 @@
           "scenario_reversal"
         ]
       },
-      "result_sha256": "88ef4ff5b2947731417aa34147c26e70bf39a10b9b94d06ad41b40e7fe95825e",
+      "result_sha256": "84d2822bac0a03b5bdda8853426eab4334509fb117f6afe962aef0dc7f6d1542",
       "scenarios": [
         {
           "baseline": {
@@ -19788,8 +19788,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "d632f42f4d3e3bb3b351fc64858b45cc02af7bd6903e1e1de85c7f0a51113e95",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "b5919fe00fad998e4e46dd4b68a7cee49d43de45b8089c9a694683a1bf9e2d25",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "candidate": {
@@ -19828,8 +19828,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "a46467ef051cf21c8e97ae29c37dad116e28240abdeff1baafb4dfa524d2524c",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "6a78cd18c0de5c50b6e52a51fd3c4122243b4878dd27aab15988203c229ba477",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "change": {
@@ -19882,8 +19882,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "55ac7e1e475c9251617170488ca6ffdb35649ba2649bd7bfe5af2b6e204f3050",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "e5dfc25c26d5a2b6cbb9e40aac65caa8cc8879b4d299c0c8ab1062b8fb5705e6",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "candidate": {
@@ -19927,8 +19927,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "634425a24fdb36cfa247c519701b0bb862c2fc7ccc1fec61b73ddcd62224fb48",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "22f6090a5a14e6e33e27e949cd27b530c05289e1596815c066e82ad9bf5d6662",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "change": {
@@ -19993,7 +19993,7 @@
         }
       },
       "candidate_input_sha256": "053b4335b6aa0e2cb0daca7c36a7486a9c194821e05b6b35410a66dc284365db",
-      "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
+      "code_sha256": "01bd5ed5ed5f8a7844251f3f8662508c1096534fcca67e7788c4e6682aff1196",
       "conditions": {
         "coating": null,
         "format": "pcbphys.coupling/1",
@@ -20038,7 +20038,7 @@
         "passed": true,
         "reasons": []
       },
-      "result_sha256": "c4641638f3abe16682ff1e64a368ef143f87a4cf7d2fb5efbb02e2b0c08f9d3d",
+      "result_sha256": "2630e79ac0789db76245a194b51597ad4e732082f2186718a6f61007697c9313",
       "scenarios": [
         {
           "baseline": {
@@ -20093,8 +20093,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "f6158dc7d330fca7671a0c39cf3f5333affe15241d2745146869fbfe8cf2359d",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "candidate": {
@@ -20149,8 +20149,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "cf4bccaeb6963e30dfcc5473564a72311925ef776ec3f8d58f88eb20e7c33332",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "change": {
@@ -20219,8 +20219,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "3fc9193d4ae47075597493a8eb6e955ad59f921a87dc7ab982323031a2bdb4a4",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "1577fe8f6beac59d4cc1be1b0c1c8ff2e7232b5a2d92bd065551d713f579f4a5",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "candidate": {
@@ -20280,8 +20280,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "5ce79b262329aaf22f0cadce825569205775dd810616c5714f048d6730073491",
-            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+            "result_sha256": "48fd1ca1b9b202b2e3cbafcb74110767c097b06b385ad2c7ca6f16cd44542989",
+            "solver_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
             "status": "ok"
           },
           "change": {
@@ -20453,7 +20453,7 @@
       "path": "coupling/varying.json"
     }
   },
-  "result_sha256": "fb99b30ab5f35ca95a26e1c24076144be53521ae2fbc2aef003325bf86e124fc",
+  "result_sha256": "ec492fe4361b0dcc1bdbef9121fabd3f331362544b8ae2258c4b9493819c3f15",
   "runs": {
     "contiguous": {
       "context": {
@@ -20465,7 +20465,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "ff0b406931bdf92f425d170dba937f1e966231308c5206ee6b5b5a503a501651",
+      "evaluation_sha256": "c74e30d8b01b8de3cd4aa65738b6ba387cb8a5111193f8f54568a1f76f6ee1de",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20564,7 +20564,7 @@
       ],
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "0f112558e99a2a71779ec98357aa9a2a654c383db3a8d02cde8ab16b28674dd6",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20572,7 +20572,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -20631,7 +20631,7 @@
         "signal_layer": "In2.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "c7346ca3a09bd214f18b0347da0c91e040e120d6916f2114f4bb11da5fc7c7a7",
+      "evaluation_sha256": "9288a035b37b490db9d1247b641895d7712238cf27f209035e163be61a957649",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20755,7 +20755,7 @@
       ],
       "provenance": {
         "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "74129f9dcec0e7a6dd7d5d4991953dd614ca9724fd7a970b36868447dae0cdfd",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20763,7 +20763,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -20824,7 +20824,7 @@
         "signal_layer": "In2.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "73b427c9903d82a3abb6fadb5724c03a582b7166aeca6947f32c7f099f6837e9",
+      "evaluation_sha256": "37df4f86c800b6b75e57ce309a7a9b2c344b1b6834f029e026d4e30f03c4a4c9",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20840,7 +20840,7 @@
       ],
       "provenance": {
         "board_sha256": "5b6b8108359a18102b1f3cb766a6e52cfd41226bbb671e120fa3cce18c3ee402",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "0f77aa984b5857fee2892a6744e1275778e78ca7a228d8d6660166a5453d3395",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20848,7 +20848,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": [
@@ -20885,7 +20885,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "44b9c04acc2c81ff589cb64b307c10d392e19fae4c8f0669a6d9544028253f38",
+      "evaluation_sha256": "7b44a8151ee4230b5305d99e3c44f8a66b73a04fef7df950c310f19e209c316e",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20941,7 +20941,7 @@
       "port_order": null,
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "8cd2b70503f69fc17370915e844bc88bd0dea8973d58dfff5294a63e8c4f0d0e",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20949,7 +20949,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -20991,7 +20991,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "7f38ffe28270669cd876853a9efe8d2a3bfb75037485bee79797b0f16e62c064",
+      "evaluation_sha256": "d6b25698302a749c49f326f33cb1f00ca06334fca2718269c45ce8a715e0a458",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21163,7 +21163,7 @@
       ],
       "provenance": {
         "board_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "b7bedd661abb6e60d302e2fb444da8ca65e80f572bf0f6233a9f0523c09e1349",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21171,7 +21171,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -21232,7 +21232,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "a122b08c760d776cc152ed1adaecbe631062ca0291cb14bc1451afb626016017",
+      "evaluation_sha256": "b0ea98c47107643170e38c30c3976e7c89722af78027f48da54785b9551c39c6",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21248,7 +21248,7 @@
       ],
       "provenance": {
         "board_sha256": "606096103cd7cfd43df25182b76d4bb3a5b0cefa462e819d62dc05970fb4c732",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "235d64c5f15a3812e04c108072fb06a426052e5ecf7da599f02ac112b5e3e142",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21256,7 +21256,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": [
@@ -21298,7 +21298,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "3a054fa0291f66164120580189b2fdfde3235f415bf85c7fb3e2cb4fde72d99f",
+      "evaluation_sha256": "4244bec0bb57889f3fe2b8de9fa302868bb3c5ebf6dd424a47d88c11df62ecd7",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21470,7 +21470,7 @@
       ],
       "provenance": {
         "board_sha256": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "053b4335b6aa0e2cb0daca7c36a7486a9c194821e05b6b35410a66dc284365db",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21478,7 +21478,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -21534,7 +21534,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "4c98e6f95edd71f44310e29e7334e540d9d125d2e9fc0417ce4cf075c0c4a0b4",
+      "evaluation_sha256": "b9efc5e2645c222bf8f88c40a64bf1895b1acad95e3fb9a3e7d09897001c57bb",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21679,7 +21679,7 @@
       ],
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "608a489c6e59a970f22cfe9a067a5cf6423d22d6f532ae26b76f2b364c143348",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21687,7 +21687,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -21745,7 +21745,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "06cae871733ab8b0c1483e3693a8458b0f55c5b28d26b13f483483ea04fafb57",
+      "evaluation_sha256": "62a7d355f2bba5d19eefbcd554fbcbd0e30c13fc37423b9381e8ae5cbaf2506f",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -22153,7 +22153,7 @@
       ],
       "provenance": {
         "board_sha256": "f432130658fe327de4d48ec257eacc7d1ca6736ae25682eaf5162d95d41f4421",
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "ab4e2db850a1b8e3bb8bb8341fab4d9f26af435740feabc075945bb52780f10e",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -22161,7 +22161,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -22217,7 +22217,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "bf2b1ae2f8728eb00bfd13813e8fc4e6d6098c1b650c4763a797deda4f85ce1c",
+      "evaluation_sha256": "fe73ce3212d7d189b72811da48dd4a5e79581cf150b6c63e90f79ebdac50a477",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -22454,7 +22454,7 @@
       ],
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
+        "code_sha256": "1e10b8dff352af8f3ed84e7bb6e32f71f5dc6d382fec424e2db7c1c0bdb3be30",
         "input_sha256": "58d51740c424b9c0f8b1ffccc1eb6134f91c9281bd2aa744192f7c00a5e1e206",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -22462,7 +22462,7 @@
         "sampling_windows": [],
         "scipy": "1.16.3",
         "shapely": "2.2.0",
-        "version": "0.6.0"
+        "version": "0.7.0"
       },
       "quality": {
         "coordinates_mm": null,
@@ -22711,35 +22711,35 @@
   },
   "timing": {
     "board_four_port": {
-      "median_ms": 17.98555,
-      "p95_ms": 22.128899999999994
+      "median_ms": 19.674100000000003,
+      "p95_ms": 22.755584999999996
     },
     "change_overlap": {
-      "median_ms": 1.1083500000000002,
-      "p95_ms": 1.67605
+      "median_ms": 1.2751000000000001,
+      "p95_ms": 2.4295249999999995
     },
     "change_overlap_coated_four_port": {
-      "median_ms": 8.513950000000001,
-      "p95_ms": 12.234485
+      "median_ms": 10.506,
+      "p95_ms": 13.272215
     },
     "change_overlap_four_port": {
-      "median_ms": 10.586,
-      "p95_ms": 17.78181
+      "median_ms": 9.501100000000001,
+      "p95_ms": 11.57791
     },
     "new_section": {
-      "median_ms": 69.66975,
-      "p95_ms": 81.21222499999998
+      "median_ms": 77.0313,
+      "p95_ms": 88.34725
     },
     "new_section_coated_four_port": {
-      "median_ms": 236.64575,
-      "p95_ms": 289.32271499999996
+      "median_ms": 278.055,
+      "p95_ms": 331.613865
     },
     "new_section_four_port": {
-      "median_ms": 74.66345,
-      "p95_ms": 82.34586499999999
+      "median_ms": 84.25905,
+      "p95_ms": 101.27376499999998
     }
   },
-  "version": "0.6.0",
+  "version": "0.7.0",
   "wave": {
     "cases": {
       "partial-4": [

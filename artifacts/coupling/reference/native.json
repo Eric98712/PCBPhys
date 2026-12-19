@@ -1,11 +1,11 @@
 {
   "boards": {
     "partial-4": {
-      "after": "bd15976fced9b28bcc5b8c91336a91e2142f79fdc8404cbc462b6471dd40aba1",
+      "after": "918adee9acff46505d960663ef8e5d211aa867b17ade3dec12b93092269eb62d",
       "before": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
       "copper_count": 4,
       "max_s_abs": 0.0,
-      "original_result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+      "original_result_sha256": "f6158dc7d330fca7671a0c39cf3f5333affe15241d2745146869fbfe8cf2359d",
       "reasons": [],
       "status": "ok",
       "unconnected": 0,
@@ -13,11 +13,11 @@
       "violations": 0
     },
     "partial-4-slot": {
-      "after": "07d233a6355a60e94f61d87e5defc3c545aaaa3a829d80a72c08621522e8d4f0",
+      "after": "3ddd60c3770b5b9fee754f1ac8d388f0bfddc0aead4edae381ab3992caba1af9",
       "before": "606096103cd7cfd43df25182b76d4bb3a5b0cefa462e819d62dc05970fb4c732",
       "copper_count": 4,
       "max_s_abs": null,
-      "original_result_sha256": "a36e6936801cefe477c2de85e65e6dbb572e4c635b6346df4a54af495f473544",
+      "original_result_sha256": "765727b3e062c93415ccf153a9926446736dd4b152317731012a9804c15334a0",
       "reasons": [
         "reference_gap"
       ],
@@ -27,11 +27,11 @@
       "violations": 0
     },
     "partial-4-wide": {
-      "after": "516c94d80254687b6e9a27a8e782b315c5484b971345036b9e0a5459bd825da0",
+      "after": "b09ea981b4142705440743303b188963c6808f204cb52d8a57d88f288b9a1371",
       "before": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
       "copper_count": 4,
       "max_s_abs": 0.0,
-      "original_result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+      "original_result_sha256": "cf4bccaeb6963e30dfcc5473564a72311925ef776ec3f8d58f88eb20e7c33332",
       "reasons": [],
       "status": "ok",
       "unconnected": 0,
@@ -39,11 +39,11 @@
       "violations": 0
     },
     "stepped-4": {
-      "after": "494fa9a3339979eaa267b40d76915f2733c2c4aed43b43892abbe25e6dbcd9b6",
+      "after": "0f4119257b9ee1daae2c70e216a8eb2e6843ab2910209238bd3dda0a15ff8e0c",
       "before": "f432130658fe327de4d48ec257eacc7d1ca6736ae25682eaf5162d95d41f4421",
       "copper_count": 4,
       "max_s_abs": 0.0,
-      "original_result_sha256": "cf3c7359d135b5c68802edbb09af1f458457220f7877734ee350714c18575964",
+      "original_result_sha256": "a02e406312797678e8cfd2873460301c37b7c4f75fac16d780a673a028932cdc",
       "reasons": [],
       "status": "ok",
       "unconnected": 0,
@@ -51,8 +51,8 @@
       "violations": 0
     }
   },
-  "code_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+  "code_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
   "format": "pcbphys.coupling.kicad/1",
-  "result_sha256": "3d91d101a01af8cfc373d5e9bedbd0a601e1448b79665079e919ffc3a587d1ef",
+  "result_sha256": "4a0dead71b5873995a0fd1aa6ccbdfb1188e2f7409f83697667c29bd9456ab9c",
   "scope": "KiCad refill and save, DRC, decisions and S samples. No hardware."
 }

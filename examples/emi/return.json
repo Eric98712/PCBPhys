@@ -1,0 +1,36 @@
+{
+  "format": "pcbphys.emi/1",
+  "name": "Short return loop and a separate common-mode element",
+  "environment": "free_space",
+  "aggregation": "upper_bound",
+  "frequencies_hz": [100000000, 200000000, 300000000],
+  "emitters": [
+    {
+      "id": "IO1",
+      "kind": "uniform_loop",
+      "source": "Prescribed IO1 current in examples/bounce/shared.json, illustrative return geometry",
+      "vertices_mm": [[10,10,0],[35,10,0],[35,15,0],[10,15,0],[10,10,0]],
+      "drive": {"kind": "periodic", "waveform": {"interpolation": "smoothstep", "points": [
+        {"time_ns": 0, "current_a": 0}, {"time_ns": 2, "current_a": 0},
+        {"time_ns": 3, "current_a": 0.12}, {"time_ns": 6, "current_a": 0.12},
+        {"time_ns": 7, "current_a": 0}, {"time_ns": 10, "current_a": 0}
+      ]}}
+    },
+    {
+      "id": "J1 common mode",
+      "kind": "short_common_mode",
+      "source": "Assumed effective current moments, independent of differential load current",
+      "vertices_mm": [[40,10,0],[40,10,18]],
+      "drive": {"kind": "phasors", "values": [
+        {"rms_a": 0.00005, "phase_deg": 0},
+        {"rms_a": 0.00002, "phase_deg": 90},
+        {"rms_a": 0.00001, "phase_deg": -45}
+      ]}
+    }
+  ],
+  "observers": [
+    {"id": "edge", "at_mm": [10022.5,12.5,0], "limit_uv_m": 70},
+    {"id": "top", "at_mm": [22.5,12.5,10000], "limit_uv_m": 70}
+  ],
+  "include_spectrum": true
+}

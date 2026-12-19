@@ -14959,12 +14959,12 @@
   },
   "name": "向正侧偏移 2 mm",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "cf9c677b4c47115db275b650309af2af08a3825a21a233d8627014db4d407d89",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -15010,7 +15010,7 @@
     "positive_mm": 7.0,
     "width_mm": 0.2
   },
-  "result_sha256": "b29e8bbfc0190b02bdc43e8f7108e76c641059900d46a819c10e12d2859efa31",
+  "result_sha256": "e97c5a8b5fa8ba4ea8062dff4f7461a23cb2cca861f5c966bdfe5df81c5f7f18",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

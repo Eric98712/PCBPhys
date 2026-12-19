@@ -125989,7 +125989,7 @@
       }
     ]
   },
-  "code_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+  "code_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
   "format": "pcbphys.coupling.multiport/1",
   "frequency_hz": [
     250000000.0,
@@ -126136,8 +126136,8 @@
   ],
   "hardware_validation": "not_established",
   "model_reports": {
-    "partial-4": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
-    "partial-4-wide": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7"
+    "partial-4": "f6158dc7d330fca7671a0c39cf3f5333affe15241d2745146869fbfe8cf2359d",
+    "partial-4-wide": "cf4bccaeb6963e30dfcc5473564a72311925ef776ec3f8d58f88eb20e7c33332"
   },
   "port_order": [
     "near1",
@@ -126212,7 +126212,7 @@
   },
   "reader_sha256": "279bfbee727032912da29fcbf2335ffa45e1cc258a95bdd105a38ff793c56c15",
   "reference_ohm": 50.0,
-  "result_sha256": "4e227e5d164f36739a323621e3a4199ba9904ea3da241ad0328b159a83bad39c",
+  "result_sha256": "9f349a87d11c6c45f62a53eafc295ca91b917ed80523d38660768837146fd5af",
   "scope": "B = S A from four actual openEMS drives per geometry and mesh. S[frequency, observation, excitation, real/imag]. s_cut_ri uses only the first 80% of the time window. No enforced symmetry, passivity or reciprocity. Finite vertical launches retained. One time-limited pulse per drive. Sampled frequencies are correlated, not independent experiments. No hardware or continuum error bound.",
   "summary": {
     "all_meshes": {

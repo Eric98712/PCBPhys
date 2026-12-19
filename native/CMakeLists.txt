@@ -63,6 +63,9 @@ if(BUILD_TESTING)
     pcbphys_c_test(core_eye si/test_api.c)
     pcbphys_c_test(core_dc dc/tests/test_dc.c)
     pcbphys_c_test(core_loads loads/tests/test_loads.c)
+    pcbphys_c_test(core_planes planes/test_planes.c)
+    pcbphys_c_test(core_thermal thermal/test_thermal.c)
+    pcbphys_c_test(core_transients transients/test_transients.c)
   endif()
 
   # Standalone example uses the gfortran >= 8 ABI for LP64 BLAS/LAPACK.

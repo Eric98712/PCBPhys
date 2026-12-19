@@ -103,7 +103,7 @@
       "kind": "observation"
     }
   ],
-  "enclosure_sha256": "3845a369cb6043be2c5072011d91b0dacfc932156348d20f822d65b6cbe710b0",
+  "enclosure_sha256": "f5ee41a480ee15b07677bbad51fb05bbac8b3f71c2c6adade65f0f267b62e5bd",
   "extra_levels": 0,
   "format": "pcbphys.dc.enclosure/1",
   "hardware_validation": "not_established",
@@ -332,7 +332,7 @@
     "vias": []
   },
   "provenance": {
-    "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
+    "code_sha256": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
     "geometry_sha256": "8216b0ed9aa465aaf40c96771a31818c6ca201eef674ac58b6ab8cdcde0f72c5",
     "geos": "3.14.1",
     "input_sha256": "dd3b33a58056ec5f51330ba007c7e21f6ac80c9b39d5f2110f37a54163860316",
@@ -342,10 +342,10 @@
     "python": "3.13.9",
     "scipy": "1.16.3",
     "shapely": "2.2.0",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "reasons": [],
-  "result_sha256": "7df54268dcaf496718268df678c58cb9ae03ca051f25d623eef2978d98e27b8d",
+  "result_sha256": "bb5191a2d4d2391df708777906bd3e84f6d8af2d5807969c4e0193ca3b0b7128",
   "scope": "specified_continuum_sheet_and_shell_model_floating_point",
   "status": "ok",
   "unavailable_point_observations": [],

@@ -8,8 +8,8 @@
       "far1",
       "far2"
     ],
-    "prediction_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
-    "sha256": "093b9a9c0dc649e6fb7c7df366cb5d2537ae5e3945f0f1a71e9fc3ec57918a22"
+    "prediction_sha256": "f6158dc7d330fca7671a0c39cf3f5333affe15241d2745146869fbfe8cf2359d",
+    "sha256": "5c734355cc8ee10ff6a2b6b040ad1173776691ace4a090c4b5be3823a8d4f479"
   },
   "calibration": "Solve B = S A at equal real 50 ohm ports. No calibration or fixture removal.",
   "candidate": {
@@ -21,8 +21,8 @@
       "far1",
       "far2"
     ],
-    "prediction_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
-    "sha256": "2a45361b1b779593b337883e77270bf6c0383fe8085a5d0def3f02af57e8d0c2"
+    "prediction_sha256": "cf4bccaeb6963e30dfcc5473564a72311925ef776ec3f8d58f88eb20e7c33332",
+    "sha256": "4fde7ef3cffe6df3a39a1da32ddef024cfc6ba1a5f67d27c53d57a7019297331"
   },
   "format": "pcbphys.s4p/1",
   "max_hz": 2000000000.0,

@@ -17,6 +17,7 @@ WHEEL = f"dist/pcbphys-{VERSION}-py3-none-any.whl"
 # The original pre-public desktop archive lacks the later distribution files.
 # Permit only these exact bytes. A repacked file must pass the current gates.
 LEGACY_060 = "39dba860db9f1222eca0f3cde4b6f13a36ea9520e9b20dc8cd33c559a07b2e46"
+PUBLIC_060 = "2f079664a7ef8e7492ff0a1d357a3ad59ad4ce29c4488caee8da843987512c26"
 PUBLIC_FILES = {
     "LICENSE",
     "THIRD_PARTY.md",
@@ -51,6 +52,9 @@ CORE_FILES = {
                 "tests/test_lapack.cpp"
             ),
             "loads": "caprange.cpp common.hpp frequency.cpp pcbphys_loads.h tests/test_loads.c",
+            "planes": "planes.cpp pcbphys_planes.h test_planes.c",
+            "thermal": "thermal.cpp pcbphys_thermal.h test_thermal.c",
+            "transients": "transients.cpp pcbphys_transients.h test_transients.c",
         }.items()
         for name in names.split()
     ),
@@ -193,6 +197,88 @@ REVIEW_FILES = {
             "pdn_reference",
             "review_demo",
             "review_stream",
+        )
+    ),
+}
+PHYSICS_FILES = {
+    "docs/mixed.png",
+    *(
+        f"src/pcbphys/{group}/{name}.py"
+        for group, names in {
+            "board": "analysis dc discovery report schema",
+            "planes": "analysis contract fem native schema sensitivity",
+            "thermal": "analysis contract electrical grid native schema",
+            "bounce": "native polynomial schema",
+            "emi": "fields schema",
+            "devices": "catalog fit schema",
+            "calibration": "four_wire schema",
+            "physics": "common",
+        }.items()
+        for name in ("__init__", "__main__", *names.split())
+    ),
+    *(
+        f"examples/{group}/{name}"
+        for group, names in {
+            "board": "mixed.json via.json kicad.json Mixed.epcb2 Via.epcb2",
+            "planes": "polygon.json rectangle.json sensitivity.json",
+            "thermal": "plate.thermal hotspot.thermal electrothermal.thermal kicad-via.thermal supply-4.thermal supply-6.thermal",
+            "bounce": "shared.json",
+            "emi": "return.json",
+            "devices": "decap.json shunt.json reference.s1p",
+            "calibration": "windings.json",
+        }.items()
+        for name in names.split()
+    ),
+    "examples/physics.jsonl",
+    "tools/physics_replay.py",
+    "tools/physics_audit.py",
+    *(
+        f"tests/test_{name}.py"
+        for name in (
+            "board07",
+            "board07_boundaries",
+            "thermal",
+            "planes",
+            "planes_native",
+            "bounce07",
+            "emi07",
+            "calibration07",
+            "devices07",
+            "physics07",
+            "physics_evidence",
+        )
+    ),
+    *(
+        f"benchmarks/{name}.py"
+        for name in (
+            "board07",
+            "planes_reference",
+            "thermal_reference",
+            "external/return_spice",
+            "calibration_reference",
+        )
+    ),
+    *(
+        f"artifacts/physics/{name}"
+        for name in (
+            "mixed.json",
+            "mixed.html",
+            "mixed.s2p",
+            "kicad.s4p",
+            "responses.jsonl",
+            "reference.json",
+        )
+    ),
+    *(
+        f"docs/{name}.md"
+        for name in (
+            "board",
+            "planes",
+            "thermal",
+            "transients",
+            "devices",
+            "calibration",
+            "v0.7",
         )
     ),
 }
@@ -521,6 +607,7 @@ def payload():
         *PUBLIC_FILES,
         *REVIEW_FILES,
         *CORE_FILES,
+        *PHYSICS_FILES,
         "README.md",
         "pyproject.toml",
         ".gitignore",
@@ -555,7 +642,11 @@ def payload():
     evidence = set(EVIDENCE)
     for name in paths:
         p = PurePosixPath(name)
-        if name.startswith("examples/") and p.suffix == ".json":
+        if (
+            name.startswith("examples/")
+            and p.suffix == ".json"
+            and (len(p.parts) == 2 or p.parts[1] in EXAMPLE_DIRS)
+        ):
             family = p.parts[1]
             evidence.add(
                 family + "/" + p.name if family in {"si", "loop", "multilayer", "coupling"} else p.name
@@ -596,6 +687,15 @@ def verify(archive):
         if len({n.casefold() for n in names}) != len(names):
             raise ValueError("Duplicate member name")
         manifest_name = BASE + "/SHA256SUMS"
+        # Only these two byte-identical historical distributions can be
+        # checked under the previous root without the 0.7 feature inventory.
+        if manifest_name not in names:
+            if "PCBPhys-0.6.0/SHA256SUMS" in names and checksum(Path(archive).read_bytes()) in (
+                LEGACY_060,
+                PUBLIC_060,
+            ):
+                return len(names) - 1
+            raise ValueError("Missing release manifest or unsupported archive version")
         sums = z.read(manifest_name).decode("utf-8").splitlines()
         expected = {}
         for row in sums:
@@ -615,10 +715,11 @@ def verify(archive):
             for key in sorted(REVIEW_FILES | CORE_FILES if has_core else REVIEW_FILES):
                 if BASE + "/" + key not in expected:
                     raise ValueError(f"Missing {key}")
-        if not all(BASE + "/" + name in expected for name in PUBLIC_FILES) and (
-            VERSION != "0.6.0" or checksum(Path(archive).read_bytes()) != LEGACY_060
-        ):
+        if not all(BASE + "/" + name in expected for name in PUBLIC_FILES):
             raise ValueError("Missing required public distribution files")
+        for key in sorted(PHYSICS_FILES | CORE_FILES | REVIEW_FILES):
+            if BASE + "/" + key not in expected:
+                raise ValueError(f"Missing {key}")
         for key in (
             "README.md",
             WHEEL,
@@ -887,6 +988,7 @@ def build():
                 "pdn_code_sha256",
                 "jlceda_code_sha256",
                 "review_code_sha256",
+                "physics_code_sha256",
             ]
         ):
             raise ValueError(f"Refresh {kind} for this source version")

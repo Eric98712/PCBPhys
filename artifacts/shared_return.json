@@ -226,7 +226,7 @@
     }
   ],
   "provenance": {
-    "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
+    "code_sha256": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
     "geometry_sha256": "9fe44b6b0bb1d280871c24230a17fffdf470740f6a8f799343e7ca95099615f5",
     "geos": "3.14.1",
     "input_sha256": "05ef3b4fc83b28fe5723d8a3773a3c2ca9b87b791a36450eafff39e6e58446d1",
@@ -235,7 +235,7 @@
     "python": "3.13.9",
     "scipy": "1.16.3",
     "shapely": "2.2.0",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "flux_indicator": {
@@ -483,7 +483,7 @@
       ]
     }
   },
-  "result_sha256": "093ab48144a2a8cd06872f468495dceb909a00c8360c5888b5505e1b4e810cba",
+  "result_sha256": "c57c047f6f2d53d5b1a47f89fb81c1840016b07ee32d7d66a4fbbc41bbe9296f",
   "scope": "isothermal_ohmic_dc",
   "specification": {
     "cases": [

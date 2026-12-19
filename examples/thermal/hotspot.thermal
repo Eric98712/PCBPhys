@@ -1,0 +1,22 @@
+{
+  "format": "pcbphys.thermal/1",
+  "name": "Two unequal heat inputs over a plated three-sheet stack",
+  "board_mm": [0, 0, 40, 24],
+  "layers": [
+    {"id": "F.Cu", "thickness_mm": 0.035, "k_xy_w_mk": 180, "k_z_w_mk": 180, "source": "Assumed effective sheet"},
+    {"id": "core", "thickness_mm": 1.53, "k_xy_w_mk": 0.68, "k_z_w_mk": 0.51, "source": "Illustrative laminate"},
+    {"id": "B.Cu", "thickness_mm": 0.035, "k_xy_w_mk": 300, "k_z_w_mk": 300, "source": "Assumed effective sheet"}
+  ],
+  "boundary": {"ambient_c": 25, "top_w_m2k": 8, "bottom_w_m2k": 18, "source": "Assumed linearized exchange"},
+  "sources": [
+    {"id": "U1", "layer": "F.Cu", "rect_mm": [8, 8, 16, 16], "power_w": 0.75},
+    {"id": "U2", "layer": "F.Cu", "rect_mm": [28, 8, 34, 16], "power_w": 0.16}
+  ],
+  "vias": [
+    {"id": "V1", "at_mm": [11, 11], "layers": ["F.Cu", "B.Cu"], "drill_mm": 0.3, "plating_um": 25, "k_w_mk": 390},
+    {"id": "V2", "at_mm": [13, 13], "layers": ["F.Cu", "B.Cu"], "drill_mm": 0.3, "plating_um": 25, "k_w_mk": 390}
+  ],
+  "settings": {"nx": 20, "ny": 12},
+  "limit_c": 65,
+  "uncertainty_k": 1
+}

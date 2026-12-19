@@ -1,0 +1,9 @@
+{
+  "format": "pcbphys.devices/1",
+  "name": "Published DC resistance, no inferred package inductance",
+  "model": "ULRG3-2512-0M50-FLFSLT",
+  "temperature_c": 20,
+  "bias_v": 0,
+  "frequencies_hz": [0],
+  "corners": true
+}

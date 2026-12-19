@@ -648,12 +648,12 @@
   },
   "name": "双地孔 · +1 / −2 mm",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "44d5bd4d3c5e752bcbaccad7fbdf0e8700896a1a0abced5219979e8a2b0448ab",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -722,7 +722,7 @@
       "y_mm": 76.0
     }
   },
-  "result_sha256": "107c0af6008a58f34114c7a429a6c9bd2a8cfeb091e3e3bfd119d599a2225758",
+  "result_sha256": "5d9bcf60ed16c051234f49eeca8c9b5810efb60ee7e0c3011fb55007e9d8bbf9",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

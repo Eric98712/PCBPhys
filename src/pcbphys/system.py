@@ -252,10 +252,11 @@ def _balance(g, x, rhs, stable=False):
     return residual
 
 
-def solve_system(board: Board, d: Domain) -> Solution:
+def solve_system(board: Board, d: Domain, *, links: list[Link] | None = None) -> Solution:
     job = board.job
     warnings = []
-    links = _links(board, d)
+    if links is None:
+        links = _links(board, d)
     backend = current()
     if backend is not None:
         return backend.dc.solve(board, d, links)

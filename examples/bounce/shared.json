@@ -1,0 +1,27 @@
+{
+  "format": "pcbphys.bounce/1",
+  "name": "Two switching returns and a quiet ADC ground",
+  "network": {
+    "reference": "J1.GND",
+    "source": "Illustrative star, shared 4 mOhm and 0.35 nH plus local branches",
+    "min_transition_ns": 0.5,
+    "r_mohm": [[12, 4, 4], [4, 14, 4], [4, 4, 9]],
+    "l_nh": [[0.6, 0.35, 0.35], [0.35, 0.75, 0.35], [0.35, 0.35, 0.5]]
+  },
+  "ports": [
+    {"id": "IO1", "layer": "F.Cu", "at_mm": [10, 10], "limit_mv": 220,
+     "drive": {"interpolation": "smoothstep", "points": [
+       {"time_ns": 0, "current_a": 0}, {"time_ns": 2, "current_a": 0},
+       {"time_ns": 3, "current_a": 0.12}, {"time_ns": 6, "current_a": 0.12},
+       {"time_ns": 7, "current_a": 0}, {"time_ns": 10, "current_a": 0}
+     ]}},
+    {"id": "IO2", "layer": "F.Cu", "at_mm": [12, 10], "limit_mv": 220,
+     "drive": {"interpolation": "smoothstep", "points": [
+       {"time_ns": 0, "current_a": 0}, {"time_ns": 2, "current_a": 0},
+       {"time_ns": 3, "current_a": 0.08}, {"time_ns": 6, "current_a": 0.08},
+       {"time_ns": 7, "current_a": 0}, {"time_ns": 10, "current_a": 0}
+     ]}},
+    {"id": "ADC.GND", "layer": "B.Cu", "at_mm": [18, 16], "limit_mv": 70, "drive": null}
+  ],
+  "include_waveform": true
+}

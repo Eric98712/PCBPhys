@@ -173,6 +173,18 @@ class NativeCore:
         return pdn
 
     @_Kernel
+    def planes(self):
+        from .planes.native import PlaneKernel
+
+        return PlaneKernel(self)
+
+    @_Kernel
+    def transients(self):
+        from .bounce.native import TransientKernel
+
+        return TransientKernel(self)
+
+    @_Kernel
     def geometry(self):
         from .incremental import GeometryCache
 
@@ -195,7 +207,7 @@ class NativeCore:
             loaded = self.__dict__.copy()
         if "symmetric" in loaded:
             loaded["symmetric"].cache_clear()
-        for key in ("field", "pdn"):
+        for key in ("field", "pdn", "planes"):
             if key in loaded:
                 loaded[key].clear_cache()
         for key in ("geometry", "signal", "coupling", "dc"):

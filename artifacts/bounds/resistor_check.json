@@ -15,7 +15,7 @@
           0.00010000000004119847
         ]
       ],
-      "direct_result_sha256": "abd0d516063b8f8d6d6240cd514a349cd58c473db263dcf07aa4eef53f2d8e3c",
+      "direct_result_sha256": "f168b7a54770097a4b8ea04df870e04d04f96184c8b31a733a14b1afcfd260d9",
       "direct_voltage_v": [
         7.187921590399993e-18,
         -9.99999999999943e-05
@@ -40,7 +40,7 @@
           0.0001022407170708395
         ]
       ],
-      "direct_result_sha256": "10bca033e3cef7ad3732e5f5b8f2b83a360c813c028205c4c2db36cdea8f2c24",
+      "direct_result_sha256": "67913cf6bdac50825372afd35311bc0fa51121aeb8f485f5eb7ed070467cb05e",
       "direct_voltage_v": [
         9.999999999997415e-05,
         -0.00010224071702944545
@@ -65,7 +65,7 @@
           9.77592829927029e-05
         ]
       ],
-      "direct_result_sha256": "3010a209bf781b6a424b3fde8269f57e276f57d98161498a8199d7ef0aabcf0e",
+      "direct_result_sha256": "25764e896d7bd18b8d0582b1e1af767fa812f80c87718bdcf4f9680f3cf4a3d9",
       "direct_voltage_v": [
         -0.00010000000000003422,
         9.775928297054716e-05
@@ -90,7 +90,7 @@
           0.00010000000002221588
         ]
       ],
-      "direct_result_sha256": "263128d483afbfd6c2d193f69c8d0e267313ab62a3bee62aea103d56a2de02eb",
+      "direct_result_sha256": "f293726bad84db2fb626b11df0f2f1401f588177518d24c60bc4757a35e1f39f",
       "direct_voltage_v": [
         2.5019659195997523e-17,
         9.999999999999419e-05
@@ -106,7 +106,7 @@
         0.0
       ],
       "corner_intervals_v": null,
-      "direct_result_sha256": "48aec2c0fcda28ab31496a2bd3d771b5c384eb567cd02b25c2ff084701c2554d",
+      "direct_result_sha256": "79e119198cee9940f538f8ebeafecc61377272208eb6fd38fd0410b548c09989",
       "direct_voltage_v": [
         -3.0140820395097023e-17,
         0.0
@@ -122,7 +122,7 @@
         -5.355891403295081e-05
       ],
       "corner_intervals_v": null,
-      "direct_result_sha256": "92c86f41360deba997c234dac9fe20385f21c7d591215cf1295615deec0594c0",
+      "direct_result_sha256": "7934913d40d7d106dfc23adda88f99d3e052a2b1b51fb12e545c8941e77e610f",
       "direct_voltage_v": [
         4.7063273286743936e-05,
         -5.3558914032948495e-05
@@ -138,7 +138,7 @@
         7.282351812162125e-05
       ],
       "corner_intervals_v": null,
-      "direct_result_sha256": "c7b0fb232befb5646e4da3c4a4aa072a1770bf987ddaccf67f196ebd36b79852",
+      "direct_result_sha256": "81e8ed6b794aa0f6db147ddfffe3cebc7045c5d347935ea3922e0141d97187da",
       "direct_voltage_v": [
         -7.095230478871871e-05,
         7.282351812161773e-05
@@ -153,10 +153,10 @@
     "differential",
     "arm_a Kelvin error"
   ],
-  "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
+  "code_sha256": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
   "device_only_control": {
     "basis": {
-      "basis_sha256": "b386b2c4d33640e27575ff4d2d5dcb3c9465f6de2ab8d0856c209b13c51941ea",
+      "basis_sha256": "3920c42fb73d8f809e44f7c06645daceb0d59cee2839a3fa0392b1ec1295c3a1",
       "enclosure": {
         "available": true,
         "base_reasons": [],
@@ -242,7 +242,7 @@
             "kind": "kelvin_error"
           }
         ],
-        "enclosure_sha256": "6a3e7c8d85a6180ea872290002bfe1dacf8b3a6868140a1ade71b6539f79e52b",
+        "enclosure_sha256": "0d782283063f23e5964da9f677cc419b9e56af4229dc5886414c18cdc7f16cbc",
         "extra_levels": 0,
         "format": "pcbphys.dc.enclosure/1",
         "hardware_validation": "not_established",
@@ -423,7 +423,7 @@
           "vias": []
         },
         "provenance": {
-          "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
+          "code_sha256": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
           "geometry_sha256": "7b31e3b45a5da7d574269c6c9e6ca021a12d3afff34adc92b37a5f923aa302c3",
           "geos": "3.14.1",
           "input_sha256": "8156cb7653e4584d156fbabd65b484baa33aa48d396769115b78d042c4a51448",
@@ -432,10 +432,10 @@
           "python": "3.13.9",
           "scipy": "1.16.3",
           "shapely": "2.2.0",
-          "version": "0.6.0"
+          "version": "0.7.0"
         },
         "reasons": [],
-        "result_sha256": "9136b8dc9ea57eca6fda7f47bd97f62f47821b97b93f763a50ca1aa5df8df06b",
+        "result_sha256": "e599bd4760140ab3fd00a39bbd51dde52b305debd926c5067d713ef3fc2cf85b",
         "scope": "specified_continuum_sheet_and_shell_model_floating_point",
         "status": "ok",
         "unavailable_point_observations": [],
@@ -494,7 +494,7 @@
       10.100000001760382
     ],
     "limits": {
-      "basis_sha256": "b386b2c4d33640e27575ff4d2d5dcb3c9465f6de2ab8d0856c209b13c51941ea",
+      "basis_sha256": "3920c42fb73d8f809e44f7c06645daceb0d59cee2839a3fa0392b1ec1295c3a1",
       "corner_count": 2,
       "corners": [
         {
@@ -588,7 +588,7 @@
           ]
         }
       ],
-      "evaluation_sha256": "9a42d61e1bbad1740f26ed8b95bfa136aee74fa02d7f78aaced489d418cef355",
+      "evaluation_sha256": "1d5219c98805d92e4a906a7aad044c122f812b0d9c0422422b640f8390b01e23",
       "format": "pcbphys.dc.resistor-limits/1",
       "hardware_validation": "not_established",
       "method": "monotone_energy_update_and_resistor_vertices",

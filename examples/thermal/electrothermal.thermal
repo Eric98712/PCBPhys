@@ -1,0 +1,41 @@
+{
+  "format": "pcbphys.thermal/1",
+  "name": "Current redistribution between two parallel copper strips",
+  "board_mm": [0, 0, 20, 12],
+  "layers": [
+    {"id": "F.Cu", "thickness_mm": 0.035, "k_xy_w_mk": 0.4, "k_z_w_mk": 0.4, "copper_k_w_mk": 390, "source": "Nominal copper in dielectric gaps"},
+    {"id": "core", "thickness_mm": 1.565, "k_xy_w_mk": 0.7, "k_z_w_mk": 0.5, "source": "Illustrative laminate"}
+  ],
+  "boundary": {"ambient_c": 25, "top_w_m2k": 10, "bottom_w_m2k": 20, "source": "Assumed linearized exchange"},
+  "sources": [
+    {"id": "warm", "layer": "F.Cu", "rect_mm": [4, 1, 16, 5], "power_w": 0.10},
+    {"id": "cool", "layer": "F.Cu", "rect_mm": [4, 7, 16, 11], "power_w": 0}
+  ],
+  "electrical": {
+    "job": {
+      "format": "pcbphys.dc/1",
+      "name": "Two 20 mm strips joined by fixed external straps",
+      "layers": [{"id": "F.Cu", "z_mm": 0, "thickness_um": 35}],
+      "copper": [
+        {"layer": "F.Cu", "net": "A", "outline_mm": [[0,1],[20,1],[20,5],[0,5]]},
+        {"layer": "F.Cu", "net": "B", "outline_mm": [[0,7],[20,7],[20,11],[0,11]]}
+      ],
+      "contacts": [
+        {"id": "A+", "layer": "F.Cu", "net": "A", "edge_mm": [[0,1],[0,5]]},
+        {"id": "A-", "layer": "F.Cu", "net": "A", "edge_mm": [[20,1],[20,5]]},
+        {"id": "B+", "layer": "F.Cu", "net": "B", "edge_mm": [[0,7],[0,11]]},
+        {"id": "B-", "layer": "F.Cu", "net": "B", "edge_mm": [[20,7],[20,11]]}
+      ],
+      "resistors": [
+        {"id": "left", "positive": "A+", "negative": "B+", "resistance_ohm": 0.00005},
+        {"id": "right", "positive": "B-", "negative": "A-", "resistance_ohm": 0.00005}
+      ],
+      "ports": [{"id": "load", "positive": "A+", "negative": "A-"}],
+      "settings": {"max_edge_mm": 1.2, "levels": 2}
+    },
+    "currents_a": {"load": 8},
+    "resistor_sites": {"left": "cool", "right": "cool"}
+  },
+  "settings": {"nx": 20, "ny": 12},
+  "limit_c": 80
+}

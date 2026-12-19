@@ -1,4 +1,4 @@
-# PCBPhys 0.6.0 reference for CPython 3.13.9, Windows x64 desktop.
+# PCBPhys 0.7.0 reference for CPython 3.13.9, Windows x64 desktop.
 # Separate historical replay and external FEM dependencies are documented independently.
 annotated-types==0.8.0
 attrs==26.1.0

@@ -10,6 +10,12 @@ The PCBPhys contributors release their original software, examples and documenta
 - **Minh Huy Nguyen and Handy Fortin Blanchette**, [Optimizing AC Resistance of Solid PCB Winding](https://doi.org/10.3390/electronics9050875), *Electronics* 9(5), 875 (2020). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [CSV](benchmarks/data/windings.csv) transcribes geometry and selected values from the study, including Tables 5–6, into named columns with explicit units. [Recomputed values](docs/windings.md) are identified separately.
 - **Mainak Jas et al.**, [Biplanar Nulling Coil System for OPM-MEG Using Printed Circuit Boards](https://doi.org/10.3390/s25092759), *Sensors* 25(9), 2759 (2025). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected published dimensions and resistance readings are reorganized with additional calculations in the [coil analysis](docs/assembly-evidence.md). The [upstream hardware](https://github.com/opm-martinos/opm_coils/tree/3a7d5fead86a9eb3120f1b81cd4e45369cc902d0/hardware) has a [separate CERN-OHL-S-2.0 license](https://github.com/opm-martinos/opm_coils/blob/3a7d5fead86a9eb3120f1b81cd4e45369cc902d0/hardware/LICENSE). Those hardware design files are not distributed here.
 
+[Grouped measurement checks](docs/calibration.md) reuse the winding measurements and SMA-PCB-mTRL-kit data above. The group definitions, predictions and residuals are PCBPhys analyses. The four-wire import workflow accepts user measurements under a separate protocol. Files supplied by users remain local unless users choose to share them.
+
+## Device assumptions
+
+The [device catalog](src/pcbphys/devices/catalog.py) quotes the ULRG3-2512-0M50-FLFSLT nominal DC resistance and tolerance from the [published shunt reference](validation/README.md). It supplies no vendor simulation files. The other five cards and the [example one-port data](examples/devices/reference.s1p) are synthetic. Package names and identifiers are used for identification only. Verify the terms for any additional local model before redistribution.
+
 ## Optional native dependencies
 
 - [Eigen 3.4.0](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) provides sparse factorizations and small dense matrix operations. The unified build defines `EIGEN_MPL2_ONLY` and uses Eigen's [MPL 2.0](https://www.mozilla.org/MPL/2.0/) headers. The source distribution and wheel do not bundle these headers. The opt-in `--fetch-eigen` build step checks the upstream archive hash and retains its license notices in the local build tree.

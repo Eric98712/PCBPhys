@@ -182,13 +182,13 @@
   ],
   "provenance": {
     "board_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
-    "code_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+    "code_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
     "input_sha256": "b7bedd661abb6e60d302e2fb444da8ca65e80f572bf0f6233a9f0523c09e1349",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
     "shapely": "2.2.0",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "coordinates_mm": null,
@@ -234,7 +234,7 @@
     "thickness_mm": 0.035,
     "upper_plies": null
   },
-  "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+  "result_sha256": "f6158dc7d330fca7671a0c39cf3f5333affe15241d2745146869fbfe8cf2359d",
   "scope": "lossless_four_port",
   "sections": [
     {

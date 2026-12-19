@@ -1,0 +1,133 @@
+{
+  "format": "pcbphys.thermal/1",
+  "name": "Electrothermal KiCad kicad-via",
+  "board_mm": [
+    8,
+    5,
+    32,
+    15
+  ],
+  "layers": [
+    {
+      "id": "F.Cu",
+      "thickness_mm": 0.035,
+      "k_xy_w_mk": 0.5,
+      "k_z_w_mk": 0.5,
+      "copper_k_w_mk": 390,
+      "source": "Nominal copper in dielectric"
+    },
+    {
+      "id": "lam1",
+      "thickness_mm": 1.53,
+      "k_xy_w_mk": 0.7,
+      "k_z_w_mk": 0.5,
+      "source": "Assumed dielectric"
+    },
+    {
+      "id": "B.Cu",
+      "thickness_mm": 0.035,
+      "k_xy_w_mk": 0.5,
+      "k_z_w_mk": 0.5,
+      "copper_k_w_mk": 390,
+      "source": "Nominal copper in dielectric"
+    }
+  ],
+  "boundary": {
+    "ambient_c": 25,
+    "top_w_m2k": 10,
+    "bottom_w_m2k": 20,
+    "source": "Assumed exchange"
+  },
+  "sources": [
+    {
+      "id": "barrel_window",
+      "layer": "F.Cu",
+      "rect_mm": [
+        17,
+        8,
+        23,
+        12
+      ],
+      "power_w": 0
+    }
+  ],
+  "electrical": {
+    "job": {
+      "format": "pcbphys.dc/1",
+      "name": "KiCad via with opposed SMD force contacts",
+      "layers": [
+        {
+          "id": "F.Cu",
+          "z_mm": 0,
+          "thickness_um": 35
+        },
+        {
+          "id": "B.Cu",
+          "z_mm": 1.565,
+          "thickness_um": 35
+        }
+      ],
+      "kicad": {
+        "path": "../kicad/dc_via.kicad_pcb",
+        "plating_um": 25
+      },
+      "contacts": [
+        {
+          "id": "input",
+          "pad": "J1.1"
+        },
+        {
+          "id": "output",
+          "pad": "J2.1"
+        }
+      ],
+      "probes": [
+        {
+          "id": "S+",
+          "layer": "F.Cu",
+          "net": "VBUS",
+          "at_mm": [
+            12,
+            10
+          ]
+        },
+        {
+          "id": "S-",
+          "layer": "B.Cu",
+          "net": "VBUS",
+          "at_mm": [
+            28,
+            10
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "drive",
+          "positive": "input",
+          "negative": "output"
+        }
+      ],
+      "observations": [
+        {
+          "id": "sense",
+          "positive": "S+",
+          "negative": "S-"
+        }
+      ],
+      "settings": {
+        "max_edge_mm": 0.25,
+        "levels": 2
+      }
+    },
+    "currents_a": {
+      "drive": 2.0
+    },
+    "via_k_w_mk": 390
+  },
+  "settings": {
+    "nx": 48,
+    "ny": 20
+  },
+  "limit_c": 80
+}

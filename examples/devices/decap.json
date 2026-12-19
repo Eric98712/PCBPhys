@@ -1,0 +1,10 @@
+{
+  "format": "pcbphys.devices/1",
+  "name": "C2 at receiver including mounting boundary",
+  "model": "example.mlcc.100n",
+  "temperature_c": 20,
+  "bias_v": 1.8,
+  "mounting": {"source": "Assumed pair of pads and vias", "r_mohm": 2, "l_nh": 0.2},
+  "frequencies_hz": [10000,100000,1000000,10000000,20000000,23000000,30000000],
+  "corners": true
+}

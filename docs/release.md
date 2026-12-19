@@ -1,13 +1,15 @@
 # 本地交付、复算与检查
 
-## 开发版快速复算
+## 0.7.0 快速复算
 
-[统一 C++17 内核](native-core.md)可从同一份源码生成静态库和共享库，支持 SI、耦合、采样、负载、眼图、稀疏直流和电源平面。首次编译需要 C++17 编译器及 Eigen 3.4 头文件。可先运行 `python tools/build_core.py --fetch-eigen`，再把构建输出的完整路径作为 `--core` 参数传给下方求解入口。省略该参数可复现默认的 Python 数值路径。
+[统一 C++17 内核](native-core.md)可从同一份源码生成静态库和共享库，支持 SI、耦合、采样、负载、眼图、稀疏直流、电源平面、热传导和瞬态计算。首次编译需要 C++17 编译器及 Eigen 3.4 头文件。可先运行 `python tools/build_core.py --fetch-eigen`，再把构建输出的完整路径作为 `--core` 参数传给下方求解入口。省略该参数可复现默认的 Python 数值路径。
 
-含 [嘉立创工程](jlceda.md)、[眼图](eye.md)、[电源平面](pdn.md)和[常驻接口](review.md)的开发源码沿用 0.6.0 的包元数据。历史 v0.6.0 发布包没有这四个入口。复算开发版时请用新虚拟环境从这份源码安装。可直接打开[五个试样的离线演示](../artifacts/review/index.html)，独立 HTML 不需要网络、Python 或编辑器。
+复算 [0.7.0 多项物理评测](v0.7.md)时，请在新虚拟环境中从源码或发布包里的 wheel 安装。也可解压后用浏览器打开[同板分析](../artifacts/physics/mixed.html)和[五块试板对照](../artifacts/review/index.html)。两个页面均可离线查看。
 
 ~~~sh
 python -m pip install .
+python -m pcbphys.physics --root examples examples/physics.jsonl
+python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
 python -m pcbphys.eye solve examples/eye/step.eye -o run/eye.json --html run/eye.html
 python -m pcbphys.pdn solve examples/pdn/shared.pdn -o run/pdn.json --html run/pdn.html
 python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/jlc.json --html run/jlc.html
@@ -15,7 +17,7 @@ python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --
 python tools/review_demo.py --out run/review
 ~~~
 
-第四条预期退出 3。最后一条只在指定目录生成离线页、案例摘录和逐行反馈。可加 `--check-with lceda-pro` 重跑已安装的专业版格式检查。示例板的几何、层序和模型范围见[原生工程说明](jlceda.md)。可选的 [C++17 代码](native.md)从源文件单独编译，安装包不自动加载共享库。CMake 可在无 Python 环境生成 `pcbphys_plane` 静态库、`pcbphys_pdn` 共享库和 `pdn_example` 示例，支持固定频率、独立自适应扫频与参数组复算。源码包包含 C 和 C++ 调用测试及[100 个合成算例的对照记录](../artifacts/pdn/adaptive.json)。
+`pcbphys.review` 的七条请求包含跨槽拒算，预期退出 3。最后一条只在指定目录生成离线页、案例摘录和逐行反馈。可加 `--check-with lceda-pro` 重跑已安装的专业版格式检查。示例板的几何、层序和模型范围见[原生工程说明](jlceda.md)。可选的 [C++17 代码](native.md)从源文件单独编译，安装包不自动加载共享库。CMake 可在无 Python 环境生成 `pcbphys_plane` 静态库、`pcbphys_pdn` 共享库和 `pdn_example` 示例，支持固定频率、独立自适应扫频与参数组复算。源码包包含 C 和 C++ 调用测试及[100 个合成算例的对照记录](../artifacts/pdn/adaptive.json)。
 
 [信号通道库](native-si.md)另有独立的 `native/si` 构建目录。CMake 生成 `pcbphys_channel` 静态库、`pcbphys_si` 共享库和 `si_example` 示例。源码包含[逐点对照、回波积分和 ngspice 记录](../artifacts/eye/native.json)。Python wheel 自带统一库和两个独立库的绑定，需在本机单独编译要使用的库。
 
@@ -23,7 +25,7 @@ python tools/review_demo.py --out run/review
 
 ## 既有求解器与发布包
 
-**0.6.0 的[双线耦合实验台](../artifacts/coupling/index.html)** 可切换 195 个几何候选、查看峰值处的相位抵消、比较材料假设并复制当前请求。[使用说明](coupling.md)给出单次求解、常驻评测和改版比较的入口。[独立验证](coupling-validation.md)解释每组证据的覆盖范围。
+**[双线耦合实验台](../artifacts/coupling/index.html)** 可切换 195 个几何候选、查看峰值处的相位抵消、比较材料假设并复制当前请求。[使用说明](coupling.md)给出单次求解、常驻评测和改版比较的入口。[独立验证](coupling-validation.md)解释每组证据的覆盖范围。
 
 [多层板实验台](../artifacts/multilayer/index.html)可切换四层、六层试板，查看阻抗与时延、模拟采样、过孔残桩和分层取电。先看[接入说明](multilayer.md)，再按[数值复核](multilayer-validation.md)查适用条件和原始记录。这批试样尚无硬件测量。
 
@@ -35,14 +37,14 @@ python tools/review_demo.py --out run/review
 
 ## 安装
 
-从 GitHub 克隆的源码和 GitHub 自动生成的源码压缩包不含预编译安装包。进入项目根目录，在 Python 3.11 或更高版本的独立环境中运行 `python -m pip install .` 即可。已准备好运行依赖、希望直接使用 wheel 时，请下载[发布页](https://github.com/Eric98712/PCBPhys/releases)中名为 `PCBPhys-0.6.0.zip` 的完整包。下方示例按完整包编写，使用源码时把安装命令改为 `& $py -m pip install .`。
+从 GitHub 克隆的源码和 GitHub 自动生成的源码压缩包不含预编译安装包。进入项目根目录，在 Python 3.11 或更高版本的独立环境中运行 `python -m pip install .` 即可。已准备好运行依赖、希望直接使用 wheel 时，请下载[发布页](https://github.com/Eric98712/PCBPhys/releases)中名为 `PCBPhys-0.7.0.zip` 的完整包。下方示例按完整包编写，使用源码时把安装命令改为 `& $py -m pip install .`。
 
 PowerShell 从解压后的根目录执行。推荐单独的 64 位 Python 3.13 环境。wheel 内含主求解包，不含依赖、示例和外部场求解软件。首次安装依赖需要联网或使用本地缓存。
 
 ~~~powershell
 python -m venv .venv-run
 $py = ".\.venv-run\Scripts\python.exe"
-& $py -m pip install .\dist\pcbphys-0.6.0-py3-none-any.whl
+& $py -m pip install .\dist\pcbphys-0.7.0-py3-none-any.whl
 & $py -m pip check
 & $py -m pcbphys --version
 & $py -m pcbphys coupling examples/coupling/partial-4.json -o run/staggered.json --touchstone run/staggered.s4p
@@ -109,7 +111,11 @@ $env:PCBPHYS_TEST_CORE = (Resolve-Path build/core/pcbphys_core.dll).Path
 & $dev -m benchmarks.field_native --library $env:PCBPHYS_TEST_CORE --trials 15 --out run/core/field.json
 & $dev -m benchmarks.load_native --library $env:PCBPHYS_TEST_CORE --trials 31 --out run/core/loads.json
 & $dev -m benchmarks.dc_native --library $env:PCBPHYS_TEST_CORE --trials 9 --out run/core/dc.json
-& $dev -m tools.quality -o artifacts/quality.json
+# 若仅核对归档证据，可跳过重新仿真。下列外部工具路径按本机安装位置调整。
+$spice = "D:\eda\bin\ngspice.dll"
+$ki = "D:\eda\bin\kicad-cli.exe"
+& $dev -m tools.physics_replay --core $env:PCBPHYS_TEST_CORE --ngspice $spice
+& $dev -m tools.quality --kicad-cli $ki -o artifacts/quality.json
 & $dev -m tools.audit -o artifacts/checks.json
 ~~~
 
@@ -123,6 +129,7 @@ $env:PCBPHYS_TEST_CORE = (Resolve-Path build/core/pcbphys_core.dll).Path
 - `tools.loads_replay --timing --multiport` 重建[未知端接评测](loads.md)及单次和逐行接口的四份规范。重放 80 个带负载网表的电压，复算二次有限元截面的四端子边界方程、同负载上限、三维端口加载以及常驻进程的本地往返计时。先生成四端口文件，再生成负载对照，最后运行 `tools.coupling_view`。附加的 36 组固定端接在 141 个频点上核对方向。重算 1121 个频点时直接重新变换原始时域波形。两次计算共用三维数据。
 - `tools.candidate_replay --timing` 重建[改线比较](candidates.md)的两份规范和五组逐行示例，实测每次改变几何的本机往返时间。五组计时均在独立进程中进行。只返回基准不适用的请求单列。
 - `tools.coupling_replay --multiport` 在三维重放后另用[通用四端口核对入口](s4p.md)重新读两份细网格文件，生成 `spacing.capture`、近端和远端比较报告、两份规范。随包使用的是数值仿真，实测文件和误差须自行采集。
+- `tools.physics_replay` 用同一个共享库复算[同板、热、平面与瞬态样例](../artifacts/physics/reference.json)，核对公开实测留出组、ngspice 地弹、网格细化、独立谱解与复场，更新 `artifacts/physics/` 下的六份文件。该步骤需要开发环境、scikit-rf 和 ngspice 共享库。在独立副本中运行，并在审计前把四份原生记录同步到该副本的 `artifacts/core/`。仅核对原有记录时可直接执行 `python -m tools.audit`。
 - 四组统一库对照按上方顺序单独计时，要求输出到新文件。`tools.audit` 可在未装共享库的机器上核验已有记录，检查源码、同一库文件摘要、输入、判定和原始时长。上例将本机速度写入 `run/core/`，保留随包记录。更改求解代码后需先更新默认报告、独立参考与原生计时。制作开发包时核对四份结果后，将它们一起放入暂存目录的 `artifacts/core/`，再运行质量检查和审计。
 - `tools.quality` 运行测试、格式检查和安装依赖检查。可增加 `--kicad-cli "D:\eda\bin\kicad-cli.exe"` 参数，在临时副本调用本机 KiCad 对所有示例板执行原生 DRC。无该参数时 `kicad_drc` 为空，不能声称本次执行了原生检查。
 - `tools.audit` 核对直流与 SI 各四份 Schema、局部回流五份 Schema、测前封存规范、两份混合评测、两份电容区间和两份换层 Schema、任务和板文件摘要、各报告版本、守恒与批量结果、比较判定、基准数值、混合示例、32 个不同几何的物理读数、128 个采样时刻与 ngspice 对照、历史 DRC 文件和本地链接。此步骤需要开发环境的 scikit-rf 和 scikit-fem，不会自动启动外部场解软件。如果新版本或本机环境改变了 C0 主报告字节，需先按[独立三维复算说明](c0-solid.md)在单独环境更新配对报告，再运行核验。仅核对交付包本身时直接运行 `tools.audit`，无需改写已有结果。
@@ -135,18 +142,18 @@ $env:PCBPHYS_TEST_CORE = (Resolve-Path build/core/pcbphys_core.dll).Path
 
 ## 生成或校验交付包
 
-本开发版沿用 0.6.0 的包元数据。请在独立源码副本和安装环境中生成预览包。质量检查设置 `PCBPHYS_TEST_CORE` 为本轮共享库的绝对路径，安装后执行 `python -I -X utf8 tools/smoke.py --core $env:PCBPHYS_TEST_CORE -o artifacts/installed.json`。打包工具会检查安装记录、质量记录和四份性能记录是否使用同一二进制。交付包包含构建源码和 Python 绑定，编译器、第三方头文件与本机二进制需另行准备。
+在独立工作副本和安装环境中构建。设置 `PCBPHYS_TEST_CORE` 为本次共享库的绝对路径，质量、安装、四份核心计时及物理对照记录应使用同一份二进制。交付包包含 C++17 源码和 Python 绑定，编译器、第三方头文件与本机动态库需另行准备。
 
-以下示例针对 **v0.6.0 发布时的源码**。生成新版本前先分配新版本号并同步各份源代码摘要、复算和验收记录。开发中的源码请使用独立目录（例如 `python -m build --wheel --outdir run/local-wheel`），保留已发布的归档和校验和。用 `SOURCE_DATE_EPOCH` 固定 wheel 内部的时间戳。
+下例沿用前文开发环境 `$dev` 和安装环境 `$py`。准备好运行依赖后，用 `SOURCE_DATE_EPOCH` 固定 wheel 内部的时间戳。构建新版本前先更新版本和证据文件，在独立目录中操作以保留已发布归档。
 
 ~~~powershell
 $env:SOURCE_DATE_EPOCH = "1797552000"
 & $dev -m build --wheel --no-isolation
-& $py -m pip install --force-reinstall --no-deps .\dist\pcbphys-0.6.0-py3-none-any.whl
-& $py -I -X utf8 tools/smoke.py -o artifacts/installed.json
+& $py -m pip install --force-reinstall --no-deps .\dist\pcbphys-0.7.0-py3-none-any.whl
+& $py -I -X utf8 tools/smoke.py --core $env:PCBPHYS_TEST_CORE -o artifacts/installed.json
 & $dev -m tools.release
-& $dev tools/release.py --check .\PCBPhys-0.6.0.zip
-Get-FileHash .\PCBPhys-0.6.0.zip -Algorithm SHA256
+& $dev tools/release.py --check .\PCBPhys-0.7.0.zip
+Get-FileHash .\PCBPhys-0.7.0.zip, .\dist\pcbphys-0.7.0-py3-none-any.whl -Algorithm SHA256
 ~~~
 
 对下载的包，可先将 `Get-FileHash` 输出与外部 `.zip.sha256` 比较。解压后也可将上面 `--check` 的路径改成原压缩包地址，逐项核验内部 `SHA256SUMS`。校验代码只需 Python 3.11 或更高版本。哈希用于完整性检查。发布者身份需要另行独立验证。

@@ -149,9 +149,9 @@
   },
   "provenance": {
     "board_sha256": "0bfb6e81503075c01db33e446d7c88f36a725d1d57b7647afadcc9d435f167af",
-    "code_sha256": "6ffcab984697babcd3bbfad0d1f00f67cbf027b04afc7dc497eb9350f709b938",
+    "code_sha256": "899c9726acdc45afe63b04b543d3e7c2b66ab379ab9a73c5916aab0f64328c23",
     "input_sha256": "f4d4eb6c63ef6ce795e444467bbae07c7b4d431cca69470dc4b6adb1c9734988",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "determinant_floor": 0.1787112204113447,
@@ -202,7 +202,7 @@
     },
     "time_screen_max": 2.0279044021747634e-06
   },
-  "result_sha256": "f7a80371cdcc6bb43e73efb0b61dbf01b9fdc3e62f3367b5130d4c7a42eca57d",
+  "result_sha256": "d53be5c95fbd21c6f7ccd5e7f32f2daba68961a354725c9b44ccd61088ac5c04",
   "scope": "finite_fourier_grid_piecewise_linear_far_shunt_capacitance",
   "specification": {
     "format": "pcbphys.caprange/1",

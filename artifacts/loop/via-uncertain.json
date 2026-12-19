@@ -153,15 +153,15 @@
     ]
   },
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "7d6d04339f8c081ff5e8f030d97e9fc92843c41063a6aa37d7b743888d498a5f",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "reason": "source_boundary_sensitivity",
-  "result_sha256": "23a3347e4fc5c0933b3663b029920b96970548c3854a6760ea450bacd78f0053",
+  "result_sha256": "b5a2befa78b72d4d49ee5cddc7374a6c9f9b5f82e10181274680d9dc9113eeb8",
   "right_geometry": {
     "antipad_area_equivalent_radius_mm": 0.501937438,
     "board_sha256": "39c4ac25ef934354dc1e95f0538a4d8050318bd07946449c09a5da7e8dc48d52",

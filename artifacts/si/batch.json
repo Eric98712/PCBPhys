@@ -8,14 +8,14 @@
   "hardware_validation": "not_established",
   "name": "Same coupled line with increased edge gap",
   "provenance": {
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "4e64f65e0b824541f722c38b887e538bc868169f8d896fe75295cd3eb5cdf6ca",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
-  "result_sha256": "e3af7bf3b644fb561b44cf0514e067124c573c476fb88baf513b1b276facad3e",
+  "result_sha256": "bfe81b64876921fe0515ec8a87d08191855a6409f554319d3afcc8e3b7d85294",
   "rows": [
     {
       "metric_changes": {

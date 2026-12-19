@@ -1,6 +1,6 @@
 {
   "format": "pcbphys.pdn.adaptive/1",
-  "native": "cpp17/2:de9787d35f3d15ede44f82354b144c85a4ece2ab80b697a0a1908f4d0dd0079a",
+  "native": "cpp17/2:647da9a1b7858a4b9579c6bb451958c030f3753caa84dcd682bad4cb3202baa7",
   "scope": "Synthetic passive plane pairs. NumPy is an implementation check. Stripe and uniform structures have independent analytic limits. No band-wide proof or hardware measurements.",
   "source_sha256": {
     "pdn_backend.py": "ffb57d19179a8e3e4c265995249f8cb0d10a01ccda509e398ff9f41c81821cc9",
@@ -1530,5 +1530,5 @@
       "reason": "modal_budget"
     }
   ],
-  "result_sha256": "36974b7df71f5cc67b5fa5f7eefd61d807c2118717c81ca653ed9f19df1192cc"
+  "result_sha256": "7698159e6065d2bdc92eae5c69427ac155654c0a5742dbc030d0d9748bdddc3f"
 }

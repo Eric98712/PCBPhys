@@ -11,14 +11,14 @@
         341.8014860787325,
         341.80148607873247
       ],
-      "result_sha256": "403f7d4b1e4c3634c10224568f45bff568efd1a0fbcf474cf33557066c044063"
+      "result_sha256": "dd4abcc5990ed87e0271048017876dec19a40d1c2963993b7a44035d0ea87004"
     },
     "buried-6": {
       "phase_delay_ps": [
         332.3765052200585,
         332.4489378222853
       ],
-      "result_sha256": "5aea4d263a8a84e4d3e27bcc473253b695066c87a3d6ada1acdf6c836a52ccde"
+      "result_sha256": "d26ef0c30bd6c3472c78306ac58a2e3333e716e0d173a9e6fb7cadfc6ac8afe5"
     }
   },
   "format": "pcbphys.multilayer.modes/1",
@@ -2905,7 +2905,7 @@
       ]
     }
   },
-  "result_sha256": "d649c425a92122183ad8d1b7a8e712e26f53e4916bac85fe6a5e8796c3cdcb3e",
+  "result_sha256": "68c41591bf18a4288ebdb783597f5d703b870434c825cb2d5ba785fbb7bb9e98",
   "scikit_fem": "12.0.2",
   "scope": "Post hoc spectral phase check only. Infinite uniform PEC guide, one transverse symmetry mode per problem. No launches, losses, waveform, or hardware accuracy claim.",
   "script_sha256": "3091d36c54858546641ee4fd810b9d22246ebee673580d5a5bc1f57737dc93b2",

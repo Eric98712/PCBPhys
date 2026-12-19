@@ -12,6 +12,9 @@
 #include "dc/pcbphys_dc.h"
 #include "loads/pcbphys_loads.h"
 #include "pdn/pcbphys_scan.h"
+#include "planes/pcbphys_planes.h"
+#include "thermal/pcbphys_thermal.h"
+#include "transients/pcbphys_transients.h"
 #ifdef __cplusplus
 extern "C" {
 #endif

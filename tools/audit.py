@@ -37,6 +37,7 @@ from tools.loads_audit import audit_loads
 from tools.loop_audit import audit_loop
 from tools.multilayer_audit import audit_multilayer
 from tools.overview import payload
+from tools.physics_audit import audit_physics
 from tools.review_audit import audit_review
 from tools.s4p_replay import audit as audit_s4p
 from tools.si_audit import audit_si
@@ -98,6 +99,12 @@ def _examples(code):
             "loop",
             "multilayer",
             "coupling",
+            "board",
+            "planes",
+            "bounce",
+            "emi",
+            "devices",
+            "calibration",
         }:
             continue
         task.validate(read(path))
@@ -666,6 +673,7 @@ def audit():
         **audit_s4p(),
         **audit_review(),
         **audit_core(),
+        **audit_physics(),
         "examples": {key: r["status"] for key, r in examples.items()},
         "drc_saved_reports": drc,
         "benchmarks": _benchmarks(code, examples),

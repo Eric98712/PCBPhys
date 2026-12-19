@@ -200,12 +200,12 @@
     "far2"
   ],
   "provenance": {
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "eb1aec98eb4dbc4641ccdd98fc4b6c857fa462058efabf5965f977b78405fcab",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "extent_relative_change": 0.0015180420249796267,
@@ -247,7 +247,7 @@
     "unitarity_max_abs": 7.771561172376096e-16
   },
   "reference_ohm": 50.0,
-  "result_sha256": "47fd9cc580c342eb87971facf376b495e6eea8129b7d318d72ff05b26a4439d7",
+  "result_sha256": "17786a554df9a21ed587ef869cf0f126bff941384da260aefe602f1c1c9e62a6",
   "scope": "quasi_tem_passive_symmetric",
   "sections": [
     {

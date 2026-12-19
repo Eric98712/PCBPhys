@@ -2,9 +2,23 @@
 
 [项目首页](README.md) · [开源协议](LICENSE) · [数据与许可](THIRD_PARTY.md)
 
-## 开发版的眼图、目标阻抗和标记
+## v0.7.0 同板报告与批量物理评测
 
-从包含 `src/pcbphys/review` 的源码安装。现有 v0.6.0 发布包仍可复现下文的双线、直流和多层板结果。新版示例使用[嘉立创专业版文件夹工程](docs/jlceda.md)，几何由项目自建。先在浏览器打开[离线对照页](artifacts/review/index.html)，也可在项目根目录复算。
+想先看结果，可以下载[完整发布包](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip)，解压后在浏览器中打开 `artifacts/physics/mixed.html`。要复算，使用 64 位 Python 3.11+，从源码根目录运行。
+
+~~~sh
+python -m pip install .
+python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
+python -m pcbphys.physics --root examples examples/physics.jsonl
+~~~
+
+[同板示例](docs/board.md)读取一份嘉立创工程，分别计算 S 参数、直流压降、眼图和电源阻抗。结果为 `status=ok`、`verdict=fail`，4 项都算完，7 个标记记录超限位置。关键网络候选需要工程师确认端口、叠层、激励、预算和实际负载。原板保持不变。
+
+[8 行示例](examples/physics.jsonl)依次覆盖同板评测、[多边形平面与谐振灵敏度](docs/planes.md)、[稳态热与电热反馈](docs/thermal.md)、[地弹与 EMI](docs/transients.md)、[器件模型卡](docs/devices.md)和[实测校准](docs/calibration.md)。详见[逐行结果](artifacts/physics/responses.jsonl)和[13 项能力说明](docs/v0.7.md)。省略最后一个路径时从标准输入逐行接收任务。只在适用范围内比较同一工况下的量，部分完成与拒算需单独处理。
+
+## 眼图、目标阻抗和标记
+
+以下示例使用自建的[嘉立创专业版文件夹工程](docs/jlceda.md)。可在浏览器打开[五板离线对照页](artifacts/review/index.html)，也可在项目根目录复算。
 
 ~~~powershell
 python -m pip install .
@@ -23,7 +37,7 @@ python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --
 
 [双线耦合实验台](artifacts/coupling/index.html) · [改版对照](artifacts/coupling/index.html#compare) · [Python 和命令行](docs/coupling.md) · [验证与限制](docs/coupling-validation.md) · [逐行 JSON](docs/stream.md) · [安装与复算](docs/release.md)
 
-**0.6.0 可以直接评估两条走线的耦合。** 给出叠层、铜形或支持的 KiCad 板，求互容、互感并定位耦合区间。只在明确给出端口和频带时计算四端口、近端和远端串扰。常驻评测器复用相同截面，每次改线都返回带单位的结果和数值敏感度。参考面不连续时提供原因及可用坐标。
+**评估两条走线的耦合。** 给出叠层、铜形或支持的 KiCad 板，求互容、互感并定位耦合区间。只在明确给出端口和频带时计算四端口、近端和远端串扰。常驻评测器复用相同截面，每次改线都返回带单位的结果和数值敏感度。参考面不连续时提供原因及可用坐标。
 
 ~~~powershell
 python -m pip install .
@@ -38,7 +52,7 @@ python -m pcbphys.stream --root examples --input examples/coupling/tasks.jsonl -
 python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examples/coupling/loads/band.load --input examples/coupling/candidates/sections.jsonl --stats
 ~~~
 
-**反馈要多久？** [默认 Python 路径](docs/candidates.md)对 32 个不同候选逐条收发。裸铜、61 个频点，移动平行段比较近端串扰的中位往返时间为 10.6 ms，改变净距时为 80.2 ms。改变净距并比较连续 RC 范围为 96.8 ms。另用两版固定的四层试板，在 161 个频点上只改变接收电容范围，100 次往返中位数为 2.25 ms。均不含首次启动和基准建模。带膜截面加密计算另计。[统一 C++17 库](docs/native-core.md)的进程内计时另列，不含进程间传输。
+**反馈要多久？** [默认 Python 路径](docs/candidates.md)对 32 个不同候选逐条收发。裸铜、61 个频点，移动平行段比较近端串扰的中位往返时间为 15.46 ms，改变净距时为 107.07 ms。改变净距并比较连续 RC 范围为 137.88 ms。另用两版固定的四层试板，在 161 个频点上只改变接收电容范围，100 次往返中位数为 2.72 ms。均不含首次启动和基准建模。带膜截面加密计算另计。[统一 C++17 库](docs/native-core.md)的进程内计时另列，不含进程间传输。
 
 | 设计问题 | 对照结果 | 能据此判断什么 |
 |---|---|---|
@@ -195,7 +209,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m pcbphys resistor-limits run/basis.json examples/ranges/bridge.resistance -o run/bridge.json
 ~~~
 
-交付包内也可直接安装 `dist/pcbphys-0.6.0-py3-none-any.whl`。安装后命令行入口为 `pcbphys` 和 `python -m pcbphys`。在 Linux 或 macOS 使用 `.venv/bin/python` 代替 Windows 路径。详见[接口、字段与退出码](docs/contract.md)。
+交付包内也可直接安装 `dist/pcbphys-0.7.0-py3-none-any.whl`。安装后命令行入口为 `pcbphys` 和 `python -m pcbphys`。在 Linux 或 macOS 使用 `.venv/bin/python` 代替 Windows 路径。详见[接口、字段与退出码](docs/contract.md)。
 
 | 想回答的问题 | 输入 | 运行结果 |
 |---|---|---|
@@ -224,7 +238,7 @@ $py = ".\.venv\Scripts\python.exe"
 
 ## 可信度和使用范围
 
-当前为基于 0.6.0 继续开发的研究原型。直流模块支持等温欧姆直流，使用分层薄铜面、轴向或周期薄壳孔壁、显式接触和集中电阻。厂商没有提供的寄生参数不会自动补齐。若输入采用名义铜厚或假设的端接，结论也只对这些假设成立。
+当前版本为研究原型。常规直流入口支持等温欧姆直流，使用分层薄铜面、轴向或周期薄壳孔壁、显式接触和集中电阻。厂商没有提供的寄生参数不会自动补齐。若输入采用名义铜厚或假设的端接，结论也只对这些假设成立。
 
 离散误差区间假定模型正确且连续场满足边界条件。浮点实现含残差诊断和舍入余量，不提供严格浮点证明。未计入制造批差、温升或模型偏差。九件公开低频测量上，场解与简单长宽公式的平均绝对百分比误差分别为 3.91% 和 3.86%。[C0](docs/return-coupon.md) 与 [D0](docs/coupon.md) 尚未加工或测量。本项目没有硬件签核结论。
 

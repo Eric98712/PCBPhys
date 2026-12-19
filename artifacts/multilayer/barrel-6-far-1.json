@@ -517,12 +517,12 @@
   },
   "name": "barrel-6-far In1–In2",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "422014dd7155a1eb28a8a0964c929d6f2cd587fe668cde844d90e5ed9f7e71f1",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -585,7 +585,7 @@
       "y_mm": 76.0
     }
   },
-  "result_sha256": "1d5c32d3c6342d6f53f6f1a550b9b362610fd67b74252162c532cbf764d5dc0c",
+  "result_sha256": "efb13d094873e75b3f0e80a2d1e1b7580f2a106cb89cd4e44c8b335f13187b75",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 3.7,

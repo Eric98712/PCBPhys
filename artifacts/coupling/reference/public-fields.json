@@ -1,5 +1,5 @@
 {
-  "code_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+  "code_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
   "extent_h": 96.0,
   "format": "pcbphys.coupling.public-fields/1",
   "hardware_validation": "not_established",
@@ -1058,11 +1058,11 @@
       "task_sha256": "62e24c2cc403fa847b12a8a0028b2ef6e6cdc777c36bce2c2381ad5a36864b7f"
     }
   ],
-  "result_sha256": "89212d0d1f8fa12e103a3ec8d14d93aff8bd79997a103e5303e28e1c8f0ed082",
+  "result_sha256": "471b4af38a858e8f1a0212630043bdd4aa058d8f884d06386c60937903a475a3",
   "scope": "Cross-section only, isolated traces above ideal plane. Conformal dielectric is a separate hypothetical stress test.",
   "script_sha256": "971f9ed1da8a103d6ab54f59a009c8916a91be0244deb738d098fd93357651e4",
   "skfem": "12.0.2",
-  "source_sha256": "394fafc7aa4ab3600faa2a17a699128e46a2f35ad9770c835d490ba08119c431",
+  "source_sha256": "5fcd98b0a116dab81ff886c5ef74294db28444f66888ab65df7d61f462256f6d",
   "summary": {
     "cm_pf_per_m_last_change_rel": 0.0002725323074654895,
     "cm_pf_per_m_rel": 0.000140101845458096,

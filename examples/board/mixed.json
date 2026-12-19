@@ -1,0 +1,168 @@
+{
+  "format": "pcbphys.board/1",
+  "name": "Mixed · 四层信号与供电试片",
+  "project": "Mixed.epcb2",
+  "thickness_unit": "0.1mm",
+  "source": "PCBPhys synthetic coupon, LAYER_PHYS in 0.1 mm. Ideal pads. PDN uses independent virtual projected ports.",
+  "analyses": {
+    "channel": {
+      "kind": "si",
+      "nets": [
+        "SPI_CLK"
+      ],
+      "signal_layer": 1,
+      "reference_net": "GND",
+      "clearance_mm": 1.1,
+      "reference_ohm": 50,
+      "loss": {
+        "model": "lossless"
+      },
+      "settings": {
+        "extent_h": 96
+      },
+      "sweep": {
+        "stop_hz": 6000000000.0,
+        "points": 301
+      },
+      "limits": {
+        "max_s11_abs": 0.15,
+        "max_impedance_error_ohm": 7
+      }
+    },
+    "rail": {
+      "kind": "dc",
+      "contacts": [
+        {
+          "id": "source",
+          "pad_id": "face070000000031"
+        },
+        {
+          "id": "load",
+          "pad_id": "face070000000032"
+        }
+      ],
+      "ports": [
+        {
+          "id": "rail",
+          "positive": "source",
+          "negative": "load"
+        }
+      ],
+      "cases": [
+        {
+          "id": "nominal",
+          "currents_a": {
+            "rail": 2.0
+          }
+        }
+      ],
+      "max_drop_mv": {
+        "rail": 30
+      }
+    },
+    "eye": {
+      "kind": "eye",
+      "nets": [
+        "SPI_CLK"
+      ],
+      "signal_layer": 1,
+      "reference_net": "GND",
+      "clearance_mm": 1.1,
+      "reference_ohm": 50,
+      "bitrate_bps": 5000000000,
+      "loss": {
+        "model": "lossless"
+      },
+      "edge": {
+        "rise_ps": 110,
+        "incident_v": 1
+      },
+      "limits": {
+        "min_height_v": 0.94,
+        "min_width_ui": 0.8,
+        "max_impedance_error_ohm": 7
+      },
+      "settings": {
+        "extent_h": 96
+      }
+    },
+    "plane": {
+      "kind": "pdn",
+      "power_layer": 16,
+      "return_layer": 15,
+      "power_net": "1V8",
+      "return_net": "GND",
+      "rho_ohm_m": 1.724e-08,
+      "ports": [
+        {
+          "id": "REG",
+          "pad_id": "face070000000021"
+        },
+        {
+          "id": "LOAD",
+          "pad_id": "face070000000022"
+        },
+        {
+          "id": "SENSE",
+          "pad_id": "face070000000023"
+        },
+        {
+          "id": "BULK",
+          "pad_id": "face070000000024"
+        },
+        {
+          "id": "HF",
+          "pad_id": "face070000000025"
+        }
+      ],
+      "shunts": [
+        {
+          "id": "V1",
+          "kind": "source",
+          "port": "REG",
+          "r_mohm": 8,
+          "l_nh": 1.8,
+          "source": "Assumed passive source-off RL"
+        },
+        {
+          "id": "C1",
+          "kind": "decap",
+          "port": "BULK",
+          "r_mohm": 16,
+          "l_nh": 1.1,
+          "c_nf": 10000,
+          "source": "Illustrative effective C, total ESR and mounting ESL"
+        },
+        {
+          "id": "C2",
+          "kind": "decap",
+          "port": "HF",
+          "r_mohm": 10,
+          "l_nh": 0.48,
+          "c_nf": 100,
+          "source": "Illustrative effective C, total ESR and mounting ESL"
+        }
+      ],
+      "probes": [
+        {
+          "id": "load",
+          "drive": "LOAD",
+          "observe": "LOAD",
+          "budget_mv": 40,
+          "step_a": 0.8
+        },
+        {
+          "id": "sense",
+          "drive": "LOAD",
+          "observe": "SENSE",
+          "target_mohm": 25
+        }
+      ],
+      "sweep": {
+        "start_hz": 10000,
+        "stop_hz": 30000000,
+        "points_per_decade": 64
+      }
+    }
+  }
+}

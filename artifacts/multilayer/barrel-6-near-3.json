@@ -517,12 +517,12 @@
   },
   "name": "barrel-6-near In3–In4",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "065952dbdbb133d7d9d5d3d5a3be1a0ae0d7dcec8f3a050571e1e9a9e75ef163",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -585,7 +585,7 @@
       "y_mm": 76.0
     }
   },
-  "result_sha256": "029042a47435286df4c4d1314318b9064fb002a86391cb2ac4d73c7f80d2b3ea",
+  "result_sha256": "e46ce6d3c649e5191381dd89d2d54d0889c959c9b80b88509cb18fafb7ad64de",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

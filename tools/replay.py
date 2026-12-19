@@ -93,6 +93,12 @@ def examples():
             "loop",
             "multilayer",
             "coupling",
+            "board",
+            "planes",
+            "bounce",
+            "emi",
+            "devices",
+            "calibration",
         }:
             continue
         dest = OUT / (source.stem + ".json")

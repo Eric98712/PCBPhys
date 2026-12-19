@@ -32,6 +32,12 @@ def test_input_schema_for_every_example_and_sync():
             "si",
             "loop",
             "coupling",
+            "board",
+            "planes",
+            "bounce",
+            "emi",
+            "devices",
+            "calibration",
         }:
             continue
         data = json.loads(path.read_bytes())

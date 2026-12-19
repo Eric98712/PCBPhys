@@ -15,12 +15,13 @@ $lib = (Resolve-Path build/core/pcbphys_core.dll).Path
 python -m pcbphys.stream --core $lib --root examples --input examples/sampling-windows.jsonl --stats
 python -m pcbphys si examples/si/step.json --core $lib -o run/step.json
 python -m pcbphys solve examples/strip.json --core $lib -o run/strip.json
+python -m pcbphys.physics --core $lib --root examples examples/physics.jsonl
 python -m pcbphys.review --core $lib --root examples --input examples/jlceda/review.jsonl --stats
 ~~~
 
-Linux 和 macOS 使用构建命令打印的 `.so` 或 `.dylib` 路径。首批包含 6 个任务、24 个采样窗。最后一批包含 7 项评测，其中跨槽任务按模型范围拒算，整批退出码为 3。判断是否能使用数字先看每行 `status`，判断是否超标再读 `verdict` 或具体预算字段。对于模型范围以外的结构，位置仅指示拒算原因。
+Linux 和 macOS 使用构建命令打印的 `.so` 或 `.dylib` 路径。首批包含 6 个任务、24 个采样窗。`pcbphys.physics` 的 [8 行请求](../examples/physics.jsonl)覆盖 7 种任务格式，包含热、地弹、辐射、器件和校准。最后一批包含 7 项评测，其中跨槽任务按模型范围拒算，整批退出码为 3。判断是否能使用数字先看每行 `status`，判断是否超标再读 `verdict` 或具体预算字段。对于模型范围以外的结构，位置仅指示拒算原因。
 
-`--core` 可用于 `pcbphys` 的直流、SI 和耦合命令，也可用于 `pcbphys.stream`、`pcbphys.review`、`pcbphys.eye`、`pcbphys.pdn`、`pcbphys.jlceda`、`pcbphys.loads`、`pcbphys.caprange`、`pcbphys.feedback` 和 `pcbphys.feedback.stream`。原有 `--native` 和 `--eye-native` 继续加载独立电源或眼图库，不能与统一库混用。任务不能指定动态库。仅从可信来源编译、加载。程序会核对 ABI 和所需符号，加载失败不切换到另一个数值后端。省略原生参数时默认使用 Python 参考实现。
+`--core` 可用于 `pcbphys` 的直流、SI 和耦合命令，也可用于 `pcbphys.stream`、`pcbphys.review`、`pcbphys.eye`、`pcbphys.pdn`、`pcbphys.jlceda`、`pcbphys.loads`、`pcbphys.caprange`、`pcbphys.feedback` 和 `pcbphys.feedback.stream`。新增的 `pcbphys.physics`、`pcbphys.board`、`pcbphys.planes`、`pcbphys.thermal`、`pcbphys.bounce`、`pcbphys.emi` 和 `pcbphys.devices` 也能接入同一库。原有 `--native` 和 `--eye-native` 继续加载独立电源或眼图库，不能与统一库混用。任务不能指定动态库。仅从可信来源编译、加载。程序会核对 ABI 和所需符号，加载失败不切换到另一个数值后端。省略原生参数时默认使用 Python 参考实现。
 
 ## 在一个进程内连续评测
 
@@ -66,7 +67,10 @@ core.clear_cache()
 | 8. 稀疏直流 FEM | 线性三角形装配、孔壁、界面、稀疏解算、多激励、功率、Kelvin、通量和细化 | 等温欧姆模型，见[直流验证](native-dc.md) |
 | 9. 非对称耦合 | 正定 L、C 的模态变换、四端口散射级联、复数分段贡献与重构残差 | [不等宽与错位双线](coupling.md)的频域解，保留相位抵消 |
 | 10. 增量几何和级联 | KiCad 顶层记录分片、分段网络更新、截面与分层网格复用 | 仍由上层核验连接和板级适用性，片段未变不代表整板有效 |
-| 11. 统一接口 | C++17 静态库、C99 共享库及 Python 绑定，共用[编译清单](../native/sources.txt) | 包含已有 [PRBS7 眼图](native-si.md)和[自适应电源扫频](native.md) |
+| 11. 多边形平面对 | 稀疏有限元、降阶、频域阻抗和谐振峰扰动比较 | 同轮廓无孔平面对，峰切换时保留拒判，见[平面模型](planes.md) |
+| 12. 热网络 | 稀疏分解、多热源求解和几何投影 | [稳态热与电热](thermal.md)的边界条件、网格生成、温度迭代和收敛判断由 Python 管理 |
+| 13. 地弹、辐射和器件 | 回流 R/L 瞬态、周期谱、辐射场与等效阻抗 | [波形和场](transients.md)依赖给定激励，[器件](devices.md)依赖有效参数范围 |
+| 14. 统一接口 | C++17 静态库、C99 共享库及 Python 绑定，共用[编译清单](../native/sources.txt) | 包含已有 [PRBS7 眼图](native-si.md)和[自适应电源扫频](native.md) |
 
 Python 继续负责 JSON 与模型校验、精确 CAD 语义、铜皮布尔运算和初始平面剖分、任务编排、数值门限及定位报告。局部回流 `loop` 和换层筛查 `transition` 保留原有路径。当前版本不修改布局布线，不训练模型，也不执行整板三维全波求解。
 
@@ -91,6 +95,8 @@ ctest --test-dir build/core-cmake --build-config Release --output-on-failure
 
 跨语言调用链接 `pcbphys_core` 并包含 [pcbphys_core.h](../native/pcbphys_core.h)。先检查 `pcbphys_core_abi() == 1`，再按各头文件的单位、长度和所有权创建缓冲区。复数按实部、虚部交错存储，出错时丢弃输出。C 接口检查参见[信号](../native/core/tests/test_buffers.c)、[直流](../native/dc/tests/test_dc.c)与[负载](../native/loads/tests/test_loads.c)。直接传入截面和网格时，调用方负责先检查板级物理假设。
 
+0.7.0 保留核心 ABI 1。新增的[多边形](../native/planes/pcbphys_planes.h)、[热网络](../native/thermal/pcbphys_thermal.h)和[瞬态](../native/transients/pcbphys_transients.h)接口分别声明版本。Python 在相应模块第一次调用时核验扩展，旧库缺少该模块时应重编译。C++ 调用方可以用 `PolygonPlane` 和 `ThermalModel` 管理求解对象，或使用 C99 接口。带独立 LAPACK 复核的 CMake 配置包含 15 项测试。器件数据整理、几何判断、测量校准和报告仍由 Python 完成。新模块的计时与独立对照见 [0.7.0 复核表](v0.7.md)。
+
 ## 性能与验证
 
 以下是同一台 Windows x86-64 机器上 Python 与 C++ 的配对计时。线性代数库单线程，按轮次交替执行顺序。每组预热后计时，不含进程启动、动态库加载及输出传输。不同类别包含的步骤不同。复现命令见[交付说明](release.md)。
@@ -101,12 +107,12 @@ ctest --test-dir build/core-cmake --build-config Release --output-on-failure
 
 | 改动 | Python 中位 ms | 统一库中位 ms | 统一库 P95 ms | 中位加速 |
 | --- | ---: | ---: | ---: | ---: |
-| 改窄段线宽，每次清缓存 | 21.767 | 17.654 | 21.535 | 1.23× |
-| 改同一段线宽，保留其余结构 | 15.463 | 11.878 | 13.838 | 1.30× |
-| 六层板远端电容从 3 扫至 7 pF | 30.826 | 6.740 | 8.177 | 4.57× |
-| 固定通道，只移动采样窗 | 0.979 | 0.764 | 1.063 | 1.28× |
-| 不等宽双线改一段平行长度 | 11.146 | 3.945 | 4.658 | 2.83× |
-| 64 段无损线，改第 28 段长度，241 个频点 | 23.678 | 8.766 | 9.949 | 2.70× |
+| 改窄段线宽，每次清缓存 | 29.249 | 24.200 | 27.561 | 1.21× |
+| 改同一段线宽，保留其余结构 | 20.240 | 14.816 | 17.219 | 1.37× |
+| 六层板远端电容从 3 扫至 7 pF | 36.014 | 8.101 | 9.510 | 4.45× |
+| 固定通道，只移动采样窗 | 1.085 | 0.834 | 1.233 | 1.30× |
+| 不等宽双线改一段平行长度 | 14.248 | 5.061 | 6.583 | 2.82× |
+| 64 段无损线，改第 28 段长度，241 个频点 | 29.699 | 10.956 | 13.121 | 2.71× |
 
 31 个固定任务中，25 个可计算，6 个因参考面或叠层条件拒算。两后端的状态、原因与拒算坐标相同。78,644 个复数 S 参数最大绝对差为 2.16 × 10⁻¹²，158,618 个电压样点为 6.10 × 10⁻¹³ V，60,789 个 TDR 样点为 2.02 × 10⁻¹⁰ Ω 以内。RLGC 各矩阵按对应参考峰值归一化后的最大差为 1.29 × 10⁻¹²。
 
@@ -116,13 +122,13 @@ ctest --test-dir build/core-cmake --build-config Release --output-on-failure
 
 | 截面 | 改线宽并清空缓存 | 保留几何，改材料 |
 | --- | ---: | ---: |
-| 单线 | 6.76 / 4.61 | 6.27 / 0.84 |
-| 镜像双线 | 25.30 / 15.92 | 25.67 / 2.00 |
-| 内层线 | 30.32 / 17.21 | 28.77 / 2.15 |
-| 不等宽双线 | 58.26 / 36.40 | 54.40 / 4.57 |
-| 覆膜不等宽双线 | 187.35 / 129.10 | 186.58 / 77.33 |
+| 单线 | 8.52 / 5.88 | 7.26 / 1.27 |
+| 镜像双线 | 31.17 / 18.43 | 29.46 / 1.92 |
+| 内层线 | 36.60 / 19.54 | 37.69 / 3.01 |
+| 不等宽双线 | 69.94 / 43.76 | 68.70 / 6.63 |
+| 覆膜不等宽双线 | 221.73 / 146.27 | 222.02 / 90.50 |
 
-在 [164 组端接与改线比较](../artifacts/core/loads.json)中，两套实现的方向或预算结论全部一致。冻结网络后只调 RC 假设的中位数从 1.951 ms 降至 1.369 ms，调整无源反射范围从 0.917 ms 降至 0.719 ms。调整平行位置需要 5.18 ms，改净距需要 48.48 ms。连续电容范围的时域极值搜索需要 75.23 ms。对有覆膜、新截面或多档加密的请求，应按具体模型分配时间预算。
+在 [164 组端接与改线比较](../artifacts/core/loads.json)中，两套实现的方向或预算结论全部一致。冻结网络后只调 RC 假设的中位数从 2.487 ms 降至 1.745 ms，调整无源反射范围从 1.165 ms 降至 0.874 ms。调整平行位置需要 6.31 ms，改净距需要 57.90 ms。连续电容范围的时域极值搜索需要 83.08 ms。对有覆膜、新截面或多档加密的请求，应按具体模型分配时间预算。
 
 ### 直流有限元
 
@@ -130,11 +136,11 @@ ctest --test-dir build/core-cmake --build-config Release --output-on-failure
 
 | 测试任务 | 已有最细档网格 | 重建网格 | 保留未变的分层网格 |
 | --- | ---: | ---: | ---: |
-| 铜条，1,635 自由度 | 7.39 / 2.08 | 32.73 / 18.53 | 31.47 / 11.80 |
-| 共享回流，11,347 自由度 | 48.42 / 13.28 | 186.50 / 96.49 | 185.18 / 55.02 |
-| 六层板含孔壁，43,024 自由度 | 258.79 / 82.82 | 537.58 / 290.75 | 525.92 / 186.57 |
+| 铜条，1,635 自由度 | 8.03 / 1.86 | 34.68 / 20.43 | 34.58 / 12.91 |
+| 共享回流，11,347 自由度 | 60.01 / 15.69 | 229.47 / 114.46 | 217.81 / 71.16 |
+| 六层板含孔壁，43,024 自由度 | 307.36 / 97.66 | 642.15 / 345.14 | 611.94 / 214.63 |
 
-另一组三层铜结构逐次只修改一层的轮廓。统一库每次保留两层、两档共 4 份网格。9 次改动的完整报告均与清空缓存后的结果逐字段相同，中位时间从 137.01 ms 降至 80.36 ms。
+另一组三层铜结构逐次只修改一层的轮廓。统一库每次保留两层、两档共 4 份网格。9 次改动的完整报告均与清空缓存后的结果逐字段相同，中位时间从 159.48 ms 降至 92.03 ms。
 
 ### 这些数字能证明什么
 

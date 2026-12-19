@@ -1,5 +1,5 @@
 {
-  "code_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
+  "code_sha256": "9c56c6ed329887fca5e4acd541c88c0d70b303e29fe8fa174b8ff4b238c79ea3",
   "example": {
     "format": "pcbphys.coupling/1",
     "name": "centred-unequal",
@@ -3811,7 +3811,7 @@
       }
     }
   ],
-  "result_sha256": "c27666ae9b72dd3a78a0b7b7904325fa37807b9e917b0069909f8115d1b6d30c",
+  "result_sha256": "0616ae68c5904cea4ea777da5616d1fe59c7b62d69dda137f4aa3bbe7049f270",
   "scope": "Explicit parallel-line model, 12 mm rows at two gaps checked against the KiCad inputs. Other combinations are virtual geometry changes.",
   "script_sha256": "e77574d945f2e30ea7c3a63f08440adf43e29f5262a82c6af5b6c1519daeda37"
 }

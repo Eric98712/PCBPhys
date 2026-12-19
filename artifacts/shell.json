@@ -44,7 +44,7 @@
         },
         "flux_indicator": 0.005274514244110804,
         "mesh_change_ohm": 1.6564575261136198e-06,
-        "result_sha256": "3fb035355e1c82b88dde67baa17a34db511dce3ababd31290d000d42080110ef"
+        "result_sha256": "27c5b62f88de0e5cac78284170e4294099eae0a5c4eea9453509584d5f5c4e62"
       },
       {
         "sides": 96,
@@ -81,7 +81,7 @@
         },
         "flux_indicator": 0.0016140742230982723,
         "mesh_change_ohm": 4.925726910429661e-07,
-        "result_sha256": "d7a0436df0df8a98ff002ae022107905536212866221591e3cca66cb4848e97a"
+        "result_sha256": "64ed8f82d4ff7e716ecbfd9adea08c8f2795ac1dfd2c31bc9963a7d7771bbe3b"
       }
     ]
   },
@@ -130,7 +130,7 @@
         },
         "flux_indicator": 0.005279610716699255,
         "mesh_change_ohm": 1.6502815689092062e-06,
-        "result_sha256": "ca2877c3d01d8115ab2be4328ffa9ccc812233cfbb43b3260754f3033d1f12cb"
+        "result_sha256": "5cdac6f577f49c5a549fe2aee80afaf31ce89c806cae000ed17e6ecf2ca2ba5e"
       },
       {
         "sides": 96,
@@ -167,7 +167,7 @@
         },
         "flux_indicator": 0.0016145255274638889,
         "mesh_change_ohm": 4.910967623989078e-07,
-        "result_sha256": "219f90d7807977eaea5763321d8f3f31a8201ad5a2c15fa3af59c25ec62214c0"
+        "result_sha256": "6e006131ca4c2ebf1558907827d83fbc6bb8f06c2b7abbbb684193247d3e0843"
       }
     ]
   },
@@ -216,7 +216,7 @@
         },
         "flux_indicator": 0.014784775439053958,
         "mesh_change_ohm": 4.452239968110545e-06,
-        "result_sha256": "140d1239419e36fe0b72b8d4ff967bc03610da46126e33f71ab88af4a28e3465"
+        "result_sha256": "60783b6ba803870d71bdb82bcdee0068d499ff1577359bbfcaadfe25a0948fb5"
       },
       {
         "sides": 96,
@@ -253,7 +253,7 @@
         },
         "flux_indicator": 0.004486710043788445,
         "mesh_change_ohm": 1.3760779889169551e-06,
-        "result_sha256": "ee9988e513b3dab1820f53b9087797994284ed1032bae5ab0e07e665fca93941"
+        "result_sha256": "2419c00834bb5befc58e91118264f48fa5983d8da42da38fe8480f5adb1747a1"
       }
     ]
   },
@@ -302,7 +302,7 @@
         },
         "flux_indicator": 0.014779418321281728,
         "mesh_change_ohm": 4.4441064341808455e-06,
-        "result_sha256": "39fc7c3b1f259ed05de255be144092042aa49a7df4299cb6e121b2e4a245c9fb"
+        "result_sha256": "5f6ea7252b2ad5d197d8c3b852414f22f52d4bc3583cd5d40d988c512b607a9e"
       },
       {
         "sides": 96,
@@ -339,7 +339,7 @@
         },
         "flux_indicator": 0.004450828413004801,
         "mesh_change_ohm": 1.3616825311015858e-06,
-        "result_sha256": "f7110a7dde89477259f9041d8f497549d39ce4859ae603a18b9b736ef35dc377"
+        "result_sha256": "5a21c7c1918b900c6d7117fbdcec2e59a4762d23921060ed7824bdbbcead7a09"
       }
     ]
   },
@@ -388,7 +388,7 @@
         },
         "flux_indicator": 0.012881152779921214,
         "mesh_change_ohm": 1.6020658836163413e-06,
-        "result_sha256": "0048ebf295aa606471041a9c7f9d8a210922a2180a974329fdfab7bbeea045ae"
+        "result_sha256": "bcc727021dce2a415d53f9b39ca08cc7076ff157da98340651497b543d9c0abf"
       },
       {
         "sides": 96,
@@ -425,7 +425,7 @@
         },
         "flux_indicator": 0.0038805664571176283,
         "mesh_change_ohm": 4.809006589506001e-07,
-        "result_sha256": "af3850323a942317f282aeb294a19068e6485cd68c90f06db56ae5d804c21b7c"
+        "result_sha256": "b5284a7e66346f5b74a0369b221d52bab0fd52c93ae5204bb80a4cb5b2ab39eb"
       }
     ]
   },
@@ -474,7 +474,7 @@
         },
         "flux_indicator": 0.013550664085835828,
         "mesh_change_ohm": 1.8203043110578314e-06,
-        "result_sha256": "242e0c183c8cd4c73b9aee59e228c1c583d136985909727e77ad713e9882836e"
+        "result_sha256": "07eea99a36d9f1a27c2c97574b097f7a23ba1c7eb92c740ed5970cc027be3962"
       },
       {
         "sides": 96,
@@ -511,7 +511,7 @@
         },
         "flux_indicator": 0.00394711290357622,
         "mesh_change_ohm": 5.420609983571587e-07,
-        "result_sha256": "f201664166c48633b9e52afe876a266a3c24e220a981de7f792c3fedbfedb0fd"
+        "result_sha256": "76b6e26c7f2078f8a462b246767ce2a82561fbca2fbe2736282e73c86baf27fe"
       }
     ]
   },
@@ -560,7 +560,7 @@
         },
         "flux_indicator": 0.03063723189623821,
         "mesh_change_ohm": 4.491369532429092e-06,
-        "result_sha256": "afb1f92371781e48b97ad61079077c80eda0f9aa4143bb1fc99a7f0f5b814450"
+        "result_sha256": "4f8e97880f6a7c76727a15b4a03752127cb1f9df128183675d58e52b5ec52130"
       },
       {
         "sides": 96,
@@ -597,7 +597,7 @@
         },
         "flux_indicator": 0.009216955007255428,
         "mesh_change_ohm": 1.3933142505184347e-06,
-        "result_sha256": "7c12d95a292b63b6ef7e3053d1c3d104bdf04d203177888798328a9e8ea704e7"
+        "result_sha256": "40b07a8556d3dcb996fa0d7cc50affd739549b9b8d0137e14a7b98ce69e6d068"
       }
     ]
   },
@@ -646,7 +646,7 @@
         },
         "flux_indicator": 0.02633907707129259,
         "mesh_change_ohm": 4.555818734891352e-06,
-        "result_sha256": "64ff9c336eeca61db0d788f02b9a357bfbe191b439bf12363cb49fc3291f143e"
+        "result_sha256": "51d4ce5fda34f45b4d742573b0724997b35837a34b5ca275b2c6977f05f81632"
       },
       {
         "sides": 96,
@@ -683,7 +683,7 @@
         },
         "flux_indicator": 0.00778544539101335,
         "mesh_change_ohm": 1.3952246852260005e-06,
-        "result_sha256": "868dada267fff878370fa721f69c12a2c0bf2365a36ccd5378a4a082886f275b"
+        "result_sha256": "06ada2f8629c553d3d9c741dc8911b499627b6d20d483770ebc9a746db2d0f54"
       }
     ]
   }

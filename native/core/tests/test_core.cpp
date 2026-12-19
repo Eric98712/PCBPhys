@@ -79,5 +79,11 @@ int main() {
     const auto rc=loads::scan_rc(net,50,0,10);
     CHECK(std::abs(rc.summary.worst.peak-.1)<1e-14);
     CHECK(std::abs(loads::scan_disk(net,.5).worst.peak-.15)<1e-14);
+    ThermalModel thermal({0}, {1}, {2.0}, {0.0, 1.0});
+    const auto temperature = thermal.rise({2, 0, 0, 3});
+    CHECK(temperature.size()==4 && std::abs(temperature[0]-3)<1e-12);
+    CHECK(std::abs(temperature[2]-3)<1e-12 && std::abs(temperature[1]-2)<1e-12);
+    try { thermal.rise({1}); return 4; } catch (const std::invalid_argument&) {}
+    try { PolygonPlane plane({}); return 5; } catch (const KernelError&) {}
     return 0;
 }

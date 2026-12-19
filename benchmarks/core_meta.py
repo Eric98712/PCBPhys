@@ -34,6 +34,9 @@ HEADERS = (
     "si/channel.hpp",
     "si/pcbphys_si.h",
     "si/period.hpp",
+    "planes/pcbphys_planes.h",
+    "thermal/pcbphys_thermal.h",
+    "transients/pcbphys_transients.h",
 )
 
 

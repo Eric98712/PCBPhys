@@ -1,0 +1,46 @@
+{
+  "format": "pcbphys.board/1",
+  "name": "Via · 两层通孔压降",
+  "project": "Via.epcb2",
+  "thickness_unit": "0.1mm",
+  "source": "PCBPhys synthetic. LAYER_PHYS 0.1 mm. Finished via hole. Assumed 25 um plating.",
+  "analyses": {
+    "rail": {
+      "kind": "dc",
+      "contacts": [
+        {
+          "id": "source",
+          "pad_id": "face070000000031"
+        },
+        {
+          "id": "load",
+          "pad_id": "face070000000032"
+        }
+      ],
+      "ports": [
+        {
+          "id": "rail",
+          "positive": "source",
+          "negative": "load"
+        }
+      ],
+      "cases": [
+        {
+          "id": "nominal",
+          "currents_a": {
+            "rail": 2.0
+          }
+        }
+      ],
+      "max_drop_mv": {
+        "rail": 30
+      },
+      "plating_um": 25,
+      "hole_diameter": "finished_inside",
+      "settings": {
+        "max_edge_mm": 0.45,
+        "levels": 3
+      }
+    }
+  }
+}

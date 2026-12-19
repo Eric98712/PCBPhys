@@ -24,7 +24,7 @@
     "native": "10.0.8",
     "native_messages": [],
     "has_physical_text": false,
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
     "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60"
   },
@@ -47,5 +47,5 @@
   "accepted": 0,
   "windows": [],
   "status": "abstain",
-  "result_sha256": "8d372ab1fa0d13a5d697a2e36340b5808f51b377adaf5869d8b149c753493e3d"
+  "result_sha256": "edafd59c67f01e52a66f593b9f754ef56171fbc23cfe03745802cf59c5ebdcd1"
 }

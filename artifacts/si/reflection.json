@@ -148,14 +148,14 @@
   "metric": "max_s11_abs",
   "name": "50 mm line with 20 mm narrow section",
   "provenance": {
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "76d3f3d42856f398bc4d3d3400b488f1e83e4678aee0b22c1cf5ab43a2f73d2e",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
-  "result_sha256": "d023654fe8247ad08187f68c9ca61b27bd929165cdb05e93937f585537044e18",
+  "result_sha256": "903d2a89b99cba9f60781e7f3b9a374564655f77278332fbfed4f0fef05356bb",
   "right_input_sha256": "d43bf13f038dba4b2b803b8fea06f56f1dbc7a2bb7f9911f195b9f8918932336",
   "right_name": "KiCad same-width control",
   "right_specification": {

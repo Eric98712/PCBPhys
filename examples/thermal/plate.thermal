@@ -1,0 +1,14 @@
+{
+  "format": "pcbphys.thermal/1",
+  "name": "Uniform plate with one-sided cooling",
+  "board_mm": [0, 0, 100, 100],
+  "layers": [
+    {"id": "slab", "thickness_mm": 2, "k_xy_w_mk": 1, "k_z_w_mk": 0.5, "source": "Analytic fixture"}
+  ],
+  "boundary": {"ambient_c": 25, "top_w_m2k": 0, "bottom_w_m2k": 10, "source": "Analytic fixture"},
+  "sources": [
+    {"id": "uniform", "layer": "slab", "rect_mm": [0, 0, 100, 100], "power_w": 2}
+  ],
+  "settings": {"nx": 4, "ny": 4},
+  "limit_c": 60
+}

@@ -157,14 +157,14 @@
   "metric": "loaded_far_peak_v",
   "name": "High-impedance sensing trace adjacent to a matched aggressor",
   "provenance": {
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "6788f53475779d6722a3bdc5d4d992347b3adcc08dcecf4da2341d695d8067af",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
-  "result_sha256": "b3efb7f00705927bfb0cc46b919e451ce97e4a8cf92dd6b5c68d5ec4dea16eac",
+  "result_sha256": "e16d91348655caea3611bf0d123ad8aa0a9a6d49c57827d182fccb80e31fb471",
   "right_input_sha256": "68dfec69f0f589022a47c7c34828cf205b4cd9e0b2bb026205946feffaed673f",
   "right_name": "KiCad high-impedance sampling control",
   "right_specification": {

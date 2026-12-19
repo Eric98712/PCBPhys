@@ -103,10 +103,10 @@ def _tracks(board, req):
     return sections, slices, envelope, corridor
 
 
-def channel(board: Board, job: JlcTask):
-    req = job.analysis
+def channel_geometry(board: Board, req, *, thickness_unit: str, source: str):
+    """Share the same corridor, reference and slice checks for sweep and eye models."""
     outline = screen_board(board)
-    physical = stack(board, job.thickness_unit)
+    physical = stack(board, thickness_unit)
     line = physical.layer(req.signal_layer)
     adjacent = [v for d in (1, -1) if (v := physical.gap(req.signal_layer, d))]
     if not adjacent:
@@ -135,7 +135,7 @@ def channel(board: Board, job: JlcTask):
         "er": bottom["er"],
         "height_mm": bottom["thickness_mm"],
         "thickness_mm": line["thickness_mm"],
-        "source": job.source,
+        "source": source,
     }
     if len(adjacent) == 2:
         top = adjacent[1][1]
@@ -154,6 +154,14 @@ def channel(board: Board, job: JlcTask):
         "y_axis": "up",
         "warnings": ["Bare copper. No vias, pads, launch, active I/O, mask, or other receiver model."],
     }
+    return cross, sections, route, {"reference_planes": refs}
+
+
+def channel(board: Board, job: JlcTask):
+    req = job.analysis
+    cross, sections, route, provenance = channel_geometry(
+        board, req, thickness_unit=job.thickness_unit, source=job.source
+    )
     model = {
         "format": "pcbphys.eye/1",
         "name": job.name,
@@ -173,7 +181,7 @@ def channel(board: Board, job: JlcTask):
         "samples_per_ui": req.samples_per_ui,
         "limits": req.limits.model_dump() if req.limits else None,
     }
-    return model, route, {"reference_planes": refs}
+    return model, route, provenance
 
 
 def plane_pair(board: Board, job: JlcTask):

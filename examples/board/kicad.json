@@ -1,0 +1,71 @@
+{
+  "format": "pcbphys.board/1",
+  "name": "KiCad · 四层双线试片",
+  "project": "../multilayer/boards/surface-4.kicad_pcb",
+  "source": "PCBPhys synthetic four layer stackup, uniform 0.1 A DC injection/extraction on AGG pads",
+  "analyses": {
+    "channel": {
+      "kind": "si",
+      "nets": [
+        "AGG",
+        "VIC"
+      ],
+      "signal_layer": "F.Cu",
+      "reference_net": "GND",
+      "clearance_mm": 2,
+      "reference_ohm": 50,
+      "loss": {
+        "model": "lossless"
+      },
+      "settings": {
+        "extent_h": 96
+      },
+      "sweep": {
+        "stop_hz": 6000000000.0,
+        "points": 301
+      },
+      "limits": {
+        "max_s11_abs": 0.1,
+        "max_fext_abs": 0.08
+      }
+    },
+    "continuity": {
+      "kind": "dc",
+      "contacts": [
+        {
+          "id": "source",
+          "pad_id": "P0A.1",
+          "mode": "uniform"
+        },
+        {
+          "id": "load",
+          "pad_id": "P0B.1",
+          "mode": "uniform"
+        }
+      ],
+      "ports": [
+        {
+          "id": "rail",
+          "positive": "source",
+          "negative": "load"
+        }
+      ],
+      "cases": [
+        {
+          "id": "test",
+          "currents_a": {
+            "rail": 0.1
+          }
+        }
+      ],
+      "max_drop_mv": {
+        "rail": 5
+      },
+      "plating_um": 25,
+      "settings": {
+        "max_edge_mm": 0.8,
+        "levels": 2
+      }
+    }
+  }
+}

@@ -144,12 +144,12 @@
     "far2"
   ],
   "provenance": {
-    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
     "input_sha256": "1393dc9a0bf99f5a58ac69e20fc1c3e89f1d116e3dab605bad906c3ede6d1d98",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "coordinates_mm": [
@@ -163,7 +163,7 @@
     ]
   },
   "reference_ohm": 50.0,
-  "result_sha256": "0c14a99acddbdda066028bd12ec0d14b39b99e1fa90908f0c1d3acc7b4d2312b",
+  "result_sha256": "7968e439c9a87f7faf4ce237fce9257a77b73d1528db0062a07568cec2ee6593",
   "scope": "quasi_tem_passive_symmetric",
   "specification": {
     "edge": {

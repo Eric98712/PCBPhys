@@ -141,4 +141,62 @@ inline TransientRange caprange(const pcbphys_loads_transient& t) {
     return r;
 }
 } // namespace loads
+
+// Factorizations own all their data. Callers keep no pointers into input arrays.
+class ThermalModel {
+    std::unique_ptr<pcbphys_thermal_model, decltype(&pcbphys_thermal_destroy)>
+        model_{nullptr, pcbphys_thermal_destroy};
+    std::size_t nodes_;
+public:
+    ThermalModel(const std::vector<int64_t>& a, const std::vector<int64_t>& b,
+                 const std::vector<double>& conductance, const std::vector<double>& sink)
+        : nodes_(sink.size()) {
+        if (a.size() != b.size() || a.size() != conductance.size())
+            throw std::invalid_argument("Unequal edge counts");
+        pcbphys_thermal_model* p = nullptr;
+        detail::check(pcbphys_thermal_create(nodes_, a.size(), a.data(), b.data(),
+                      conductance.data(), sink.data(), &p), "thermal network");
+        model_.reset(p);
+    }
+    std::vector<double> rise(const std::vector<double>& power) const {
+        if (!model_ || power.size() % nodes_ || power.size() > 4194304)
+            throw std::invalid_argument("Invalid thermal load cases");
+        std::vector<double> values(power.size());
+        detail::check(pcbphys_thermal_solve(model_.get(), power.size()/nodes_, power.data(),
+                      power.size(), values.data(), values.size()), "thermal solve");
+        return values;
+    }
+};
+
+class PolygonPlane {
+    std::unique_ptr<pcbphys_planes_model, decltype(&pcbphys_planes_destroy)>
+        model_{nullptr, pcbphys_planes_destroy};
+    pcbphys_planes_info info_{};
+    std::size_t ports_;
+public:
+    explicit PolygonPlane(const pcbphys_planes_mesh& mesh) : ports_(mesh.ports) {
+        pcbphys_planes_model* p = nullptr;
+        detail::check(pcbphys_planes_create(&mesh, &info_, &p), "polygon plane");
+        model_.reset(p);
+    }
+    const pcbphys_planes_info& info() const { return info_; }
+    struct Sweep {
+        std::vector<double> loaded_ri, lower_order_ri;
+        double residual = 0;
+    };
+    Sweep solve(const std::vector<double>& sheet_ri, const std::vector<double>& area_ri,
+                const std::vector<double>& shunt_ri) const {
+        const auto n = sheet_ri.size();
+        if (!model_ || n == 0 || n > 8192 || n % 2 || area_ri.size() != n ||
+            shunt_ri.size() != n * ports_) throw std::invalid_argument("Invalid plane sweep");
+        Sweep r;
+        r.loaded_ri.resize(n * ports_ * ports_);
+        r.lower_order_ri.resize(r.loaded_ri.size());
+        detail::check(pcbphys_planes_solve(model_.get(), n/2, sheet_ri.data(),
+                      area_ri.data(), n, shunt_ri.data(), shunt_ri.size(),
+                      r.loaded_ri.data(), r.loaded_ri.size(), r.lower_order_ri.data(),
+                      r.lower_order_ri.size(), &r.residual), "polygon sweep");
+        return r;
+    }
+};
 } // namespace pcbphys

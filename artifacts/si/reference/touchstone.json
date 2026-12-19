@@ -5,37 +5,37 @@
       "max_abs_difference": 0.0,
       "points": 301,
       "ports": 2,
-      "result_sha256": "8e962ecd4be0a2a02e86dd0d8851a47836e9053486bde968f2e9ead4bfd597e3"
+      "result_sha256": "76513fd2197a3beadaeb6e2260658e3f28fc6ba024fd4b9c16d7809082950b49"
     },
     "lossy": {
       "max_abs_difference": 0.0,
       "points": 301,
       "ports": 2,
-      "result_sha256": "817483b08cda0456ce7e3e035d842bdf999da84660b6e1e7150b01fa4ce49af2"
+      "result_sha256": "c327968bff9fb2a861442ecea73b3387925f15894e2fbfb854e3ecebcda039e1"
     },
     "pair": {
       "max_abs_difference": 0.0,
       "points": 301,
       "ports": 4,
-      "result_sha256": "01461e56fcb2ba7c60d942c3aa777004ea9bd541e946455e154ed3dd0608449c"
+      "result_sha256": "32ef6becaa8155a008ff608817695a78c303ef750d02b3d3246094b222047f5d"
     },
     "step": {
       "max_abs_difference": 0.0,
       "points": 301,
       "ports": 2,
-      "result_sha256": "56a427ce18e92e1784944f42dc1f0f3ad49c08ab731bad12f1c7f5aae5a02a6a"
+      "result_sha256": "a24552f13169374470f54e0dde7579dec7763a893b36acf3fe75ac13ec08b715"
     },
     "stripline": {
       "max_abs_difference": 0.0,
       "points": 301,
       "ports": 4,
-      "result_sha256": "9d4959ab07a56d5b32cb4f6698c493acef665b346863ceed5df38f245743d4db"
+      "result_sha256": "19f33ba9aa979416fee720b79cf23e4dce3d294f61e8e06d8847d5a2a8f9d88e"
     },
     "wide": {
       "max_abs_difference": 0.0,
       "points": 301,
       "ports": 4,
-      "result_sha256": "87e95ad7cf00e4a509bf669907290639dc9cf1c7c6946ac833e44cbfd9afd533"
+      "result_sha256": "aa7ed53f59ba267c1f6608fdfcb1abc1a955d1828d4eb5baab61d7b95b3d1218"
     }
   },
   "version": "2.3.0"

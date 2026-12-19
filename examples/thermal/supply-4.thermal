@@ -1,0 +1,211 @@
+{
+  "format": "pcbphys.thermal/1",
+  "name": "Electrothermal KiCad supply-4",
+  "board_mm": [
+    115,
+    68,
+    135,
+    84
+  ],
+  "layers": [
+    {
+      "id": "F.Cu",
+      "thickness_mm": 0.035,
+      "k_xy_w_mk": 0.5,
+      "k_z_w_mk": 0.5,
+      "copper_k_w_mk": 390,
+      "source": "Nominal copper in dielectric"
+    },
+    {
+      "id": "lam1",
+      "thickness_mm": 0.2,
+      "k_xy_w_mk": 0.7,
+      "k_z_w_mk": 0.5,
+      "source": "Assumed dielectric"
+    },
+    {
+      "id": "In1.Cu",
+      "thickness_mm": 0.035,
+      "k_xy_w_mk": 0.5,
+      "k_z_w_mk": 0.5,
+      "copper_k_w_mk": 390,
+      "source": "Nominal copper in dielectric"
+    },
+    {
+      "id": "lam2",
+      "thickness_mm": 0.2,
+      "k_xy_w_mk": 0.7,
+      "k_z_w_mk": 0.5,
+      "source": "Assumed dielectric"
+    },
+    {
+      "id": "In2.Cu",
+      "thickness_mm": 0.035,
+      "k_xy_w_mk": 0.5,
+      "k_z_w_mk": 0.5,
+      "copper_k_w_mk": 390,
+      "source": "Nominal copper in dielectric"
+    },
+    {
+      "id": "lam3",
+      "thickness_mm": 1.06,
+      "k_xy_w_mk": 0.7,
+      "k_z_w_mk": 0.5,
+      "source": "Assumed dielectric"
+    },
+    {
+      "id": "B.Cu",
+      "thickness_mm": 0.035,
+      "k_xy_w_mk": 0.5,
+      "k_z_w_mk": 0.5,
+      "copper_k_w_mk": 390,
+      "source": "Nominal copper in dielectric"
+    }
+  ],
+  "boundary": {
+    "ambient_c": 25,
+    "top_w_m2k": 10,
+    "bottom_w_m2k": 20,
+    "source": "Assumed exchange"
+  },
+  "sources": [
+    {
+      "id": "barrel_window",
+      "layer": "F.Cu",
+      "rect_mm": [
+        122,
+        74,
+        128,
+        78
+      ],
+      "power_w": 0
+    }
+  ],
+  "electrical": {
+    "job": {
+      "format": "pcbphys.dc/1",
+      "name": "4-layer DC sharing, 2 inner taps (axial)",
+      "layers": "from_board",
+      "kicad": {
+        "path": "../multilayer/boards/supply-4.kicad_pcb",
+        "plating_um": 20,
+        "via_model": "axial"
+      },
+      "contacts": [
+        {
+          "id": "source",
+          "pad": "PIN.1"
+        },
+        {
+          "id": "sink",
+          "pad": "POUT.1"
+        },
+        {
+          "id": "in1",
+          "layer": "In1.Cu",
+          "net": "BUS",
+          "outline_mm": [
+            [
+              124.7,
+              73.5
+            ],
+            [
+              125.3,
+              73.5
+            ],
+            [
+              125.3,
+              74
+            ],
+            [
+              124.7,
+              74
+            ]
+          ]
+        },
+        {
+          "id": "in2",
+          "layer": "In2.Cu",
+          "net": "BUS",
+          "outline_mm": [
+            [
+              124.7,
+              73.5
+            ],
+            [
+              125.3,
+              73.5
+            ],
+            [
+              125.3,
+              74
+            ],
+            [
+              124.7,
+              74
+            ]
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "through",
+          "positive": "source",
+          "negative": "sink"
+        },
+        {
+          "id": "tap1",
+          "positive": "source",
+          "negative": "in1"
+        },
+        {
+          "id": "tap2",
+          "positive": "source",
+          "negative": "in2"
+        }
+      ],
+      "probes": [
+        {
+          "id": "entry",
+          "layer": "F.Cu",
+          "net": "BUS",
+          "at_mm": [
+            121,
+            76
+          ]
+        },
+        {
+          "id": "exit",
+          "layer": "B.Cu",
+          "net": "BUS",
+          "at_mm": [
+            129,
+            76
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "sense",
+          "positive": "entry",
+          "negative": "exit"
+        }
+      ],
+      "settings": {
+        "max_edge_mm": 0.24,
+        "levels": 3
+      }
+    },
+    "currents_a": {
+      "through": 2.0,
+      "tap1": 0.2,
+      "tap2": 0.2
+    },
+    "via_k_w_mk": 390
+  },
+  "settings": {
+    "nx": 20,
+    "ny": 16
+  },
+  "limit_c": 80
+}

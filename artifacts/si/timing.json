@@ -1,16 +1,16 @@
 {
   "batch_task_sha256": "4e64f65e0b824541f722c38b887e538bc868169f8d896fe75295cd3eb5cdf6ca",
-  "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+  "code_sha256": "07002b6d521ea3051659ece439376cfed9b47f391bfc3270bacc248b63c58518",
   "field_cache_cleared": {
-    "max_ms": 51.6943,
-    "median_ms": 49.3116,
-    "min_ms": 44.9109,
+    "max_ms": 70.931,
+    "median_ms": 66.9149,
+    "min_ms": 63.9416,
     "repetitions": 7
   },
   "field_cache_hot": {
-    "max_ms": 28.1837,
-    "median_ms": 26.7969,
-    "min_ms": 25.2654,
+    "max_ms": 41.0133,
+    "median_ms": 36.4702,
+    "min_ms": 34.2189,
     "repetitions": 11
   },
   "format": "pcbphys.si.throughput/1",
@@ -18,30 +18,30 @@
   "input_sha256": "b96eafaa3a06bd60caf0d0082ec3596d1db77fd28541085d3073f51b625ccf24",
   "one_hundred_different_lengths": {
     "accepted": 100,
-    "max_ms": 349.429,
-    "median_ms": 344.462,
-    "min_ms": 316.7835,
+    "max_ms": 539.7478,
+    "median_ms": 505.572,
+    "min_ms": 474.4125,
     "repetitions": 5,
-    "result_sha256": "138f839818902f3df7d337005889fa05d71fafc19be2257a1b0f0613e09d6878",
+    "result_sha256": "a6461016e124cafaec3bf62304d2ced24de5ef727b5740bae7159905a0500c33",
     "total": 100,
     "unique_responses": 100
   },
   "one_thousand_different_amplitudes": {
     "accepted": 1000,
-    "max_ms": 153.6145,
-    "median_ms": 121.6444,
-    "min_ms": 119.924,
+    "max_ms": 201.0033,
+    "median_ms": 196.5817,
+    "min_ms": 186.9811,
     "repetitions": 5,
-    "result_sha256": "b02b7b62623c840ee420d61f4ecdecbf16a4b9cc5036f366432e003ab1be649f",
+    "result_sha256": "4605333d068cd754867c927b6e4279101740c659769532f32a38a64444f22bc2",
     "total": 1000,
     "unique_responses": 1
   },
   "openblas_num_threads": "1",
   "pretty_json_utf8_only": {
     "bytes": 768561,
-    "max_ms": 13.3726,
-    "median_ms": 13.0329,
-    "min_ms": 12.1745,
+    "max_ms": 18.6307,
+    "median_ms": 17.0516,
+    "min_ms": 14.498,
     "repetitions": 7
   },
   "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",

@@ -1,6 +1,6 @@
 ! PCBPhys quasi-TEM, numerical model only, no hardware validation
 ! Ports: near1, near2, far1, far2
-! result_sha256 47fd9cc580c342eb87971facf376b495e6eea8129b7d318d72ff05b26a4439d7
+! result_sha256 17786a554df9a21ed587ef869cf0f126bff941384da260aefe602f1c1c9e62a6
 # Hz S RI R 50
 0 0 0 0 0 1 0 0 0
   0 0 0 0 0 0 1 0

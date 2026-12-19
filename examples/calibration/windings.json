@@ -1,0 +1,223 @@
+{
+  "format": "pcbphys.calibration/1",
+  "name": "Published resistance, group 2 held out",
+  "plan": {
+    "format": "pcbphys.calibration.plan/1",
+    "name": "Within-family printed spiral holdout",
+    "protocol": {
+      "board_family": "Nguyen and Blanchette printed spirals, 70 um copper",
+      "source": "https://doi.org/10.3390/electronics9050875",
+      "instrument": "VNA, published 5 to 7 kHz mean",
+      "calibration": "Published table only. Raw instrument calibration and uncertainty unavailable.",
+      "fixture": "Terminal contacts not de-embedded here. Full-width radial DC contacts assumed.",
+      "conditions": "70 um nominal copper, 6 mm pitch. 50.65 MS/m DC sheet model. Same paper, no new hardware.",
+      "model_revision": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
+      "evidence": "published",
+      "quantity": "resistance_mohm"
+    },
+    "method": "relative_scale",
+    "specimens": [
+      {
+        "id": "group-1-pcb-1",
+        "group": "3-turn",
+        "role": "fit",
+        "geometry_sha256": "b4779ece9f4e59c11138d537a8ab020c7ed7938e850f69fa1ef7f877bdd3ba8e",
+        "prediction_sha256": "32a444436fc23a31f661545067cd0af3e857769c41b3f6be36251afb8cf203c1",
+        "predicted": 25.46066835494671,
+        "features": {
+          "turns": 3.0,
+          "width_mm": 5.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-1-pcb-2",
+        "group": "3-turn",
+        "role": "fit",
+        "geometry_sha256": "d72014eb95cdf7ba1d5a76e6232f2da3c2bf4048da2189525e2e4c37780fdc4f",
+        "prediction_sha256": "ab1d561c6bd9463819d8fffd2110dd5c1e51e9fb985b6e28f91fdc4f957b2f79",
+        "predicted": 31.869531367403795,
+        "features": {
+          "turns": 3.0,
+          "width_mm": 4.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-1-pcb-3",
+        "group": "3-turn",
+        "role": "fit",
+        "geometry_sha256": "f573ac42baeaf1956b07b7431d88242bf09b3b2df9f56dfaf2fa6f1e78b74de0",
+        "prediction_sha256": "9a628aeabbe99967542264bb45915af3909cc3ecaf9367155a3f3a5412b46bd7",
+        "predicted": 42.5386376358485,
+        "features": {
+          "turns": 3.0,
+          "width_mm": 3.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-2-pcb-1",
+        "group": "7-turn",
+        "role": "holdout",
+        "geometry_sha256": "baca4968f916d1f54a83fa4faf3df3a632d23f5dc89176b1eaf9b44735d02909",
+        "prediction_sha256": "5d766ae8adc89c685f6c0cfca5a93006d15122a4db9ad44e1c0149f21d31ff64",
+        "predicted": 89.21790305069233,
+        "features": {
+          "turns": 7.0,
+          "width_mm": 5.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-2-pcb-2",
+        "group": "7-turn",
+        "role": "holdout",
+        "geometry_sha256": "eae22ad4802347e2976481718bddb22403d2f2f0c3dc9b66d146f843f4c77841",
+        "prediction_sha256": "7fd146fe2e88859bf45ad3ad30ac9408ff6db90585ee647f0652d1d3a85b1c76",
+        "predicted": 106.26962877522801,
+        "features": {
+          "turns": 7.0,
+          "width_mm": 4.2,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-2-pcb-3",
+        "group": "7-turn",
+        "role": "holdout",
+        "geometry_sha256": "287aedd0d4f09157241ff0b697749ca57b5c8c9cf1a756cd62bcd5978f86a79f",
+        "prediction_sha256": "eb8829aa0fb283f52034ef80d8a12da5f9c6ccbbafc224b0853426aa0d275545",
+        "predicted": 148.8725406890632,
+        "features": {
+          "turns": 7.0,
+          "width_mm": 3.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-3-pcb-1",
+        "group": "10-turn",
+        "role": "fit",
+        "geometry_sha256": "75176a965d3bd5f827f46fb747153e5bca707440196357b87bb8ea247654b6fb",
+        "prediction_sha256": "4eb57e4e91d7374821805dde5b3418f17716a2dacad37f8e4f480e3f637d1fd4",
+        "predicted": 159.3748436987484,
+        "features": {
+          "turns": 10.0,
+          "width_mm": 5.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-3-pcb-2",
+        "group": "10-turn",
+        "role": "fit",
+        "geometry_sha256": "a9437db894dc91d11120c23b9bd41e0b5fe5ffc9d30d6d5187e31f6209db64c1",
+        "prediction_sha256": "de3cfeede308c34e06d5f9d0420b6522be917ab3f8bfd03df977bb71d876c134",
+        "predicted": 199.30793794237175,
+        "features": {
+          "turns": 10.0,
+          "width_mm": 4.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      },
+      {
+        "id": "group-3-pcb-3",
+        "group": "10-turn",
+        "role": "fit",
+        "geometry_sha256": "93b2101bb7f8ba02573ca8a67e8aacbd42f575888e1ab73b77b0cee47ed46ddc",
+        "prediction_sha256": "94c01db3474e8e018f979f2bbd054609701b7f570c59e2f54bf2d2954eefbb88",
+        "predicted": 265.8372616048574,
+        "features": {
+          "turns": 10.0,
+          "width_mm": 3.0,
+          "thickness_um": 70.0,
+          "pitch_mm": 6.0,
+          "rin_mm": 15.0
+        }
+      }
+    ]
+  },
+  "plan_sha256": "26b9f4243454c537ac402c9496c4dd7526066aca51af7ea75cc9802f0f5498a5",
+  "measurements": [
+    {
+      "specimen": "group-1-pcb-1",
+      "readings": [
+        26.5
+      ],
+      "raw_sha256": "9a8f3b46def1a012ecdff56b5282c5be20025da5b2dbd2c32bb36968b7fe1169"
+    },
+    {
+      "specimen": "group-1-pcb-2",
+      "readings": [
+        31.5
+      ],
+      "raw_sha256": "e6e2151a7763653b81eba10de0e85a3d1da0783e0ccd0fbcf82333035302c673"
+    },
+    {
+      "specimen": "group-1-pcb-3",
+      "readings": [
+        41.0
+      ],
+      "raw_sha256": "cd2c830379e1744bca903a1317ad07b44f95d83bdabe2f0e58629fb76ea678f7"
+    },
+    {
+      "specimen": "group-2-pcb-1",
+      "readings": [
+        93.0
+      ],
+      "raw_sha256": "03c5055a59c8a585cf1cd94b8cb8285d8586b6461bb322a2ed270adf9e40ef33"
+    },
+    {
+      "specimen": "group-2-pcb-2",
+      "readings": [
+        111.69
+      ],
+      "raw_sha256": "f0e21861c694eef3a33a3672c0dad8d152c2404d061883972faadb5bb1e9d592"
+    },
+    {
+      "specimen": "group-2-pcb-3",
+      "readings": [
+        154.0
+      ],
+      "raw_sha256": "2e657663ee8361d82bccef33e208398fbb186f2f9d12233f49fbbc13267729e9"
+    },
+    {
+      "specimen": "group-3-pcb-1",
+      "readings": [
+        166.86
+      ],
+      "raw_sha256": "a51ca4933043e4dcef0b9ca871ab0e38e17cff468f76e8d8d97538ba173119a5"
+    },
+    {
+      "specimen": "group-3-pcb-2",
+      "readings": [
+        210.6
+      ],
+      "raw_sha256": "6e92a13d23518ca36ff33fcfd8d5b7bbbfa120ff30a760e5fcad53dae09fd1e0"
+    },
+    {
+      "specimen": "group-3-pcb-3",
+      "readings": [
+        277.5
+      ],
+      "raw_sha256": "9d43bcc7b15af07dd300d8f93da4b77ca2efa72e69ca50beb6ebd2f4208c51cf"
+    }
+  ]
+}

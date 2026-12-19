@@ -1,0 +1,988 @@
+{
+  "format": "pcbphys.physics.reference/1",
+  "scope": "numerical_comparisons_and_published_holdouts",
+  "backend": "cpp17/core1:11a9c2a2b7cf7b60cf8febd8665fa70fafedd78633775f42b100bb94d3d2851d",
+  "fingerprints": {
+    "examples": {
+      "board/mixed.json": "7023087753db9269eb94a80cae304b28663c778e46159c3e455ed77759691501",
+      "board/via.json": "77797b5b8f46c402fcb670f33f6d25e406f4c7867c3ca5703556f746deb94ed4",
+      "board/kicad.json": "a33cdc03b627977d15e6e3472ed9723dcb2e65d6dc5046d52b53df3a5d6f4ac2",
+      "planes/polygon.json": "a8992ad4c2c03f9a76520e7ec6a0fc3e02f046b801b58cef40523319bddfa9bd",
+      "planes/rectangle.json": "a0ccb57b4c68e96b2174dca0c49237366231e9f33dcffebd6b132ef63cc7e23e",
+      "planes/sensitivity.json": "90bb43dc212c78b6be458ac10da2c33a05cc016eadd8863ad2c35be0ab52f1fd",
+      "thermal/plate.thermal": "936f2120eefc9bf669cea63d3b620ec69d4d84037fa465067a711a3631c5b61e",
+      "thermal/hotspot.thermal": "693e63f98b54c85f867e600cc160c8f6195e22af75c5cd853d4b507cf4f1d7f6",
+      "thermal/electrothermal.thermal": "3f5dad149a768e3fa4f45cfeef15e0f1d487a7c2c4cfb2fb0371d9a8b33e0c30",
+      "thermal/kicad-via.thermal": "cd3c82640709b06527c262e86fcf0d7ca01fc42e59d23d90a3bcc3b88b99f558",
+      "thermal/supply-4.thermal": "7354be9a7d0289b7b5fdf0584cd98bc886ccdaa0d8385d0458ee501f36997047",
+      "thermal/supply-6.thermal": "1a715bfa809506d9d3b42715f2c72f93264965786a224f309ff5ee4412fc8bdc",
+      "bounce/shared.json": "6be78983376d57b399742d50967a95735a703ec966f430025d9028fd741df6a5",
+      "emi/return.json": "93aee39555090359f611a85bf0ef22300b4b5bdc669ec4bf5f4c8851dac8fafa",
+      "devices/decap.json": "f6e27cb308bae79fccc4a0475f4e78974a384380d3c878eb8f1679934679a2c1",
+      "devices/shunt.json": "cea415586d8376dd0414a5a3d927ffa86f55ac8c6e0315e3d85106da0e2a936a",
+      "calibration/windings.json": "7d9affa0ec88e0f3d9145f5dd695dc15f26cb7ac58f3e5439626cc560338b0a5",
+      "physics.jsonl": "123db0b9312bf0c37efe668bf05fb20f3539e871aa99e267871b02c528df6aa2",
+      "board/Mixed.epcb2": "77c2aebf2554cb03695ffb34b20df66a615c5462e337057a34cbbb8a76b1f7d4",
+      "board/Via.epcb2": "3157a5738f9b54a831807f99f223d29407f5227accefb08c40ba6af6a64f4209",
+      "devices/reference.s1p": "cfab74d4db55de0ae00977f169104347419bae67c5708429e27cc243546dc663",
+      "multilayer/boards/surface-4.kicad_pcb": "65fc008e652c0de5483cf92b2e55d8ff75034f7a71ff9c087b0a873196e20c9d",
+      "kicad/dc_via.kicad_pcb": "e6e1f4e8b8d1d743f016e526903ce711297dbfa776a4188cd0cee900a7048c36",
+      "multilayer/boards/supply-4.kicad_pcb": "f2381ba113ce27a2410d2e31379e7cd2377c97bed8a07e43ca01fbfcedc011ce",
+      "multilayer/boards/supply-6.kicad_pcb": "c4d593ede645ff1776cae1ea5e49dffe4ca04ae59fc780b5b40685b4e418c6b7",
+      "pdn/cavity.pdn": "8eee87403d1137cedad2bedcc3b5e397be9a4a1fe0641f1365fad471e08fcbbc"
+    },
+    "drivers": {
+      "tools/physics_replay.py": "d00bbe52e07c9ed7059e340581195128043e182f23ad5ccb011a3e803b0a9607",
+      "benchmarks/board07.py": "1512b228052ce3754827248448a2a103eab8706eb2006d88c87da63525de8eea",
+      "benchmarks/planes_reference.py": "d2c8fa605d7875fd015d107986d821ad73e0a343dec61488fedbd049a9f4fede",
+      "benchmarks/thermal_reference.py": "a18856564b07d1238c091df366d8b22d5c3d4f871f5bc2364bc71e8cc023b805",
+      "benchmarks/calibration_reference.py": "97839e7936e58e21d397a0b54e28068dffba001441ce0fca011a2abbc2612697",
+      "benchmarks/external/return_spice.py": "acb70b0f001f2bf16f63363884277bdce879b58b815e181ca9e39e436f05f387",
+      "benchmarks/external/si_spice.py": "dede16eb675224d4ff8d68fd3ceebe3c74e3f87a401c6f503bd3582568e1b650",
+      "benchmarks/windings.py": "9f16ffba5cad5afdae4b108c56bfe56756d3f59a1f824fb933c8ef22560aa615",
+      "validation/rf.py": "0fd4495e593683e36605b1cfe89e4822fda55496c7a55a6d8594e42fc75bbe06"
+    },
+    "native": "38e106d83d72e48f4c0325363664a7ce1aaee3c06f412f020c4849af0e270d92",
+    "physics": "5904ec2ed4cdb91260293722055c98e77846c30cbd05f5178e4ab0e643ad1cd2"
+  },
+  "board": {
+    "reference": {
+      "format": "pcbphys.board.benchmark/1",
+      "backend": "python",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.9",
+      "repeats": 5,
+      "scope": "Warm solve() with board file I/O and report hashing. Task loading, CLI startup and writing excluded.",
+      "timings": {
+        "mixed": {
+          "board_sha256": "77c2aebf2554cb03695ffb34b20df66a615c5462e337057a34cbbb8a76b1f7d4",
+          "median_ms": 111.3688000041293,
+          "min_ms": 107.88690000481438,
+          "max_ms": 116.99799999769311,
+          "status": "ok",
+          "verdict": "fail"
+        },
+        "via": {
+          "board_sha256": "3157a5738f9b54a831807f99f223d29407f5227accefb08c40ba6af6a64f4209",
+          "median_ms": 108.78999999840744,
+          "min_ms": 107.23999999754597,
+          "max_ms": 114.36580000736285,
+          "status": "ok",
+          "verdict": "fail"
+        },
+        "kicad": {
+          "board_sha256": "65fc008e652c0de5483cf92b2e55d8ff75034f7a71ff9c087b0a873196e20c9d",
+          "median_ms": 333.34630000172183,
+          "min_ms": 326.5806999988854,
+          "max_ms": 444.939399996656,
+          "status": "ok",
+          "verdict": "fail"
+        },
+        "discovery_only": {
+          "board_sha256": "77c2aebf2554cb03695ffb34b20df66a615c5462e337057a34cbbb8a76b1f7d4",
+          "median_ms": 1.893499997095205,
+          "min_ms": 1.619400005438365,
+          "max_ms": 2.347099987673573,
+          "status": "ok",
+          "verdict": "not_evaluated"
+        }
+      },
+      "bar": {
+        "closed_form_v": 0.03694285714285715,
+        "simulation_v": 0.036942857142869295,
+        "abs_relative_difference": 3.2862601528904634e-13
+      },
+      "barrel": {
+        "closed_form_ohm": 0.0006888696935272103,
+        "simulation_ohm": 0.0006888696935272104,
+        "abs_relative_difference": 2.220446049250313e-16
+      },
+      "external_model": {
+        "model": "scikit-rf Hammerstad-Jensen quasi-static line + lossless ABCD cascade",
+        "version": "2.3.0",
+        "sections": [
+          {
+            "width_mil": 10,
+            "length_mil": 600,
+            "mline_ohm": 52.08667227503748,
+            "pcbphys_ohm": 52.136298379865146,
+            "abs_relative_z_difference": 0.0009527601334486935,
+            "mline_effective_er": 2.9551140749106573,
+            "pcbphys_effective_er": 2.9598767794641914
+          },
+          {
+            "width_mil": 4,
+            "length_mil": 800,
+            "mline_ohm": 78.38212496802561,
+            "pcbphys_ohm": 78.33324985151619,
+            "abs_relative_z_difference": 0.0006235492662307607,
+            "mline_effective_er": 2.698121100078304,
+            "pcbphys_effective_er": 2.705800015434599
+          },
+          {
+            "width_mil": 10,
+            "length_mil": 600,
+            "mline_ohm": 52.08667227503748,
+            "pcbphys_ohm": 52.136298379865146,
+            "abs_relative_z_difference": 0.0009527601334486935,
+            "mline_effective_er": 2.9551140749106573,
+            "pcbphys_effective_er": 2.9598767794641914
+          }
+        ],
+        "max_abs_delta_s11": 0.004093749851800788,
+        "max_abs_delta_s21": 0.009879317186168265
+      },
+      "hardware_validation": "not_established"
+    },
+    "cpp17": {
+      "format": "pcbphys.board.benchmark/1",
+      "backend": "cpp17/core1:11a9c2a2b7cf7b60cf8febd8665fa70fafedd78633775f42b100bb94d3d2851d",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.9",
+      "repeats": 5,
+      "scope": "Warm solve() with board file I/O and report hashing. Task loading, CLI startup and writing excluded.",
+      "timings": {
+        "mixed": {
+          "board_sha256": "77c2aebf2554cb03695ffb34b20df66a615c5462e337057a34cbbb8a76b1f7d4",
+          "median_ms": 84.69889999832958,
+          "min_ms": 77.96480000251904,
+          "max_ms": 89.7951000079047,
+          "status": "ok",
+          "verdict": "fail"
+        },
+        "via": {
+          "board_sha256": "3157a5738f9b54a831807f99f223d29407f5227accefb08c40ba6af6a64f4209",
+          "median_ms": 49.82630000449717,
+          "min_ms": 47.89419998996891,
+          "max_ms": 54.44330000318587,
+          "status": "ok",
+          "verdict": "fail"
+        },
+        "kicad": {
+          "board_sha256": "65fc008e652c0de5483cf92b2e55d8ff75034f7a71ff9c087b0a873196e20c9d",
+          "median_ms": 109.85890000301879,
+          "min_ms": 102.97599999466911,
+          "max_ms": 113.01760000060312,
+          "status": "ok",
+          "verdict": "fail"
+        },
+        "discovery_only": {
+          "board_sha256": "77c2aebf2554cb03695ffb34b20df66a615c5462e337057a34cbbb8a76b1f7d4",
+          "median_ms": 2.198699992732145,
+          "min_ms": 1.7712999979266897,
+          "max_ms": 4.112599999643862,
+          "status": "ok",
+          "verdict": "not_evaluated"
+        }
+      },
+      "bar": {
+        "closed_form_v": 0.03694285714285715,
+        "simulation_v": 0.03694285714288002,
+        "abs_relative_difference": 6.190603585309873e-13
+      },
+      "barrel": {
+        "closed_form_ohm": 0.0006888696935272103,
+        "simulation_ohm": 0.0006888696935272104,
+        "abs_relative_difference": 2.220446049250313e-16
+      },
+      "external_model": {
+        "model": "scikit-rf Hammerstad-Jensen quasi-static line + lossless ABCD cascade",
+        "version": "2.3.0",
+        "sections": [
+          {
+            "width_mil": 10,
+            "length_mil": 600,
+            "mline_ohm": 52.08667227503748,
+            "pcbphys_ohm": 52.13629837986502,
+            "abs_relative_z_difference": 0.000952760133446251,
+            "mline_effective_er": 2.9551140749106573,
+            "pcbphys_effective_er": 2.9598767794641923
+          },
+          {
+            "width_mil": 4,
+            "length_mil": 800,
+            "mline_ohm": 78.38212496802561,
+            "pcbphys_ohm": 78.33324985151432,
+            "abs_relative_z_difference": 0.0006235492662545195,
+            "mline_effective_er": 2.698121100078304,
+            "pcbphys_effective_er": 2.705800015434607
+          },
+          {
+            "width_mil": 10,
+            "length_mil": 600,
+            "mline_ohm": 52.08667227503748,
+            "pcbphys_ohm": 52.13629837986502,
+            "abs_relative_z_difference": 0.000952760133446251,
+            "mline_effective_er": 2.9551140749106573,
+            "pcbphys_effective_er": 2.9598767794641923
+          }
+        ],
+        "max_abs_delta_s11": 0.004093749851799249,
+        "max_abs_delta_s21": 0.00987931718617109
+      },
+      "hardware_validation": "not_established"
+    }
+  },
+  "planes": {
+    "hardware_validation": "not_established",
+    "backend": "cpp17/core1:11a9c2a2b7cf7b60cf8febd8665fa70fafedd78633775f42b100bb94d3d2851d",
+    "code_sha256": "e7b29d0cde331265e3ee4a4531c67a3b81f6b79698b9ba7f4178daa575800129",
+    "polygon_task_sha256": "2c407ce1e4874200d0e2f32ecf90389f63a69ac5b2ea11673381154bf81a916d",
+    "refined_polygon_task_sha256": "ac5e8c7794f5642f1db7cb5cff96e5ee01d6213f7ba5566ea95d631fd58d4693",
+    "refined_polygon_vs_0_25_mm_staircase": [
+      {
+        "frequency_hz": 1008399.5687203413,
+        "max_relative_complex_difference": 0.0005646543684555777
+      },
+      {
+        "frequency_hz": 12996208.11328605,
+        "max_relative_complex_difference": 0.004952500965599194
+      },
+      {
+        "frequency_hz": 30000000.0,
+        "max_relative_complex_difference": 0.004494002734470377
+      }
+    ],
+    "staircase": [
+      {
+        "pitch_mm": 1.0,
+        "rows": [
+          {
+            "frequency_hz": 1008399.5687203413,
+            "max_relative_complex_difference": 0.0029554471928218344
+          },
+          {
+            "frequency_hz": 12996208.11328605,
+            "max_relative_complex_difference": 0.024022049486073865
+          },
+          {
+            "frequency_hz": 30000000.0,
+            "max_relative_complex_difference": 0.016042446803770833
+          }
+        ]
+      },
+      {
+        "pitch_mm": 0.5,
+        "rows": [
+          {
+            "frequency_hz": 1008399.5687203413,
+            "max_relative_complex_difference": 0.0009781012077440347
+          },
+          {
+            "frequency_hz": 12996208.11328605,
+            "max_relative_complex_difference": 0.011278083582920406
+          },
+          {
+            "frequency_hz": 30000000.0,
+            "max_relative_complex_difference": 0.006210825698357438
+          }
+        ]
+      },
+      {
+        "pitch_mm": 0.25,
+        "rows": [
+          {
+            "frequency_hz": 1008399.5687203413,
+            "max_relative_complex_difference": 0.0019379642105380017
+          },
+          {
+            "frequency_hz": 12996208.11328605,
+            "max_relative_complex_difference": 0.0148329029267816
+          },
+          {
+            "frequency_hz": 30000000.0,
+            "max_relative_complex_difference": 0.01566606950095357
+          }
+        ]
+      }
+    ],
+    "rectangle_peak": {
+      "cosine": {
+        "peak_hz": 744913056.3847698,
+        "peak_mohm": 17768.73703554107
+      },
+      "fem": {
+        "peak_hz": 744928134.6542314,
+        "peak_mohm": 17768.46330108881
+      }
+    },
+    "uniform_max_relative_complex_difference": 4.4556917193615367e-13,
+    "uniform_frequency_log_slope_l": -0.49999999999998995
+  },
+  "selected_frequencies": {
+    "reference": {
+      "frequencies_hz": [
+        1000000.0,
+        13000000.0,
+        30000000.0
+      ],
+      "shape": [
+        3,
+        5,
+        5
+      ],
+      "runtime_ms": [
+        1.2297999928705394,
+        0.9399000118719414,
+        1.4086000010138378,
+        1.0692999931052327,
+        0.8649999945191666,
+        1.2529000086942688,
+        1.1100999981863424,
+        0.9433000086573884,
+        1.8063000024994835,
+        3.2598999969195575,
+        1.5466000040760264,
+        1.21420000505168,
+        0.9175999875878915,
+        1.2847999896621332,
+        0.8971000061137602,
+        1.1086000013165176,
+        0.9209999989252537,
+        0.908799993339926,
+        0.9218999912263826,
+        0.8621000015409663,
+        1.6694999940227717,
+        1.5562999906251207,
+        1.5533999976469204,
+        0.9339000098407269,
+        0.9563000057823956,
+        0.8652999968035147,
+        0.8639000006951392,
+        1.0556000052019954,
+        1.2101000029360875,
+        0.9169999975711107,
+        0.9415999957127497
+      ],
+      "median_ms": 1.0556000052019954,
+      "p95_ms": 1.7378999982611276,
+      "scope": "three specified frequencies, reused geometry, no sweep or verdict"
+    },
+    "cpp17": {
+      "frequencies_hz": [
+        1000000.0,
+        13000000.0,
+        30000000.0
+      ],
+      "shape": [
+        3,
+        5,
+        5
+      ],
+      "runtime_ms": [
+        1.0792999964905903,
+        1.0180000099353492,
+        1.5406000020448118,
+        1.2987999944016337,
+        0.9381999989273027,
+        0.7412999984808266,
+        0.7321000011870638,
+        0.7190000033006072,
+        0.7052000000840053,
+        0.7061000069370493,
+        0.7684000011067837,
+        1.0221999982604757,
+        1.0517999908188358,
+        1.3749000063398853,
+        0.8169999928213656,
+        1.0926999966613948,
+        0.9987999947043136,
+        1.5183999930741265,
+        1.2940999877173454,
+        1.004700010525994,
+        0.7893000001786277,
+        0.7401000038953498,
+        0.6905000045662746,
+        0.7488000119337812,
+        0.7517000049119815,
+        0.7614999922225252,
+        0.6924999906914309,
+        1.1658000003080815,
+        1.4656999992439523,
+        1.1285000073257834,
+        1.0981999948853627
+      ],
+      "median_ms": 0.9987999947043136,
+      "p95_ms": 1.4920499961590394,
+      "scope": "three specified frequencies, reused geometry, no sweep or verdict"
+    }
+  },
+  "thermal": {
+    "reference": {
+      "format": "pcbphys.thermal.reference/1",
+      "hardware_validation": "not_established",
+      "backend": "scipy",
+      "code_sha256": "e2debec89222691b49fb16a8cd719d2c29527a198b88c25f5445fc11d81862ae",
+      "cosine_modes_per_axis": 1024,
+      "cosine_matrix_k_per_w": [
+        [
+          102.55658441560004,
+          9.11412073542791
+        ],
+        [
+          9.11412073542791,
+          178.30993863085166
+        ]
+      ],
+      "cosine_512_to_1024_change_k_per_w": 4.2743207302464725e-06,
+      "refinement": [
+        {
+          "nx": 16,
+          "ny": 8,
+          "max_abs_error_k_per_w": 8.171231175279189,
+          "status": "abstain"
+        },
+        {
+          "nx": 32,
+          "ny": 16,
+          "max_abs_error_k_per_w": 2.1141528711798685,
+          "status": "ok"
+        },
+        {
+          "nx": 64,
+          "ny": 32,
+          "max_abs_error_k_per_w": 0.5340030290253139,
+          "status": "ok"
+        },
+        {
+          "nx": 128,
+          "ny": 64,
+          "max_abs_error_k_per_w": 0.13389850482130328,
+          "status": "ok"
+        },
+        {
+          "nx": 256,
+          "ny": 128,
+          "max_abs_error_k_per_w": 0.03350326167748108,
+          "status": "ok"
+        }
+      ],
+      "strip_analytic_c": 35.44958832080556,
+      "strip_analytic_w": 0.06269745959114471,
+      "strip_error_k": 1.5435119848916656e-10,
+      "strip_error_w": 9.242190346370194e-13,
+      "kicad_regression": [
+        {
+          "example": "kicad-via",
+          "elapsed_s": 0.8296281000075396,
+          "peak_c": 33.24693429892861,
+          "peak_change_k": 0.06431587620820522,
+          "joule_w": 0.03920805923939112,
+          "iterations": 14,
+          "result_sha256": "08b1278a2092540a09f08f9e841c5289ea7d857064207ceb6c9e109b48a08f41"
+        },
+        {
+          "example": "supply-4",
+          "elapsed_s": 8.945927299995674,
+          "peak_c": 29.651373592312673,
+          "peak_change_k": 0.04566652044212205,
+          "joule_w": 0.02715278350490509,
+          "iterations": 13,
+          "result_sha256": "fb403bb08fb47b3a1d38129f5af523250775f0e7db2b291ab7b2ce455e133dbb"
+        },
+        {
+          "example": "supply-6",
+          "elapsed_s": 15.94883400000981,
+          "peak_c": 30.350157992701153,
+          "peak_change_k": 0.0666728288313152,
+          "joule_w": 0.030727976213965537,
+          "iterations": 13,
+          "result_sha256": "996984b1ec21c2b5f75631869a7980694e878dca3ee8b3f3d2e32c8e1d9fa8d2"
+        }
+      ]
+    },
+    "cpp17": {
+      "format": "pcbphys.thermal.reference/1",
+      "hardware_validation": "not_established",
+      "backend": "cpp17/core1:11a9c2a2b7cf7b60cf8febd8665fa70fafedd78633775f42b100bb94d3d2851d",
+      "code_sha256": "e2debec89222691b49fb16a8cd719d2c29527a198b88c25f5445fc11d81862ae",
+      "cosine_modes_per_axis": 1024,
+      "cosine_matrix_k_per_w": [
+        [
+          102.55658441560004,
+          9.11412073542791
+        ],
+        [
+          9.11412073542791,
+          178.30993863085166
+        ]
+      ],
+      "cosine_512_to_1024_change_k_per_w": 4.2743207302464725e-06,
+      "refinement": [
+        {
+          "nx": 16,
+          "ny": 8,
+          "max_abs_error_k_per_w": 8.171231175279274,
+          "status": "abstain"
+        },
+        {
+          "nx": 32,
+          "ny": 16,
+          "max_abs_error_k_per_w": 2.1141528711795274,
+          "status": "ok"
+        },
+        {
+          "nx": 64,
+          "ny": 32,
+          "max_abs_error_k_per_w": 0.5340030290234381,
+          "status": "ok"
+        },
+        {
+          "nx": 128,
+          "ny": 64,
+          "max_abs_error_k_per_w": 0.1338985048150505,
+          "status": "ok"
+        },
+        {
+          "nx": 256,
+          "ny": 128,
+          "max_abs_error_k_per_w": 0.03350326164590456,
+          "status": "ok"
+        }
+      ],
+      "strip_analytic_c": 35.44958832080556,
+      "strip_analytic_w": 0.06269745959114471,
+      "strip_error_k": 1.5405277054014732e-10,
+      "strip_error_w": 9.218181773462675e-13,
+      "kicad_regression": [
+        {
+          "example": "kicad-via",
+          "elapsed_s": 0.19792030000826344,
+          "peak_c": 33.246934298928615,
+          "peak_change_k": 0.0643158762067415,
+          "joule_w": 0.0392080592393832,
+          "iterations": 14,
+          "result_sha256": "87c25b701be5fc1c22709292e37003df9a2d0fd99db367105d15f382fbc56200"
+        },
+        {
+          "example": "supply-4",
+          "elapsed_s": 2.3618534999986878,
+          "peak_c": 29.65137359232779,
+          "peak_change_k": 0.045666520411391076,
+          "joule_w": 0.027152783505007612,
+          "iterations": 13,
+          "result_sha256": "483fcb4b01b6ee7c220e6110c1f4bea77a0283d73b7c502e1ffa56f068047fe6"
+        },
+        {
+          "example": "supply-6",
+          "elapsed_s": 4.807637300007627,
+          "peak_c": 30.350157992706926,
+          "peak_change_k": 0.06667282883675796,
+          "joule_w": 0.030727976214039956,
+          "iterations": 13,
+          "result_sha256": "077c3f0170a0dcebd8e647ce9defc308c771ae91bb4bfe81cb393e6d26df935d"
+        }
+      ]
+    }
+  },
+  "transients": {
+    "format": "pcbphys.return.reference/1",
+    "hardware_validation": "not_established",
+    "driver_sha256": "acb70b0f001f2bf16f63363884277bdce879b58b815e181ca9e39e436f05f387",
+    "ngspice": "46",
+    "bounce_code_sha256": "71d0c93c9f6fac9400b29d42a1c4eaa4370588ee7c382329dcf6f6b165248f72",
+    "emi_code_sha256": "15e94624400432e223ae0db05132b531e03c0fe24da8aad71bf368fa7aa73c57",
+    "backend": "cpp17/core1:11a9c2a2b7cf7b60cf8febd8665fa70fafedd78633775f42b100bb94d3d2851d",
+    "return_source_sha256": "6be78983376d57b399742d50967a95735a703ec966f430025d9028fd741df6a5",
+    "field_source_sha256": "93aee39555090359f611a85bf0ef22300b4b5bdc669ec4bf5f4c8851dac8fafa",
+    "adc_peak_mv": 105.40085713819248,
+    "transient": [
+      {
+        "step_ps": 5,
+        "samples": 2389,
+        "deck_sha256": "3d3ee66b15e77147c33df3a8351714e5b582583f55b662687613b0dbb386f1f6",
+        "max_waveform_error_mv": 0.38942319171594497,
+        "rms_waveform_error_mv": 0.008802759000337713,
+        "max_peak_error_mv": 0.007006360797873867,
+        "max_trough_error_mv": 0.006701492539292531
+      },
+      {
+        "step_ps": 2,
+        "samples": 5208,
+        "deck_sha256": "05578e19f185a6956e3fe83a5b92c633dd22d0b2b59dafb47e66bd79586e4525",
+        "max_waveform_error_mv": 0.27832893197346453,
+        "rms_waveform_error_mv": 0.0043944002664579465,
+        "max_peak_error_mv": 0.0015951608979491994,
+        "max_trough_error_mv": 0.0013207343139072236
+      },
+      {
+        "step_ps": 1,
+        "samples": 10123,
+        "deck_sha256": "180cf72f69030057ced031fd6d994bb54412b930c765b5666c81fefd8b74dda5",
+        "max_waveform_error_mv": 0.15798348843312016,
+        "rms_waveform_error_mv": 0.0019649770693691356,
+        "max_peak_error_mv": 0.0004074388650394667,
+        "max_trough_error_mv": 0.0003826035649581172
+      }
+    ],
+    "field": {
+      "loop_max_relative_error": 5.474189137910959e-10,
+      "element_max_relative_error": 5.47419193873484e-10,
+      "observers": 2,
+      "frequencies_hz": [
+        100000000,
+        200000000,
+        300000000
+      ],
+      "max_screened_uv_m": 146.5545150207427
+    },
+    "result_sha256": "108966dd3ce6b4c30aecdb0124ce11ccfe285d4fd9f5c4541ca08178cc46f69d"
+  },
+  "devices": {
+    "format": "pcbphys.devices.fit/1",
+    "model": {
+      "format": "pcbphys.device/1",
+      "id": "sample.fit",
+      "revision": "1",
+      "package": "sample",
+      "kind": "series_rlc",
+      "pins": [
+        "port",
+        "return"
+      ],
+      "reference_plane": "mounted_port",
+      "origin": "illustrative",
+      "source": "Synthetic analytic impedance",
+      "data_sha256": "cfab74d4db55de0ae00977f169104347419bae67c5708429e27cc243546dc663",
+      "parameters": {
+        "r_mohm": {
+          "nominal": 24.99999999999891,
+          "low": 24.99999999999891,
+          "high": 24.99999999999891
+        },
+        "l_nh": {
+          "nominal": 1.5000000000000004,
+          "low": 1.5000000000000004,
+          "high": 1.5000000000000004
+        },
+        "c_nf": {
+          "nominal": 1000.0000000000001,
+          "low": 1000.0000000000001,
+          "high": 1000.0000000000001
+        }
+      },
+      "domain": {
+        "min_hz": 100000.0,
+        "max_hz": 30000000.0,
+        "min_temp_c": 20.0,
+        "max_temp_c": 20.0,
+        "min_bias_v": 0.0,
+        "max_bias_v": 0.0
+      },
+      "exclusions": [
+        "No tolerance inferred from one capture. Equal bounds denote a point scenario.",
+        "No fixture removal or reference shift performed",
+        "No temperature, bias, frequency or lot extrapolation"
+      ]
+    },
+    "model_sha256": "4d6bc708bb0a77ab855f7811044db42d65767207218a98b22e8603405f31b434",
+    "code_sha256": "aa22ea6044b59bbbd8249ef78a32da89ed96982c0dece002134586255e70b247",
+    "reference_ohm": 50.0,
+    "max_allowed_relative_error": 0.05,
+    "fit_points": 11,
+    "holdout_hz": [
+      200000.0,
+      1000000.0,
+      4000000.0,
+      7000000.0,
+      15000000.0
+    ],
+    "fit_max_relative_error": 1.2902689136285725e-13,
+    "holdout_max_relative_error": 8.537500612275023e-14,
+    "scope": "interleaved_frequencies_of_one_capture",
+    "result_sha256": "160ea3657e39d7cf9152e4c774b4b536f38b50417c6419e0ec6ebc10b3fe21fa"
+  },
+  "hardware": {
+    "format": "pcbphys.calibration.reference/1",
+    "driver_sha256": "97839e7936e58e21d397a0b54e28068dffba001441ce0fca011a2abbc2612697",
+    "csv_sha256": "0723e6a0a06696fbc93c06d867e6ce1631cdf93917d51c97432895598d5c7ab8",
+    "scope": "published_holdouts_only",
+    "windings": {
+      "format": "pcbphys.calibration.result/1",
+      "status": "ok",
+      "verdict": "improved",
+      "protocol": {
+        "board_family": "Nguyen and Blanchette printed spirals, 70 um copper",
+        "source": "https://doi.org/10.3390/electronics9050875",
+        "instrument": "VNA, published 5 to 7 kHz mean",
+        "calibration": "Published table only. Raw instrument calibration and uncertainty unavailable.",
+        "fixture": "Terminal contacts not de-embedded here. Full-width radial DC contacts assumed.",
+        "conditions": "70 um nominal copper, 6 mm pitch. 50.65 MS/m DC sheet model. Same paper, no new hardware.",
+        "model_revision": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
+        "evidence": "published",
+        "quantity": "resistance_mohm"
+      },
+      "plan_sha256": "26b9f4243454c537ac402c9496c4dd7526066aca51af7ea75cc9802f0f5498a5",
+      "estimate": {
+        "parameter": 1.0234248991156496,
+        "method": "relative_scale",
+        "leave_one_group_out": {
+          "3-turn": 1.049164604454349,
+          "10-turn": 0.9976851937769503
+        },
+        "design_bounds": {
+          "turns": [
+            3.0,
+            10.0
+          ],
+          "width_mm": [
+            3.0,
+            5.0
+          ],
+          "thickness_um": [
+            70.0,
+            70.0
+          ],
+          "pitch_mm": [
+            6.0,
+            6.0
+          ],
+          "rin_mm": [
+            15.0,
+            15.0
+          ]
+        },
+        "group_mean_t95": null,
+        "fit_sha256": "c779901653238fadefb4323627ea4da15cabcfbcbc6e981b74fb9c5e2d660fb5"
+      },
+      "fit": {
+        "specimens": 6,
+        "groups": 2,
+        "readings": 6,
+        "before": {
+          "mae": 5.564576233721337,
+          "max_abs": 11.662738395142583,
+          "rmse": 7.338731347167359,
+          "bias": -4.928519899303905,
+          "mape_pct": 3.816404661555016
+        },
+        "after": {
+          "mae": 3.317454776373275,
+          "max_abs": 6.62329371838004,
+          "rmse": 3.9865949410255648,
+          "bias": -2.100397157862046,
+          "mape_pct": 3.124973585214786
+        }
+      },
+      "holdout": {
+        "specimens": 3,
+        "groups": 1,
+        "readings": 3,
+        "before": {
+          "mae": 4.77664249500549,
+          "max_abs": 5.4203712247719835,
+          "rmse": 4.829614219707794,
+          "bias": -4.77664249500549,
+          "mape_pct": 4.083113219866154
+        },
+        "after": {
+          "mae": 2.087775842298408,
+          "max_abs": 2.931015891654738,
+          "rmse": 2.171355853956138,
+          "bias": -2.087775842298408,
+          "mape_pct": 1.83626982355434
+        }
+      },
+      "residuals": [
+        {
+          "id": "group-1-pcb-1",
+          "group": "3-turn",
+          "role": "fit",
+          "raw_sha256": "9a8f3b46def1a012ecdff56b5282c5be20025da5b2dbd2c32bb36968b7fe1169",
+          "reading_count": 1,
+          "measured": 26.5,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 25.46066835494671,
+          "adjusted": 26.057081942578346,
+          "before_error": -1.0393316450532915,
+          "after_error": -0.4429180574216538,
+          "in_domain": true
+        },
+        {
+          "id": "group-1-pcb-2",
+          "group": "3-turn",
+          "role": "fit",
+          "raw_sha256": "e6e2151a7763653b81eba10de0e85a3d1da0783e0ccd0fbcf82333035302c673",
+          "reading_count": 1,
+          "measured": 31.5,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 31.869531367403795,
+          "adjusted": 32.61607192454826,
+          "before_error": 0.3695313674037948,
+          "after_error": 1.1160719245482582,
+          "in_domain": true
+        },
+        {
+          "id": "group-1-pcb-3",
+          "group": "3-turn",
+          "role": "fit",
+          "raw_sha256": "cd2c830379e1744bca903a1317ad07b44f95d83bdabe2f0e58629fb76ea678f7",
+          "reading_count": 1,
+          "measured": 41.0,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 42.5386376358485,
+          "adjusted": 43.53510093098543,
+          "before_error": 1.5386376358485023,
+          "after_error": 2.535100930985429,
+          "in_domain": true
+        },
+        {
+          "id": "group-2-pcb-1",
+          "group": "7-turn",
+          "role": "holdout",
+          "raw_sha256": "03c5055a59c8a585cf1cd94b8cb8285d8586b6461bb322a2ed270adf9e40ef33",
+          "reading_count": 1,
+          "measured": 93.0,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 89.21790305069233,
+          "adjusted": 91.3078234289646,
+          "before_error": -3.7820969493076717,
+          "after_error": -1.6921765710354038,
+          "in_domain": true
+        },
+        {
+          "id": "group-2-pcb-2",
+          "group": "7-turn",
+          "role": "holdout",
+          "raw_sha256": "f0e21861c694eef3a33a3672c0dad8d152c2404d061883972faadb5bb1e9d592",
+          "reading_count": 1,
+          "measured": 111.69,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 106.26962877522801,
+          "adjusted": 108.75898410834526,
+          "before_error": -5.4203712247719835,
+          "after_error": -2.931015891654738,
+          "in_domain": true
+        },
+        {
+          "id": "group-2-pcb-3",
+          "group": "7-turn",
+          "role": "holdout",
+          "raw_sha256": "2e657663ee8361d82bccef33e208398fbb186f2f9d12233f49fbbc13267729e9",
+          "reading_count": 1,
+          "measured": 154.0,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 148.8725406890632,
+          "adjusted": 152.35986493579492,
+          "before_error": -5.127459310936814,
+          "after_error": -1.640135064205083,
+          "in_domain": true
+        },
+        {
+          "id": "group-3-pcb-1",
+          "group": "10-turn",
+          "role": "fit",
+          "raw_sha256": "a51ca4933043e4dcef0b9ca871ab0e38e17cff468f76e8d8d97538ba173119a5",
+          "reading_count": 1,
+          "measured": 166.86,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 159.3748436987484,
+          "adjusted": 163.108183333964,
+          "before_error": -7.485156301251607,
+          "after_error": -3.7518166660360066,
+          "in_domain": true
+        },
+        {
+          "id": "group-3-pcb-2",
+          "group": "10-turn",
+          "role": "fit",
+          "raw_sha256": "6e92a13d23518ca36ff33fcfd8d5b7bbbfa120ff30a760e5fcad53dae09fd1e0",
+          "reading_count": 1,
+          "measured": 210.6,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 199.30793794237175,
+          "adjusted": 203.97670628161995,
+          "before_error": -11.292062057628243,
+          "after_error": -6.62329371838004,
+          "in_domain": true
+        },
+        {
+          "id": "group-3-pcb-3",
+          "group": "10-turn",
+          "role": "fit",
+          "raw_sha256": "9d43bcc7b15af07dd300d8f93da4b77ca2efa72e69ca50beb6ebd2f4208c51cf",
+          "reading_count": 1,
+          "measured": 277.5,
+          "repeat_span": 0.0,
+          "uncertainty": null,
+          "predicted": 265.8372616048574,
+          "adjusted": 272.06447263913174,
+          "before_error": -11.662738395142583,
+          "after_error": -5.435527360868264,
+          "in_domain": true
+        }
+      ],
+      "reasons": [],
+      "automatic_application": false,
+      "name": "Published resistance, group 2 held out",
+      "code_sha256": "1b82a62a2b2612e903a2456d23d292d7b2eb5f973209f89b50f275cf05609bda",
+      "task_sha256": "67356db1d9ec8eee057cc7564cf4a52384a68c89c2708e235368e83b39b37c07",
+      "backend": "python/grouped",
+      "hardware_validation": "published_holdout_only",
+      "result_sha256": "2f96552ef94b8c9c8780a2e2f0e8a3ebbb8780d0e209d595d6d4955d8cd3c31c"
+    },
+    "vna": {
+      "kit": "https://github.com/ZiadHatab/SMA-PCB-mTRL-kit",
+      "revision": "031c6947e991b8d8807231ca0fbf627c27d32279",
+      "skrf": "2.3.0",
+      "manifest_sha256": "a630de6112315f26bfb31bc8f57593f954765074730465b96f04a11914d90ad2",
+      "loader_sha256": "0fd4495e593683e36605b1cfe89e4822fda55496c7a55a6d8594e42fc75bbe06",
+      "fit_line_mm": [
+        0.0,
+        2.5,
+        10.0,
+        15.0
+      ],
+      "holdout_line_mm": 50.0,
+      "assumed_er": 4.3,
+      "nominal_effective_er": 3.2512689832711335,
+      "calibration": "TUG multiline TRL, four lines, short and two switch terms, TRL impedance",
+      "scope": "Single published kit. Prediction on a withheld length at the same frequencies.",
+      "bands": [
+        {
+          "points": 119,
+          "first_hz": 100000000.0,
+          "last_hz": 6000000000.0,
+          "nominal": {
+            "magnitude_mae_db": 0.5014848563292494,
+            "wrapped_phase_mae_deg": 19.984183292456184
+          },
+          "transfer": {
+            "magnitude_mae_db": 0.02299102581219741,
+            "wrapped_phase_mae_deg": 1.604755455395073
+          }
+        },
+        {
+          "points": 160,
+          "first_hz": 6050000000.0,
+          "last_hz": 14000000000.0,
+          "nominal": {
+            "magnitude_mae_db": 1.8997944930766852,
+            "wrapped_phase_mae_deg": 94.98032605923207
+          },
+          "transfer": {
+            "magnitude_mae_db": 0.05638195069262582,
+            "wrapped_phase_mae_deg": 3.957027607245088
+          }
+        }
+      ]
+    },
+    "result_sha256": "ecc08c2a925a861832c0f4f76db6842ed0a507130e3e4f5f3642d6ab83346f6d"
+  },
+  "outputs": {
+    "mixed.json": "6ed00c29ede5980d3d5d45b88e90f97815c1c1753a9108eaa0ea371ad07de1e1",
+    "mixed.html": "758ec4dcb84cf27b301c0bd529ae44e6383d012afe2e9b8e38786a69706c6e6d",
+    "mixed.s2p": "adb780540a6fcaf290622ec980ae684de8438e54fb199d0028a1f0acc2604855",
+    "kicad.s4p": "6074cf155e93a592de2204097ee89fee187b586c951e7a9886ed029809fdffa0",
+    "responses.jsonl": "7ca89e1753370af51295c96d634424a5182088823a8c0d247253c79e96834fcb"
+  },
+  "result_sha256": "3de37589ab2fd8fee73f2f836b365c58c12ffe616d020b6e75e802259d5b3f87"
+}

@@ -13993,12 +13993,12 @@
   },
   "name": "横向 3 mm 开槽",
   "provenance": {
-    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "code_sha256": "1074809908d4d3db718fcbda8da910a1af72baf0fd3083c4a73cf9f84ed655cf",
     "input_sha256": "a1a0b995f81e29271b3ac220fa1b7205a97f7131f13b1bad68c12bbcf9617134",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
-    "version": "0.6.0"
+    "version": "0.7.0"
   },
   "quality": {
     "checks": {
@@ -14044,7 +14044,7 @@
     "positive_mm": 7.0,
     "width_mm": 0.2
   },
-  "result_sha256": "a3a7ab54789ac6265fc13921f55b0bb8bd188816887fa9bc4a1adca53c4e2677",
+  "result_sha256": "0906f07745942bbb65dcc544fae0b572e139dee64459f022802386768dccb9aa",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

@@ -4,16 +4,29 @@
 
 Does another 0.4 mm of clearance reduce crosstalk? Does that recommendation survive uncertainty in the receiver capacitance?
 
-PCBPhys reads supported KiCad layouts, EasyEDA Pro folder projects or explicit geometry and evaluates passive electrical models. A Python API and newline-delimited JSON interface report physical quantities, changes from a fixed design, and reasons for withholding a decision. Reports can locate a missing reference plane, an impedance violation or the observation port where a limit was exceeded. The solver leaves PCB files unchanged.
+PCBPhys reads supported KiCad layouts, EasyEDA Pro folder projects or explicit geometry and evaluates passive electrical and steady-state thermal models. A Python API and newline-delimited JSON interface report physical quantities, changes from a fixed design, and reasons for withholding a decision. Reports can locate a missing reference plane, an impedance violation or the observation port where a limit was exceeded. The solver leaves PCB files unchanged.
 
-## Development snapshot
+## PCBPhys 0.7.0
 
-The [offline review](artifacts/review/index.html) covers five synthetic EasyEDA Pro boards. Open the downloaded file locally to switch between single-ended and differential eyes, compare self and transfer impedance or vary nine component assumptions. [Eye preview](artifacts/review/step.png) · [PDN preview](artifacts/review/plane.png) · [Results](artifacts/review/results.json). These features postdate the published v0.6.0 archive.
+![Four-layer coupon with S parameters, DC drop, PRBS7 eye and PDN impedances](docs/mixed.png)
+
+Unzip the [complete release](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) and open `artifacts/physics/mixed.html` locally. The [four analyses](docs/board.md) share one board and report separate limits and coordinates. The sample has 36.943 mV of drop at 2 A, an eye height of 0.88005 V at 5 Gb/s and a peak transfer impedance of 281.41 mΩ at the sense port. Seven markers locate the relevant geometry and observations. The [offline viewer](artifacts/review/index.html) compares five synthetic EasyEDA Pro boards and nine component assumptions.
+
+The [new analyses and validation notes](docs/v0.7.md) cover candidate net discovery, S2P and S4P export, [polygonal PDN and resonance sensitivity](docs/planes.md), [thermal resistance and electrothermal iteration](docs/thermal.md), [ground bounce and radiation estimates](docs/transients.md), [component models](docs/devices.md) and [measurement holdouts](docs/calibration.md).
 
 Use 64-bit Python 3.11+ in the source directory. External tools and a compiler are optional for these commands.
 
 ```sh
 python -m pip install .
+python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
+python -m pcbphys.physics --root examples examples/physics.jsonl
+```
+
+Omit the final input path in the last command to process one JSON request per line on stdin. Check each [response](artifacts/physics/responses.jsonl). `status=ok` means the computation finished. Read `verdict` and `markers` for budget failures, inspect individual analyses for `partial` results and preserve the reason for each `abstain`.
+
+### Eye and PDN examples
+
+```sh
 python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/step.json --html run/step.html
 python -m pcbphys.jlceda solve examples/jlceda/plane.jlc -o run/plane.json --html run/plane.html
 python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --stats
@@ -50,7 +63,7 @@ wider  ok  receiver peak lower
 
 **Why abstain?** The slot interrupts the reference plane at the reported coordinate. For the segmented case, splitting 12 mm of overlap into two 6 mm sections increases peak receiver voltage from 8.17% to 13.00% with 0.5 pF. With 5 pF, the same edit reduces the peak from 2.10% to 1.52%. Both layouts see the same 1 MΩ parallel RC load in each comparison. Voltage is relative to the open-circuit source over 1.85–2.15 GHz. [Input assumptions](examples/coupling/loads/band.load) · [Results and witnesses](artifacts/coupling/candidates/sections.jsonl)
 
-For the interactive viewer, unzip the [full release](https://github.com/Eric98712/PCBPhys/releases/download/v0.6.0/PCBPhys-0.6.0.zip) and open `artifacts/coupling/index.html` in a browser. The local viewer and detailed modeling notes are in Chinese.
+For the interactive viewer, unzip the [full release](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) and open `artifacts/coupling/index.html` in a browser. The local viewer and detailed modeling notes are in Chinese.
 
 ## Use it from Python
 
@@ -97,7 +110,7 @@ python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examp
 
 ## Performance and scope
 
-The [unified C++17 library](docs/native-core.md) accelerates sparse DC, electrostatic cross sections, RLGC, symmetric and unequal line cascades, step responses, TDR, crosstalk, loaded sampling windows and uncertain terminations. It also provides the PRBS7 and PDN solvers. Python still handles task validation, CAD semantics, initial planar triangulation, quality gates and reporting. Omit `--core` to run the reference path.
+The [unified C++17 library](docs/native-core.md) accelerates sparse DC, electrostatic cross sections, RLGC, symmetric and unequal line cascades, step responses, TDR, crosstalk, loaded sampling windows and uncertain terminations. It also provides PRBS7, PDN, sparse thermal, transient and harmonic field calculations. Python still handles task validation, CAD semantics, initial planar triangulation, quality gates and reporting. Omit `--core` to run the reference path.
 
 With a C++17 compiler installed, run the following from the source root. The first command allows a verified Eigen 3.4.0 download. Use `--eigen DIR` for local headers and substitute the printed library path on Linux or macOS.
 
@@ -107,11 +120,12 @@ python -m pcbphys.stream --core build/core/pcbphys_core.dll --root examples --in
 ~~~
 
 - The paired in-process measurements cover [signal paths and edits](artifacts/core/signal.json), [fields](artifacts/core/field.json), [loads](artifacts/core/loads.json) and [DC](artifacts/core/dc.json). Separate round trips include JSON transport for [layout edits](artifacts/coupling/candidates-timing.json), [receiver changes](artifacts/coupling/loads-timing.json) and [EasyEDA Pro review](docs/review.md).
-- The [C++17 SI library](docs/native-si.md) evaluates two- and four-port S matrices, cascades and full PRBS7 periods. The [adaptive PDN sweep](docs/native.md) reduced the median warm evaluation from 7.84 to 2.27 ms for five ports and 587 frequencies. Rebuilding geometry on every call took 10.62 ms with NumPy and 4.55 ms with C++.
+- The [C++17 SI library](docs/native-si.md) evaluates two- and four-port S matrices, cascades and full PRBS7 periods. The [adaptive PDN sweep](docs/native.md) reduced the median warm evaluation from 8.00 to 2.31 ms for five ports and 587 frequencies. Rebuilding geometry on every call took 10.83 ms with NumPy and 4.75 ms with C++.
 - The standalone [C++17 API](native/pdn/adaptive.hpp) computes impedance peaks, sampled excess bands and observation coordinates without Python. [100 synthetic tasks](artifacts/pdn/adaptive.json) matched the NumPy verdicts, with 106,258 pointwise checks and 125 marker comparisons. The [standalone example](artifacts/pdn/standalone.json) also compares nine capacitor and mounting inductance scenarios. These checks have no hardware calibration.
-- Examples cover two-, four- and six-layer boards. PCB import needs a saved stackup and copper fills. DC conduction is isothermal. The coupled-line solver uses quasi-TEM transmission lines with locally straight, parallel conductors and continuous ideal references. Channel eyes support lossless and broadband loss models. The matched NRZ eye excludes random jitter, active I/O, BER and protocol qualification. PDN analysis requires two adjacent, intact, coincident rectangular planes and explicit terminations. The EasyEDA Pro reader supports controlled coupons with saved solid copper.
+- Examples cover two-, four- and six-layer boards. PCB import needs a saved stackup and copper fills. The regular DC solver assumes uniform temperature. Electrothermal tasks require explicit cooling conditions. The coupled-line solver uses quasi-TEM transmission lines with locally straight, parallel conductors and continuous ideal references. Channel eyes support lossless and broadband loss models. The matched NRZ eye excludes random jitter, active I/O, BER and protocol qualification. The rectangular and polygonal PDN solvers require two intact, coincident planes and explicit terminations. The EasyEDA Pro reader supports controlled coupons with saved solid copper.
 - The three [ngspice eye comparisons](docs/eye.md) share extracted line parameters. The largest waveform deviation at the finest sampling level was 19.05 µV. The [independent PDN finite-volume calculation](docs/pdn-reference.md) differed by at most 0.0635% across 490 complex impedance values, rounded. Both checks compare simulations.
 - Of [192 fixed comparisons](artifacts/coupling/reference/survey-results.json), the default model ranked 146, agreeing in direction with a separate numerical implementation under the same quasi-TEM assumptions. Refinement resolved 3 more. The others remained unranked.
+- On a [published set of winding measurements](docs/calibration.md), the mean absolute percentage error on the held-out seven-turn group went from 4.08% to 1.84%. The fit is specific to the given experiment. The custom coupons have no corresponding hardware measurements.
 - Independent checks include ngspice and 24 openEMS port excitations. The 3D cases include finite launches without de-embedding and stopped at about 3.75 ns before reaching the −100 dB residual energy criterion. Frequency sampling can miss narrow peaks. [Public measurements](validation/README.md) concern other structures. No matching hardware measurements are available for this pair. These comparisons do not establish hardware accuracy or design sign-off.
 
 [Reproduction guide](docs/release.md) · [Software checks](artifacts/quality.json) · [Evidence audit](artifacts/checks.json) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/Eric98712/PCBPhys/issues)
