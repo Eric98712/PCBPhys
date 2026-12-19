@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import shapely as sh
 
+from .core import current
 from .elements import _gradient, _subdivide
 from .geometry import EPS_MM, Board
 from .mesh import LayerMesh, mesh_layer
@@ -129,6 +130,7 @@ def _single(i: int) -> Weights:
 
 def discretize(board: Board, edge_mm: float, *, meshes: dict[str, LayerMesh] | None = None) -> Domain:
     job = board.job
+    core = current()
     nodes, cells, layer_ids, net_ids = [], [], [], []
     n_points = n_cells = 0
     regions, edges, rings, samples = {}, {}, {}, {}
@@ -138,8 +140,11 @@ def discretize(board: Board, edge_mm: float, *, meshes: dict[str, LayerMesh] | N
         if not sheet.copper:
             continue
         limit = job.settings.max_nodes - n_points
-        if meshes is not None and layer.id in meshes:
-            mesh = _subdivide(meshes[layer.id], limit)
+        parent = meshes.get(layer.id) if meshes is not None else None
+        if core is not None:
+            mesh = core.dc.meshes.get(job, layer, sheet, edge_mm, limit, parent)
+        elif parent is not None:
+            mesh = _subdivide(parent, limit)
         else:
             mesh = mesh_layer(sheet.copper, sheet.areas, edge_mm, max_nodes=limit)
         if meshes is not None:

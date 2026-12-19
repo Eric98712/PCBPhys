@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from ..core import run_cli
 from ..review import check_outputs, emit
 from . import load_task, schema_for, solve
 from .html import render_html
@@ -23,7 +24,10 @@ def main(argv=None) -> int:
     schema = commands.add_parser("schema")
     schema.add_argument("kind", nargs="?", default="task", choices=["task", "result"])
     schema.add_argument("--out", "-o", type=Path)
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run, run)
+
+
+def _run(args, parser):
     try:
         if args.command == "schema":
             check_outputs(inputs=[], out=args.out, html=None)

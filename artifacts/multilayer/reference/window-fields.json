@@ -2866,7 +2866,7 @@
       ]
     }
   },
-  "result_sha256": "dabcdfc3050c684246b48e02c08bc1c1299168a20b54f63040432eab66e3191b",
+  "result_sha256": "e31cd686330315ace0c0995d0255aa464721be17fe5918ea08b18358b22039f2",
   "scikit_fem": "12.0.2",
   "scope": "Full-width PEC sections in a 48H insulated box, no launches. Same nominal geometry and two separate hypothetical perturbations. No actual coating or side metal inferred.",
   "script_sha256": "4e21af8342bb2e1196e90d648d07a7a57935f38f90210813deaf71ca05b2afe2",
@@ -2880,5 +2880,5 @@
     "max_guard_z_relative": 0.002255608787001928,
     "unique_sections": 10
   },
-  "windows_sha256": "55a99f1e52d0723c80c58aac618bd45376b3134d16536fb39678170ccf87cee9"
+  "windows_sha256": "78064a5991484dd9e401b5634588597437a0128de3eea386448fd1b27c84ce3a"
 }

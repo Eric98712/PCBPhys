@@ -12,13 +12,14 @@ import subprocess
 import sys
 import sysconfig
 import tempfile
+from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run() -> dict:
+def run(core=None) -> dict:
     python = sys.executable
     cli = Path(sysconfig.get_path("scripts")) / ("pcbphys.exe" if os.name == "nt" else "pcbphys")
     env = {k: v for k, v in os.environ.items() if k.upper() not in {"PYTHONPATH", "PYTHONHOME"}}
@@ -879,7 +880,65 @@ def run() -> dict:
             blank = next(csv.DictReader(stream))
         check(blank["prediction_sha256"] == frozen["prediction_sha256"])
         check(not blank["voltage_plus_uV"] and not blank["voltage_minus_uV"])
+        extra = {}
+        if core is not None:
+            library = core.resolve(strict=True)
+            identity = "cpp17/core1:" + sha256(library.read_bytes()).hexdigest()
+            extra["core_backend"] = identity
+            flags = ("--core", library)
+            for label, module, source, status, count in (
+                ("sampling", "stream", "sampling-windows.jsonl", 0, 6),
+                ("mixed", "stream", "evaluations.jsonl", 3, 9),
+                ("coupling", "stream", "coupling/tasks.jsonl", 3, 10),
+                ("review", "review", "jlceda/review.jsonl", 3, 7),
+            ):
+                output = call(
+                    "core_" + label,
+                    python,
+                    "-I",
+                    "-m",
+                    "pcbphys." + module,
+                    *flags,
+                    "--root",
+                    examples,
+                    "--input",
+                    examples / source,
+                    "--stats",
+                    expected=status,
+                )
+                batch_rows = [json.loads(line) for line in output.splitlines()]
+                check(len(batch_rows) == count and all(b["status"] != "invalid" for b in batch_rows))
+                if label == "review":
+                    check([b["verdict"] for b in batch_rows] == [b["verdict"] for b in reviews])
+                    check(
+                        all(
+                            b["source"]["backend"] == identity for b in batch_rows if b["status"] == "ok"
+                        )
+                    )
+                else:
+                    signals = batch_rows[:5] if label == "mixed" else batch_rows
+                    check(all(b["provenance"]["backend"] == identity for b in signals))
+                    if label == "mixed":
+                        check(batch_rows[4]["quality"]["coordinates_mm"] == [125, 76])
+                        check(batch_rows[4]["metrics"] is None)
+                    elif label == "sampling":
+                        check(sum(len(b["sampling"]["readings"]) for b in signals) == 24)
+            bounds = load("core_caprange", *cap_cli, examples / "si/near100-pair.range", *flags)
+            check(bounds["provenance"]["backend"] == identity)
+            check(bounds["metrics"]["worst_case_budget"] == "exceeded")
+            load_result = load(
+                "core_loads",
+                *receiver,
+                coupling / "partial-4.json",
+                coupling / "loads/spacing.load",
+                "--candidate",
+                coupling / "partial-4-wide.json",
+                *flags,
+            )
+            check(load_result["backend"] == identity)
+            check(load_result["metrics"]["direction"] == "lower")
         return {
+            **extra,
             "installed_versions": {
                 p: version(p) for p in ("pcbphys", "numpy", "scipy", "shapely", "sexpdata", "pydantic")
             },
@@ -907,8 +966,9 @@ def run() -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-o", type=Path)
+    parser.add_argument("--core", type=Path, help="Also check this trusted C++17 library")
     opts = parser.parse_args()
-    result = json.dumps(run(), ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    result = json.dumps(run(opts.core), ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     if opts.o:
         opts.o.write_text(result, encoding="utf-8")
     else:

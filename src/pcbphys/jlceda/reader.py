@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..contract import decode, digest
+from ..core import current
 
 MIL_MM = 0.0254
 COPPER = {1, 2, *range(15, 47)}
@@ -66,6 +67,7 @@ def _parts(row):
 
 def records(raw: bytes, uuid: str | None = None):
     """Reduce the PCB record log, keeping the highest ticket and smallest client."""
+    core = current()
     docs = {}
     doc = None
     client = None
@@ -74,7 +76,7 @@ def records(raw: bytes, uuid: str | None = None):
         if not row.strip():
             continue
         try:
-            head, item = _parts(row.strip())
+            head, item = _parts(row.strip()) if core is None else core.geometry.atom(row.strip(), _parts)
             kind = head["type"]
             if kind in ("DOCHEAD", "DOCTYPE"):
                 doc = None

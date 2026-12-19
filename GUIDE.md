@@ -17,7 +17,7 @@ python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --
 1. [眼图](docs/eye.md)用有限上升时间的 PRBS7 序列激励匹配通道。打开 [Step 截图](artifacts/review/step.png)，红线是标称阻抗 78.33 Ω 的窄段，红圈是眼高 0.88005 V 的接收端。两个限值独立比较。改用 `slot.jlc` 时，参考层缺口会让程序拒算并标示缺口。
 2. [目标阻抗](docs/pdn.md)用一次多端口解算得到不同观测位置的电压与注入电流之比。[共享供电截图](artifacts/review/plane.png)标记的是模拟采样供电端。改变 C2 有效电容与安装电感后，13 MHz 单点会在通过和超标之间切换。九种假设在整个采样频段内都出现过超标。
 3. [逐行接口](docs/review.md)返回量值、限值、可用坐标、原始图元 ID 和证据摘要。示例有一次拒算，退出 3。对批量调用，逐行检查 `status`。只有 `ok` 才能使用 `metrics`。评测接口不会移动元件或修改布线。
-4. 常驻进程可同时使用两个原生库。用 `--eye-native` 指定[信号通道库](docs/native-si.md)，用 `--native` 指定[电源平面库](docs/native.md)。可独立运行 `si_example step` 查看窄段阻抗和接收端眼图指标，或运行 `pdn_example shared --variants` 对比九组器件假设。默认 Python 路径保留，用于复查数值和定位差异。
+4. 用 `--core` 指定[统一 C++17 库](docs/native-core.md)，同一份库可供上述评测、直流、SI、耦合、采样和负载入口使用。也可用 `--eye-native` 指定独立[信号通道库](docs/native-si.md)，用 `--native` 指定独立[电源平面库](docs/native.md)。两种加载方式互斥。省略原生参数可复算 Python 参考路径。
 
 ## 双线耦合与改版比较
 
@@ -38,7 +38,7 @@ python -m pcbphys.stream --root examples --input examples/coupling/tasks.jsonl -
 python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examples/coupling/loads/band.load --input examples/coupling/candidates/sections.jsonl --stats
 ~~~
 
-**反馈要多久？** [单机实测](docs/candidates.md)对 32 个不同候选逐条收发。裸铜、61 个频点，移动平行段比较近端串扰的中位往返时间为 8.2 ms，改变净距时为 63.1 ms。改变净距并比较连续 RC 范围为 73.7 ms。另用两版固定的四层试板，在 161 个频点上只改变接收电容范围，100 次往返中位数为 1.77 ms。均不含首次启动和基准建模。带膜截面加密计算另计。
+**反馈要多久？** [默认 Python 路径](docs/candidates.md)对 32 个不同候选逐条收发。裸铜、61 个频点，移动平行段比较近端串扰的中位往返时间为 10.6 ms，改变净距时为 80.2 ms。改变净距并比较连续 RC 范围为 96.8 ms。另用两版固定的四层试板，在 161 个频点上只改变接收电容范围，100 次往返中位数为 2.25 ms。均不含首次启动和基准建模。带膜截面加密计算另计。[统一 C++17 库](docs/native-core.md)的进程内计时另列，不含进程间传输。
 
 | 设计问题 | 对照结果 | 能据此判断什么 |
 |---|---|---|

@@ -111,6 +111,9 @@ Complex conductor(const Prepared& a, double omega) {
     const Complex q(0, omega * a.tau);
     if (q.imag() < 1e-5) return a.rdc * (1.0 + q * (1.0 / 3 - q / 45.0));
     const auto x = std::sqrt(q);
+    // For a thick conductor the correction to coth(x)=1 is below 3e-21.
+    // Some C++ runtimes otherwise overflow sinh(2*Re(x)) in complex tanh.
+    if (x.real() >= 24) return a.rdc * x;
     return a.rdc * (x / std::tanh(x));
 }
 
@@ -155,6 +158,41 @@ void validate_sections(const Medium& m, const Variants& sets) {
         }
     }
     (void)Material(m);
+}
+
+std::vector<Rlgc> rlgc(const Medium& m, const Line& line, const std::vector<double>& frequency) {
+    validate(m, {line});
+    require(!frequency.empty() && frequency.size() <= 65536, "Expected 1 to 65536 frequencies");
+    const Material material(m);
+    const Prepared prepared(m, line, 0, 0);
+    std::vector<Rlgc> out(frequency.size());
+    for (std::size_t k = 0; k < frequency.size(); ++k) {
+        const double f = frequency[k];
+        require(between(f, 0, 1e13), "Invalid frequency");
+        const double omega = 2 * pi * f;
+        const auto z = m.faces ? conductor(prepared, omega) : Complex{};
+        const auto delta = m.faces ? material.delta(m, f) : Complex{};
+        const double internal = omega ? z.imag() / omega : prepared.rdc * prepared.tau / 3;
+        // Equal internal impedances affect only the physical diagonal.
+        auto modal = [&](unsigned j) {
+            return std::array<double, 4>{
+                z.real(), line.l_h_m[j] + internal, -omega * delta.imag() * line.csub_f_m[j],
+                line.c_f_m[j] + delta.real() * line.csub_f_m[j]};
+        };
+        const auto a = modal(0), b = modal(m.modes - 1);
+        for (unsigned j = 0; j != 4; ++j) {
+            auto& matrix = out[k][j];
+            if (m.modes == 1) matrix[0] = a[j];
+            else {
+                matrix[0] = matrix[3] = (a[j] + b[j]) * 0.5;
+                matrix[1] = matrix[2] = (a[j] - b[j]) * 0.5;
+            }
+            for (double value : matrix)
+                if (!std::isfinite(value))
+                    throw Error(PCBPHYS_SI_NUMERICAL, "Nonfinite RLGC result");
+        }
+    }
+    return out;
 }
 
 Network network(const Medium& m, const Channel& lines, const std::vector<double>& frequency) {

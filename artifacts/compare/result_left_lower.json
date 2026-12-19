@@ -1,6 +1,6 @@
 {
   "case_id": "drive",
-  "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+  "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
   "currents_a": {
     "drive": 1.0
   },
@@ -14,7 +14,7 @@
     0.0016419047617405615,
     0.0016419047620689507
   ],
-  "left_result_sha256": "1fe376f4140be81c82e78338a51e9faca21ae7d5c4e3fc29c7562bff9f39580a",
+  "left_result_sha256": "8053d6ebf7aab399bbaabe5e99a1f90a6da4d0a2d8b56b243204b7574a656f59",
   "margin_w": 1e-05,
   "protocol_sha256": "d2cd2601b8af994a5af3e899af036b8ab69a08804d1897d6a12e275f9bd5726a",
   "reasons": [],
@@ -22,7 +22,7 @@
     0.0037131825252676547,
     0.0037416819969095494
   ],
-  "right_result_sha256": "ebad021fad1c6e3bad99f0fdb56bbea91e043f8a33b24d9be26db0eae89901b3",
+  "right_result_sha256": "7abc046d4a46fa5098075dc1eb4c66ef764e26ec4c94447e905f5e061bda0d71",
   "scope": "isothermal_sheet_model_only",
   "status": "ok"
 }

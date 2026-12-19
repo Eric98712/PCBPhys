@@ -27,6 +27,10 @@ struct TwoPort {
 };
 using Modal = std::array<TwoPort, 2>;
 using Network = std::vector<Modal>;
+// Physical conductor basis. Each matrix is row-major, with m*m values
+// for m active conductors. Frequencies include the removable f=0 limit.
+using Rlgc = std::array<std::array<double, 4>, 4>;
+std::vector<Rlgc> rlgc(const Medium&, const Line&, const std::vector<double>& frequency_hz);
 struct Eye {
     Plan plan;
     Result result;

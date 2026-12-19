@@ -18,6 +18,7 @@ from scipy.constants import c
 
 from .. import __version__
 from ..contract import digest
+from ..core import current
 from ..si.analysis import (
     Geometry,
     Model,
@@ -49,7 +50,7 @@ def clear_geometry_cache() -> None:
 
 def geometry(channel, base_dir) -> Geometry:
     """Reuse only successful extractions, always keyed by the actual board bytes."""
-    if channel.kicad is None:
+    if channel.kicad is None or current() is not None:
         return _extract_geometry(channel, base_dir)
     path = Path(base_dir) / channel.kicad.path
     board = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -281,6 +282,8 @@ def solve(
     solver=None,
 ) -> dict:
     """Evaluate a periodic, matched passive channel without writing design data."""
+    if solver is None and (core := current()) is not None:
+        solver = core.eye
     job = EyeTask.model_validate(task)
     location = Route.model_validate(route) if route is not None else None
     if location:

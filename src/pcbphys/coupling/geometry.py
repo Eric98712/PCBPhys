@@ -6,6 +6,7 @@ from itertools import pairwise
 from math import hypot
 from pathlib import Path
 
+from ..core import current
 from ..si.board import TOL, UnsupportedBoard
 from ..si.multilayer import extract_window
 from .schema import Pair, Separate, check_pieces
@@ -119,6 +120,14 @@ def _split(rows, direction, inset):
 def resolve(task, folder: Path):
     if task.kicad is None:
         return task.stackup, task.sections, {"type": "explicit", "slices": [[] for _ in task.sections]}
+    if (core := current()) is not None:
+        return core.geometry.window(
+            "coupling", task, folder / task.kicad.path, lambda: _board_geometry(task, folder)
+        )
+    return _board_geometry(task, folder)
+
+
+def _board_geometry(task, folder):
 
     def slicer(rows, direction):
         try:

@@ -11,7 +11,7 @@
     {
       "case": "budget",
       "task_sha256": "fcd493cfc2c81a7fa75408a6607dbd4e270a0ca3df42ee7447286c0845de4cb7",
-      "solver_code_sha256": "9e4073ed3aa9a7027576deea2159e875048dbb4b25428a425b105bdf984b41df",
+      "solver_code_sha256": "14b9c6d13a9f46849d5c685d0f8c5049dd08d5292e1c64bcb40ff97fc2b79667",
       "ports": [
         "REG",
         "LOAD",
@@ -249,7 +249,7 @@
     {
       "case": "shared",
       "task_sha256": "bd2432ab548fa0675fdf302fd3727e30822eb9953ef7df196502160679b56431",
-      "solver_code_sha256": "9e4073ed3aa9a7027576deea2159e875048dbb4b25428a425b105bdf984b41df",
+      "solver_code_sha256": "14b9c6d13a9f46849d5c685d0f8c5049dd08d5292e1c64bcb40ff97fc2b79667",
       "ports": [
         "REG",
         "LOAD",
@@ -628,7 +628,7 @@
     {
       "case": "cavity",
       "task_sha256": "6f6ff42a4e6532b728c4edfb2b95da2e277016337b989156d199a3ef011386f2",
-      "solver_code_sha256": "9e4073ed3aa9a7027576deea2159e875048dbb4b25428a425b105bdf984b41df",
+      "solver_code_sha256": "14b9c6d13a9f46849d5c685d0f8c5049dd08d5292e1c64bcb40ff97fc2b79667",
       "ports": [
         "IN",
         "OUT"
@@ -946,5 +946,5 @@
       }
     ]
   },
-  "result_sha256": "1fd4d9a5dbe537548c2bb6535eff567fb073b09e0e2d4d45e05dc7fc5f4b764b"
+  "result_sha256": "9c0787d1bbf7029930659386c7f7e030a143474c4105ab85456a47e4ae90325d"
 }

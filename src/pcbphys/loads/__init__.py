@@ -9,11 +9,13 @@ from pathlib import Path
 import numpy as np
 
 from ..contract import digest
+from ..core import current
 from ..coupling import solve
 from ..coupling.export import accepted_arrays
 from ..coupling.field import field
 from ..coupling.network import modes, scattering
 from ..coupling.schema import Pair, Separate
+from ..coupling.solve import _load_snapshot
 from ..feedback import _conditions, _issues, _snapshot, _task
 from ..feedback import code_hash as feedback_hash
 from ..si.schema import Stackup
@@ -26,7 +28,15 @@ __all__ = ["LoadCase", "LoadStudy", "code_hash"]
 
 
 def code_hash():
+    core = current()
+    return _source_hash() if core is None else core.snapshot("loads", _source_hash)
+
+
+def _source_hash():
     h = sha256(feedback_hash().encode())
+    core = current()
+    if core is not None:
+        h.update(core.identity.encode())
     for file in sorted(Path(__file__).parent.glob("*.py")):
         h.update(file.name.encode())
         h.update(file.read_bytes().replace(b"\r\n", b"\n"))
@@ -52,12 +62,16 @@ def _prepare(job, report):
     n, extent = job.settings.resolution, job.settings.extent_h
     maximum = max(stack.max_er, job.coating.er if job.coating else 1.0)
     matrices = []
-    for grade, span in ((n, extent), (n // 2, extent), (n, extent / 2)):
+    for grade, span, lane in (
+        (n, extent, "load"),
+        (n // 2, extent, "load_mesh"),
+        (n, extent / 2, "load_extent"),
+    ):
         chain = [
             modes(piece, field(stack, piece, grade, span, job.coating), job.reference_ohm, maximum)
             for piece in pieces
         ]
-        matrices.append(scattering(chain, grid))
+        matrices.append(scattering(chain, grid, lane=lane))
     if not np.allclose(matrices[0][::2], s, rtol=0.0, atol=1e-12):
         raise ArithmeticError("Stored network and recomputed sample grid disagree")
     spectra = np.stack(matrices)
@@ -88,7 +102,15 @@ class LoadStudy:
         job = _task(task)
         if job.sweep is None:
             raise ValueError("Loads require explicit four-port reference and sweep")
-        report = solve(job, base_dir=base_dir)
+        # A frozen network and its load solver have one backend for the
+        # entire session, including later requests on a different thread.
+        core = current()
+        self._kernel = None if core is None else core.loads
+        if core is None:
+            report = solve(job, base_dir=base_dir)
+            snapshot = None
+        else:
+            report, snapshot = _load_snapshot(job, base_dir)
         self._engine = code_hash()
         self._fixed = _conditions(job)
         self._meta = _snapshot(report, "fext")
@@ -98,7 +120,7 @@ class LoadStudy:
         self._error = None
         if report["status"] == "ok":
             try:
-                self._f, self._s = _prepare(job, report)
+                self._f, self._s = _prepare(job, report) if snapshot is None else snapshot
             except (ArithmeticError, np.linalg.LinAlgError) as exc:
                 self._error = str(exc)
 
@@ -114,7 +136,8 @@ class LoadStudy:
         cached = self._cache
         if cached and cached[0] == key:
             return cached[1]
-        net = reduce_ports(self._f, self._s, self._reference, case)
+        reduce = reduce_ports if self._kernel is None else self._kernel.reduce_ports
+        net = reduce(self._f, self._s, self._reference, case)
         self._cache = (key, net)
         return net
 
@@ -122,6 +145,7 @@ class LoadStudy:
         m = self._meta
         body = {
             "format": "pcbphys.loads.result/1",
+            **({"backend": self._kernel.identity} if self._kernel is not None else {}),
             "code_sha256": self._engine,
             "design": deepcopy(self._design),
             "conditions": case.model_dump(),
@@ -140,7 +164,14 @@ class LoadStudy:
             try:
                 with np.errstate(divide="raise", invalid="raise", over="raise", under="ignore"):
                     net = self._network(case)
-                    fun = parallel_rc if isinstance(case.unknown, CapRange) else passive_disk
+                    if self._kernel is None:
+                        fun = parallel_rc if isinstance(case.unknown, CapRange) else passive_disk
+                    else:
+                        fun = (
+                            self._kernel.parallel_rc
+                            if isinstance(case.unknown, CapRange)
+                            else self._kernel.passive_disk
+                        )
                     metrics, checks, curve = fun(net, case.unknown)
                     if checks["sensitivity_v_per_v"] > case.max_change_v_per_v:
                         reasons = ["load_numerical_sensitivity"]
@@ -176,6 +207,7 @@ class LoadStudy:
                     reasons.append(name + "_load_abstained")
         body = {
             "format": "pcbphys.loads.comparison/1",
+            **({"backend": self._kernel.identity} if self._kernel is not None else {}),
             "code_sha256": self._engine,
             "baseline": a,
             "candidate": b,
@@ -197,9 +229,11 @@ class LoadStudy:
         if not reasons:
             try:
                 if rc:
-                    metrics, reasons, checks = compare_range(left, right, case.unknown, budget=budget)
+                    compare = compare_range if self._kernel is None else self._kernel.compare_range
+                    metrics, reasons, checks = compare(left, right, case.unknown, budget=budget)
                 else:
-                    metrics, reasons, checks = compare_disk(
+                    compare = compare_disk if self._kernel is None else self._kernel.compare_disk
+                    metrics, reasons, checks = compare(
                         self._network(case), candidate._network(case), case.unknown.max_reflection
                     )
             except ArithmeticError as exc:

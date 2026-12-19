@@ -90,6 +90,7 @@ def report_schema() -> dict:
         geos=text,
     )
     provenance["properties"]["kicad_sha256"] = sha
+    provenance["properties"]["backend"] = {"type": "string", "pattern": "^cpp17/core1:[0-9a-f]{64}$"}
     checks = obj(
         initial_matrix_residual_a=num,
         iterative_refinements=unsigned,

@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.constants import c
 
+from ..core import current
 from .schema import Pair
 
 
@@ -26,6 +27,8 @@ class Modes:
 
 
 def modes(part, field, zref, max_er, *, uncoupled=False):
+    if (core := current()) is not None:
+        return core.coupling.modes(part, field, zref, max_er, uncoupled)
     lnorm, cnorm = field.ind / zref, field.cap * zref
     coupled = isinstance(part, Pair)
     if not coupled or uncoupled:
@@ -90,7 +93,9 @@ def _join(a, b):
     return aa + ab @ (cc @ x), ab @ (cd + cc @ y), dc @ x, dd + dc @ y
 
 
-def scattering(chain, frequencies):
+def scattering(chain, frequencies, *, lane="nominal"):
+    if (core := current()) is not None:
+        return core.coupling.scattering(chain, frequencies, lane)
     omega = 2 * np.pi * np.asarray(frequencies)
     net = _section(chain[0], omega)
     for m in chain[1:]:
@@ -128,6 +133,8 @@ def decompose(chain, diagonal, frequencies, s, ports):
     Its drive is at the receiving port. Integrate the bilinear, not Hermitian,
     reciprocity identity. Every term includes reflections of the full route.
     """
+    if (core := current()) is not None:
+        return core.coupling.decompose(chain, diagonal, frequencies, s, ports)
     omega = 2 * np.pi * np.asarray(frequencies)
     v, i, vr, ir = _launch(s, np.zeros(len(ports), dtype=int))
     test = scattering(diagonal, frequencies)

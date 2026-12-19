@@ -111,6 +111,8 @@ def _stream_map(job: Job, sol: Solution) -> _StreamMap | None:
 
 
 def _upper(sol: Solution, mapping: _StreamMap) -> np.ndarray:
+    if sol.native is not None:
+        return sol.native.upper(sol, mapping)
     d = sol.domain
     ids = mapping.dof[d.triangles]
     n = int(mapping.dof.max() + 1)

@@ -9,7 +9,7 @@ from pydantic import Field, TypeAdapter
 from ...coupling.schema import Coating, Piece
 from ...loads.report import Direction, Dominance, Hash, Witness
 from ...loads.schema import LoadCase
-from ...schema import Name, Point, Spec
+from ...schema import Name, Point, SolverRecord, Spec
 from ...si.schema import Resistance, Sweep
 
 
@@ -68,7 +68,7 @@ class Factor(Spec):
     smaller_over_larger_max: float = Field(ge=0, lt=1)
 
 
-class Body(Spec):
+class Body(SolverRecord):
     format: Literal["pcbphys.feedback.stream/1"]
     hardware_validation: Literal["not_established"]
     session_sha256: Hash

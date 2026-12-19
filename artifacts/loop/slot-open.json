@@ -18,7 +18,7 @@
   "metrics": null,
   "name": "贯穿平面边缘",
   "provenance": {
-    "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
     "input_sha256": "185b43490b528bff4330ad730d697ef9f100f59d9b3552d2c4433b7ac9172b4a",
     "numpy": "2.3.5",
     "python": "3.13.9",
@@ -46,7 +46,7 @@
     "positive_mm": 7.0,
     "width_mm": 0.2
   },
-  "result_sha256": "ccd141491b74a6028901e06dd52da0f79ff0c0bf1788ab88dec73fc068cda304",
+  "result_sha256": "957ad028f9285a772c9ce0ef26e738df27587dcdb492fb9a42da6f3f118aef5d",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

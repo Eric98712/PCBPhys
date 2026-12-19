@@ -1,6 +1,6 @@
 {
-  "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
-  "comparison_sha256": "f3a17871f71b35fbc1489feb07ed4d8b42721306080e6f17c9c0e242ae2fb182",
+  "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
+  "comparison_sha256": "35fbe7b635dea432fba22c2e678c62e62f6422a23ff471a1ad8e37cae299702c",
   "currents_a": {
     "analog": [
       -0.02,
@@ -13,14 +13,14 @@
   },
   "format": "pcbphys.dc.voltage-comparison/1",
   "hardware_validation": "not_established",
-  "left_enclosure_sha256": "f37f4404a3d3cb0b0e3f416a22974aac78c9985e92016d6d685f7b679d79d349",
+  "left_enclosure_sha256": "5968cd8384db8fdca55dd717ab0fdaa6cc638a3ee5703640e92f10e21bb3939c",
   "margin_v": 1e-06,
   "protocol_sha256": "824284546d77ff2d420115078cdd418a6ae9d354f4a56ed1120dfea7bf41bdba",
   "range_sha256": "55ea963894718284e997fbc2920b789cf3c1138db038fd25df5d29af12eb6529",
   "reasons": [
     "observation/local: difference_not_resolved"
   ],
-  "right_enclosure_sha256": "7f879ef81c15411591475a0015a6888b831ed8496791cdd70b97f27f179fdad9",
+  "right_enclosure_sha256": "798a1a1698e5174c81a16f6d53c5551ec58b59b91552ef5959281f50ee8afe41",
   "scope": "worst_absolute_voltage_in_the_given_dc_model",
   "status": "abstain",
   "targets": [

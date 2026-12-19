@@ -9,6 +9,7 @@ from typing import Annotated, Self
 from pydantic import Field, ValidationError, model_validator
 
 from ..contract import decode, digest
+from ..core import current
 from ..eye import EyeTask
 from ..jlceda import JlcTask
 from ..pdn import PdnTask
@@ -134,6 +135,7 @@ class Reviewer:
             raise ValueError("Expected a project directory")
         self.solver = solver
         self.eye_solver = eye_solver
+        self._core = current()
 
     def _file(self, base: Path, name: str, allowed: set[str]) -> Path:
         arg = Path(name)
@@ -175,6 +177,12 @@ class Reviewer:
 
     def review(self, request) -> dict:
         """Invalid requests are isolated. Never run a command provided inside a request."""
+        if self._core is not None and current() is not self._core:
+            with self._core.activate():
+                return self._evaluate(request)
+        return self._evaluate(request)
+
+    def _evaluate(self, request):
         identity = None
         try:
             row = decode(request) if isinstance(request, (bytes, str)) else request

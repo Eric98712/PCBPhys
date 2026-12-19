@@ -22,6 +22,7 @@ from shapely.errors import GEOSException
 
 from .. import __version__
 from ..contract import decode, digest
+from ..core import current, provenance
 from ..coupling import CouplingTask
 from ..coupling import code_hash as coupling_code_hash
 from ..coupling.solve import evaluate as evaluate_coupling
@@ -243,10 +244,11 @@ def _signal(job, folder, code, frequency, need_waveforms):
         segments = [s.model_dump() for s in geometry.segments]
         model = si.prepare(job, geometry)
         source = si._source(model)
-        data = si.analyze(model, full=False)
+        signals = [] if need_waveforms else None
+        data = si.analyze(model, full=False, capture=signals)
         if need_waveforms and data["quality"]["passed"]:
             quality = data["quality"]
-            capture = traces(model, quality), job.edge.window_ps, quality["time"]["dt_ps"]
+            capture = traces(model, quality, signals), job.edge.window_ps, quality["time"]["dt_ps"]
     except (ArithmeticError, np.linalg.LinAlgError, UnsupportedBoard) as exc:
         data = si.failure(exc)
         if hasattr(exc, "board_sha256"):
@@ -351,6 +353,7 @@ class Evaluator:
         self.waveform_hits = 0
         self._captures = OrderedDict()
         self._local_code = loop_code_hash()
+        self._core = current()
         self.provenance = {
             "code_sha256": stream_code_hash(),
             "version": __version__,
@@ -374,7 +377,7 @@ class Evaluator:
         return resolved
 
     def _line(self, task, folder, frequency, windows, original, board):
-        key = (original, board)
+        key = (original, board, current())
         if windows and key in self._captures:
             self.waveform_hits += 1
             self._captures.move_to_end(key)
@@ -421,7 +424,7 @@ class Evaluator:
             path = self._resolve(folder, source.path, ".kicad_pcb")
             board = sha256(path.read_bytes()).hexdigest()
         original = digest(task.model_dump())
-        cache_key = (original, board, frequency, digest(windows) if windows else None)
+        cache_key = (original, board, frequency, digest(windows) if windows else None, current())
         if cache_key in self._cache:
             self.hits += 1
             self._cache.move_to_end(cache_key)
@@ -446,6 +449,7 @@ class Evaluator:
             "hardware_validation": "not_established",
             "provenance": {
                 **self.provenance,
+                **(provenance() if isinstance(task, (Job, SiTask, CouplingTask)) else {}),
                 "input_sha256": original,
                 "board_sha256": actual,
                 "local_check_hz": frequency,
@@ -462,6 +466,12 @@ class Evaluator:
 
     def evaluate(self, value):
         """Return one independent response. The transport id is outside the evaluation hash."""
+        if self._core is not None and current() is not self._core:
+            with self._core.activate():
+                return self._evaluate(value)
+        return self._evaluate(value)
+
+    def _evaluate(self, value):
         key = None
         try:
             if isinstance(value, bytes):

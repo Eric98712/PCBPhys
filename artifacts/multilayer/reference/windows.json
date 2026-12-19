@@ -1,5 +1,5 @@
 {
-  "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+  "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
   "controls": {
     "buried-4": {
       "accepted": 1,
@@ -33,7 +33,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "0b0686d1aa994cef916da49583d64245d9421688e6b575753df8ddf5dd8f80a9"
         },
@@ -41,7 +41,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "47ea5f443864b746566fb7ed5d3c88b0b8db1172d8ccb4ce752152783f41cde7",
+      "result_sha256": "26e3ad9e110d56e02846c82dbcfde5c3e8d02c54d9d8e20c20a1b645afe7533f",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "b1ffa3d6afb64be33ca7d328700094104a67a80b8eed4b4251d38c2f107eba2d",
@@ -119,7 +119,7 @@
           ],
           "reference_net": "GND",
           "reference_via": "066bd0ac-4b37-5886-80ae-4f71af2ce238",
-          "si_sha256": "226ce0ad4d9de8d051c9070f743f80d56b4abfbf51706bc4b82b87adc4a8c70e",
+          "si_sha256": "06927e05b916a15c7dd16cc83ab0d88a6bc76ca50190ce071ebd9e2ab7af316e",
           "stackup": {
             "er": 4.2,
             "height_mm": 0.2,
@@ -222,7 +222,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171"
         },
@@ -230,7 +230,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "db638ede1d06427f9f5a5c468dceb35790771231317f9babfe1d672a45289569",
+      "result_sha256": "5ba573f82e1a14497b017303031daaf6e0ec892f74652cdddafcfaff00f86cfb",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "d7132591756add03fbd395f2662a871f085c7f9fdb76e3f76c8c0afb3a352d79",
@@ -308,7 +308,7 @@
           ],
           "reference_net": "GND",
           "reference_via": "066bd0ac-4b37-5886-80ae-4f71af2ce238",
-          "si_sha256": "14b65179cb48803e73111feb0f4945520c0cc5e0446de1c64d705a28eed26468",
+          "si_sha256": "2c12d7892c1fbf0057552ba312f42a9319187454fc3fecf7e82b6581833d404e",
           "stackup": {
             "er": 4.4,
             "height_mm": 0.3,
@@ -431,7 +431,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "5b6b8108359a18102b1f3cb766a6e52cfd41226bbb671e120fa3cce18c3ee402"
         },
@@ -439,7 +439,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "1baae4eade16aa001557831a833f8d3ef17c9d57848471d0dd3f39feec8ce395",
+      "result_sha256": "7095f70c6a1c2d0f987de80b0451a61ccb69bc7ad614d08505d0a58870f98cb2",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "d9c88e53c453b7ff1cd42c27f1862eef9c53dc2b5b1c2fae0167e491b754fea0",
@@ -501,7 +501,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "aec7607c01a0a0eeb607e5bb45b25dfa3a45bf90184c7d86a20d0837c8783584"
         },
@@ -509,7 +509,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "4c638a3c84c0388ef947e6148836ac1b13448ae3d4d9949243de9eb067f25e4b",
+      "result_sha256": "b83d7a5fa515b961f1da11a8331154c43f99b7a82235720cb837271e64bbcb74",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "15c1ad72a48d508e6309d704fab1dcc93a17ce625a76e6a3df83f6cd2e15e9f9",
@@ -551,7 +551,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "0bfb6e81503075c01db33e446d7c88f36a725d1d57b7647afadcc9d435f167af"
         },
@@ -559,7 +559,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "58050e10daed0354b6b5b40c4f24ba97e0ab940db217deb952ba8606d6628365",
+      "result_sha256": "ba02a8647a02ce19b42989648518ebc23e979149a97c0238932d9d1d4ede9def",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "0378a6ef9667f0288f382be83219894e4f7f1caaa17e1f4cfa8ab5cc1dc6b580",
@@ -637,7 +637,7 @@
           ],
           "reference_net": "GND",
           "reference_via": "066bd0ac-4b37-5886-80ae-4f71af2ce238",
-          "si_sha256": "5e71e6c7802b1c0665ea3c2a2d3cd6bdec563ca3003c203f6dc2902e0e7af02b",
+          "si_sha256": "1195ddd52582d9d8dfbd1a1a47544ca614f8488f23f8f8ec37a045c9642e3bd2",
           "stackup": {
             "er": 4.4,
             "height_mm": 0.3,
@@ -738,7 +738,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "65fc008e652c0de5483cf92b2e55d8ff75034f7a71ff9c087b0a873196e20c9d"
         },
@@ -746,7 +746,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "d2b4d9f6628e6e3c731140d2a256dd97f37594ec6d0dad9b9d0c0f1f2aa2ab71",
+      "result_sha256": "534d5425b7fa6e41a1780565b7fb598028c95c46a00256b0331cb7dbc5bc6f12",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "4c563e8b3d747dbb7e748288337704eb1b9fa95d27fdf3f20af779cf3f6e9589",
@@ -823,7 +823,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "de6884d255603852a486f44e84c9c228f8d94e4ac7758f5b828d4d36f7a161b9",
+          "si_sha256": "945ba8924de842b6178db7750e47dc47cfc63b02eefb4f3458f57fdc71e02693",
           "stackup": {
             "er": 4.2,
             "height_mm": 0.2,
@@ -934,7 +934,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "2af9bdbd4637e689c957af13e1454e64215fe14dc6e2249cea9ca1a0984c8263"
         },
@@ -942,7 +942,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "7e25b295c919cde99a47747a1e09dad08c16e5654d753396609e983a231377b2",
+      "result_sha256": "8131b9270cda8507d24161eea26e39ab9f74150594f2eaa95c06357a454e74ce",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "cf7de6aef232200d46be9f8895dcf9884e2a988ba04ab584b54107be1f61cd78",
@@ -984,7 +984,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "c50e52900955b8c204c2090ed605fd5c7509babace6dde54afe50e000f90421d"
         },
@@ -992,7 +992,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "efb31dba00a256615cdbb6510483533b12ce3a2e55a8e4318f39470d11533859",
+      "result_sha256": "709fb865f8bdb60f0251b0b02152f1dff8ca092668c0aebe8fb89762d7cd042c",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "fixed_inset",
       "stackup_sha256": "66725abf87d893792667e737d47215f1113955d87c7c813d212507de50441f27",
@@ -1069,7 +1069,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "025812e9d475ba239641c0429053ecc290e172f32261ac239d188ebbeb7be6ec",
+          "si_sha256": "7a9eb711a13c2a12734da4db671241a92d2927b9fb12e8607dfa559dc5b2c811",
           "stackup": {
             "er": 4.1,
             "height_mm": 0.16,
@@ -1163,7 +1163,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "af069126f4b955fb6f59ae98ce755aa970730dd3612925a9bc5bde1950a9f893",
           ".kicad_pro": "13711c722ab1bc3a094ddec202bd3e5214f1a80e45184f2b9edf1a769f93def1"
@@ -1172,7 +1172,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "3be14ab241c2338ef2a8e341072d90b1e678b54f523f43b135776bfc75d2b080",
+      "result_sha256": "6b397097b44f58202d16e86614cce115a954e788019761d7387c7c9cd41e6bfa",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "longest_clear_subwindow",
       "stackup_sha256": "467d8f4ecfc0516842e0cf928af70915c03de35eedaac1867931ee9184cbddc8",
@@ -1249,7 +1249,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "254157ded0e9c8e2a1ab7c7e8764b3f4abf99e7471af7e05653029ee15eed503",
+          "si_sha256": "ec7d11086341b9114d5bbb5ee27a6d797ab3ee8db3596e3da0feea97b8927588",
           "stackup": {
             "er": 4.45,
             "height_mm": 0.0994,
@@ -1376,7 +1376,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "571dfbc9b930c46ff1710c9529fdfae753c80ba640eb057599cb7ae9f37c06c3",
+          "si_sha256": "9817ef6e2e79c73ed8c349a32d59fd5ef825eb80505febe89b448b211d775b91",
           "stackup": {
             "er": 4.45,
             "height_mm": 0.0994,
@@ -1466,7 +1466,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "121befecfb2f4273c5152023bd92777223229c7f962bb99c48a92d20aed45742",
           ".kicad_pro": "9184ed654b0f3f983b341cd12f09fd28aae69c782e255eb6bb23a6a79e0c242f"
@@ -1475,7 +1475,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "858a8f733ff26f9374c93ecc39f20ac77de51946efe13945561277f13f1af5b2",
+      "result_sha256": "1fb14eaa92eba66053830bc057bee0aedfbececbc5bd9e14c52b8d22daf65896",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "longest_clear_subwindow",
       "stackup_sha256": "197ff263a047a9d2215cde96e6343ccd1e5251aeb1376a7306bf822868702a18",
@@ -1552,7 +1552,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "0a19eddf8fb6ac026c65365273125e16757bc5d50721bffac7262378cec663f8",
+          "si_sha256": "d1bebb1b5f7e8b0e109311ca59c3229bf947a667659fa307633b804bfc4c1e38",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.1,
@@ -1663,7 +1663,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "476afd483cf411eece4db8f47992f5ad7e3030668fc394ebc04682a642c56057",
+          "si_sha256": "7aebd84f6fd3871a4d26fbfa797f66966e935caa3cba632e7af47329dfafd420",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.1,
@@ -1773,7 +1773,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "2a4bff767a845d037c0310b752be08429cda525a03b07356227e9f083ddc921d",
+          "si_sha256": "06e41f104bc72ff37e58b68495c8e181042f32fb2b339aed88d12cddf664b87b",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.1,
@@ -1883,7 +1883,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "af4ac4a955610390dc661e00edb1081ef619298a4d4c98be710a4ed3422930da",
+          "si_sha256": "c1783b340084c695da5c38d2fafb661c27df49f62f21d9b9abadfe1646901777",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.1,
@@ -1993,7 +1993,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "a9bdfcd64527486f6764824073dee84456442fd31b8aa69516e261b5e11fc9e6",
+          "si_sha256": "d45bdd40f60a13d6d0e7f32ef296b8431e9ee1b90f958929799b99e05056fcbd",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.1,
@@ -2103,7 +2103,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "43007125f13b74d8be47414d9575d9ec6725a686fab01cdc33865544b07f72ff",
+          "si_sha256": "9af375f3738493317c7ae8ac5bfe3bfde8b9b36da28b6dac879c26b1f69a8c7c",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.1,
@@ -2192,7 +2192,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "b675572c9c08ae16c3119d27fcf032bf03b7960d8d192b059a5c01e8b0f965dd",
           ".kicad_pro": "5021b698c318134d96686bd7c31bb28086d23e6657cd1f21ec1f531599c5d8aa"
@@ -2201,7 +2201,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "f39dd1bff90e712c0d205d5fa48f0a2f4351bd1bcb8ffe8d6eee761a54b24404",
+      "result_sha256": "baf0739751c5f684b3a9cdd30d50ae0e1d9b2286408396a1a2f5e2c9b1be37b5",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "longest_clear_subwindow",
       "stackup_sha256": "4398f2537c069531e55fec578867ed00a6e0123c4e43ed7f7facf389522c705d",
@@ -2262,7 +2262,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "876221ac2684a31833612bb2bbdd994840766184e389ed88a0fe5ce4313a59b7",
+          "si_sha256": "07e222db38b50a5b88373989b897cfc65eaa3d5b6aeaf575115289f15d5bfade",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.48,
@@ -2372,7 +2372,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "0cb89066b676b1a0364e51222e922b444b202dadfd6caf5f7e8bdcf84ac14a74",
+          "si_sha256": "63a6c7ab440ab032e2dfa915fca5c7923cde9be791efd2ac7c78b02e4c407db8",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.48,
@@ -2462,7 +2462,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "63edcf81f28749e36b2aae075c57f12eb04176ce9b7486c8d51363682ee03031",
           ".kicad_pro": "e4a9d6684018c976357c64517a1bbfe84cf5ac1139aa5907f227730a1e4f4f8a"
@@ -2474,7 +2474,7 @@
           "Font 'Liberation Mono' not found; substituting 'Courier New Regular'."
         ]
       },
-      "result_sha256": "3bc549557de2ba36e0089247cc4bcd34477cc03b13ffd544a63118d822321601",
+      "result_sha256": "fc012dea006ace329f8d1a8d294522c9a715c80c5c86013da206020f2ca2068d",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "longest_clear_subwindow",
       "stackup_sha256": "0370fd4e31302155fbc67046445f3c1e05c27a650f59e5f40e4cd527399bdd09",
@@ -2535,7 +2535,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "430a27eb97f4f8734a62d4a7a47e280571513ddc88df8c710fc0ee17b9687f86",
+          "si_sha256": "566d88ef4652574609b0f287c8055f1f74d7743b44aa51e642cbf0b9840545b4",
           "stackup": {
             "er": 4.3,
             "height_mm": 0.13626,
@@ -2653,7 +2653,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "3860d6f4c34c7869088d7fe12779c63f8d400110acc30a47e0b9e9245069f7c5",
+          "si_sha256": "7ea2b6bc131b450ea0a259b195e2000ee3ae2aa1fdcad8ea2145d0a0847a64de",
           "stackup": {
             "er": 4.3,
             "height_mm": 0.13626,
@@ -2771,7 +2771,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "92c8b161e76fae9d14996103d66781e69fcba9d5eba87d67ca176fb91d04716b",
+          "si_sha256": "c77e11a566adcce561139ac14a2ddb496c9cfae8b054edd7557dbe564635ad92",
           "stackup": {
             "er": 4.3,
             "height_mm": 0.13626,
@@ -2889,7 +2889,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "9ee3db8003a6f41dd2d96645163872817be19053b858f3ce900283c2ca1aa5ed",
+          "si_sha256": "eec1fad375c92c79248760a102e26686cd4531eac8f07b853335783745d1bfe0",
           "stackup": {
             "er": 4.3,
             "height_mm": 0.13626,
@@ -2986,7 +2986,7 @@
       "provenance": {
         "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
         "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-        "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+        "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
         "files": {
           ".kicad_pcb": "dda4b7eb8899e0bfd507646112c33281cafa194d5b9e211719f4261e90fd4dd7",
           ".kicad_pro": "5a0732032ea014e4885511256e165f55191a4d13d00b77a47a590390f0c7b140"
@@ -2995,7 +2995,7 @@
         "native": "10.0.8",
         "native_messages": []
       },
-      "result_sha256": "2f1ba97c5af19a0f3c51fdd6968f3ad3ebb05f7611f1db6e9950903041a4dd87",
+      "result_sha256": "94335a269c36231317bd3d144265535e7de857e2030f5f344aab874a565800fc",
       "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
       "selection": "longest_clear_subwindow",
       "stackup_sha256": "0e6801526d8d7d0ba8923421ccb5ff75695f13212f9074bfe0dee8d8093a5ad4",
@@ -3056,7 +3056,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "ca930f549d676fa237e884ae9e7f29b2f676554cfa14d69061b4d746471b5d70",
+          "si_sha256": "e241b8b081dde29979d38bb73ddc13ea2f1f966018d287215f9ff8ad3800bcda",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3166,7 +3166,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "b2b7646a40e99ad19d2e286b21dd3f930841d0b7f25793214c6ed3a3a4ca5348",
+          "si_sha256": "d24ac8dc106f1213adc31a3ad329c9ec7ed73c2ea92d7a97b28d0a1a17aab0e4",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3292,7 +3292,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "831b7bbd97d4567744fc8c7bcff2bda90acd36651e0211ac67d8a0c7e0785bf7",
+          "si_sha256": "4936c671f54f679c1dcf3d557f93635313132cfe1a49cce31ea811dae55edfcc",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3403,7 +3403,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "57d693db77a7e0b731ab30ff9dd32e5d9cf015137f0e7dd57e5755542df5f573",
+          "si_sha256": "cb2c2ade1c9346a2b1814316d98d8841415d2c0fa007015bd99f457a859e25e8",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3513,7 +3513,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "4b5c52cccd091b369c27d487914f2e785f5f1e36361f0ae8b9f62866c7bbd444",
+          "si_sha256": "aac70baac484628593f3cff8f23c13131ad66f5f7c21f29422fdfbedb44cc495",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3623,7 +3623,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "e63df10307c27b446e6833f9ffb15d3cceec1a2b313f3c4ad87976e24014abc5",
+          "si_sha256": "06b737213369f7f846b07e0ae08cf75d342819986831a47dc6e86f76c544d608",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3733,7 +3733,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "55e8b8fc7b426e7826b6d62184a737d0cf627e2c5c0167f2ad9b5a41568323db",
+          "si_sha256": "93f9052bf02d07415d47fd932d470a57fe3cd8b02a6986d29df72a72f50e2ab9",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3843,7 +3843,7 @@
           ],
           "reference_net": "GND",
           "reference_via": null,
-          "si_sha256": "6f0c79b48b124b56a8459d5806c02bda5081f704c058e98efba7d1239469cbf8",
+          "si_sha256": "9d1f6e9d891d5995ec9282a4e91463187b1b4f786d1b6d310c944b27b0c67a82",
           "stackup": {
             "er": 4.5,
             "height_mm": 0.480066,
@@ -3904,8 +3904,8 @@
   },
   "format": "pcbphys.multilayer.windows/1",
   "hardware_validation": "not_established",
-  "jsonl_sha256": "64858a4e479ae2c7432090739c2770fcb3fec498cbb61b997e2396bd243f5745",
-  "result_sha256": "55a99f1e52d0723c80c58aac618bd45376b3134d16536fb39678170ccf87cee9",
+  "jsonl_sha256": "9a7ffa600a0e7d04278d59dc4138d3b38794fe80adb814100bc5b6a75c074189",
+  "result_sha256": "78064a5991484dd9e401b5634588597437a0128de3eea386448fd1b27c84ce3a",
   "scope": "Local straight windows on KiCad examples, plus fixed control windows. Counts refer to candidate windows, not route coverage. Re-extraction requires matching original files and KiCad.",
   "script_sha256": "18a1cf3395bff575ad9d5f74fac80fb117ba383fb5b44dc00fc6f8b2e5796370",
   "stack_checked_with_full_reader": [

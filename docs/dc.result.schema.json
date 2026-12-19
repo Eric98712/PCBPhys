@@ -1124,6 +1124,10 @@
     "provenance": {
       "additionalProperties": false,
       "properties": {
+        "backend": {
+          "pattern": "^cpp17/core1:[0-9a-f]{64}$",
+          "type": "string"
+        },
         "code_sha256": {
           "pattern": "^[0-9a-f]{64}$",
           "type": "string"

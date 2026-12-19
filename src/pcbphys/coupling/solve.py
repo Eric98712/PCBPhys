@@ -14,6 +14,7 @@ from scipy.constants import c
 
 from .. import __version__
 from ..contract import digest
+from ..core import current, provenance
 from ..si.analysis import si_code_hash
 from ..si.board import UnsupportedBoard
 from ..si.network import inspect_network
@@ -27,6 +28,11 @@ CHANNELS = ("next", "fext")
 
 
 def code_hash():
+    core = current()
+    return _source_hash() if core is None else core.snapshot("coupling", _source_hash)
+
+
+def _source_hash():
     h = sha256(si_code_hash().encode())
     for file in sorted(Path(__file__).parent.glob("*.py")):
         h.update(file.name.encode())
@@ -197,7 +203,7 @@ def _profiles(task, stack, parts, geo, q):
     return models
 
 
-def _network(task, stack, parts, geo, profiles, q, intervals, metrics, full):
+def _network(task, stack, parts, geo, profiles, q, intervals, metrics, full, capture):
     cfg, ref, sweep = task.settings, task.reference_ohm, task.sweep
     checks = q["diagnostics"]
 
@@ -217,7 +223,10 @@ def _network(task, stack, parts, geo, profiles, q, intervals, metrics, full):
     f = np.linspace(sweep.start_hz, sweep.stop_hz, sweep.points)
     fine = np.empty(2 * len(f) - 1)
     fine[::2], fine[1::2] = f, (f[1:] + f[:-1]) / 2
-    both = scattering(nominal, fine)
+    both = scattering(nominal, fine, lane="nominal" if capture is None else "load")
+    # A resident load study also uses midpoint frequencies for its two
+    # perturbations. Keep these matrices local until all checks have passed.
+    matrices = [both]
     s = both[::2]
     mid = both[1::2]
     checks.update(inspect_network(both, True))
@@ -239,7 +248,12 @@ def _network(task, stack, parts, geo, profiles, q, intervals, metrics, full):
         _problem(q, "unresolved_coupling_peak", geo)
     change = grid_change.copy()
     for name, fields in zip(("mesh", "extent"), profiles[1:], strict=True):
-        diff = abs(scattering(chain(fields), f) - s)
+        if capture is None:
+            alternate = scattering(chain(fields), f, lane=name)
+        else:
+            matrices.append(scattering(chain(fields), fine, lane="load_" + name))
+            alternate = matrices[-1][::2]
+        diff = abs(alternate - s)
         peak_diff = diff[:, ports, 0].max(axis=0)
         change += peak_diff
         checks[name + "_s_change_abs"] = float(diff.max())
@@ -271,12 +285,16 @@ def _network(task, stack, parts, geo, profiles, q, intervals, metrics, full):
                 if reliable
                 else None,
             }
+    if capture is not None:
+        spectra = np.stack(matrices)
+        fine.flags.writeable = spectra.flags.writeable = False
+        capture.append((fine, spectra))
     if full:
         return {"frequency_hz": f.tolist(), "s_real": s.real.tolist(), "s_imag": s.imag.tolist()}
     return None
 
 
-def evaluate(task, folder, *, full=False):
+def evaluate(task, folder, *, full=False, _capture=None):
     """Internal stream adapter. Only the full path materializes all S samples."""
     geo = {"type": "kicad" if task.kicad else "explicit"}
     q = _issues()
@@ -289,7 +307,9 @@ def evaluate(task, folder, *, full=False):
                 profiles = _profiles(task, stack, parts, geo, q)
                 intervals, metrics = _static(parts, profiles, geo, q)
                 if task.sweep and not q["reasons"]:
-                    spectrum = _network(task, stack, parts, geo, profiles, q, intervals, metrics, full)
+                    spectrum = _network(
+                        task, stack, parts, geo, profiles, q, intervals, metrics, full, _capture
+                    )
                 if full and not q["reasons"]:
                     for i, (part, f) in enumerate(zip(parts, profiles[0], strict=True)):
                         sections.append(
@@ -370,12 +390,28 @@ def evaluate(task, folder, *, full=False):
 
 def solve(task: CouplingTask | dict, *, base_dir: str | Path = ".") -> dict:
     job = CouplingTask.model_validate(task.model_dump() if isinstance(task, CouplingTask) else task)
-    data, board = evaluate(job, base_dir, full=True)
+    return _report(job, base_dir)
+
+
+def _load_snapshot(job: CouplingTask, base_dir):
+    """Pass through in-process spectra only. Never trust a serialized network here."""
+    capture = []
+    report = _report(job, base_dir, capture)
+    if report["status"] != "ok":
+        return report, None
+    if len(capture) != 1:
+        raise ArithmeticError("Missing load study spectra")
+    return report, capture[0]
+
+
+def _report(job, base_dir, capture=None):
+    data, board = evaluate(job, base_dir, full=True, _capture=capture)
     body = {
         "format": "pcbphys.coupling.result/1",
         "hardware_validation": "not_established",
         "specification": job.model_dump(),
         "provenance": {
+            **provenance(),
             "version": __version__,
             "code_sha256": code_hash(),
             "input_sha256": digest(job.model_dump()),

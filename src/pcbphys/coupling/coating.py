@@ -7,7 +7,6 @@ horizontal mesh. All coordinates in the cross section are scaled by h.
 
 from __future__ import annotations
 
-from functools import lru_cache
 from itertools import pairwise
 
 import numpy as np
@@ -16,6 +15,7 @@ from scipy.sparse import block_diag, coo_matrix, csr_matrix, kron
 from scipy.sparse.linalg import splu
 
 from ..si.section import _graded, _modes, _nodes
+from .field import _field_cache
 from .schema import Pair
 
 
@@ -104,7 +104,7 @@ def _interior(x, strips, t, d, er, n):
     return _nodes(np.asarray(y)), a.tocsr()
 
 
-@lru_cache(maxsize=192)
+@_field_cache("coated")
 def _coated(widths, gap, copper, thickness, er, plies, n, extent):
     h = sum(k for k, _ in plies)
     t, d = copper / h, thickness / h

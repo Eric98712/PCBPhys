@@ -24,6 +24,7 @@ def add_commands(commands):
     )
     for cmd in (run, batch, compare, schema):
         cmd.add_argument("-o", "--output", type=Path, help="Write JSON to this file instead of stdout")
+    return run, batch, compare
 
 
 def run_si(args, emit, distinct):

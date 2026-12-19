@@ -26,7 +26,7 @@
         "signal_layer": "In2.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "7a3516fc2e1c87260b1ef7efe3a812590369d10e42f820b2f10c3a5c9b6a1fb0",
+      "evaluation_sha256": "86b35968d030a0d6cd4a3442266ad0260ccb20f89ca80009c86148181edbdcd2",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -42,7 +42,7 @@
       ],
       "provenance": {
         "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "e71047a825de932dbe527089e68368eb7c6cb0382621c437c22f2552f361bfce",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -100,7 +100,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "43a73a4566c2e56f6777ec2fb0e5ef0625c47771809481b5b9c1661389cb2051",
+      "evaluation_sha256": "3701057977bd776d7cf3ca9550d1a487692aca35db265dcd57b1df367a12db51",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -272,7 +272,7 @@
       ],
       "provenance": {
         "board_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "383b5b8a4e3115c44e13fddec255041b4375bf52ee005607aebc8d820e2bf284",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -346,7 +346,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "60e796e796f2ad89549027c560cfa07fd0e05f283593a95f18406b67ab22dc09",
+      "evaluation_sha256": "827b2ae15e06c6b793974f4a1b0a26a03e46e0e0e0f197c0abe600f68c724aa3",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -518,7 +518,7 @@
       ],
       "provenance": {
         "board_sha256": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "c9e07acfece21b762d0dc9611afb4b881490a88e90e598896d5bb4c25ea2449b",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -573,7 +573,7 @@
       ]
     }
   },
-  "code": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+  "code": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
   "curves": {
     "contiguous": {
       "fext": [
@@ -7044,8 +7044,8 @@
       "trials": 20
     },
     "resident": {
-      "median_ms": 1.7651,
-      "p95_ms": 2.178529999999999
+      "median_ms": 2.2516499999999997,
+      "p95_ms": 2.9910799999999997
     },
     "shared_passive": {
       "critical_frequency_hz": 1668750000.0,
@@ -8903,7 +8903,7 @@
               ]
             },
             "passive": {
-              "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+              "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
               "conditions": {
                 "far1": {
                   "c_pf": 0.0,
@@ -8970,8 +8970,8 @@
                   "thickness_mm": 0.035,
                   "upper_plies": null
                 },
-                "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-                "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+                "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+                "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
                 "status": "ok"
               },
               "format": "pcbphys.loads.result/1",
@@ -9016,7 +9016,7 @@
                 "reasons": []
               },
               "reference_ohm": 50.0,
-              "result_sha256": "57463aaaa2c185971de4216b9bfe60595375bd875835d124e4f4370e8b1e271b",
+              "result_sha256": "9f1075c4b3b012a6db572d5277dfc986a25854187acf6782ba91b3d07a2eea45",
               "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
               "status": "ok",
               "sweep": {
@@ -9587,7 +9587,7 @@
               ]
             },
             "passive": {
-              "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+              "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
               "conditions": {
                 "far1": {
                   "c_pf": 0.0,
@@ -9654,8 +9654,8 @@
                   "thickness_mm": 0.035,
                   "upper_plies": null
                 },
-                "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-                "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+                "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+                "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
                 "status": "ok"
               },
               "format": "pcbphys.loads.result/1",
@@ -9700,7 +9700,7 @@
                 "reasons": []
               },
               "reference_ohm": 50.0,
-              "result_sha256": "bc24ffb30425bce198e799a15b5a8e7815f235122de67b5ecd3e350c52ef0aee",
+              "result_sha256": "f078c3e4859b8060cf56e0d103dbecfc63f615830afcc9fa67a1d094f52aafc9",
               "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
               "status": "ok",
               "sweep": {
@@ -10081,20 +10081,20 @@
     },
     "timing": {
       "compare": {
-        "median_ms": 1.7207999999999999,
-        "p95_ms": 2.358885
+        "median_ms": 2.1350499999999997,
+        "p95_ms": 3.51547
       },
       "disk": {
-        "median_ms": 0.1931,
-        "p95_ms": 0.21817
+        "median_ms": 0.23085,
+        "p95_ms": 0.40281999999999996
       },
       "range": {
-        "median_ms": 0.496,
-        "p95_ms": 0.6936249999999999
+        "median_ms": 0.5665,
+        "p95_ms": 0.8144449999999999
       },
       "shunts": {
-        "median_ms": 1.3104999999999998,
-        "p95_ms": 1.8208349999999998
+        "median_ms": 1.592,
+        "p95_ms": 2.5345199999999997
       }
     }
   },
@@ -19466,10 +19466,10 @@
       }
     },
     "timing": {
-      "gap": 63.12575,
-      "gap_rc": 73.67255,
-      "gap_rc_film_24": 957.2603999999999,
-      "move": 8.196649999999998
+      "gap": 80.2484,
+      "gap_rc": 96.7758,
+      "gap_rc_film_24": 1260.6975,
+      "move": 10.5955
     }
   },
   "public": [
@@ -19707,7 +19707,7 @@
         }
       },
       "candidate_input_sha256": "a6db4658a26eab52bc66740dca9b084a3adf95ab4baf5e77127a4e80f578ae9b",
-      "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+      "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
       "conditions": {
         "coating": null,
         "format": "pcbphys.coupling/1",
@@ -19749,7 +19749,7 @@
           "scenario_reversal"
         ]
       },
-      "result_sha256": "cb0dd9d27c76eca79efdd035d2e7292a28aa08fd2bd3cbcb7cc40961cb9da56a",
+      "result_sha256": "88ef4ff5b2947731417aa34147c26e70bf39a10b9b94d06ad41b40e7fe95825e",
       "scenarios": [
         {
           "baseline": {
@@ -19788,8 +19788,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "a8324120f11175651b89ed4b9c00d059ca0af9cea97f864c2cae2976d89b7d8b",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "d632f42f4d3e3bb3b351fc64858b45cc02af7bd6903e1e1de85c7f0a51113e95",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "candidate": {
@@ -19828,8 +19828,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "02b1e6a77e58e31d0d0abf13bf452981ba9b2e2f2f7008d9f60aaa495788e645",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "a46467ef051cf21c8e97ae29c37dad116e28240abdeff1baafb4dfa524d2524c",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "change": {
@@ -19882,8 +19882,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "a02c7fb3294bb083f7924e0df4ef9123b465dd703ba09970b685d952a72b1c8e",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "55ac7e1e475c9251617170488ca6ffdb35649ba2649bd7bfe5af2b6e204f3050",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "candidate": {
@@ -19927,8 +19927,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "5e5fa808b80c0985467e059e45cfebabebdc0980385aeb6c119c4a78909bc9fa",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "634425a24fdb36cfa247c519701b0bb862c2fc7ccc1fec61b73ddcd62224fb48",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "change": {
@@ -19993,7 +19993,7 @@
         }
       },
       "candidate_input_sha256": "053b4335b6aa0e2cb0daca7c36a7486a9c194821e05b6b35410a66dc284365db",
-      "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+      "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
       "conditions": {
         "coating": null,
         "format": "pcbphys.coupling/1",
@@ -20038,7 +20038,7 @@
         "passed": true,
         "reasons": []
       },
-      "result_sha256": "35c1dfbc0f03294208e5f2e4cce42a238f475dcc47842e8f891343f2555b58b8",
+      "result_sha256": "c4641638f3abe16682ff1e64a368ef143f87a4cf7d2fb5efbb02e2b0c08f9d3d",
       "scenarios": [
         {
           "baseline": {
@@ -20093,8 +20093,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "candidate": {
@@ -20149,8 +20149,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "change": {
@@ -20219,8 +20219,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "8035ba5862dafd4e0fb094a17f318566e47a638163b00596520cd0132fd7fb3d",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "3fc9193d4ae47075597493a8eb6e955ad59f921a87dc7ab982323031a2bdb4a4",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "candidate": {
@@ -20280,8 +20280,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "9e37aa90013328f864a1f747c47590c5d80f725096233129d34395204dbaa44e",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "5ce79b262329aaf22f0cadce825569205775dd810616c5714f048d6730073491",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "change": {
@@ -20453,7 +20453,7 @@
       "path": "coupling/varying.json"
     }
   },
-  "result_sha256": "836a3a0dc0bbf46356f88c5047f63e33fd13c9f90edb192b4412f401f4cfd7fa",
+  "result_sha256": "fb99b30ab5f35ca95a26e1c24076144be53521ae2fbc2aef003325bf86e124fc",
   "runs": {
     "contiguous": {
       "context": {
@@ -20465,7 +20465,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "11161c747d2088b9df096342d18147a6d0583c082d454a7ef3956afccf8a0a43",
+      "evaluation_sha256": "ff0b406931bdf92f425d170dba937f1e966231308c5206ee6b5b5a503a501651",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20564,7 +20564,7 @@
       ],
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "0f112558e99a2a71779ec98357aa9a2a654c383db3a8d02cde8ab16b28674dd6",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20631,7 +20631,7 @@
         "signal_layer": "In2.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "a3f780e566c4f309b89b0fadf362a022bad0d023742af55da8dce08e6d79219b",
+      "evaluation_sha256": "c7346ca3a09bd214f18b0347da0c91e040e120d6916f2114f4bb11da5fc7c7a7",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20755,7 +20755,7 @@
       ],
       "provenance": {
         "board_sha256": "84c5fa0cdea0c459de47b64d34ee9a95401bc2eb0bd2d54ee3b0a70631272171",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "74129f9dcec0e7a6dd7d5d4991953dd614ca9724fd7a970b36868447dae0cdfd",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20824,7 +20824,7 @@
         "signal_layer": "In2.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "1bd544fa56d5a302e7e748f04c249a8ca0ba16ab2d482555ef0a659f9bf208e7",
+      "evaluation_sha256": "73b427c9903d82a3abb6fadb5724c03a582b7166aeca6947f32c7f099f6837e9",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20840,7 +20840,7 @@
       ],
       "provenance": {
         "board_sha256": "5b6b8108359a18102b1f3cb766a6e52cfd41226bbb671e120fa3cce18c3ee402",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "0f77aa984b5857fee2892a6744e1275778e78ca7a228d8d6660166a5453d3395",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20885,7 +20885,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "128f065d591cf7472981c9b3cc17759ec2feb86c5a2738bac904322cd19273c8",
+      "evaluation_sha256": "44b9c04acc2c81ff589cb64b307c10d392e19fae4c8f0669a6d9544028253f38",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -20941,7 +20941,7 @@
       "port_order": null,
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "8cd2b70503f69fc17370915e844bc88bd0dea8973d58dfff5294a63e8c4f0d0e",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -20991,7 +20991,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "f9d5f0c84d5fb826c094f20e7344007e689388b71f4872767153ced989ffa79f",
+      "evaluation_sha256": "7f38ffe28270669cd876853a9efe8d2a3bfb75037485bee79797b0f16e62c064",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21163,7 +21163,7 @@
       ],
       "provenance": {
         "board_sha256": "c9f231c76e9e9fc68ddfc0b91d79fdee5710eb5f50b884ec8e54df7a3c8169fe",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "b7bedd661abb6e60d302e2fb444da8ca65e80f572bf0f6233a9f0523c09e1349",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21232,7 +21232,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "cf8232e6caecfe0ae34f1b69ed3b8de5eca2bbd5f6263ad04011d001cff757cc",
+      "evaluation_sha256": "a122b08c760d776cc152ed1adaecbe631062ca0291cb14bc1451afb626016017",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21248,7 +21248,7 @@
       ],
       "provenance": {
         "board_sha256": "606096103cd7cfd43df25182b76d4bb3a5b0cefa462e819d62dc05970fb4c732",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "235d64c5f15a3812e04c108072fb06a426052e5ecf7da599f02ac112b5e3e142",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21298,7 +21298,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "4b9af0c56781a07595f8b08ba914e199fecbd55c8fddd39bb39e04b7dc350cb8",
+      "evaluation_sha256": "3a054fa0291f66164120580189b2fdfde3235f415bf85c7fb3e2cb4fde72d99f",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21470,7 +21470,7 @@
       ],
       "provenance": {
         "board_sha256": "7bc2a257ec83a24a9b265441e889a333eac1f0f3aba37b4cbc793d5d25b47e6f",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "053b4335b6aa0e2cb0daca7c36a7486a9c194821e05b6b35410a66dc284365db",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21534,7 +21534,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "c4eadd544e358b2b1ae8154f30b3a437c782c20fb17c206b513dc182380a9123",
+      "evaluation_sha256": "4c98e6f95edd71f44310e29e7334e540d9d125d2e9fc0417ce4cf075c0c4a0b4",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -21679,7 +21679,7 @@
       ],
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "608a489c6e59a970f22cfe9a067a5cf6423d22d6f532ae26b76f2b364c143348",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -21745,7 +21745,7 @@
         "signal_layer": "F.Cu",
         "type": "kicad"
       },
-      "evaluation_sha256": "299393bfac6db3cdfeaba8582287ff2e135cbe563ad0e2b49d04edf80d53c267",
+      "evaluation_sha256": "06cae871733ab8b0c1483e3693a8458b0f55c5b28d26b13f483483ea04fafb57",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -22153,7 +22153,7 @@
       ],
       "provenance": {
         "board_sha256": "f432130658fe327de4d48ec257eacc7d1ca6736ae25682eaf5162d95d41f4421",
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "ab4e2db850a1b8e3bb8bb8341fab4d9f26af435740feabc075945bb52780f10e",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -22217,7 +22217,7 @@
         "signal_layer": null,
         "type": "explicit"
       },
-      "evaluation_sha256": "e01b75d86a1f1995da558c73778c9d2a57be5f632aff1120c271476c03a496ea",
+      "evaluation_sha256": "bf2b1ae2f8728eb00bfd13813e8fc4e6d6098c1b650c4763a797deda4f85ce1c",
       "family": "coupling",
       "format": "pcbphys.stream.result/1",
       "hardware_validation": "not_established",
@@ -22454,7 +22454,7 @@
       ],
       "provenance": {
         "board_sha256": null,
-        "code_sha256": "4e3d0fd5faad817be24a9a2487641afb941d99d2ec8cc941374dcc218af255be",
+        "code_sha256": "89294c865a260d4b9dea87960f1c91c88d02b5d57b183f256bb58e3351fd3db7",
         "input_sha256": "58d51740c424b9c0f8b1ffccc1eb6134f91c9281bd2aa744192f7c00a5e1e206",
         "local_check_hz": null,
         "numpy": "2.3.5",
@@ -22711,32 +22711,32 @@
   },
   "timing": {
     "board_four_port": {
-      "median_ms": 14.00625,
-      "p95_ms": 16.956014999999997
+      "median_ms": 17.98555,
+      "p95_ms": 22.128899999999994
     },
     "change_overlap": {
-      "median_ms": 0.9177500000000001,
-      "p95_ms": 1.0234949999999996
+      "median_ms": 1.1083500000000002,
+      "p95_ms": 1.67605
     },
     "change_overlap_coated_four_port": {
-      "median_ms": 6.65715,
-      "p95_ms": 7.564399999999999
+      "median_ms": 8.513950000000001,
+      "p95_ms": 12.234485
     },
     "change_overlap_four_port": {
-      "median_ms": 6.5649,
-      "p95_ms": 7.0071
+      "median_ms": 10.586,
+      "p95_ms": 17.78181
     },
     "new_section": {
-      "median_ms": 54.77945,
-      "p95_ms": 60.269445
+      "median_ms": 69.66975,
+      "p95_ms": 81.21222499999998
     },
     "new_section_coated_four_port": {
-      "median_ms": 189.02429999999998,
-      "p95_ms": 244.26845
+      "median_ms": 236.64575,
+      "p95_ms": 289.32271499999996
     },
     "new_section_four_port": {
-      "median_ms": 59.68705,
-      "p95_ms": 64.96262999999999
+      "median_ms": 74.66345,
+      "p95_ms": 82.34586499999999
     }
   },
   "version": "0.6.0",

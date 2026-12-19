@@ -12,6 +12,7 @@ from typing import Literal, Self
 import numpy as np
 from pydantic import Field, model_validator
 
+from ..core import current
 from ..schema import Name, Positive, Spec
 from ..si.analysis import Model
 from ..si.board import UnsupportedBoard
@@ -104,6 +105,8 @@ def budget(value, observed, limit):
 
 
 def read_window(t, wave, mesh, extent, period, window):
+    if (core := current()) is not None:
+        return core.signal.read_window(t, wave, mesh, extent, period, window)
     knots = clip(t, window)
     main = np.interp(knots, t, wave)
     stats = values(knots, main)
@@ -136,16 +139,23 @@ def read_window(t, wave, mesh, extent, period, window):
     }
 
 
-def traces(model: Model, quality):
+def traces(model: Model, quality, signals=None):
     """Three line solutions on a common time base, V per specified incident step."""
     if not quality["passed"] or model.job.victim is None:
         raise ValueError("Sampling needs an accepted loaded SI analysis")
     edge = model.job.edge
     grid = time_grid(edge, float(model.delays.max()))
-    signals = [
-        waveforms(lines, model.job, grid, check_wrap=False)[0][-2:] * edge.incident_v
-        for lines in (model.lines, model.coarse, model.small_domain)
-    ]
+    if signals is None:
+        signals = [
+            waveforms(lines, model.job, grid, check_wrap=False, lane=lane)[0][-2:] * edge.incident_v
+            for lines, lane in zip(
+                (model.lines, model.coarse, model.small_domain),
+                ("step", "step_mesh", "step_extent"),
+                strict=True,
+            )
+        ]
+    if len(signals) != 3 or any(v.shape != (2, len(grid.times_ps)) for v in signals):
+        raise ArithmeticError("Incomplete time-domain sensitivity variants")
     period = quality["time"]["wrap_change_abs"] * edge.incident_v
     return grid.times_ps, signals, period
 

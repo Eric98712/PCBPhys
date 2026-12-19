@@ -563,6 +563,21 @@
     "Rejected": {
       "additionalProperties": false,
       "properties": {
+        "backend": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backend"
+        },
         "candidate_evaluated": {
           "title": "Candidate Evaluated",
           "type": "boolean"
@@ -879,6 +894,21 @@
     "Verdict": {
       "additionalProperties": false,
       "properties": {
+        "backend": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^\\S(?:.*\\S)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Backend"
+        },
         "candidate_evaluated": {
           "const": true,
           "title": "Candidate Evaluated",

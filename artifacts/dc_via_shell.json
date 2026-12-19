@@ -99,7 +99,7 @@
     }
   ],
   "provenance": {
-    "code_sha256": "f257f33b1bf88255e58bb2e84ed36eaa1f11c44636041b9cd36e6d6427ae2da6",
+    "code_sha256": "bad086a29020ca742dd8dc587786b53641b396e86315597d019955b2e42bb91e",
     "geometry_sha256": "88121b3877e2f68aece483ad0ff553f0e0b3b5f5dbbfaaf5c8ca2367789b8a93",
     "geos": "3.14.1",
     "input_sha256": "bff4563caf673e767ff2838a390f885387e66860fae94bf4200ab1a03dd7ab3e",
@@ -264,7 +264,7 @@
       "reason": "requires_one_sheet_with_edge_electrodes"
     }
   },
-  "result_sha256": "58a659631fd8bf1a4e709f9352e82708f044cdee09f0dbc93541e63c3f790d90",
+  "result_sha256": "90acc2c4bd13e04450c0163b74d92c228a31e3f00bb575a053f7c6f39fcb118d",
   "scope": "isothermal_ohmic_dc",
   "specification": {
     "cases": [

@@ -9,6 +9,7 @@ from contextlib import nullcontext
 from pathlib import Path
 
 from ...contract import decode
+from ...core import run_cli
 from .. import METRICS
 from . import REQUEST, RESPONSE, CandidateStudy, run
 
@@ -31,7 +32,10 @@ def main(argv=None):
     parser.add_argument(
         "--add-film", action="append", nargs=3, default=[], metavar=("THICKNESS_MM", "ER", "SOURCE")
     )
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run)
+
+
+def _run(args, parser):
     if args.schema:
         if args.resolution is not None:
             parser.error("Use --schema alone")

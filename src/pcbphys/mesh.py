@@ -19,6 +19,9 @@ class LayerMesh:
     triangles: np.ndarray
     triangle_nets: np.ndarray
     region_triangles: dict[str, np.ndarray]
+    # Minimum admission budget including intermediate guards, not just the
+    # final number of nodes. Rechecked when a layer mesh is reused.
+    required_nodes: int = 0
 
 
 class _BadMesh(ValueError):
@@ -83,16 +86,23 @@ def _islands(copper, regions):
     return zip(nets, polygons, contacts)
 
 
-def _budget(n: float, limit: int) -> None:
-    if n > limit:
-        raise ValueError("Mesh exceeds max_nodes. Increase max_edge_mm or the node budget")
+@dataclass
+class _Budget:
+    limit: int
+    consumed: int = 0
+    required: int = 0
+
+    def check(self, n: float) -> None:
+        if n > self.limit - self.consumed:
+            raise ValueError("Mesh exceeds max_nodes. Increase max_edge_mm or the node budget")
+        self.required = max(self.required, self.consumed + math.ceil(n))
 
 
 def _strip_cuts(points, axis, step, limit):
     """Choose nearly regular cuts while avoiding vertices and tiny slivers."""
     levels = np.unique(points[:, axis])
     span = levels[-1] - levels[0]
-    _budget(span / step, limit)
+    limit.check(span / step)
     intervals = math.ceil(span / step)
     centers = np.linspace(levels[0], levels[-1], intervals + 1)[1:-1]
     width = span / intervals
@@ -154,8 +164,8 @@ def _faces(plate, contacts, edge, limit, grid):
     lines = shp.get_parts(overlay)
     # A planar triangulation on N vertices has fewer than 3N distinct edges.
     # Bound allocations before GEOS can generate a very dense subdivision.
-    _budget(shp.length(lines).sum() / step / 3, limit)
-    _budget((shp.get_num_coordinates(lines).sum() - len(lines)) / 3, limit)
+    limit.check(shp.length(lines).sum() / step / 3)
+    limit.check((shp.get_num_coordinates(lines).sum() - len(lines)) / 3)
     cells = shp.get_parts(shp.polygonize(shp.segmentize(lines, step * (1 + 1e-12))))
     interior = shp.point_on_surface(cells)
     keep = shp.contains(plate, interior)
@@ -175,7 +185,7 @@ def _refine(xy, triangles, owners, edge, limit):
         pairs = np.column_stack((triangles[split], ends[split]))
         pairs.sort(axis=1)
         pairs, ids = np.unique(pairs, axis=0, return_inverse=True)
-        _budget(len(xy) + len(pairs), limit)
+        limit.check(len(xy) + len(pairs))
         mid = np.full_like(triangles, -1)
         mid[split] = len(xy) + ids.ravel()
         xy = np.vstack((xy, xy[pairs].mean(axis=1)))
@@ -235,7 +245,7 @@ def _mesh_island(plate, contacts, edge, limit, grid):
         raise _BadMesh("Constrained triangulation failed")
     coords = shp.get_coordinates(parts).reshape(-1, 4, 2)[:, :3]
     xy, indices = np.unique(coords.reshape(-1, 2), axis=0, return_inverse=True)
-    _budget(len(xy), limit)
+    limit.check(len(xy))
     xy, triangles, owners = _refine(xy, indices.reshape(-1, 3), owners, edge, limit)
     areas = _validate(xy, triangles, plate)
 
@@ -277,10 +287,11 @@ def mesh_layer(
     points, cells, labels = [], [], []
     groups = {name: [] for name in regions}
     n, m = 0, 0
+    limit = _Budget(int(max_nodes))
     try:
         for net, plate, contacts in _islands(copper, regions):
-            limit = int(max_nodes) - n
-            _budget(max(3, plate.area / edge / edge), limit)
+            limit.consumed = n
+            limit.check(max(3, plate.area / edge / edge))
             # Two coincident edges clipped separately may differ by an ulp.
             # A vertex can lie on a rounding-cell boundary, so try more than
             # one grid. Only the overlay on this island may be snap-rounded.
@@ -306,4 +317,5 @@ def mesh_layer(
         np.vstack(cells) if cells else np.empty((0, 3), dtype=np.intp),
         np.concatenate(labels) if labels else np.empty(0, dtype=str),
         {name: np.sort(np.concatenate(groups[name])) for name in sorted(groups)},
+        limit.required,
     )

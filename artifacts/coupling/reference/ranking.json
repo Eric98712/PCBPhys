@@ -1,5 +1,5 @@
 {
-  "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+  "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
   "fields_sha256": "b0da950def7038460114681a474ed1b8af9d99eadc8abff6afe3f7d72e1f1d4c",
   "format": "pcbphys.feedback.reference/1",
   "hardware_validation": "not_established",
@@ -83,7 +83,7 @@
       "points": 961
     }
   ],
-  "result_sha256": "6b6f405e910a79518bd8d44aa9cad60eba2428e1f48877d1005cc14395dd4daa",
+  "result_sha256": "089b3f2188693849a57e40d36c4ae447285ad65cd9c9499f5b5b5b1b4f9bc015",
   "reversal": [
     {
       "comparison": {
@@ -129,7 +129,7 @@
           }
         },
         "candidate_input_sha256": "a6db4658a26eab52bc66740dca9b084a3adf95ab4baf5e77127a4e80f578ae9b",
-        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
         "conditions": {
           "coating": null,
           "format": "pcbphys.coupling/1",
@@ -171,7 +171,7 @@
             "scenario_reversal"
           ]
         },
-        "result_sha256": "cb0dd9d27c76eca79efdd035d2e7292a28aa08fd2bd3cbcb7cc40961cb9da56a",
+        "result_sha256": "88ef4ff5b2947731417aa34147c26e70bf39a10b9b94d06ad41b40e7fe95825e",
         "scenarios": [
           {
             "baseline": {
@@ -210,8 +210,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "a8324120f11175651b89ed4b9c00d059ca0af9cea97f864c2cae2976d89b7d8b",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "d632f42f4d3e3bb3b351fc64858b45cc02af7bd6903e1e1de85c7f0a51113e95",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -250,8 +250,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "02b1e6a77e58e31d0d0abf13bf452981ba9b2e2f2f7008d9f60aaa495788e645",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "a46467ef051cf21c8e97ae29c37dad116e28240abdeff1baafb4dfa524d2524c",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -304,8 +304,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "a02c7fb3294bb083f7924e0df4ef9123b465dd703ba09970b685d952a72b1c8e",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "55ac7e1e475c9251617170488ca6ffdb35649ba2649bd7bfe5af2b6e204f3050",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -349,8 +349,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "5e5fa808b80c0985467e059e45cfebabebdc0980385aeb6c119c4a78909bc9fa",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "634425a24fdb36cfa247c519701b0bb862c2fc7ccc1fec61b73ddcd62224fb48",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -418,7 +418,7 @@
           }
         },
         "candidate_input_sha256": "38399e72329f604881c5f1de3b314dadc2856344a7543588d87873cb6a54ba46",
-        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
         "conditions": {
           "coating": null,
           "format": "pcbphys.coupling/1",
@@ -460,7 +460,7 @@
             "scenario_reversal"
           ]
         },
-        "result_sha256": "c9b8e4bb29d8d21dd19e485c39584cf9e3866cd29e06dde6ba8d4f0f7031d346",
+        "result_sha256": "1119804ec90c90d95671b54f24c6215cc5966d30a26cc5c2e64e1c3cdbd941db",
         "scenarios": [
           {
             "baseline": {
@@ -499,8 +499,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "a73efc804fec8fd853a49e9192fe2a6800c04dd9c17d8f9dff88504c640667af",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "27733b875bc99b0e27b2e8885c374780fbe095655d840538f02aff06b3598272",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -539,8 +539,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "003146a634aa5a473f9a8f7c33bfcae553f0d931bfdf035541668cd7760d3d8a",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "85602839f68a6adb94d927c9bd58e65137c8a4e39de19ee17d0ce936d8ebdd40",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -593,8 +593,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "1126a03f5c0260d2ab49b7d27f20f167dced189f293f3dba9932def491c7a6fa",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "b0df5ec7b62c932b8f3189f49d9140f50e88cae9ff1f1b846b926ce8ebe73130",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -638,8 +638,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "cd20139f31c258d912bced94e9a14ed138debfef0bfde66a82640effa160dc4e",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "956a827b3b8b2f90182eb65672ad1396a6f3ceb199bc4d1f6215f30c65de901f",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -707,7 +707,7 @@
           }
         },
         "candidate_input_sha256": "be98db1f6af24b2b61f55f3344bd18f70d7678b66e7fa62fdca0d761730308df",
-        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
         "conditions": {
           "coating": null,
           "format": "pcbphys.coupling/1",
@@ -749,7 +749,7 @@
             "scenario_reversal"
           ]
         },
-        "result_sha256": "c027d46e189e72e04afc1e93b34ac4b43d5ab9cf6daa411b2b09ab8854b1a1ac",
+        "result_sha256": "a5bffe571724446c49ef2e81b752aababe8da9209dd06974ec4ae9ed6951a0e4",
         "scenarios": [
           {
             "baseline": {
@@ -788,8 +788,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "ca1e560cf1b86f29c5e690119a96f2abd2516ba3dce5a4e2eecf29b512cc7b34",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "cacc19e7dbf20d300d19823cd18413233b31989b10cbc6aa3ec5644764b497bb",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -828,8 +828,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "04a09e1fba1e50e4717efb17907591eb13f46ae8a1eda45ea990c614ba241f3d",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "592b0d3d1a0261a1f97199a498abef34f753592a139b52a9d6244924cf2b5277",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -882,8 +882,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "201cfb5b97ebcaef3627b0f7db451c4a57fbc81b980957efbc724c77c6cf7bf2",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "679beefbfcfdcf48bb4eede2b9868f5393335dd35d32c01dd075a2c1d2b7b4e5",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -927,8 +927,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "6864ceb5c440fdec41dbe7b672d6587e4068aa2cdb4bf80c57a421f3e56b15c5",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "384c648822f1ee140c4c1b70fcc3f5c98381548ecc49826f573d10e6130d351b",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -996,7 +996,7 @@
           }
         },
         "candidate_input_sha256": "a47c93cb235b3fab32df28d6c468e9c869b8c041d89b09e6ddfad4960ea25427",
-        "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+        "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
         "conditions": {
           "coating": null,
           "format": "pcbphys.coupling/1",
@@ -1038,7 +1038,7 @@
             "scenario_reversal"
           ]
         },
-        "result_sha256": "51da8a238f235f691af11765a3be1cba18793f2d3f9cc2f11d6f1a8378bb174b",
+        "result_sha256": "509631fd47118cf81bb816dadfeedb462986fa432ab4257478950b0e1a142f00",
         "scenarios": [
           {
             "baseline": {
@@ -1077,8 +1077,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "cb60f6cd0f3c4d97e065ef4c39f129720f595a07f6c54f0cddcb1172074fd615",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "d33c0390244daf39f45acaac10a589c605c4eeb64a11f32b99af307cd1632d41",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -1117,8 +1117,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "1ac12b503e4678f0fcc9e8fea37151f2d51d171d3294a6d4aaa57b615c49c497",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "dd1311d8564c580d58ac4b9b8621345ba8150618e4fa10ab74ce527b064bdb7e",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -1171,8 +1171,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "21d4b9306f5953895a59c8e71f26a8f6458794f350e8ff9c4f0378b39340d74c",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "be6f7882bf8a759882ad0f6337c23f5ab1b4126763712b36d28b057567481a75",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "candidate": {
@@ -1216,8 +1216,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "b57d0f9044297f67d51da1ab1b9a379716f120b7d342030934b74405dfd1c3a9",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "a7ec06f0e9890083893c328a0af9b919dccc83f9dc4a7dad0446eb2c60217463",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "change": {
@@ -1287,7 +1287,7 @@
       }
     },
     "candidate_input_sha256": "053b4335b6aa0e2cb0daca7c36a7486a9c194821e05b6b35410a66dc284365db",
-    "code_sha256": "e3b07b38e75d3752ab4779faf5403b0c6d5fd1b11b46a5aeae609a6305967c27",
+    "code_sha256": "0f714f7d5bea2652c213bb06bfb71a2b4f2678f1db2c5600055fd03fc599f985",
     "conditions": {
       "coating": null,
       "format": "pcbphys.coupling/1",
@@ -1332,7 +1332,7 @@
       "passed": true,
       "reasons": []
     },
-    "result_sha256": "35c1dfbc0f03294208e5f2e4cce42a238f475dcc47842e8f891343f2555b58b8",
+    "result_sha256": "c4641638f3abe16682ff1e64a368ef143f87a4cf7d2fb5efbb02e2b0c08f9d3d",
     "scenarios": [
       {
         "baseline": {
@@ -1387,8 +1387,8 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
         "candidate": {
@@ -1443,8 +1443,8 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
         "change": {
@@ -1513,8 +1513,8 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "8035ba5862dafd4e0fb094a17f318566e47a638163b00596520cd0132fd7fb3d",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "3fc9193d4ae47075597493a8eb6e955ad59f921a87dc7ab982323031a2bdb4a4",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
         "candidate": {
@@ -1574,8 +1574,8 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "9e37aa90013328f864a1f747c47590c5d80f725096233129d34395204dbaa44e",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "5ce79b262329aaf22f0cadce825569205775dd810616c5714f048d6730073491",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
         "change": {

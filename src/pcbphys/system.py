@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
+from typing import TYPE_CHECKING
 
 import numpy as np
 from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import splu
 
+from .core import current
 from .discretize import Domain
 from .geometry import Board
 from .wall import Wall
+
+if TYPE_CHECKING:
+    from .dc_native import DcKernel
 
 # Integral over a P1 element of [N1,N2,N3,-1]^T [N1,N2,N3,-1], divided by area.
 _MASS = np.array([[2, 1, 1, -4], [1, 2, 1, -4], [1, 1, 2, -4], [-4, -4, -4, 12]], dtype=float) / 12
@@ -46,9 +51,12 @@ class Solution:
     checks: dict
     stats: dict
     warnings: list[str]
+    native: DcKernel | None = field(default=None, repr=False, compare=False)
 
     def fields(self, currents_a: np.ndarray) -> dict[str, np.ndarray]:
         """Return potentials (one arbitrary datum per island) and element fields."""
+        if self.native is not None:
+            return self.native.fields(self, currents_a)
         d = self.domain
         voltage = (self.x @ currents_a)[d.dof]
         local = voltage[d.triangles]
@@ -248,6 +256,9 @@ def solve_system(board: Board, d: Domain) -> Solution:
     job = board.job
     warnings = []
     links = _links(board, d)
+    backend = current()
+    if backend is not None:
+        return backend.dc.solve(board, d, links)
     g, count, comp = _assemble(board, d, links)
     b, active = _functionals(job.ports, d, comp, "port")
     c, observed = _functionals(job.observations, d, comp, "observation")

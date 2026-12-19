@@ -15,6 +15,7 @@ from scipy.constants import c
 
 from .. import __version__
 from ..contract import digest
+from ..core import current, provenance
 from ..evaluate import _code_hash
 from .board import UnsupportedBoard, extract_board
 from .network import Line, inspect_network, line_from_section, modal_network, rlgc, single_ended
@@ -25,6 +26,11 @@ from .time import time_grid, time_report, wave_metrics, waveforms
 
 def si_code_hash() -> str:
     """Include shared KiCad and contract code; keep DC-only provenance independent of SI."""
+    core = current()
+    return _hash_si() if core is None else core.snapshot("si", _hash_si)
+
+
+def _hash_si() -> str:
     sha = hashlib.sha256(_code_hash().encode())
     for path in sorted(Path(__file__).parent.glob("*.py")):
         sha.update(path.name.encode())
@@ -32,8 +38,7 @@ def si_code_hash() -> str:
     return sha.hexdigest()
 
 
-@lru_cache(maxsize=256)
-def _cached(
+def _extract_section(
     kind, width, gap, height, copper, er, resolution, extent, lower=(), upper=(), wall=None
 ) -> Section:
     field = extract(
@@ -54,6 +59,22 @@ def _cached(
     return field
 
 
+_reference_sections = lru_cache(maxsize=256)(_extract_section)
+
+
+def _section_cache():
+    core = current()
+    return _reference_sections if core is None else core.symmetric
+
+
+def _cached(*args, **kwargs):
+    return _section_cache()(*args, **kwargs)
+
+
+_cached.cache_clear = lambda: _section_cache().cache_clear()
+_cached.cache_info = lambda: _section_cache().cache_info()
+
+
 @dataclass(frozen=True)
 class Geometry:
     segments: list[Segment]
@@ -63,6 +84,14 @@ class Geometry:
 def geometry(job: SiTask, base_dir: str | Path) -> Geometry:
     if job.segments:
         return Geometry(job.segments, {"type": "explicit", "assumption": "unbroken_infinite_reference"})
+    if (core := current()) is not None:
+        return core.geometry.window(
+            "si", job, Path(base_dir) / job.kicad.path, lambda: _board_geometry(job, base_dir)
+        )
+    return _board_geometry(job, base_dir)
+
+
+def _board_geometry(job: SiTask, base_dir: str | Path) -> Geometry:
     k = job.kicad
     if job.stackup == "from_board":
         from .multilayer import extract_layers
@@ -298,7 +327,10 @@ def _basic_checks(model: Model, grid):
     return quality, notes
 
 
-def analyze(model: Model, *, full: bool) -> dict:
+def analyze(model: Model, *, full: bool, capture: list | None = None) -> dict:
+    """Optionally retain just the three screened victim traces, in incident volts."""
+    if capture is not None and (capture or model.job.victim is None):
+        raise ValueError("A capture requires an empty list and a loaded victim")
     job = model.job
     cfg = job.settings
     delay = float(model.delays.max())
@@ -324,7 +356,7 @@ def analyze(model: Model, *, full: bool) -> dict:
         max(np.max(abs(line.z_ohm - job.reference_ohm)) for line in model.lines)
     )
     # Measure peak sensitivity to interleaved frequency samples.
-    mid = modal_network(model.lines, (f[1:] + f[:-1]) / 2, job.reference_ohm, job.loss)
+    mid = modal_network(model.lines, (f[1:] + f[:-1]) / 2, job.reference_ohm, job.loss, lane="mid")
     ms = single_ended(mid)
     if (
         np.min(np.abs(ms[:, job.lines, 0])) < 1e-15 or np.min(abs(mid[1])) < 1e-15
@@ -343,6 +375,8 @@ def analyze(model: Model, *, full: bool) -> dict:
         reasons.append("frequency_midpoint_change")
     if grid:
         waves, td = waveforms(model.lines, job, grid, check_wrap=True)
+        if capture is not None:
+            capture.append(waves[-2:] * job.edge.incident_v)
         quality["time"] = td
         metrics.update(wave_metrics(waves, job.edge))
         if td["wrap_change_abs"] > cfg.step_atol:
@@ -369,7 +403,7 @@ def analyze(model: Model, *, full: bool) -> dict:
             reasons.append("tdr_transform_out_of_range")
     variations = {k: max(0.0, half_metrics.get(k, v) - v) for k, v in metrics.items()}
     for label, other in (("mesh", model.coarse), ("extent", model.small_domain)):
-        alt = modal_network(other, f, job.reference_ohm, job.loss)
+        alt = modal_network(other, f, job.reference_ohm, job.loss, lane=label)
         sa = single_ended(alt)
         err = float(np.max(abs(sa - s)))
         quality[label + "_s_change_abs"] = err
@@ -383,7 +417,9 @@ def analyze(model: Model, *, full: bool) -> dict:
             max(np.max(abs(line.z_ohm - job.reference_ohm)) for line in other)
         )
         if grid:
-            w, _ = waveforms(other, job, grid, check_wrap=False)
+            w, _ = waveforms(other, job, grid, check_wrap=False, lane="step_" + label)
+            if capture is not None:
+                capture.append(w[-2:] * job.edge.incident_v)
             diff = float(np.max(abs(waves - w)))
             quality["time"][label + "_step_change_abs"] = diff
             if diff > cfg.step_atol:
@@ -408,6 +444,8 @@ def analyze(model: Model, *, full: bool) -> dict:
         for key, change in sensitivity.items():
             variations[key] += td["wrap_change_abs"] * (job.edge.incident_v if key.endswith("_v") else 1)
             variations[key] += change
+    if reasons and capture is not None:
+        capture.clear()
     entry = {
         "status": "abstain" if reasons else "ok",
         "quality": {**quality, "passed": not reasons, "reasons": reasons},
@@ -448,6 +486,7 @@ def finalize(data: dict, job: SiTask, kind: str, code: str | None = None) -> dic
         "scope": "quasi_tem_passive_symmetric",
         "hardware_validation": "not_established",
         "provenance": {
+            **provenance(),
             "version": __version__,
             "code_sha256": code or si_code_hash(),
             "input_sha256": digest(job.model_dump()),

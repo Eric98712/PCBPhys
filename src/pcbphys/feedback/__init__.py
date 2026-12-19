@@ -12,6 +12,7 @@ from math import hypot, isclose
 from pathlib import Path
 
 from ..contract import digest
+from ..core import backend, current, provenance
 from ..coupling import CouplingTask, solve
 from ..coupling import code_hash as coupling_hash
 from ..coupling.schema import Coating
@@ -21,6 +22,11 @@ METRICS = (*STATIC, "next", "fext")
 
 
 def code_hash():
+    core = current()
+    return _source_hash() if core is None else core.snapshot("feedback", _source_hash)
+
+
+def _source_hash():
     h = sha256(coupling_hash().encode())
     for file in sorted(Path(__file__).parent.glob("*.py")):
         h.update(file.name.encode())
@@ -161,6 +167,7 @@ class CouplingStudy:
             raise ValueError("Repeated coating parameters")
         if extra and job.coating is not None:
             raise ValueError("Use an uncoated starting point for additional coating scenarios")
+        self._core = current()
         self._allow = allow_length_change
         self._metric = metric
         self._folder = Path(base_dir).resolve()
@@ -171,6 +178,10 @@ class CouplingStudy:
 
     def evaluate(self, candidate, *, base_dir=None):
         """Return signed candidate-minus-baseline changes. Fail closed on incomparable inputs."""
+        with backend(self._core):
+            return self._evaluate(candidate, base_dir)
+
+    def _evaluate(self, candidate, base_dir):
         job = _task(candidate)
         other = _conditions(job)
         reasons = [k + "_mismatch" for k in self._fixed if self._fixed[k] != other[k]]
@@ -206,6 +217,7 @@ class CouplingStudy:
                 }
         data = {
             "format": "pcbphys.coupling.comparison/1",
+            **provenance(),
             "status": "ok" if metrics else "abstain",
             "metric": self._metric,
             "units": {"integrated_cm_pf": "pF", "integrated_lm_nh": "nH"}.get(self._metric, "1"),

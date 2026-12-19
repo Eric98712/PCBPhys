@@ -6,7 +6,7 @@
 
 PCBPhys 读取支持的嘉立创 EDA 专业版、KiCad 工程或显式几何，返回带单位的结果、超标位置和适用条件。可用 Python 或逐行 JSON 接入 AI 设计循环。**只读原板，标记保存在独立报告中。** 模型无法给出可靠结论时返回 `abstain` 和原因。
 
-**开发版 · #嘉立创EDA AI生态热身赛**　[打开离线演示](artifacts/review/index.html) · [PDN 截图](artifacts/review/plane.png) · [五板复算](docs/jlceda.md) · [C++17 性能](docs/native.md)
+**开发版 · #嘉立创EDA AI生态热身赛**　[打开离线演示](artifacts/review/index.html) · [PDN 截图](artifacts/review/plane.png) · [五板复算](docs/jlceda.md) · [统一 C++17 求解器与性能](docs/native-core.md)
 
 ![四层试板的接收端眼图与超标位置。中段为 78.33 Ω，右端红圈是眼高观测点。](artifacts/review/step.png)
 
@@ -87,21 +87,23 @@ python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examp
 | 器件参数缺失 | [`pcbphys.loads`](docs/loads.md) 复用四端口，比较同一未知并联 RC 或无源单端负载下的两版传递 |
 | 批量任务与独立数据 | [`pcbphys.stream`](docs/stream.md) 混合评测多类任务，用 [`pcbphys.s4p`](docs/s4p.md) 对照外部四端口数据 |
 
+## 用一个 C++17 库评测连续改版
+
+固定叠层与材料，只改某一段的宽度或长度，可以复用其余截面和通道。只移动采样窗时，直接读取已通过检查的三组波形。改动板文件后，按内容重新核对网络、参考面和几何。结果仍会标出缺口、超标段或观测点。
+
+已安装项目和 C++17 编译器后，在源码根目录运行。第一条允许下载并校验 Eigen 3.4.0 头文件。有本地副本时改用 `--eigen DIR`。下例按 Windows 编写，其他平台使用构建输出的库路径。
+
+~~~sh
+python tools/build_core.py --fetch-eigen
+python -m pcbphys.stream --core build/core/pcbphys_core.dll --root examples --input examples/sampling-windows.jsonl --stats
+~~~
+
+[统一入口与计时](docs/native-core.md)覆盖直流稀疏有限元、二维截面、RLGC、传输线级联、阶跃、TDR、串扰、未知端接和模拟采样。省略 `--core` 可用 Python 参考实现。另有[直接调用 C++](native/core/examples/line.cpp)的示例。原始记录按[通道](artifacts/core/signal.json)、[截面](artifacts/core/field.json)、[负载](artifacts/core/loads.json)、[直流](artifacts/core/dc.json)分开。进程内计时不包含传输，原有常驻进程的[几何](artifacts/coupling/candidates-timing.json)与[负载](artifacts/coupling/loads-timing.json)记录另计往返开销。
+
 ## 速度与可信度
 
-在 Windows 11、i5-12490F、Python 3.13.9、线性代数库单线程下，常驻进程逐条收发。以下为本机中位往返时间，不含启动与基准建模。前三项每组 32 个不同候选、61 个频点。第四项固定两版，仅更换接收端条件，共 100 次、161 个频点。
-
-| 改动 | 中位时间 |
-| --- | ---: |
-| 移动平行段，复用截面 | 8.20 ms |
-| 改净距，重算截面 | 63.13 ms |
-| 改净距并检查连续 RC 范围 | 73.67 ms |
-| 仅修改接收端电容范围 | 1.77 ms |
-
-同时检查裸铜和假设阻焊、将截面分辨率加倍并比较 RC 时，中位数为 957.26 ms。[几何计时](artifacts/coupling/candidates-timing.json) · [负载计时](artifacts/coupling/loads-timing.json)
-
-- **C++17 眼图与 S 参数**　[原生 SI 内核](docs/native-si.md)从已提取的截面参数计算多段传输线、二端口或四端口响应及完整 PRBS7 波形。四组试样的通道计算提速 2.25–3.37 倍。嘉立创四层板上，61 次变码率请求的[往返中位数](docs/review.md)从 9.53 ms 降到 5.89 ms。首次评测仍需 Python 提取几何和求解二维截面。
-- **C++17 自适应扫频**　[六组 PDN 测试](docs/native.md)在复用几何时，相对 NumPy 的中位加速为 2.04–7.20 倍。五端口 587 点的摘要评测从 7.01 ms 降到 2.21 ms，每次重建几何为 9.72 → 4.27 ms。另一块嘉立创试板的[读板、求解和 JSON 往返](docs/review.md)为 10.83 → 5.60 ms。
+- **眼图与 S 参数**　[通道计算](docs/native-si.md)从截面参数得到二端口或四端口响应及完整 PRBS7 波形。使用统一库时，首次截面的二维场解也由 C++ 完成。[嘉立创往返计时](docs/review.md)包含读板、求解与 JSON 传输。
+- **自适应扫频**　[六组 PDN 测试](docs/native.md)分别记录复用与重建几何的开销。五端口 587 点的摘要评测从 7.84 ms 降到 2.27 ms，每次重建几何为 10.62 → 4.55 ms。
 - **独立 C++ 求解**　[`pcbphys::sweep`](native/pdn/adaptive.hpp) 无需 Python 即可从几何、材料和支路参数得到峰值、超标频段和观测坐标。[100 个合成任务](artifacts/pdn/adaptive.json)的判定与 NumPy 一致，共核对 106,258 次逐点判限和 125 个标记。[独立程序](artifacts/pdn/standalone.json)还比较了九组电容和安装电感假设。上述对照尚未覆盖实板测量。
 - **适用范围**　已覆盖两层、四层和六层试样。直流模型假设等温欧姆导电。眼图采用连续参考面上的直线准 TEM 通道和匹配端接，未包含真实收发器、随机抖动或协议合规判定。PDN 限于完整重合的相邻矩形平面对和显式端接。嘉立创适配器目前面向受控试样，不能直接求解带复杂封装、过孔和任意铺铜的整板。
 - **新模型复核**　[眼图与 ngspice 对照](docs/eye.md)共用提取出的传输线参数，最细档三例波形逐点最大差 19.05 µV。[PDN 与独立有限体积网格对照](docs/pdn-reference.md)包含 490 个复阻抗值，最大相对差约 0.0635%。两项均未做对应实板测量。

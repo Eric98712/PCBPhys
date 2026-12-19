@@ -1,27 +1,32 @@
 {
-  "accepted": 0,
-  "blocked_candidates": {
-    "obstacle": 16,
-    "reference_obstructed": 34,
-    "short_overlap": 56
-  },
-  "blocked_examples": [],
-  "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
-  "eligible": 0,
-  "evaluated": 0,
   "format": "pcbphys.native-windows.result/1",
+  "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
   "hardware_validation": "not_established",
+  "selection": "longest_clear_subwindow",
+  "whole_route_evaluated": false,
   "input": {
-    "inset": null,
-    "layer": "In2.Cu",
-    "limit": 100,
-    "minimum": 2.0,
-    "mode": "both",
-    "nets": [],
     "reference": "GND",
-    "side_er": 4.45,
+    "limit": 100,
     "stop_hz": 1000000000.0,
-    "uuids": []
+    "mode": "both",
+    "layer": "In2.Cu",
+    "nets": [],
+    "uuids": [],
+    "minimum": 2.0,
+    "inset": null,
+    "side_er": 4.45
+  },
+  "provenance": {
+    "files": {
+      ".kicad_pcb": "af069126f4b955fb6f59ae98ce755aa970730dd3612925a9bc5bde1950a9f893",
+      ".kicad_pro": "13711c722ab1bc3a094ddec202bd3e5214f1a80e45184f2b9edf1a769f93def1"
+    },
+    "native": "10.0.8",
+    "native_messages": [],
+    "has_physical_text": false,
+    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
+    "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
+    "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60"
   },
   "layers": [
     "F.Cu",
@@ -31,23 +36,18 @@
     "In4.Cu",
     "B.Cu"
   ],
-  "provenance": {
-    "adapter_sha256": "9e65ecab6e517351757324b43f64c2def101d886dc57561b957669a5cf5983e3",
-    "capture_sha256": "a7cd8bbe618886d14b3d407790387ca647b8bd33a338c3474653e81a9aea3e60",
-    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
-    "files": {
-      ".kicad_pcb": "af069126f4b955fb6f59ae98ce755aa970730dd3612925a9bc5bde1950a9f893",
-      ".kicad_pro": "13711c722ab1bc3a094ddec202bd3e5214f1a80e45184f2b9edf1a769f93def1"
-    },
-    "has_physical_text": false,
-    "native": "10.0.8",
-    "native_messages": []
-  },
-  "result_sha256": "a68dd5a3c78c06bdf0dca0663cbbeb93e706dfb538de284f87afa7f338b9c78f",
-  "scope": "Selected straight windows only. No whole-net score, DRC approval, via launch, loss or solder mask.",
-  "selection": "longest_clear_subwindow",
   "stackup_sha256": "467d8f4ecfc0516842e0cf928af70915c03de35eedaac1867931ee9184cbddc8",
+  "clearance": "Each side and end at least 5 x larger dielectric gap. Both saved and native in-memory refill must agree on admissibility.",
+  "eligible": 0,
+  "blocked_candidates": {
+    "short_overlap": 56,
+    "reference_obstructed": 34,
+    "obstacle": 16
+  },
+  "blocked_examples": [],
+  "evaluated": 0,
+  "accepted": 0,
+  "windows": [],
   "status": "abstain",
-  "whole_route_evaluated": false,
-  "windows": []
+  "result_sha256": "d48e27fcbeb7ea6af4aca381d236f76e31806cb65cd7c3e91f6055a8ab7fae76"
 }

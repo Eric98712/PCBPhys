@@ -7,6 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from ..core import run_cli
 from ..review import check_outputs, emit
 from . import JlcTask, load_task, read_board, solve
 from .report import render_html
@@ -32,7 +33,10 @@ def main(argv=None):
         )
     for sub in (inspect, run, schema):
         sub.add_argument("--out", "-o", type=Path)
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run, inspect, run)
+
+
+def _run(args, parser):
     try:
         if args.action == "schema":
             check_outputs(inputs=[], out=args.out, html=None)

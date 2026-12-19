@@ -135,6 +135,10 @@ def _probe(job, samples, index, change, curves, native_decision=None):
 
 def solve(task: PdnTask | dict, *, include_curves: bool = True, solver=_terminate) -> dict:
     """Evaluate a PDN task. Invalid input raises. A model refusal returns status abstain."""
+    from ..core import current
+
+    if solver is _terminate and (core := current()) is not None:
+        solver = core.pdn
     job = task if isinstance(task, PdnTask) else PdnTask.model_validate(task)
     data = job.model_dump(mode="json")
     report = {

@@ -8,16 +8,38 @@ Two independent unit excitations yield the complete Maxwell matrix.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import lru_cache, wraps
 from math import sqrt
 
 import numpy as np
 from scipy.constants import c, epsilon_0
 from scipy.linalg import block_diag, solve
 
+from ..core import current
 from ..si.analysis import _cached
 from ..si.section import _graded, _modes, _nodes
 from .schema import Pair
+
+
+def _field_cache(name):
+    """Keep field results and cache inspection local to the selected numerical backend."""
+
+    def decorate(function):
+        reference = lru_cache(maxsize=192)(function)
+
+        def selected():
+            core = current()
+            return reference if core is None else getattr(core.field, name)
+
+        @wraps(function)
+        def dispatch(*args, **kwargs):
+            return selected()(*args, **kwargs)
+
+        dispatch.cache_info = lambda: selected().cache_info()
+        dispatch.cache_clear = lambda: selected().cache_clear()
+        return dispatch
+
+    return decorate
 
 
 def _mesh(x1, x2, gap, n, extent):
@@ -116,7 +138,7 @@ def _solve(bottom, top, wall_er, t, electrodes, free, walls):
     return epsilon_0 * (energy + energy.T) / 2, residual
 
 
-@lru_cache(maxsize=192)
+@_field_cache("asymmetric")
 def _asymmetric(width_a, width_b, gap, copper, lower, upper, wall, n, extent):
     unit = min(sum(h for h, _ in s) for s in (lower, upper) if s)
     t = copper / unit
@@ -170,6 +192,7 @@ def field(stack, piece, n, extent, coating=None):
             max(d[k] for k in ("charge_balance_rel", "energy_charge_rel", "interface_residual_rel")),
         )
 
+    core = current()
     a, b = piece.widths_mm
     if isinstance(piece, Pair):
         if a == b:
@@ -201,6 +224,9 @@ def field(stack, piece, n, extent, coating=None):
 
         cap, err = loaded(stack, piece, coating, n, extent)
         residual = max(residual, err)
+
+    if core is not None:
+        return Field(vacuum, cap, core.field.inductance(vacuum, cap), residual)
 
     for mat in (vacuum, cap):
         if (

@@ -832,7 +832,7 @@
   },
   "name": "四个等距回流孔",
   "provenance": {
-    "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
     "input_sha256": "4b9493d8b1baffd3285f4f76890b188b43e64c18526ee6a516169b711d0c7f56",
     "numpy": "2.3.5",
     "python": "3.13.9",
@@ -918,7 +918,7 @@
       "y_mm": 0.0
     }
   },
-  "result_sha256": "7d4f4da998276b5cd3c99fde3cda27f71361e0ba5a71c51eec289c04fccdcc0a",
+  "result_sha256": "58cee204a5d199ddcf434022827a0b3dcddb8b27df1f571a97b909d96940c487",
   "scope": "local_pec_external_inductance",
   "specification": {
     "er": 4.2,

@@ -6,7 +6,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
-from ..schema import Name, Positive, Spec
+from ..schema import Name, Positive, SolverRecord, Spec
 from ..si.schema import SiTask
 from ..stream.sampling import Window
 
@@ -35,7 +35,7 @@ class Request(Spec):
         return self
 
 
-class Provenance(Spec):
+class Provenance(SolverRecord):
     version: Name
     code_sha256: Hash
     input_sha256: Hash

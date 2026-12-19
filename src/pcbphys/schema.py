@@ -6,7 +6,7 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 from .contract import decode
 
@@ -19,6 +19,19 @@ Edge = Annotated[list[Point], Field(min_length=2)]
 
 class Spec(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, strict=True)
+
+
+class SolverRecord(Spec):
+    """Keep pre-core report bytes and their digests stable when no backend was specified."""
+
+    backend: Name | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_backend(self, wrap):
+        result = wrap(self)
+        if "backend" not in self.model_fields_set:
+            result.pop("backend", None)
+        return result
 
 
 class Material(Spec):

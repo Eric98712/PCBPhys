@@ -417,6 +417,13 @@ def _check_case(job: Job, case: LoadCase, previous: dict, current: dict) -> dict
 
 
 def _code_hash() -> str:
+    from .core import current
+
+    core = current()
+    return _source_hash() if core is None else core.snapshot("dc", _source_hash)
+
+
+def _source_hash() -> str:
     code = sha256()
     for file in sorted(Path(__file__).parent.glob("*.py")):
         code.update(file.name.encode())
@@ -535,6 +542,7 @@ def solve(job: Job | dict, *, base_dir: str | Path = ".") -> Analysis:
             )
     provenance = {
         **board.hashes,
+        **({"backend": sol.native.identity} if getattr(sol, "native", None) is not None else {}),
         "version": __version__,
         "code_sha256": _code_hash(),
         "python": platform.python_version(),

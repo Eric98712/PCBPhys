@@ -8,6 +8,7 @@ import sys
 from contextlib import nullcontext
 from pathlib import Path
 
+from ..core import run_cli
 from .stream import Reviewer, run, schema_for
 
 
@@ -25,7 +26,10 @@ def main(argv=None):
     )
     parser.add_argument("--stats", action="store_true", help="Print summary counts on stderr")
     parser.add_argument("--schema", choices=["request", "result"])
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run)
+
+
+def _run(args, parser):
     if args.schema:
         print(json.dumps(schema_for(args.schema), indent=2))
         return 0

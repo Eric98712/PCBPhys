@@ -31,6 +31,7 @@ from pcbphys.schema import Job, load_job
 from pcbphys.tolerance import ResistorSpec, resistor_limits
 from tools.candidate_replay import audit as audit_candidates
 from tools.caprange_audit import audit_caprange
+from tools.core_audit import audit_core
 from tools.coupling_audit import audit_coupling
 from tools.loads_audit import audit_loads
 from tools.loop_audit import audit_loop
@@ -664,6 +665,7 @@ def audit():
         **audit_loads(),
         **audit_s4p(),
         **audit_review(),
+        **audit_core(),
         "examples": {key: r["status"] for key, r in examples.items()},
         "drc_saved_reports": drc,
         "benchmarks": _benchmarks(code, examples),

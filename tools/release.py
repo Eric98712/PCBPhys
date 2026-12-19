@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 BASE = f"PCBPhys-{VERSION}"
 WHEEL = f"dist/pcbphys-{VERSION}-py3-none-any.whl"
+# The original pre-public desktop archive lacks the later distribution files.
+# Permit only these exact bytes. A repacked file must pass the current gates.
+LEGACY_060 = "39dba860db9f1222eca0f3cde4b6f13a36ea9520e9b20dc8cd33c559a07b2e46"
 PUBLIC_FILES = {
     "LICENSE",
     "THIRD_PARTY.md",
@@ -25,6 +28,56 @@ PUBLIC_FILES = {
     "tests/test_public_example.py",
     "docs/spacing.svg",
     "tools/readme_figure.py",
+}
+# The optional unified solver is source-only. List even the test programs so
+# no local CAD data, dependency trees or machine-specific builds are shipped.
+CORE_FILES = {
+    "native/CMakeLists.txt",
+    "native/sources.txt",
+    "native/pcbphys.hpp",
+    "native/pcbphys_core.h",
+    *(
+        f"native/{group}/{name}"
+        for group, names in {
+            "core": (
+                "abi.cpp checked.hpp coupling.cpp coupling.hpp coupling_api.cpp examples/line.cpp "
+                "export.h fft.cpp fft.hpp incremental.hpp pcbphys_coupling.h pcbphys_signal.h "
+                "ports.cpp records.cpp records.h sampling.cpp sampling.hpp signal.cpp signal.hpp "
+                "signal_api.cpp tests/test_buffers.c tests/test_core.cpp"
+            ),
+            "dc": "dc.cpp pcbphys_dc.h tests/test_dc.c",
+            "field": (
+                "cache.cpp coating.cpp field.cpp field_detail.hpp modes.cpp pcbphys_field.h "
+                "tests/test_lapack.cpp"
+            ),
+            "loads": "caprange.cpp common.hpp frequency.cpp pcbphys_loads.h tests/test_loads.c",
+        }.items()
+        for name in names.split()
+    ),
+    *(
+        f"src/pcbphys/{name}.py"
+        for name in (
+            "_native",
+            "core",
+            "coupling/native",
+            "dc_mesh",
+            "dc_native",
+            "incremental",
+            "loads/native",
+            "si/field_native",
+            "si/native",
+        )
+    ),
+    "tests/conftest.py",
+    "tests/test_core_evidence.py",
+    "tests/test_core_incremental.py",
+    *(f"tests/test_{name}_native.py" for name in ("core", "signal", "coupling", "dc", "field", "load")),
+    "tools/build_core.py",
+    "tools/core_audit.py",
+    "benchmarks/core_meta.py",
+    *(f"benchmarks/{name}_native.py" for name in ("core", "field", "dc", "load")),
+    *(f"docs/native-{name}.md" for name in ("core", "field", "dc", "loads")),
+    *(f"artifacts/core/{name}.json" for name in ("signal", "field", "dc", "loads")),
 }
 # Keep even the examples opt-in. The surrounding folders can contain private
 # projects, user-specific simulation tasks or reports made from a real design.
@@ -467,6 +520,7 @@ def payload():
     paths = {
         *PUBLIC_FILES,
         *REVIEW_FILES,
+        *CORE_FILES,
         "README.md",
         "pyproject.toml",
         ".gitignore",
@@ -555,14 +609,17 @@ def verify(archive):
                 raise ValueError("Invalid member name")
             if checksum(z.read(name)) != digest:
                 raise ValueError(f"Hash check failed for {name}")
-        # A legacy v0.6.0 archive predates the review modules. Once any new
-        # review member is present the archive must contain the complete set.
-        if any(BASE + "/" + name in expected for name in REVIEW_FILES):
-            for key in sorted(REVIEW_FILES):
+        # A core checkout always includes the original standalone backends.
+        has_core = any(BASE + "/" + name in expected for name in CORE_FILES)
+        if has_core or any(BASE + "/" + name in expected for name in REVIEW_FILES):
+            for key in sorted(REVIEW_FILES | CORE_FILES if has_core else REVIEW_FILES):
                 if BASE + "/" + key not in expected:
                     raise ValueError(f"Missing {key}")
+        if not all(BASE + "/" + name in expected for name in PUBLIC_FILES) and (
+            VERSION != "0.6.0" or checksum(Path(archive).read_bytes()) != LEGACY_060
+        ):
+            raise ValueError("Missing required public distribution files")
         for key in (
-            *sorted(PUBLIC_FILES),
             "README.md",
             WHEEL,
             "src/pcbphys/coupling/field.py",
@@ -835,6 +892,8 @@ def build():
             raise ValueError(f"Refresh {kind} for this source version")
         if kind == "checks" and entry != checks:
             raise ValueError("Stale saved audit results")
+        if kind in {"quality", "installed"} and entry.get("core_backend") != checks["core"]["backend"]:
+            raise ValueError(f"Repeat {kind} with the benchmarked core library")
     blobs = payload()
     blobs["SHA256SUMS"] = "".join(f"{checksum(b)}  {k}\n" for k, b in blobs.items()).encode()
     target = ROOT / (BASE + ".zip")

@@ -6,6 +6,8 @@ from math import cos, radians, sin
 from shapely import LineString, MultiLineString, Point, Polygon, box, line_merge
 from shapely.affinity import rotate, translate
 
+from .core import current
+
 # Inscribed regular 128-gon for a circle. Radial error < 0.000302 * radius.
 _QUADRANT = 32
 
@@ -76,6 +78,12 @@ def board_outline(edges: list) -> Polygon:
 
 def filled_polygon(points: list) -> Polygon:
     """Read a simple fill or a KiCad fractured fill with exact out-and-back bridges."""
+    if (core := current()) is not None:
+        return core.geometry.fill(points, _filled)
+    return _filled(points)
+
+
+def _filled(points):
     polygon = Polygon(points)
     if polygon.is_valid:
         return polygon

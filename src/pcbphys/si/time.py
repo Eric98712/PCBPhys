@@ -9,6 +9,7 @@ import numpy as np
 from scipy.fft import irfft, next_fast_len
 from scipy.special import ndtr, ndtri
 
+from ..core import current
 from .network import Line, modal_network
 from .schema import Edge, SiTask, Victim
 
@@ -29,6 +30,8 @@ class Grid:
 
 
 def time_grid(edge: Edge, delay_ps: float) -> Grid:
+    if (core := current()) is not None:
+        return core.signal.grid(edge, delay_ps)
     rise = edge.rise_ps
     window = edge.window_ps if edge.window_ps is not None else 8 * delay_ps + 6 * rise
     if window < 2 * delay_ps + 3 * rise:
@@ -102,7 +105,9 @@ def _integrate(h: np.ndarray, f: np.ndarray, grid: Grid, n: int) -> np.ndarray:
     return relative + h[:, 0, None].real * ((steps - steps[0]) / n)
 
 
-def waveforms(lines: list[Line], job: SiTask, grid: Grid, *, check_wrap: bool):
+def waveforms(lines: list[Line], job: SiTask, grid: Grid, *, check_wrap: bool, lane="step"):
+    if (core := current()) is not None:
+        return core.signal.waveforms(lines, job, grid, check_wrap, lane)
     n = grid.nfft
     bins = math.floor(grid.bandwidth_hz * grid.dt_s * n)
     f = np.arange(0, bins + 1) / (grid.dt_s * n)
@@ -126,6 +131,8 @@ def waveforms(lines: list[Line], job: SiTask, grid: Grid, *, check_wrap: bool):
 
 
 def wave_metrics(waves: np.ndarray, edge: Edge) -> dict[str, float]:
+    if (core := current()) is not None:
+        return core.signal.peaks(waves, edge)[0]
     metrics = {
         "max_reflected_fraction": float(np.max(abs(waves[0]))),
         "max_through_v": float(np.max(waves[1]) * edge.incident_v),
@@ -146,11 +153,29 @@ def wave_metrics(waves: np.ndarray, edge: Edge) -> dict[str, float]:
 
 def _tdr(rho, zref):
     # This is apparent TDR impedance, not a layer-by-layer inversion.
+    if (core := current()) is not None:
+        return core.signal.tdr(rho, zref)
     return [float(zref * (1 + r) / (1 - r)) if abs(r) < 1 - 1e-9 else None for r in rho]
 
 
 def time_report(waves: np.ndarray, grid: Grid, job: SiTask) -> dict:
     v = job.edge.incident_v
+    native = current()
+    peaks = native.signal.peaks(waves, job.edge)[1] if native is not None and job.lines == 2 else None
+
+    def signed(labels, first, offset):
+        result = {}
+        for j, label in enumerate(labels):
+            if peaks is None:
+                trace = waves[first + j]
+                i = np.argmax(np.abs(trace))
+                value = float(trace[i] * v)
+            else:
+                i = peaks.at[offset + j]
+                value = peaks.signed_v[offset + j]
+            result[label] = {"time_ps": float(grid.times_ps[i]), "voltage_v": value}
+        return result
+
     result = {
         "time_ps": grid.times_ps.tolist(),
         "incident_v": (ndtr(grid.times_ps * 1e-12 / grid.sigma_s) * v).tolist(),
@@ -168,11 +193,7 @@ def time_report(waves: np.ndarray, grid: Grid, job: SiTask) -> dict:
                 "fext_v": (waves[3] * v).tolist(),
                 "differential_tdr_ohm": _tdr(waves[4], 2 * job.reference_ohm),
                 "odd_through_fraction": waves[5].tolist(),
-                "signed_peaks": {
-                    key: {"time_ps": float(grid.times_ps[i]), "voltage_v": float(w[i] * v)}
-                    for key, w in zip(("next", "fext"), waves[2:4], strict=True)
-                    for i in [np.argmax(np.abs(w))]
-                },
+                "signed_peaks": signed(("next", "fext"), 2, 0),
             }
         )
     if job.victim:
@@ -180,10 +201,6 @@ def time_report(waves: np.ndarray, grid: Grid, job: SiTask) -> dict:
             "termination": "parallel_rc_each_end_matched_aggressor",
             "near_v": (waves[6] * v).tolist(),
             "far_v": (waves[7] * v).tolist(),
-            "signed_peaks": {
-                key: {"time_ps": float(grid.times_ps[i]), "voltage_v": float(w[i] * v)}
-                for key, w in zip(("near", "far"), waves[6:8], strict=True)
-                for i in [np.argmax(np.abs(w))]
-            },
+            "signed_peaks": signed(("near", "far"), 6, 2),
         }
     return result

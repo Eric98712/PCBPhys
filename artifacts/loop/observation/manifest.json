@@ -18,7 +18,7 @@
       }
     }
   ],
-  "prediction_sha256": "f03951f5b377f58d4e3133f170ee26f9c12d204a744312b7aec3edf6d9a17a93",
+  "prediction_sha256": "627e098fe7f7a57adc2675af3304b816440a2b0c333cbf705c59fd23f38e2358",
   "provenance": "numerical",
   "reference_planes": "50 ohm lumped terminals at x = +9 and -9 mm. No de-embedding.",
   "source": "openEMS 0.37.0, symmetric 18 mm uniform synthetic fixture, 2 cells through substrate."

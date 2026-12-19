@@ -94,7 +94,13 @@ def run(kicad=None):
                     "ignored_checks": [x["key"] for x in d["ignored_checks"]],
                 }
                 print(f"DRC OK {source.name}", flush=True)
+    core = os.environ.get("PCBPHYS_TEST_CORE")
     return {
+        **(
+            {"core_backend": "cpp17/core1:" + sha256(Path(core).read_bytes()).hexdigest()}
+            if core
+            else {}
+        ),
         "status": "ok",
         "code_sha256": _code_hash(),
         "si_code_sha256": si_code_hash(),

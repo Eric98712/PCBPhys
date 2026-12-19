@@ -61,7 +61,7 @@
   "port_order": null,
   "provenance": {
     "board_sha256": null,
-    "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+    "code_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
     "input_sha256": "8cd2b70503f69fc17370915e844bc88bd0dea8973d58dfff5294a63e8c4f0d0e",
     "numpy": "2.3.5",
     "python": "3.13.9",
@@ -95,7 +95,7 @@
     "thickness_mm": 0.035,
     "upper_plies": null
   },
-  "result_sha256": "021b7e9039462f99fcad3aa850372bb16a1165df61325cbf5ead03ce608aaa9c",
+  "result_sha256": "087182b92af618149a3483c680f35b9fea244798353af6f1455786bb71522003",
   "scope": "intrinsic_quasi_static",
   "sections": [
     {

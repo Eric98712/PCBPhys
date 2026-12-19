@@ -39,7 +39,7 @@
       0.02
     ]
   ],
-  "enclosure_sha256": "b07b7db8e2ea905dd684dc6e9633841f0da6e628d4aac4e0ac95e1f209951fc4",
+  "enclosure_sha256": "b93c954d0267e8c0d7be7073f074447edc1a11810848898a1812f47ff3359bae",
   "format": "pcbphys.dc.enclosed-batch/1",
   "hardware_validation": "not_established",
   "ports": [

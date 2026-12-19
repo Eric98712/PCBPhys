@@ -15,6 +15,8 @@ import numpy as np
 from scipy.constants import epsilon_0
 from scipy.linalg import block_diag, cholesky, solve, solve_triangular, svd
 
+from ..core import current
+
 
 @dataclass(frozen=True)
 class Section:
@@ -30,7 +32,11 @@ class Section:
 
 def _graded(length: float, knee: float, n: int) -> np.ndarray:
     """Start at a copper edge. Resolve its integrable field singularity."""
-    knee = min(length, knee)
+    # Do not append a roundoff-sized geometric tail to an almost exact knee.
+    # Such a sliver destroys the SVD's long-wavelength modes even when the
+    # energy residual is tiny. Keep the actual endpoint, not a rounded width.
+    if length - knee <= 1e-8:
+        knee = length
     near = knee * (np.arange(n + 1) / n) ** 4
     if length <= knee:
         return near
@@ -244,6 +250,39 @@ def extract(
     the outer copper edges, using the smaller vertical gap. One solve does not
     certify resolution, truncation error, or the physical model.
     """
+    core = current()
+    return _compute(
+        None if core is None else core.field,
+        kind=kind,
+        width_mm=width_mm,
+        gap_mm=gap_mm,
+        height_mm=height_mm,
+        thickness_mm=thickness_mm,
+        er=er,
+        resolution=resolution,
+        extent=extent,
+        lower_plies=lower_plies,
+        upper_plies=upper_plies,
+        side_er=side_er,
+    )
+
+
+def _compute(
+    kernel,
+    *,
+    kind,
+    width_mm,
+    gap_mm,
+    height_mm,
+    thickness_mm,
+    er,
+    resolution=12,
+    extent=18.0,
+    lower_plies=(),
+    upper_plies=(),
+    side_er=None,
+) -> Section:
+    """Common physical validation for the reference and native field operators."""
     if kind not in ("microstrip", "stripline"):
         raise ValueError("Expected microstrip or stripline")
     if isinstance(resolution, bool) or not isinstance(resolution, Integral) or not 4 <= resolution <= 48:
@@ -284,6 +323,8 @@ def extract(
     if 0 < t < 1e-10:
         raise ValueError("Use an explicit zero thickness for an ideal sheet")
     n = int(resolution)
+    if kernel is not None:
+        return kernel.symmetric(width_mm, gap_mm, height_mm, thickness_mm, lower, upper, wall, n, extent)
     # The half-height symmetry reduction only applies to homogeneous symmetric stripline.
     strip = bool(upper) and lower == upper and all(e == er for _, e in lower) and wall == er
     layered = not strip and (bool(upper) or len(lower) > 1)

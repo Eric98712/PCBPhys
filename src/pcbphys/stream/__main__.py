@@ -9,6 +9,7 @@ from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
 
+from ..core import run_cli
 from . import Evaluator, Request, _invalid, _serialize, result_schema
 
 
@@ -51,7 +52,10 @@ def main(argv=None):
         const="request",
         help="Print the request or result JSON Schema and exit",
     )
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run)
+
+
+def _run(args, parser):
     if args.schema:
         schema = Request.model_json_schema() if args.schema == "request" else result_schema()
         print(json.dumps(schema, indent=2))

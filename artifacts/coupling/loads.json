@@ -1,8 +1,8 @@
 {
-  "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+  "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
   "format": "pcbphys.loads.demo/1",
   "hardware_validation": "not_established",
-  "result_sha256": "2cd2b2510af1ee7f4894ab7d9fbfc8ffa322e2d3d35a89478f1f6df29e1ce516",
+  "result_sha256": "653f6b92d1f1c312e08303e4a6a7f29b10ca4016be0116d9a475aec62b6dd0fd",
   "scope": "Sampled sinusoidal open-circuit voltage transfer. Curves are for display only. The solver maximizes over a continuous capacitance interval at each sampled frequency.",
   "script_sha256": "fca13f36d3de0c66945ebac9373693b41356baf7a4699aa0d14415611ae27b76",
   "studies": {
@@ -192,7 +192,7 @@
       ],
       "comparison": {
         "baseline": {
-          "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+          "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
           "conditions": {
             "far1": {
               "c_pf": 0.0,
@@ -245,8 +245,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "0734c7586c4fe66a8d5f11510cb1c17ff2afedb619b88c95b374de33ec30d72a",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "703e7b2377f72f4638777069d118dd051d7c42d4d7ea4b31dcd3a49a1a0a6095",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "format": "pcbphys.loads.result/1",
@@ -296,7 +296,7 @@
             "reasons": []
           },
           "reference_ohm": 50.0,
-          "result_sha256": "30090a17baeda48f535c4b0eb96328b6dd6676e49a78229f3fdd61bfe39eef71",
+          "result_sha256": "7e0b5307ba41561305ac9bad2a9fab61c4c3abc38396d3e3e6a710d95c03a64b",
           "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
           "status": "ok",
           "sweep": {
@@ -336,12 +336,12 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "0734c7586c4fe66a8d5f11510cb1c17ff2afedb619b88c95b374de33ec30d72a",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "703e7b2377f72f4638777069d118dd051d7c42d4d7ea4b31dcd3a49a1a0a6095",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
         "candidate": {
-          "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+          "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
           "conditions": {
             "far1": {
               "c_pf": 0.0,
@@ -394,8 +394,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "bb97575582efc51ea95cf1277764a25283352904b8924e3807ac4f9f7c0dabb7",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "6ce18dc4b8a1c05ac9e3950647ee0a7e4b4c746d2c3a2bb05d08ca6981eb9e6e",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "format": "pcbphys.loads.result/1",
@@ -445,7 +445,7 @@
             "reasons": []
           },
           "reference_ohm": 50.0,
-          "result_sha256": "29f2926145d2420bb760971d4ce80234b881f38e6d2713406bd058a8f622cdbf",
+          "result_sha256": "f2dd727f98659f74663cf237d605c32057c617fa317567bb8890b5dc3336826e",
           "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
           "status": "ok",
           "sweep": {
@@ -516,11 +516,11 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "bb97575582efc51ea95cf1277764a25283352904b8924e3807ac4f9f7c0dabb7",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "6ce18dc4b8a1c05ac9e3950647ee0a7e4b4c746d2c3a2bb05d08ca6981eb9e6e",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
-        "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+        "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
         "conditions": {
           "far1": {
             "c_pf": 0.0,
@@ -644,7 +644,7 @@
             "load_reversal"
           ]
         },
-        "result_sha256": "3d76ba2a69b7636a43124ae42661e072e421a721f3ddc1fb707e7c2c749ad620",
+        "result_sha256": "1ab4b2c1b034e20de98f20d533d78d60db458f7366e895a9f5d48ee7e56817ad",
         "scope": "Candidate minus baseline sampled peak |Vreceiver/Vopen|, same C on both boards. Per-design worst loads may differ. Direction requires separation over the complete common interval including numerical checks. No bound between frequency samples or across unstated physical parameters.",
         "status": "abstain"
       },
@@ -1573,7 +1573,7 @@
       ],
       "common_passive": {
         "baseline": {
-          "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+          "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
           "conditions": {
             "far1": {
               "c_pf": 0.0,
@@ -1640,8 +1640,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "format": "pcbphys.loads.result/1",
@@ -1686,7 +1686,7 @@
             "reasons": []
           },
           "reference_ohm": 50.0,
-          "result_sha256": "57463aaaa2c185971de4216b9bfe60595375bd875835d124e4f4370e8b1e271b",
+          "result_sha256": "9f1075c4b3b012a6db572d5277dfc986a25854187acf6782ba91b3d07a2eea45",
           "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
           "status": "ok",
           "sweep": {
@@ -1742,12 +1742,12 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
         "candidate": {
-          "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+          "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
           "conditions": {
             "far1": {
               "c_pf": 0.0,
@@ -1814,8 +1814,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "format": "pcbphys.loads.result/1",
@@ -1860,7 +1860,7 @@
             "reasons": []
           },
           "reference_ohm": 50.0,
-          "result_sha256": "bc24ffb30425bce198e799a15b5a8e7815f235122de67b5ecd3e350c52ef0aee",
+          "result_sha256": "f078c3e4859b8060cf56e0d103dbecfc63f615830afcc9fa67a1d094f52aafc9",
           "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
           "status": "ok",
           "sweep": {
@@ -1948,11 +1948,11 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
-        "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+        "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
         "conditions": {
           "far1": {
             "c_pf": 0.0,
@@ -2032,13 +2032,13 @@
           "passed": true,
           "reasons": []
         },
-        "result_sha256": "b30964bdcb7ee9c1374f3a3540745b485958335c7ea4a4aebf2a3e2efff0827b",
+        "result_sha256": "aeb1c0cce22303e97c9389e32066e4088c73227995afa32836f465e566881ed2",
         "scope": "Same receiver reflection at each sampled frequency on both boards. Pointwise magnitude dominance including frequency midpoints and coefficient perturbations. The factor multiplies the larger voltage magnitude. DC, a short or zero response may tie. No continuous-frequency, time-domain or hardware claim.",
         "status": "ok"
       },
       "comparison": {
         "baseline": {
-          "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+          "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
           "conditions": {
             "far1": {
               "c_pf": 0.0,
@@ -2107,8 +2107,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "format": "pcbphys.loads.result/1",
@@ -2158,7 +2158,7 @@
             "reasons": []
           },
           "reference_ohm": 50.0,
-          "result_sha256": "40d9709895db9f312d669ef4689d9acdad77c0d5f79be6784a9b2c3c636c59a2",
+          "result_sha256": "3f321df4328dcd886240b77ff1798ce2eb67765a984272594315d735eaf3e3cc",
           "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
           "status": "ok",
           "sweep": {
@@ -2214,12 +2214,12 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
         "candidate": {
-          "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+          "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
           "conditions": {
             "far1": {
               "c_pf": 0.0,
@@ -2288,8 +2288,8 @@
               "thickness_mm": 0.035,
               "upper_plies": null
             },
-            "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-            "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+            "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+            "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
             "status": "ok"
           },
           "format": "pcbphys.loads.result/1",
@@ -2339,7 +2339,7 @@
             "reasons": []
           },
           "reference_ohm": 50.0,
-          "result_sha256": "4d49e8137a41daa46f77d09951122f27615d267c2558dec1042e66bad8be518c",
+          "result_sha256": "5cf9eb3768d5605822dce7745e3d6975d78907c7540330ca367c31905284f615",
           "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
           "status": "ok",
           "sweep": {
@@ -2427,11 +2427,11 @@
             "thickness_mm": 0.035,
             "upper_plies": null
           },
-          "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-          "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+          "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+          "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
           "status": "ok"
         },
-        "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+        "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
         "conditions": {
           "far1": {
             "c_pf": 0.0,
@@ -2533,14 +2533,14 @@
           "passed": true,
           "reasons": []
         },
-        "result_sha256": "9ffb5c666ec650db38d06efb3b8ab538ca6ca0528bfaea8cb306d2d830e2333f",
+        "result_sha256": "477358351d51c65cb85fd79c485056bc5b0e1f650e0eeb4bb6fb5195b1638bb3",
         "scope": "Candidate minus baseline sampled peak |Vreceiver/Vopen|, same C on both boards. Per-design worst loads may differ. Direction requires separation over the complete common interval including numerical checks. No bound between frequency samples or across unstated physical parameters.",
         "status": "ok"
       },
       "curves": {
         "partial-4": {
           "passive": {
-            "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+            "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
             "conditions": {
               "far1": {
                 "c_pf": 0.0,
@@ -2607,8 +2607,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "045c7c09570c0d71f3d84335d2a381f955c631e531b7d2e51de0f450de150a60",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "bf9baee8d1a09b08eb263bba868e7d41c1e82ad0a3f0257b08c76db08292ed57",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "format": "pcbphys.loads.result/1",
@@ -2653,7 +2653,7 @@
               "reasons": []
             },
             "reference_ohm": 50.0,
-            "result_sha256": "57463aaaa2c185971de4216b9bfe60595375bd875835d124e4f4370e8b1e271b",
+            "result_sha256": "9f1075c4b3b012a6db572d5277dfc986a25854187acf6782ba91b3d07a2eea45",
             "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
             "status": "ok",
             "sweep": {
@@ -3031,7 +3031,7 @@
         },
         "partial-4-wide": {
           "passive": {
-            "code_sha256": "21675eeb0c66ed2d9c15146ec4248c4e36bab7b7f691f8f6a4601d641257320b",
+            "code_sha256": "21b53caf41276b0c3ff7bce8ee12ca10597eb131db8e512fb78aa5fe721cf953",
             "conditions": {
               "far1": {
                 "c_pf": 0.0,
@@ -3098,8 +3098,8 @@
                 "thickness_mm": 0.035,
                 "upper_plies": null
               },
-              "result_sha256": "76085b6abf8f3d1580a122b6db302500a477350a522853ade667744589133cfe",
-              "solver_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+              "result_sha256": "4fd8acabe646ac6a7fd6cb825f3c0287141d2fc9d589d460a7cda6a041571fd7",
+              "solver_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
               "status": "ok"
             },
             "format": "pcbphys.loads.result/1",
@@ -3144,7 +3144,7 @@
               "reasons": []
             },
             "reference_ohm": 50.0,
-            "result_sha256": "bc24ffb30425bce198e799a15b5a8e7815f235122de67b5ecd3e350c52ef0aee",
+            "result_sha256": "f078c3e4859b8060cf56e0d103dbecfc63f615830afcc9fa67a1d094f52aafc9",
             "scope": "Sampled |Vreceiver/Vopen|, sinusoidal small signal. Linear lossless board with stated shunts. One uncertain termination at a time. No continuous-frequency bound, device dynamics or hardware accuracy claim.",
             "status": "ok",
             "sweep": {

@@ -10,6 +10,7 @@ import sexpdata
 
 from . import kicad as k
 from .contract import digest
+from .core import current
 
 
 class StackError(ValueError):
@@ -20,7 +21,11 @@ class StackError(ValueError):
 
 def parse_root(content: bytes) -> list:
     try:
-        (root,) = sexpdata.parse(content.decode("utf-8-sig"), nil=None, true=None)
+        core = current()
+        if core is None:
+            (root,) = sexpdata.parse(content.decode("utf-8-sig"), nil=None, true=None)
+        else:
+            (root,) = core.geometry.parse(content)
     except (
         sexpdata.ExpectClosingBracket,
         sexpdata.ExpectNothing,

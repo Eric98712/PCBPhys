@@ -3,12 +3,16 @@
 #define PCBPHYS_PDN_H
 
 #include <stdint.h>
-#if defined(_WIN32) && defined(PCBPHYS_EXPORT)
+#ifndef PCBPHYS_API
+#if defined(_WIN32) && defined(PCBPHYS_STATIC)
+#define PCBPHYS_API
+#elif defined(_WIN32) && defined(PCBPHYS_EXPORT)
 #define PCBPHYS_API __declspec(dllexport)
 #elif defined(_WIN32)
 #define PCBPHYS_API __declspec(dllimport)
 #else
 #define PCBPHYS_API __attribute__((visibility("default")))
+#endif
 #endif
 
 #ifdef __cplusplus

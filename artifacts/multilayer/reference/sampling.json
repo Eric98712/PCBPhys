@@ -17,7 +17,7 @@
       "si_reduction_fraction": 0.9020207605193532
     }
   },
-  "result_sha256": "897d97a7b5bd5c9d6e6f8547e44d0957ad378e142ee60f4e6a5c0d80b167bd7e",
+  "result_sha256": "43e492c761f6bda259b1746389e3bc5f18379c3ce5b454fcc1640795ef38cff8",
   "rows": {
     "buried-6-10pF": {
       "p2_quadrature": [
@@ -69,7 +69,7 @@
         "peak_v": 0.0003105208506229123,
         "signed_v": 0.0003105208506229123
       },
-      "si_result_sha256": "8ab65772aa6d8bb3ece16b40e26739a50df2dfef5c0d69c6639dd9e8e42a110b"
+      "si_result_sha256": "12df1fc70f991b48d2afa2f1770b5d91de13aea6d440833ddfe4628acfe84e2c"
     },
     "buried-6-2pF": {
       "p2_quadrature": [
@@ -121,7 +121,7 @@
         "peak_v": 0.0004991157210165086,
         "signed_v": 0.0004991157210165086
       },
-      "si_result_sha256": "907c3c0dc3ddec0c8c06db6fb01d8262c66f5dd50a525ba54cbacc86fd877c56"
+      "si_result_sha256": "035d02ec44a1f36c54e21fad41f93af99f9cc57e4c2933d8a9350705ba94aa83"
     },
     "buried-6-5pF": {
       "p2_quadrature": [
@@ -173,7 +173,7 @@
         "peak_v": 0.0004238443061662645,
         "signed_v": 0.0004238443061662645
       },
-      "si_result_sha256": "2351d252e2e830c23325acfd184f3272a62f4cc02043d9160a5b0e9156122f70"
+      "si_result_sha256": "5aea4d263a8a84e4d3e27bcc473253b695066c87a3d6ada1acdf6c836a52ccde"
     },
     "buried-6-wide-10pF": {
       "p2_quadrature": [
@@ -225,7 +225,7 @@
         "peak_v": 3.127689467200873e-05,
         "signed_v": 3.127689467200873e-05
       },
-      "si_result_sha256": "b8c16a54e0fcd68b36b63f93d0bbba66c31fa2bb97017d920b8198ecc7f36183"
+      "si_result_sha256": "a090ce0bffdf4e45bd69ca9c0076d33a3f672ea0e697c74bcfc457a197106126"
     },
     "buried-6-wide-2pF": {
       "p2_quadrature": [
@@ -277,7 +277,7 @@
         "peak_v": 5.182650087427379e-05,
         "signed_v": 5.182650087427379e-05
       },
-      "si_result_sha256": "e63b07f767544fcfe6e6f5c572af1d92a72be0d075f6b2d5e4bb4f49af44a09e"
+      "si_result_sha256": "901a80afb2e25cf44bbff9e50f7c072d847594e277248ec33ab90a72a656235d"
     },
     "buried-6-wide-5pF": {
       "p2_quadrature": [
@@ -329,7 +329,7 @@
         "peak_v": 4.1527942776373006e-05,
         "signed_v": 4.1527942776373006e-05
       },
-      "si_result_sha256": "8f17736c56d565e81511c35f39c9990b30d9e2495845929e98a1b2e49f52fe35"
+      "si_result_sha256": "4256fc83a834ed547fb8823e77a05b0d7e731c21333a5b8b5aa74365508c7a6e"
     }
   },
   "scope": "P2 electrostatics and independent uniform lossless modal boundary equations with positive-frequency quadrature. Three capacitances, no hardware, package or ADC model. Sampled peaks only.",
@@ -342,7 +342,7 @@
     "peak_difference_v": 7.566860160646786e-08,
     "sample_step_change_v": 3.2845672630300513e-09
   },
-  "triangles_sha256": "f68cf5fdfd3fe46c06671d3019066a3a58359a01e4f844d558b2f2de361088f7",
+  "triangles_sha256": "24b4afdff90bd39e5d1a8dfbfb01481e27ea9e55ac7fde8c20fd2ffc0105a75c",
   "waveform_check_ps": [
     0,
     1500

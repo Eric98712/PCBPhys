@@ -95,6 +95,10 @@ def evaluate(
 
 def impedance(task: PdnTask | dict, frequency_hz, *, solver: Callable = _terminate) -> Response:
     """Return the full complex port matrix on a user-supplied in-band frequency grid."""
+    from ..core import current
+
+    if solver is _terminate and (core := current()) is not None:
+        solver = core.pdn
     job = task if isinstance(task, PdnTask) else PdnTask.model_validate(task)
     f = np.asarray(frequency_hz)
     if (

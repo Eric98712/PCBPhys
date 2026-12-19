@@ -147,14 +147,14 @@
   "metric": "fext_peak_v",
   "name": "50 mm coupled microstrip",
   "provenance": {
-    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
     "input_sha256": "b96eafaa3a06bd60caf0d0082ec3596d1db77fd28541085d3073f51b625ccf24",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
     "version": "0.6.0"
   },
-  "result_sha256": "640340bd5fce1561b53fbb8bcf5037475f3737a5e9aac606fd2f877838b644c6",
+  "result_sha256": "163da517aff743350ca027fa7d8bc3cd54b27706a1d93c177fd7393ac2934a66",
   "right_input_sha256": "6af25315d0c7bb7adb4af774192020ce14a9a8f1b5b954b5f607188e48434d69",
   "right_name": "KiCad 0.8 mm gap control",
   "right_specification": {

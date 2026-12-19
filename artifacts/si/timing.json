@@ -1,53 +1,53 @@
 {
-  "format": "pcbphys.si.throughput/1",
-  "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
-  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
-  "python": "3.13.9",
-  "openblas_num_threads": "1",
-  "script_sha256": "8a4fabf10131fafb1900820cf8db43fb1f6d6602ebdab6c961b44b0f6dc5faf9",
-  "geometry": "examples/si/pair.json",
-  "input_sha256": "b96eafaa3a06bd60caf0d0082ec3596d1db77fd28541085d3073f51b625ccf24",
-  "s_points": 301,
-  "time_samples": 1198,
+  "batch_task_sha256": "4e64f65e0b824541f722c38b887e538bc868169f8d896fe75295cd3eb5cdf6ca",
+  "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
   "field_cache_cleared": {
-    "repetitions": 7,
-    "min_ms": 47.1045,
-    "median_ms": 48.822,
-    "max_ms": 50.4279
+    "max_ms": 51.6943,
+    "median_ms": 49.3116,
+    "min_ms": 44.9109,
+    "repetitions": 7
   },
   "field_cache_hot": {
-    "repetitions": 11,
-    "min_ms": 24.745,
-    "median_ms": 26.0001,
-    "max_ms": 26.6998
+    "max_ms": 28.1837,
+    "median_ms": 26.7969,
+    "min_ms": 25.2654,
+    "repetitions": 11
   },
-  "pretty_json_utf8_only": {
-    "repetitions": 7,
-    "min_ms": 11.6339,
-    "median_ms": 12.369,
-    "max_ms": 13.7457,
-    "bytes": 768561
-  },
-  "batch_task_sha256": "4e64f65e0b824541f722c38b887e538bc868169f8d896fe75295cd3eb5cdf6ca",
+  "format": "pcbphys.si.throughput/1",
+  "geometry": "examples/si/pair.json",
+  "input_sha256": "b96eafaa3a06bd60caf0d0082ec3596d1db77fd28541085d3073f51b625ccf24",
   "one_hundred_different_lengths": {
-    "repetitions": 5,
-    "min_ms": 306.3203,
-    "median_ms": 306.9228,
-    "max_ms": 312.6013,
     "accepted": 100,
+    "max_ms": 349.429,
+    "median_ms": 344.462,
+    "min_ms": 316.7835,
+    "repetitions": 5,
+    "result_sha256": "138f839818902f3df7d337005889fa05d71fafc19be2257a1b0f0613e09d6878",
     "total": 100,
-    "unique_responses": 100,
-    "result_sha256": "a96116171a1b7fa4f9d320f74d65ef05b14ddfe25d5152d06f061ad958bcca1b"
+    "unique_responses": 100
   },
   "one_thousand_different_amplitudes": {
-    "repetitions": 5,
-    "min_ms": 110.5203,
-    "median_ms": 111.8944,
-    "max_ms": 114.4832,
     "accepted": 1000,
+    "max_ms": 153.6145,
+    "median_ms": 121.6444,
+    "min_ms": 119.924,
+    "repetitions": 5,
+    "result_sha256": "b02b7b62623c840ee420d61f4ecdecbf16a4b9cc5036f366432e003ab1be649f",
     "total": 1000,
-    "unique_responses": 1,
-    "result_sha256": "5dd0cb42bbcd7194641fe948ac6e5bbf4b8801e04e4154134196def842d7b93b"
+    "unique_responses": 1
   },
-  "scope": "Warm Python, one process. Full API includes board parsing, quality, arrays and hashing. Batches use an explicit uniform line, report summary metrics only. Separate encoding excludes disk IO."
+  "openblas_num_threads": "1",
+  "pretty_json_utf8_only": {
+    "bytes": 768561,
+    "max_ms": 13.3726,
+    "median_ms": 13.0329,
+    "min_ms": 12.1745,
+    "repetitions": 7
+  },
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "python": "3.13.9",
+  "s_points": 301,
+  "scope": "Warm Python, one process. Full API includes board parsing, quality, arrays and hashing. Batches use an explicit uniform line, report summary metrics only. Separate encoding excludes disk IO.",
+  "script_sha256": "8a4fabf10131fafb1900820cf8db43fb1f6d6602ebdab6c961b44b0f6dc5faf9",
+  "time_samples": 1198
 }

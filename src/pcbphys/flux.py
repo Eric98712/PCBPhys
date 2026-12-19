@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .core import current
 from .discretize import Domain
 
 
@@ -43,6 +44,14 @@ def flux_indicator(domain: Domain, x: np.ndarray, z: np.ndarray) -> dict:
         raise ValueError("Inconsistent nodal voltages and drive matrix")
     if not np.all(np.isfinite(diagonal) & (diagonal > 0)):
         raise ArithmeticError("Flux indicator requires positive, finite driving resistances")
+    backend = current()
+    if backend is not None:
+        if len(d.grad) < len(d.triangles):
+            # As on the reference path, report nonmanifold topology before
+            # attempting to index incomplete per-triangle field data.
+            _interior_edges(d.triangles, len(d.xy))
+            raise ValueError("Missing gradient data for the interior flux calculation")
+        return backend.dc.flux(d, x, z)
 
     n = len(d.xy)
     codes, first, second = _interior_edges(d.triangles, n)

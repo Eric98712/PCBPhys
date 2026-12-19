@@ -422,14 +422,14 @@
   "metric": "loaded_far_peak_v",
   "name": "buried-6",
   "provenance": {
-    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
     "input_sha256": "8f777f284e38114cb347c9ba205892c17d331b8ff9ce3e42d454ab23cc5edce3",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
     "version": "0.6.0"
   },
-  "result_sha256": "a4d9de37bcd958d6bc42d14bd1314f089a753c7e5708a107a1431a8fe63b29ef",
+  "result_sha256": "cf5f83b9c1b41b5d9205de96f5ec379dd3ecd1c138bd26424242fcab6613f853",
   "right_input_sha256": "d8f5792b8393ce35180613327e0f1a6c877715f8105b42ed1ff198ac9ca94980",
   "right_name": "buried-6-wide",
   "right_specification": {

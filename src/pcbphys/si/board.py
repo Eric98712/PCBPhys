@@ -7,7 +7,6 @@ from hashlib import sha256
 from math import dist, hypot, isfinite
 from pathlib import Path
 
-import sexpdata
 from shapely import LineString, Point, Polygon, union_all
 from shapely.errors import GEOSException
 
@@ -274,20 +273,9 @@ def extract_board(path: Path, *, nets: list[str], reference_net: str, clearance_
     if not isfinite(clearance_mm) or clearance_mm <= 0:
         raise ValueError("Supply a positive physical clearance")
     data = Path(path).read_bytes()
-    try:
-        (root,) = sexpdata.parse(data.decode("utf-8-sig"), nil=None, true=None)
-    except (
-        sexpdata.ExpectClosingBracket,
-        sexpdata.ExpectNothing,
-        sexpdata.ExpectSExp,
-        AttributeError,
-        IndexError,
-        RecursionError,
-        ValueError,
-    ) as exc:
-        raise ValueError("Invalid KiCad S-expression") from exc
-    if not isinstance(root, list) or not root or str(root[0]) != "kicad_pcb":
-        raise ValueError("Expected a KiCad PCB")
+    from ..stackup import parse_root
+
+    root = parse_root(data)
     try:
         result = _extract(root, nets, reference_net, clearance_mm)
     except UnsupportedBoard as exc:

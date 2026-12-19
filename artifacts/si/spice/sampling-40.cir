@@ -1,5 +1,5 @@
 PCBPhys lossless LC ladder - ideal port planes
-* SI result ed3e35f4d162a7fc20c06d27da3aeb7e6d5a269ace3c928843a56d65984433f3
+* SI result f2d3444355a761247c05ef3294a3baf9860ee497b9f10122499c80a40f5569d1
 * Input midpoint 1120 ps, 64 PWL steps per 10-90 rise time
 .option reltol=1e-7 abstol=1e-12 vntol=1e-9 method=trap trtol=2
 Vsrc src 0 PWL(

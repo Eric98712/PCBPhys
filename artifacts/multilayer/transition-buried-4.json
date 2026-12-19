@@ -172,7 +172,7 @@
   "name": "transition-buried-4",
   "provenance": {
     "board_sha256": "0b0686d1aa994cef916da49583d64245d9421688e6b575753df8ddf5dd8f80a9",
-    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
     "input_sha256": "5d50658ccbdaa4a6ffc7b91d22ef49df54fb944258c60a7d179f54d66474941f"
   },
   "quality": {
@@ -181,7 +181,7 @@
     "passed": true,
     "reasons": []
   },
-  "result_sha256": "ef9384b1f88fab8c5cf40d71838a1b476009b9caccd2d948de5c7822b3b856c1",
+  "result_sha256": "63bae49685b29302d35756d42fe3b214649ffa9eedaa24bf83f6fc5677207faf",
   "scope": "local_through_via_geometry",
   "specification": {
     "format": "pcbphys.transition/1",

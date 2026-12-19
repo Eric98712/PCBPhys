@@ -61,7 +61,7 @@
   "name": "transition-barrel-6-near",
   "provenance": {
     "board_sha256": "1f0a824e97ebc350e9729c64016be7bd196dc563e33f2dc222c033f0ac490d74",
-    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
     "input_sha256": "efd724586f60b7a8f1c8799e7c709b7c4b715a90e3d7c8f286b9ea6ae929f05e"
   },
   "quality": {
@@ -70,7 +70,7 @@
     "passed": true,
     "reasons": []
   },
-  "result_sha256": "b7044aad0f2824fe605d1d2642b73d704e804565119cfee52e1d8f38488b0ba2",
+  "result_sha256": "df4ae568afd2c0790461baeeeaba92bb164cfa13022b87fae6428371ada32a97",
   "scope": "local_through_via_geometry",
   "specification": {
     "format": "pcbphys.transition/1",

@@ -186,7 +186,7 @@
     "far2"
   ],
   "provenance": {
-    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
     "input_sha256": "c230e4dbd48fa6856875481ce24735a15767308687422419fe2f9db39cb03f53",
     "numpy": "2.3.5",
     "python": "3.13.9",
@@ -205,7 +205,7 @@
     ]
   },
   "reference_ohm": 50.0,
-  "result_sha256": "2b118ee11c21d50aa8bb27b171eab1aa1e579c80a00d696ce1be498aa11b8a2e",
+  "result_sha256": "83cef3ddf31490b023a9b1e4b1799fdff95e37cf6a226b8352d393b01162f925",
   "scope": "quasi_tem_passive_symmetric",
   "specification": {
     "edge": {

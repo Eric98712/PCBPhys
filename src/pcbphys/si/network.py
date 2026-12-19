@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.constants import c, mu_0
 
+from ..core import current
 from .schema import Broadband, Lossless, Segment, Stackup
 from .section import Section
 
@@ -41,8 +42,13 @@ def _internal(f: np.ndarray, w: float, t: float, loss: Broadband) -> tuple[np.nd
     x = np.sqrt(q)
     z = np.empty_like(x)
     small = np.abs(q) < 1e-5
+    # coth(x) differs from 1 by less than 3e-21 here. Avoid overflow
+    # inside complex tanh at large thickness-to-skin-depth ratios.
+    deep = x.real >= 24
+    middle = ~(small | deep)
     z[small] = 1 + q[small] * (1 / 3 - q[small] / 45)
-    z[~small] = x[~small] / np.tanh(x[~small])
+    z[deep] = x[deep]
+    z[middle] = x[middle] / np.tanh(x[middle])
     return r_dc * z, r_dc * tau / 3
 
 
@@ -86,6 +92,8 @@ class Line:
 
 
 def line_from_section(field: Section, seg: Segment, stackup: Stackup) -> Line:
+    if (core := current()) is not None:
+        return core.signal.project(field, seg, stackup)
     air, cm, sub = map(_project, (field.c0_f_m, field.c_f_m, field.csub_f_m))
     if not (
         np.all(air > 0)
@@ -112,6 +120,8 @@ def distributed(line: Line, f: np.ndarray, loss: Lossless | Broadband):
 
 def rlgc(line: Line, f_hz: np.ndarray, loss: Lossless | Broadband) -> list[dict]:
     """Physical-basis R, L, G, C per metre, including internal impedance if specified."""
+    if (core := current()) is not None:
+        return core.signal.rlgc(line, f_hz, loss)
     z, y, l0, c0 = distributed(line, f_hz, loss)
     return [
         {
@@ -141,10 +151,14 @@ def modal_section(line: Line, f: np.ndarray, zref: float, loss: Lossless | Broad
     return (b - d) / den, 2 * a / den
 
 
-def modal_network(lines: list[Line], f: np.ndarray, zref: float, loss: Lossless | Broadband):
+def modal_network(
+    lines: list[Line], f: np.ndarray, zref: float, loss: Lossless | Broadband, *, lane="sweep"
+):
     """Redheffer star product in each independent even/odd mode."""
     if not lines or not np.isfinite(zref) or zref <= 0:
         raise ValueError("Expected at least one section and a real positive reference impedance")
+    if (core := current()) is not None:
+        return core.signal.modal(lines, f, zref, loss, lane)
     f = np.asarray(f, dtype=float)
     if f.ndim != 1 or not f.size or not np.all(np.isfinite(f) & (f >= 0)):
         raise ValueError("Expected a vector of finite nonnegative frequencies")
@@ -166,6 +180,8 @@ def modal_network(lines: list[Line], f: np.ndarray, zref: float, loss: Lossless 
 
 def single_ended(modal: tuple[np.ndarray, np.ndarray, np.ndarray]) -> np.ndarray:
     """Power waves in [near1, (near2), far1, (far2)] order, S[f, out, in]."""
+    if (core := current()) is not None:
+        return core.signal.single_ended(modal)
     left, through, right = modal
     nf, n = left.shape
     result = np.empty((nf, 2 * n, 2 * n), complex)
@@ -182,6 +198,8 @@ def single_ended(modal: tuple[np.ndarray, np.ndarray, np.ndarray]) -> np.ndarray
 
 def inspect_network(s: np.ndarray, lossless: bool) -> dict:
     """Largest singular value, reciprocity and optional energy residual on the sampled grid."""
+    if (core := current()) is not None:
+        return core.signal.inspect(s, lossless)
     power = s.conj().transpose(0, 2, 1) @ s
     sigma = float(np.sqrt(np.linalg.eigvalsh(power)[:, -1].max()))
     return {

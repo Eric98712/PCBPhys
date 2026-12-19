@@ -14,6 +14,7 @@ from shapely.errors import GEOSException
 
 from . import __version__
 from .contract import decode
+from .core import run_cli
 from .enclosure import enclose
 from .evaluate import Network, solve
 from .limits import EnclosedNetwork, compare_voltage, enclosed_ranges
@@ -99,10 +100,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
-    from .loops.cli import add_loop_commands, run_loop
-    from .si.cli import add_commands, run_si
+    from .loops.cli import add_loop_commands
+    from .si.cli import add_commands
 
-    add_commands(commands)
+    signals = add_commands(commands)
     add_loop_commands(commands)
     coupling = commands.add_parser("coupling", help="Passive coupling of two partially parallel traces")
     coupling.add_argument("task", type=Path)
@@ -186,7 +187,13 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument(
             "-o", "--output", type=Path, help="Write JSON to this file instead of stdout"
         )
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run, *signals, coupling, solver, bound, basis, stack)
+
+
+def _run(args, parser):
+    from .loops.cli import run_loop
+    from .si.cli import run_si
+
     try:
         if args.command.startswith("coupling"):
             from .coupling.export import run_cli
@@ -309,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
                         **data,
                         status=report["status"],
                         case_id=case,
-                        layers=[x.id for x in job.layers],
+                        layers=[x.id for x in analysis.board.job.layers],
                         **analysis.board.hashes,
                     )
             _emit(report, args.output)

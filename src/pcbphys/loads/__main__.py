@@ -9,6 +9,7 @@ from contextlib import nullcontext
 from pathlib import Path
 
 from ..contract import decode
+from ..core import run_cli
 from . import LoadCase, LoadStudy
 
 
@@ -25,7 +26,10 @@ def main(argv=None):
     p.add_argument("--schema", action="store_true", help="Output the load input schema")
     p.add_argument("--result", action="store_true", help="With --schema, output the result schema")
     p.add_argument("-o", "--output", type=Path, help="Save to a new JSON file")
-    args = p.parse_args(argv)
+    return run_cli(p, argv, _run)
+
+
+def _run(args, p):
     if (args.input or args.stats) and (not args.stream or args.schema):
         p.error("--input and --stats require a stream evaluation")
     try:

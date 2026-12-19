@@ -59,7 +59,7 @@
     "far2"
   ],
   "provenance": {
-    "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+    "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
     "input_sha256": "4e64f65e0b824541f722c38b887e538bc868169f8d896fe75295cd3eb5cdf6ca",
     "numpy": "2.3.5",
     "python": "3.13.9",
@@ -102,7 +102,7 @@
     "unitarity_max_abs": 8.881784197001252e-16
   },
   "reference_ohm": 50.0,
-  "result_sha256": "fb32953d3d3dd3ff5b3bff80aa6b507b3db50627f65b95d76065d9c7f2198892",
+  "result_sha256": "92a113a5653c0e09ded50d06058545acf07513b009fa429c231f1f26067c0298",
   "scope": "quasi_tem_passive_symmetric",
   "sections": [
     {

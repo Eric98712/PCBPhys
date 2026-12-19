@@ -7,14 +7,18 @@ from pathlib import Path
 
 from ..cli import _distinct, _emit
 from ..contract import decode
+from ..core import run_cli
 from . import Request, evaluate
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path)
     parser.add_argument("-o", "--output", type=Path)
-    args = parser.parse_args()
+    return run_cli(parser, argv, _run)
+
+
+def _run(args, parser):
     try:
         req = Request.model_validate(decode(args.request.read_bytes()))
         root = args.request.parent

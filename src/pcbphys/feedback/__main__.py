@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from ..contract import decode
+from ..core import run_cli
 from . import METRICS, CouplingStudy
 
 
@@ -30,7 +31,10 @@ def main(argv=None):
         help="Only for explicit models with externally verified path identity.",
     )
     parser.add_argument("-o", "--output", type=Path, help="Write to a new JSON file")
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run)
+
+
+def _run(args, parser):
     try:
         films = [
             {"model": "rectangular_conformal", "thickness_mm": float(d), "er": float(er), "source": s}

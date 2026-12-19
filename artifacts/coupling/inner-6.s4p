@@ -1,6 +1,6 @@
 ! PCBPhys lossless quasi-TEM, no hardware validation
 ! Ports: near1, near2, far1, far2
-! result_sha256 40b19a3235f8ba2fc9fda45f94e8eee4c9d954a2b3d40b8590dc729bd091f652
+! result_sha256 71793f28f827ed40bf38912d7511b86bd11850cf0eb41cb509290fce28c2bb0b
 # Hz S RI R 50
 0 0 0 3.7278546746131462e-17 0 1 0 -3.1502776971822359e-17 0
   -5.6196786749131282e-17 0 0 0 1.4227796743244354e-17 0 1 0

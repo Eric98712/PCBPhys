@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, TypeAdapter
 
-from ..schema import Name, Point, Spec
+from ..schema import Name, Point, SolverRecord, Spec
 from ..si.schema import Stackup
 from .schema import Coating, CouplingTask, Piece, Widths
 
@@ -132,7 +132,7 @@ class Refusal(Feedback):
     quality: BadChecks
 
 
-class Provenance(Spec):
+class Provenance(SolverRecord):
     version: Name
     python: Name
     numpy: Name

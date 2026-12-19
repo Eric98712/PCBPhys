@@ -2779,7 +2779,7 @@
       }
     ]
   },
-  "code_sha256": "d8d221dab6a83a501a4d3182650ee07928e85744403441c5e80223c29250445a",
+  "code_sha256": "4caefd8d99fe90898a3333e965ba7536a4e5e5b66993c9c592a3dda40d6d48ba",
   "format": "pcbphys.coupling.wave-check/1",
   "frequency_hz": [
     250000000.0,
@@ -2805,7 +2805,7 @@
     }
   },
   "reader_sha256": "fefaba57ad756fa741b95020db8d3586efab3be039291b35b564f7cc43de4f3e",
-  "result_sha256": "83109b00484e66e1378727e43dcdfd6214e28daa1c47c468eb6e1fab29ca3dfe",
+  "result_sha256": "a19659e999ce8650c6f3949d439b87f0a7c56d13f9b938d34e99527bad0d0520",
   "scope": "One driven column, finite lines and lumped vertical launches over PEC. Sampled responses, no de-embedding. Time-limited independent 3D calculation with residual passive-port incident waves. No hardware or continuum-convergence claim.",
   "summary": {
     "fine_passive_incident_abs": 0.001440068011571701,

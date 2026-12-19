@@ -353,7 +353,13 @@ def read_kicad(path: Path, *, layers: list[str] | None = None, plating_um: float
     """Return copper, surface pad locations and plated holes. See docs/kicad.md."""
     text = Path(path).read_text(encoding="utf-8-sig")
     try:
-        (board,) = sexpdata.parse(text, nil=None, true=None)
+        from .core import current
+
+        core = current()
+        if core is None:
+            (board,) = sexpdata.parse(text, nil=None, true=None)
+        else:
+            (board,) = core.geometry.parse(text.encode("utf-8"))
     except (
         sexpdata.ExpectClosingBracket,
         sexpdata.ExpectNothing,

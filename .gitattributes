@@ -6,12 +6,11 @@
 *.whl binary
 *.zip binary
 *.py linguist-language=Python
-artifacts/** linguist-generated=true
-# These summaries preserve the platform newlines written by the QA tools.
-artifacts/checks.json whitespace=cr-at-eol
-artifacts/installed.json whitespace=cr-at-eol
-artifacts/quality.json whitespace=cr-at-eol
-benchmarks/**/*.json linguist-generated=true
-docs/*.schema.json linguist-generated=true
+# Replayed reports and Touchstone files preserve the writer's platform newlines.
+artifacts/** linguist-generated=true whitespace=cr-at-eol
+src/pcbphys/discretize.py whitespace=cr-at-eol
+src/pcbphys/elements.py whitespace=cr-at-eol
+benchmarks/**/*.json linguist-generated=true whitespace=cr-at-eol
+docs/*.schema.json linguist-generated=true whitespace=cr-at-eol
 validation/measurements/** linguist-vendored=true
 validation/results/** linguist-generated=true

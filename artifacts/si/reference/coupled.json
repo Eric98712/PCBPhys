@@ -428,7 +428,7 @@
       ]
     }
   ],
-  "code_sha256": "0fb733252d7a8815d780285532d713d047e715447dd36ce6a9fd67e960c3e0e3",
+  "code_sha256": "ba3d31288a281d0d02abe2ea2cdb280236c0863967000cf21572a01a4ab9c0c8",
   "evidence": "Analytic or spectral ideal quasi-TEM references only. No measurements.",
   "format": "pcbphys.si.coupled-reference/1",
   "length_mm": 50.0,

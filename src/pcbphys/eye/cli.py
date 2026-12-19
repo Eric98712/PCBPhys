@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from ..core import run_cli
 from .analysis import solve
 from .report import render_html
 from .schema import load_task, schema_for
@@ -72,7 +73,10 @@ def main(argv: list[str] | None = None) -> int:
     schema.add_argument("kind", choices=("task", "route", "result"), nargs="?", default="task")
     for cmd in (run, schema):
         cmd.add_argument("-o", "--out", "--output", type=Path, help="Write .json instead of stdout")
-    args = parser.parse_args(argv)
+    return run_cli(parser, argv, _run, run, sections)
+
+
+def _run(args, parser):
     try:
         page = None
         if args.action == "sections":

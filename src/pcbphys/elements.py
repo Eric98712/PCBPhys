@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from .core import current
 from .mesh import LayerMesh
 
 
@@ -19,12 +20,7 @@ def _gradient(coords: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return 0.5 * twice_area, grad
 
 
-def _subdivide(mesh: LayerMesh, limit: int) -> LayerMesh:
-    """Split every parent into four similar elements, with shared edge midpoints.
-
-    Remeshing with a smaller maximum edge alone can leave a thin bottleneck
-    entirely unchanged. A nested space also makes energy monotonicity testable.
-    """
+def _midpoints(mesh: LayerMesh, limit: int) -> tuple[np.ndarray, np.ndarray]:
     tri = mesh.triangles
     n = len(mesh.xy_mm)
     ends = tri[:, [1, 2, 0]]
@@ -36,10 +32,20 @@ def _subdivide(mesh: LayerMesh, limit: int) -> LayerMesh:
     a, b, c = tri.T
     ab, bc, ca = (inverse.reshape(tri.shape) + n).T
     children = np.column_stack([a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca]).reshape(-1, 3)
+    return np.vstack([mesh.xy_mm, midpoints]), children
+
+
+def _subdivide(mesh: LayerMesh, limit: int) -> LayerMesh:
+    """Split every parent into four similar elements, with shared edge midpoints.
+
+    Remeshing with a smaller maximum edge alone can leave a thin bottleneck
+    entirely unchanged. A nested space also makes energy monotonicity testable.
+    """
+    core = current()
+    refine = _midpoints if core is None else core.dc.refine
+    xy, children = refine(mesh, limit)
     regions = {
         name: (indices[:, None] * 4 + np.arange(4)).ravel()
         for name, indices in mesh.region_triangles.items()
     }
-    return LayerMesh(
-        np.vstack([mesh.xy_mm, midpoints]), children, np.repeat(mesh.triangle_nets, 4), regions
-    )
+    return LayerMesh(xy, children, np.repeat(mesh.triangle_nets, 4), regions, len(xy))

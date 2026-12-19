@@ -9,10 +9,10 @@
     "predicted_delta_nh": 1.9177489775554941,
     "verdict": "within_declared_tolerance"
   },
-  "prediction_code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
+  "prediction_code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
   "provenance": {
-    "code_sha256": "84fa10db60d77b066780e23801ac75d37e86186942c0d65bec3b048ad295aa16",
-    "input_sha256": "20ebb20aff8292a49853794369c01f7cd00e9d46c963d0b57fc8de87a508867d",
+    "code_sha256": "aad170c60ec56deeab3d6c404e2a6bd269ca50938e2b14ce9747ab98b11afe86",
+    "input_sha256": "4b6f8cdc012db190ca68e0a33659e517ae4404d549db653e26254f273c79a4b4",
     "numpy": "2.3.5",
     "python": "3.13.9",
     "scipy": "1.16.3",
@@ -101,7 +101,7 @@
     "reasons": [],
     "zero_controls": []
   },
-  "result_sha256": "bac310836da7b34b07af2e125981f3c5074ba7bcd2fe0f161dc173dd65feda59",
+  "result_sha256": "8b0eb1c943b3c9bb455e0ea144605329a26c3fe4cd4280350c2d8644ac334224",
   "scope": "local_pec_external_inductance",
   "specification": {
     "agreement_tolerance_nh": 0.1,
@@ -123,7 +123,7 @@
         }
       }
     ],
-    "prediction_sha256": "f03951f5b377f58d4e3133f170ee26f9c12d204a744312b7aec3edf6d9a17a93",
+    "prediction_sha256": "627e098fe7f7a57adc2675af3304b816440a2b0c333cbf705c59fd23f38e2358",
     "provenance": "numerical",
     "reference_planes": "50 ohm lumped terminals at x = +9 and -9 mm. No de-embedding.",
     "source": "openEMS 0.37.0, symmetric 18 mm uniform synthetic fixture, 2 cells through substrate."

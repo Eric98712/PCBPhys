@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, TypeAdapter
 
-from ..schema import Name, Spec
+from ..schema import Name, SolverRecord, Spec
 from ..si.schema import Resistance, Stackup, Sweep
 from .schema import C, LoadCase
 
@@ -77,7 +77,7 @@ class Failed(Spec):
     diagnostics: dict
 
 
-class Envelope(Spec):
+class Envelope(SolverRecord):
     hardware_validation: Literal["not_established"]
     code_sha256: Hash
     conditions: LoadCase

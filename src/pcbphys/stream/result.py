@@ -10,13 +10,13 @@ from ..coupling.report import Refusal as CouplingRefusal
 from ..coupling.report import Success as CouplingSuccess
 from ..loops.evaluate import HASH, Refinement, SlotMetrics, ViaMetrics
 from ..loops.schema import Frequency, Slot, Via
-from ..schema import Layer, Name, Point, Positive, Spec
+from ..schema import Layer, Name, Point, Positive, SolverRecord, Spec
 from ..si.schema import Broadband, Edge, Lossless, Segment, Stackup, Sweep, Victim
 from ..transition import Marker, Metrics
 from .sampling import Sampling, Window
 
 
-class Provenance(Spec):
+class Provenance(SolverRecord):
     code_sha256: HASH
     input_sha256: HASH
     board_sha256: HASH | None

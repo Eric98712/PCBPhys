@@ -14,6 +14,7 @@ from pathlib import Path
 from pydantic import TypeAdapter
 
 from ...contract import decode, digest
+from ...core import backend, current, provenance
 from ...coupling.schema import Coating, CouplingTask
 from ...loads import LoadCase, LoadStudy
 from ...loads import code_hash as loads_hash
@@ -128,6 +129,7 @@ class CandidateStudy:
         additional_coatings=(),
         resolution=None,
     ):
+        self._core = current()
         if (metric is None) == (load is None):
             raise ValueError("Provide either a metric or a fixed load")
         job = CouplingTask.model_validate(
@@ -176,6 +178,7 @@ class CandidateStudy:
         self._session = digest(
             {
                 "code": self._code,
+                **provenance(),
                 "metric": self._metric,
                 "load": self._load,
                 "baseline": [(v["input_sha256"], v["board_sha256"]) for v in fixed],
@@ -247,6 +250,7 @@ class CandidateStudy:
             "format": "pcbphys.feedback.stream/1",
             "hardware_validation": "not_established",
             "session_sha256": self._session,
+            **provenance(),
             "code_sha256": self._code,
             "candidate_evaluated": bool(records),
             "candidate_input_sha256": digest(candidate),
@@ -264,6 +268,10 @@ class CandidateStudy:
         return body | {"result_sha256": digest(body)}
 
     def evaluate(self, value):
+        with backend(self._core):
+            return self._evaluate(value)
+
+    def _evaluate(self, value):
         identifier = None
         try:
             if isinstance(value, bytes):
