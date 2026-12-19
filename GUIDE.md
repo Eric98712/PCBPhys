@@ -2,6 +2,25 @@
 
 [项目首页](README.md) · [开源协议](LICENSE) · [数据与许可](THIRD_PARTY.md)
 
+## 开发版的眼图、目标阻抗和标记
+
+从包含 `src/pcbphys/review` 的源码安装。现有 v0.6.0 发布包仍可复现下文的双线、直流和多层板结果。新版示例使用[嘉立创专业版文件夹工程](docs/jlceda.md)，几何由项目自建。先在浏览器打开[离线对照页](artifacts/review/index.html)，也可在项目根目录复算。
+
+~~~powershell
+python -m pip install .
+python -m pcbphys.jlceda inspect examples/jlceda/Probe/Probe.eprj3 --pcb Step
+python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/step.json --html run/step.html
+python -m pcbphys.jlceda solve examples/jlceda/plane.jlc -o run/plane.json --html run/plane.html
+python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --stats
+~~~
+
+1. [眼图](docs/eye.md)用有限上升时间的 PRBS7 序列激励匹配通道。打开 [Step 截图](artifacts/review/step.png)，红线是标称阻抗 78.33 Ω 的窄段，红圈是眼高 0.88005 V 的接收端。两个限值独立比较。改用 `slot.jlc` 时，参考层缺口会让程序拒算并标示缺口。
+2. [目标阻抗](docs/pdn.md)用一次多端口解算得到不同观测位置的电压与注入电流之比。[共享供电截图](artifacts/review/plane.png)标记的是模拟采样供电端。改变 C2 有效电容与安装电感后，13 MHz 单点会在通过和超标之间切换。九种假设在整个采样频段内都出现过超标。
+3. [逐行接口](docs/review.md)返回量值、限值、可用坐标、原始图元 ID 和证据摘要。示例有一次拒算，退出 3。对批量调用，逐行检查 `status`。只有 `ok` 才能使用 `metrics`。评测接口不会移动元件或修改布线。
+4. [原生内核](docs/native.md)可单独构建。需要高速重复计算时，把可信共享库交给进程的 `--native` 参数。默认 NumPy 路径可用于复查。数值一致性和[物理方程复算](docs/pdn-reference.md)分别检验。
+
+## 双线耦合与改版比较
+
 [双线耦合实验台](artifacts/coupling/index.html) · [改版对照](artifacts/coupling/index.html#compare) · [Python 和命令行](docs/coupling.md) · [验证与限制](docs/coupling-validation.md) · [逐行 JSON](docs/stream.md) · [安装与复算](docs/release.md)
 
 **0.6.0 可以直接评估两条走线的耦合。** 给出叠层、铜形或支持的 KiCad 板，求互容、互感并定位耦合区间。只在明确给出端口和频带时计算四端口、近端和远端串扰。常驻评测器复用相同截面，每次改线都返回带单位的结果和数值敏感度。参考面不连续时提供原因及可用坐标。
@@ -205,7 +224,7 @@ $py = ".\.venv\Scripts\python.exe"
 
 ## 可信度和使用范围
 
-当前为 **0.6.0 研究原型**。直流模块支持等温欧姆直流，使用分层薄铜面、轴向或周期薄壳孔壁、显式接触和集中电阻。厂商没有提供的寄生参数不会自动补齐。若输入采用名义铜厚或假设的端接，结论也只对这些假设成立。
+当前为基于 0.6.0 继续开发的研究原型。直流模块支持等温欧姆直流，使用分层薄铜面、轴向或周期薄壳孔壁、显式接触和集中电阻。厂商没有提供的寄生参数不会自动补齐。若输入采用名义铜厚或假设的端接，结论也只对这些假设成立。
 
 离散误差区间假定模型正确且连续场满足边界条件。浮点实现含残差诊断和舍入余量，不提供严格浮点证明。未计入制造批差、温升或模型偏差。九件公开低频测量上，场解与简单长宽公式的平均绝对百分比误差分别为 3.91% 和 3.86%。[C0](docs/return-coupon.md) 与 [D0](docs/coupon.md) 尚未加工或测量。本项目没有硬件签核结论。
 
@@ -214,7 +233,7 @@ $py = ".\.venv\Scripts\python.exe"
 - [九件公开低频测量](docs/windings.md) · [实际开源线圈的导入与弃权](docs/assembly-evidence.md) · [立项前公开实测复算](validation/README.md)
 - [试片与工艺敏感性](docs/coupon.md) · [按试件封存和开盲](docs/blind.md) · [C0 单源六项接线](examples/return_coupon/wiring.md) · [D0 三通道接线](examples/coupon/wiring.md)
 
-自建试片已做原生 KiCad 设计规则检查，尚未加工或测量。没有建立跨板型的硬件误差保证。SI 模块的灵敏度检查与直流互补能量区间有不同的数学依据。此版不计算温升、任意三维过孔与平面缝隙的高频场、主动开关器件、眼图或 ADC 内部行为。不能据此签核电流能力、信号完整性或热可靠性。
+自建 KiCad 试片已做原生设计规则检查，嘉立创试片已做文件格式校验。这些试片尚未加工或测量。没有建立跨板型的硬件误差保证。SI 模块的灵敏度检查与直流互补能量区间有不同的数学依据。眼图限于被动匹配通道，电源平面限于相邻重合的矩形铜面。此版不计算温升、任意三维过孔与平面缝隙的高频场、主动开关器件或 ADC 内部行为。不能据此签核电流能力、信号完整性或热可靠性。
 
 ## 开发和复算
 

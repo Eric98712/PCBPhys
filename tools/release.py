@@ -26,6 +26,84 @@ PUBLIC_FILES = {
     "docs/spacing.svg",
     "tools/readme_figure.py",
 }
+# Keep even the examples opt-in. The surrounding folders can contain private
+# projects, user-specific simulation tasks or reports made from a real design.
+REVIEW_FILES = {
+    "examples/jlceda/Probe/Probe.eprj3",
+    "examples/jlceda/review.jsonl",
+    *(f"examples/jlceda/{name}.jlc" for name in ("control", "pair", "plane", "slot", "step")),
+    *(
+        f"examples/jlceda/Probe/pcb/{name}.epcb2"
+        for name in ("Control", "Pair", "Plane", "Slot", "Step")
+    ),
+    *(f"examples/pdn/{name}.pdn" for name in ("budget", "cavity", "shared")),
+    *(
+        f"examples/eye/{name}.eye"
+        for name in (
+            "buried-6",
+            "buried-6-gap",
+            "closed",
+            "control",
+            "lossy",
+            "split",
+            "step",
+            "surface-4",
+        )
+    ),
+    "native/pdn/CMakeLists.txt",
+    "native/pdn/pcbphys_pdn.cpp",
+    "native/pdn/pcbphys_pdn.h",
+    "native/pdn/test_pdn.cpp",
+    "native/pdn/plane_pair.cpp",
+    "native/pdn/plane_pair.hpp",
+    "native/pdn/example_plane.cpp",
+    "native/pdn/test_plane.cpp",
+    "artifacts/eye/reference.json",
+    "artifacts/pdn/reference.json",
+    "artifacts/pdn/backend.json",
+    "artifacts/pdn/standalone.json",
+    "artifacts/review/index.html",
+    "artifacts/review/latency.json",
+    "artifacts/review/results.json",
+    "artifacts/review/review.jsonl",
+    "artifacts/review/step.png",
+    "artifacts/review/plane.png",
+    "benchmarks/external/eye_spice.py",
+    "benchmarks/external/pdn_reference.py",
+    "benchmarks/pdn_backend.py",
+    "benchmarks/pdn_standalone.py",
+    "benchmarks/review_latency.py",
+    "tools/build_pdn.py",
+    "tools/review_demo.py",
+    "tools/review_browser_check.py",
+    "tools/review_inspector.html",
+    "tools/review_audit.py",
+    *(
+        f"src/pcbphys/{group}/{module}.py"
+        for group, modules in {
+            "eye": ("analysis", "cli", "markers", "report", "schema", "signal"),
+            "jlceda": ("extract", "geometry", "reader", "report", "schema"),
+            "pdn": ("analysis", "cavity", "contract", "html", "native", "network", "schema", "sweep"),
+            "review": ("stream",),
+        }.items()
+        for module in ("__init__", "__main__", *modules)
+    ),
+    *(f"docs/{name}.md" for name in ("eye", "jlceda", "native", "pdn", "pdn-reference", "review")),
+    *(
+        f"tests/test_{name}.py"
+        for name in (
+            "eye_contract",
+            "eye_ngspice",
+            "eye_physics",
+            "jlceda",
+            "pdn",
+            "pdn_native",
+            "pdn_reference",
+            "review_demo",
+            "review_stream",
+        )
+    ),
+}
 ALLOWED = {
     "src/pcbphys": {".py"},
     "tests": {".py"},
@@ -349,6 +427,7 @@ def checksum(blob):
 def payload():
     paths = {
         *PUBLIC_FILES,
+        *REVIEW_FILES,
         "README.md",
         "pyproject.toml",
         ".gitignore",
@@ -437,6 +516,12 @@ def verify(archive):
                 raise ValueError("Invalid member name")
             if checksum(z.read(name)) != digest:
                 raise ValueError(f"Hash check failed for {name}")
+        # A legacy v0.6.0 archive predates the review modules. Once any new
+        # review member is present the archive must contain the complete set.
+        if any(BASE + "/" + name in expected for name in REVIEW_FILES):
+            for key in sorted(REVIEW_FILES):
+                if BASE + "/" + key not in expected:
+                    raise ValueError(f"Missing {key}")
         for key in (
             *sorted(PUBLIC_FILES),
             "README.md",
@@ -702,6 +787,10 @@ def build():
                 "candidate_code_sha256",
                 "loads_code_sha256",
                 "s4p_code_sha256",
+                "eye_code_sha256",
+                "pdn_code_sha256",
+                "jlceda_code_sha256",
+                "review_code_sha256",
             ]
         ):
             raise ValueError(f"Refresh {kind} for this source version")

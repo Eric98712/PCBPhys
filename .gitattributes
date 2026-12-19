@@ -7,6 +7,10 @@
 *.zip binary
 *.py linguist-language=Python
 artifacts/** linguist-generated=true
+# These summaries preserve the platform newlines written by the QA tools.
+artifacts/checks.json whitespace=cr-at-eol
+artifacts/installed.json whitespace=cr-at-eol
+artifacts/quality.json whitespace=cr-at-eol
 benchmarks/**/*.json linguist-generated=true
 docs/*.schema.json linguist-generated=true
 validation/measurements/** linguist-vendored=true

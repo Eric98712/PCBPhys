@@ -18,10 +18,14 @@ from xml.etree import ElementTree
 from pcbphys.caprange import code_hash as caprange_code_hash
 from pcbphys.coupling import code_hash as coupling_code_hash
 from pcbphys.evaluate import _code_hash
+from pcbphys.eye.analysis import eye_code_hash
 from pcbphys.feedback import code_hash as feedback_code_hash
 from pcbphys.feedback.stream import code_hash as candidate_code_hash
+from pcbphys.jlceda import _code_hash as jlceda_code_hash
 from pcbphys.loads import code_hash as loads_code_hash
 from pcbphys.loops.evaluate import loop_code_hash
+from pcbphys.pdn.analysis import _code_hash as pdn_code_hash
+from pcbphys.review import code_hash as review_code_hash
 from pcbphys.s4p import code_hash as s4p_code_hash
 from pcbphys.si.analysis import si_code_hash
 from pcbphys.stream import stream_code_hash
@@ -102,6 +106,10 @@ def run(kicad=None):
         "candidate_code_sha256": candidate_code_hash(),
         "loads_code_sha256": loads_code_hash(),
         "s4p_code_sha256": s4p_code_hash(),
+        "eye_code_sha256": eye_code_hash(),
+        "pdn_code_sha256": pdn_code_hash(),
+        "jlceda_code_sha256": jlceda_code_hash(),
+        "review_code_sha256": review_code_hash(),
         "python": platform.python_version(),
         "tools": {
             k: version(k)

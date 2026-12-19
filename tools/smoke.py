@@ -68,6 +68,79 @@ def run() -> dict:
             and "reference_gap on In1.Cu at (125, 76) mm" in demo
             and "load_reversal" in demo
         )
+        eye_cli = (python, "-I", "-m", "pcbphys.eye")
+        pdn_cli = (python, "-I", "-m", "pcbphys.pdn")
+        jlc_cli = (python, "-I", "-m", "pcbphys.jlceda")
+        review_cli = (python, "-I", "-m", "pcbphys.review")
+        eye = load("eye_step", *eye_cli, "solve", examples / "eye/step.eye", "--summary")
+        check(
+            eye["status"] == "ok"
+            and eye["verdict"] == "fail"
+            and eye["eye"]["waveform_v"] is None
+            and math.isclose(eye["metrics"]["height_v"], 0.92379, abs_tol=1e-4)
+        )
+        split = load("eye_split", *eye_cli, "solve", examples / "eye/split.eye", expected=3)
+        check(split["status"] == "abstain" and split["metrics"] is None)
+        pdn = load("pdn_shared", *pdn_cli, "solve", examples / "pdn/shared.pdn", "--summary")
+        check(
+            pdn["verdict"] == "fail"
+            and pdn["backend"] == "numpy"
+            and 281.0 < pdn["probes"][1]["peak_mohm"] < 281.2
+        )
+        low = load("pdn_budget", *pdn_cli, "solve", examples / "pdn/budget.pdn", "--summary")
+        check(low["verdict"] == "pass" and not low["markers"])
+        jlc = examples / "jlceda"
+        info = load("jlceda_inspect", *jlc_cli, "inspect", jlc / "Probe/Probe.eprj3", "--pcb", "Step")
+        check(info["straight_copper"]["DATA"]["length_mm"] == 50.8)
+        for name, verdict in [
+            ("control", "pass"),
+            ("step", "fail"),
+            ("pair", "pass"),
+            ("plane", "fail"),
+            ("slot", "inconclusive"),
+        ]:
+            page = work / (name + ".html")
+            report = load(
+                "jlceda_" + name,
+                *jlc_cli,
+                "solve",
+                jlc / (name + ".jlc"),
+                "--html",
+                page,
+                expected=3 if name == "slot" else 0,
+            )
+            check(report["verdict"] == verdict and "PCBPhys" in page.read_text(encoding="utf-8"))
+            if name == "step":
+                check(
+                    report["name"] == "四层板 · 中段线宽突变"
+                    and report["board"]["board_sha256"] == info["board_sha256"]
+                    and report["markers"][1]["locations"][0]["start_mm"] == [24.13, 24.13]
+                )
+            if name == "plane":
+                check(report["markers"][1]["at_mm"] == [44.704, 38.608])
+            if name == "slot":
+                check(report["reason"] == "reference_gap")
+        for kind in ("request", "result"):
+            check(load("review_schema_" + kind, *review_cli, "--schema", kind)["type"] == "object")
+        batch = call(
+            "review_examples",
+            *review_cli,
+            "--root",
+            examples,
+            "--input",
+            jlc / "review.jsonl",
+            "--stats",
+            expected=3,
+        )
+        reviews = [json.loads(line) for line in batch.splitlines()]
+        check(
+            len(reviews) == 7
+            and sum(r["verdict"] == "fail" for r in reviews) == 3
+            and reviews[-1]["status"] == "abstain"
+            and reviews[-1]["metrics"] is None
+            and reviews[1]["source"]["code_sha256"] == eye["provenance"]["code_sha256"]
+            and reviews[3]["source"]["code_sha256"] == pdn["code_sha256"]
+        )
         cap_cli = (python, "-I", "-m", "pcbphys.caprange")
         cap = load("caprange_narrow", *cap_cli, examples / "si/near100-pair.range")
         wide_cap = load("caprange_wide", *cap_cli, examples / "si/near100-wide.range")
@@ -804,6 +877,10 @@ def run() -> dict:
             "candidate_code_sha256": candidate_digest,
             "loads_code_sha256": loads_digest,
             "s4p_code_sha256": observation_digest,
+            "eye_code_sha256": eye["provenance"]["code_sha256"],
+            "pdn_code_sha256": pdn["code_sha256"],
+            "jlceda_code_sha256": reviews[1]["source"]["adapter_sha256"],
+            "review_code_sha256": reviews[1]["source"]["review_code_sha256"],
             "scope": "Installed package, external working directory, no measurements.",
         }
 

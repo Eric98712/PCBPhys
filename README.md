@@ -2,15 +2,45 @@
 
 **给 PCB 设计工具和 AI 助手用的 SI/PI 快速求解器**　[English](README.en.md) · [完整使用手册](GUIDE.md) · [下载与版本](https://github.com/Eric98712/PCBPhys/releases) · [GPL-3.0-only](LICENSE)
 
-把两条线拉开 0.4 mm，串扰能降多少？如果接收端的输入电容拿不到，改线建议还可靠吗？
+把一段走线收窄，接收端的眼高会下降多少？数字负载与模拟采样端共享电源时，哪个频段的干扰超过了预算？
 
-PCBPhys 从 KiCad 版图或显式几何提取无源模型，返回带单位的物理量、两版的差异和可定位的原因。通过 Python 或逐行 JSON 接入设计循环。模型无法分辨优劣时，保留原因并返回 `abstain`。
+PCBPhys 读取支持的嘉立创 EDA 专业版、KiCad 工程或显式几何，返回带单位的结果、超标位置和适用条件。可用 Python 或逐行 JSON 接入 AI 设计循环。**只读原板，标记保存在独立报告中。** 模型无法给出可靠结论时返回 `abstain` 和原因。
+
+**开发版 · #嘉立创EDA AI生态热身赛**　[打开离线演示](artifacts/review/index.html) · [PDN 截图](artifacts/review/plane.png) · [五板复算](docs/jlceda.md) · [C++17 性能](docs/native.md)
+
+![四层试板的接收端眼图与超标位置。中段为 78.33 Ω，右端红圈是眼高观测点。](artifacts/review/step.png)
+
+下载含上述文件的源码，解压后用浏览器打开 `artifacts/review/index.html`，无需安装。可切换五块合成试板、查看走线与焊盘 ID、比较九组器件假设。GitHub 文件页只显示网页源码。已发布的 [v0.6.0](https://github.com/Eric98712/PCBPhys/releases/tag/v0.6.0) 早于以下眼图、目标阻抗和嘉立创接入功能。
+
+## 复算眼图、目标阻抗和位置
+
+在这份源码的根目录使用 64 位 Python 3.11+。首次安装需联网或准备好依赖缓存。常规求解无需编译器、嘉立创客户端或商业软件。
+
+```sh
+python -m pip install .
+python -m pcbphys.jlceda solve examples/jlceda/control.jlc -o run/control.json --html run/control.html
+python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/step.json --html run/step.html
+python -m pcbphys.jlceda solve examples/jlceda/plane.jlc -o run/plane.json --html run/plane.html
+python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --stats
+```
+
+| 任务 | 验收条件 | 示例结果 |
+| --- | --- | --- |
+| 四层等宽线 | 5 Gb/s，中心眼高 ≥ 0.94 V | 0.95954 V，通过 |
+| 四层线宽突变 | 标称阻抗 50 ± 7 Ω，同一眼高要求 | 中段 78.33 Ω，眼高 0.88005 V。标出 20.32 mm 线段与远端观测点 |
+| 共享电源 | 数字负载到采样端的转移阻抗 ≤ 25 mΩ | 约 13.071 MHz 处 281.41 mΩ，标出 SENSE 端口 |
+| 六层内层差分 | 检查上下参考面，按差分端口测量 | 中心眼高 0.97540 V，通过 |
+| 四层跨槽 | 参考铜必须覆盖信号 | L2 在 (34.29, 24.13) mm 处存在缺口，拒算眼图 |
+
+最后一条是[逐行接口](docs/review.md)。[七条请求](examples/jlceda/review.jsonl)中有三条通过、三条超标、一条拒算，预期退出码 3。[结果样本](artifacts/review/review.jsonl)中先看 `status`，再读取 `verdict`、`metrics` 和 `markers`。接收端和电源观测点表示**在哪里测到超限**，单凭坐标无法认定根因。
+
+## KiCad 双线耦合对照
 
 ![四层板外层平行 12 mm，两种净距的近端串扰曲线。实线来自 PCBPhys，圆点来自 openEMS 细网格。](docs/spacing.svg)
 
 四层板的 12 mm 平行段，净距由 0.27 增至 0.67 mm。50 Ω 匹配时，快速模型的近端串扰峰值由 **8.225% 降至 2.564%**，openEMS 细网格由 **8.545% 降至 2.636%**。实线覆盖 0.25–2 GHz 的 141 个共同频点，圆点每隔 10 点显示一次。两组均为仿真。[输入板](examples/coupling/boards/) · [四端口数据](artifacts/coupling/reference/) · [复画曲线](tools/readme_figure.py)
 
-## 第一次运行
+### 复算双线对照
 
 使用 64 位 Python 3.11 或更新版本，推荐在独立虚拟环境中安装。首次安装需要联网或已有依赖缓存。示例可离线运行，无需启动 KiCad 或安装外部场求解器。
 
@@ -48,6 +78,9 @@ python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examp
 
 | 你要比较什么 | 入口和输出 |
 | --- | --- |
+| 单端或差分眼图 | [`pcbphys.eye`](docs/eye.md) 输出 PRBS7 NRZ 的两 UI 眼图、眼高、眼宽、采样余量和阻抗超标段 |
+| 电源平面对与去耦 | [`pcbphys.pdn`](docs/pdn.md) 输出多端口复阻抗、自阻抗和转移阻抗曲线、目标比及超标采样频段 |
+| 嘉立创工程与批量反馈 | [`pcbphys.jlceda`](docs/jlceda.md) 读取 `.eprj3` 与 `.epcb2`，[`pcbphys.review`](docs/review.md) 混合接收眼图和 PDN 任务 |
 | 阻抗、反射、耦合和采样 | [`si`](docs/si.md) 与 [`coupling`](docs/coupling.md) 计算截面、TDR、近远端串扰、指定采样窗和二端口或四端口 S 参数 |
 | 供电压降、共地误差、Kelvin 取样 | [`solve`](docs/contract.md) 与 [`ranges`](docs/ranges.md) 计算直流端口电阻、功耗、有符号电压及电流范围内的最坏值 |
 | 参考面开槽、换层和回流孔 | [`loop`](docs/loop.md) 与 [`transition`](docs/multilayer.md) 提供局部回流估计、参考面和残桩检查 |
@@ -67,7 +100,10 @@ python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examp
 
 同时检查裸铜和假设阻焊、将截面分辨率加倍并比较 RC 时，中位数为 957.26 ms。[几何计时](artifacts/coupling/candidates-timing.json) · [负载计时](artifacts/coupling/loads-timing.json)
 
-- **适用范围**　已覆盖两层、四层和六层试样。KiCad 文件需保存可靠的叠层和铺铜。直流模型假设等温欧姆导电。双线模块针对局部平行直线和连续理想参考面，使用无损准 TEM 模型。未实现任意整板全波求解、宽带 PDN 目标阻抗、完整眼图、自动布线或稳压器闭环设计。
+- **C++17 可选内核**　[六组 PDN 测试](docs/native.md)的常驻摘要评测中位加速为 1.20–1.53 倍。五端口、587 个自适应频点的共享供电示例从 6.85 ms 降到 5.57 ms。两套实现均保留数值检查，计时不含启动、文件读写和首次几何构建。
+- **独立 C++ 求解**　[`pcbphys::PlanePair`](native/pdn/plane_pair.hpp) 可以在没有 Python 的进程中从平面几何、材料与器件参数计算指定频点。两例共 [91,029 个复阻抗值](artifacts/pdn/standalone.json)与 NumPy 的最大绝对差为 1.78 × 10⁻¹⁴ Ω。[包含读板与 JSON 的实测耗时](docs/review.md)另行记录。
+- **适用范围**　已覆盖两层、四层和六层试样。直流模型假设等温欧姆导电。眼图采用连续参考面上的直线准 TEM 通道和匹配端接，未包含真实收发器、随机抖动或协议合规判定。PDN 限于完整重合的相邻矩形平面对和显式端接。嘉立创适配器目前面向受控试样，不能直接求解带复杂封装、过孔和任意铺铜的整板。
+- **新模型复核**　[眼图与 ngspice 对照](docs/eye.md)共用提取出的传输线参数，最细档三例波形逐点最大差 19.05 µV。[PDN 与独立有限体积网格对照](docs/pdn-reference.md)包含 490 个复阻抗值，最大相对差约 0.0635%。两项均未做对应实板测量。
 - **独立数值对照**　在[固定的 192 项改版比较](docs/coupling-validation.md)中，默认设置给出 146 项方向，均与共享准 TEM 假设的独立数值解同向。46 项弃权中，加密后新增 3 项同向。另有 ngspice 及 24 次 openEMS 端口激励对照。
 - **证据边界**　三维试样保留端头，达到约 3.75 ns 时限时尚未满足 −100 dB 剩余能量判据。离散扫频可能遗漏窄峰。项目含[第三方公开测量复算](validation/README.md)，上图这组双线尚无实板测量。请勿把数值一致率当成硬件准确率或签核结论。
 

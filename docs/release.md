@@ -1,5 +1,24 @@
 # 本地交付、复算与检查
 
+## 开发版快速复算
+
+含 [嘉立创工程](jlceda.md)、[眼图](eye.md)、[电源平面](pdn.md)和[常驻接口](review.md)的开发源码沿用 0.6.0 的包元数据。历史 v0.6.0 发布包没有这四个入口。复算开发版时请用新虚拟环境从这份源码安装。可直接打开[五个试样的离线演示](../artifacts/review/index.html)，独立 HTML 不需要网络、Python 或编辑器。
+
+~~~sh
+python -m pip install .
+python -m pcbphys.eye solve examples/eye/step.eye -o run/eye.json --html run/eye.html
+python -m pcbphys.pdn solve examples/pdn/shared.pdn -o run/pdn.json --html run/pdn.html
+python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/jlc.json --html run/jlc.html
+python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --stats
+python tools/review_demo.py --out run/review
+~~~
+
+第四条预期退出 3。最后一条只在指定目录生成离线页、案例摘录和逐行反馈。可加 `--check-with lceda-pro` 重跑已安装的专业版格式检查。示例板的几何、层序和模型范围见[原生工程说明](jlceda.md)。可选的 [C++17 代码](native.md)从源文件单独编译，安装包不自动加载共享库。仅需固定频率平面阻抗时，CMake 可在无 Python 环境生成 `pcbphys_plane` 库与 `pdn_example` 示例。
+
+开发环境用 `python -m pytest -q tests/test_review_demo.py` 检查图中读数、板上标记、批处理响应和证据摘要。完整质量检查包含 C++ 后端测试，需准备 C++17 编译器。在装有 Playwright 和浏览器的环境，还能运行 `python tools/review_browser_check.py --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"`。浏览器路径按本机调整。离线检查使用五种窗口宽度，覆盖两种阻抗、九组参数、基准切换和拒算界面。
+
+## 既有求解器与发布包
+
 **0.6.0 的[双线耦合实验台](../artifacts/coupling/index.html)** 可切换 195 个几何候选、查看峰值处的相位抵消、比较材料假设并复制当前请求。[使用说明](coupling.md)给出单次求解、常驻评测和改版比较的入口。[独立验证](coupling-validation.md)解释每组证据的覆盖范围。
 
 [多层板实验台](../artifacts/multilayer/index.html)可切换四层、六层试板，查看阻抗与时延、模拟采样、过孔残桩和分层取电。先看[接入说明](multilayer.md)，再按[数值复核](multilayer-validation.md)查适用条件和原始记录。这批试样尚无硬件测量。
@@ -105,7 +124,7 @@ $env:OMP_NUM_THREADS = "1"
 
 ## 生成或校验交付包
 
-生成前完成上述复算与验收。用以下命令重建 wheel，随后在独立环境重新安装和检查。用 `SOURCE_DATE_EPOCH` 固定 wheel 内部的时间戳。
+以下示例针对 **v0.6.0 发布时的源码**。生成新版本前先分配新版本号并同步各份源代码摘要、复算和验收记录。开发中的源码请使用独立目录（例如 `python -m build --wheel --outdir run/local-wheel`），保留已发布的归档和校验和。用 `SOURCE_DATE_EPOCH` 固定 wheel 内部的时间戳。
 
 ~~~powershell
 $env:SOURCE_DATE_EPOCH = "1797552000"
