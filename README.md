@@ -1,58 +1,186 @@
 # 回流探针 · PCBPhys
 
-**面向 AI 设计循环与开源 EDA 的 PCB 快速物理评测器**
+[English](README.en.md) · [v0.7.0 完整包](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) · [快速上手](#快速上手) · [使用手册](GUIDE.md) · [流式接口](docs/stream.md) · [验证记录](docs/v0.7.md) · [GPL-3.0-only](LICENSE)
 
-[English](README.en.md) · [v0.7.0 完整包](https://github.com/Eric98712/PCBPhys/releases/download/v0.7.0/PCBPhys-0.7.0.zip) · [快速上手](#快速上手) · [AI 接入](#接入-ai-设计循环) · [使用手册](GUIDE.md) · [验证记录](docs/v0.7.md) · [GPL-3.0-only](LICENSE) · #嘉立创EDA AI生态热身赛
+> `#嘉立创EDA AI生态热身赛`
 
-把 12 mm 的平行走线拆成两段，远端干扰会降低吗？在下面的算例中，接收端为 0.5 pF 时，干扰峰值**上升约 59%**。换成 5 pF，同一次改线让峰值**下降约 28%**。
+**面向 AI 硬件设计与开源 EDA 的 PCB 快速多物理评测器。**
 
-PCBPhys 读取嘉立创 EDA 专业版、KiCad 或显式几何，把铜皮、走线和过孔建模为无源网络。AI 通过 Python 或逐行 JSON 提交布局布线候选，获得信号完整性、电源完整性、回流和温升的定量结果。当参考面中断或负载改变优劣顺序时，求解器会**给出原因并拒判**（`abstain`）。原板只读，超标位置写入独立报告。
+两版布线都通过了 DRC，串扰和压降却可能相差很大。AI 每改一次布线，都需要知道改动有没有效果。单看线宽和间距很难判断，逐版跑三维全波仿真又太慢。
 
-![四层试板的 SPI 时钟线中段为 78.33 Ω，接收眼高 0.880 V，2 A 压降 36.9 mV，采样端转移阻抗峰值 281.4 mΩ。](docs/board-feedback.svg)
+**PCBPhys** 读取嘉立创 EDA 专业版（`.eprj3` / `.epcb2`）、KiCad（`.kicad_pcb`）或直接给定的几何参数，把铜皮、走线和过孔建模为无源网络。通过 **Python API 或常驻 JSONL 接口**，可以批量分析信号完整性（SI）、电源完整性（PI）、回流路径和稳态温升。
 
-在这块四层合成试板上，C++17 后端读板并完成四项分析的本机中位耗时为 **84.70 ms**。`status=ok` 表示计算完成，`verdict=fail` 表示设计未达标。这里四项都超限，共有 7 处标记。
+原板只读，超限位置标在独立报告中。如果走线跨过参考面开槽，或两版布线的优劣随负载变化而反转，程序会返回 **`abstain`（拒判）**，并给出问题坐标或反例。
 
-[报告预览](docs/mixed.png) · [原始数据](artifacts/physics/mixed.json) · 解压后打开 `artifacts/physics/mixed.html`。图中各层叠放，线宽放大。
+## 批量评测 SI、PI、直流与热
 
-| 设计环节 | 要回答的问题 | 典型用途 |
+以这块[四层示例板](examples/board/mixed.json)为例，PCBPhys 一次算出时钟线的 S 参数和眼图、3.3 V 电源走线的压降，以及负载端到采样端的转移阻抗。使用 C++17 后端时，读板和计算共需 **84.70 ms**（本机 5 次测试的中位数）。
+
+![四层板上的时钟走线、接收端眼图、直流压降和电源转移阻抗曲线](docs/board-feedback.svg)
+
+报告在 `SPI_CLK` 上标出了一段长 **20.32 mm** 的窄线，特性阻抗达到 **78.33 Ω**。5 Gb/s 下的接收端眼高为 **0.880 V**，低于 0.94 V 的要求。报告中的 `status=ok` 表示计算完成，`verdict=fail` 表示设计未达标。
+
+> [报告截图](docs/mixed.png) · [原始 JSON](artifacts/physics/mixed.json) · [S 参数](artifacts/physics/mixed.s2p) · 解压后用浏览器打开 `artifacts/physics/mixed.html`，可查看曲线和 7 处标记。
+
+[examples/physics.jsonl](examples/physics.jsonl) 把这块板和其他七个算例放在同一个进程里评测。每行一个独立任务，依次检查单板 SI/PI、电源平面、参数灵敏度、电热耦合、地弹、辐射、去耦电容和线圈校准。
+
+```jsonl
+{"id":"mixed","task":"board/mixed.json"}
+{"id":"polygon","task":"planes/polygon.json"}
+{"id":"sensitivity","task":"planes/sensitivity.json"}
+{"id":"heating","task":"thermal/electrothermal.thermal"}
+{"id":"return","task":"bounce/shared.json"}
+{"id":"radiation","task":"emi/return.json"}
+{"id":"capacitor","task":"devices/decap.json"}
+{"id":"windings","task":"calibration/windings.json"}
+```
+
+运行命令见[快速上手](#快速上手)，也可以直接查看[八条返回结果](artifacts/physics/responses.jsonl)。
+
+## 接入 AI 设计循环
+
+PCBPhys 提供三个常驻接口。每次向标准输入写一行 UTF-8 JSON，刷新后从标准输出读一行结果。
+
+| 接口 | 用途与输入 |
+| --- | --- |
+| `physics` | 混合运行多种分析。`task` 可以是任务文件路径或任务对象。 |
+| `stream` | 检查走线、过孔、回流路径和采样时间窗。用 `path` 指定文件，或用 `task` 传入对象。 |
+| [`feedback.stream`](docs/candidates.md) | 固定原板、端口和频带，逐版比较。只需提交候选板或走线参数。 |
+
+### 走线跨过地平面开槽
+
+启动 `python -m pcbphys.stream --root examples`，发送下面这条[单线任务](examples/si/split.json)，同时指定 100 MHz 的局部回流检查。
+
+```json
+{"id":"gap-1","path":"si/split.json","local_check_hz":100000000}
+```
+
+走线在 **(125, 76) mm** 处跨过 `B.Cu` 的开槽，连续参考面的假设失效。程序停止计算整条线的 S 参数，另用局部模型估算开槽引起的额外电感。返回结果节选如下。
+
+```json
+{
+  "id": "gap-1",
+  "status": "abstain",
+  "metrics": null,
+  "quality": {"reasons": ["reference_gap"], "coordinates_mm": [125, 76]},
+  "local_diagnostic": {
+    "status": "ok",
+    "supplementary_only": true,
+    "metrics": {"quantity": "slot_excess_nh", "value_nh": 1.9177489775554941}
+  }
+}
+```
+
+开槽增加的电感约为 **1.918 nH**。`supplementary_only=true` 表示它只供局部排查。把检查频率改到 2 GHz，槽的尺寸相对波长过大，局部模型也会拒算。
+
+<details>
+<summary>比较两版布线、检查 ADC 采样时间窗</summary>
+
+运行以下命令，把近端串扰（NEXT）设为比较指标。每次提交的新布线都和启动时指定的原板比较。
+
+```sh
+python -m pcbphys.feedback.stream examples/coupling/partial-4.json --boards examples/coupling/boards --metric next
+```
+
+提交加大线距的 KiCad 板。
+
+```jsonl
+{"id":"wider-gap","board":"partial-4-wide.kicad_pcb"}
+```
+
+近端串扰峰值从 8.225% 降到 2.564%。[返回结果](docs/feedback.stream.result.schema.json)中，`status` 为 `ok`，`result.metrics.direction` 为 `lower`。如果原板不满足计算条件，程序跳过候选板，返回 `result.candidate_evaluated=false`。
+
+向 `pcbphys.stream` 发送下面这行，可检查远端在 1.95–2.05 ns 内的[采样误差](docs/sampling.md)。
+
+```jsonl
+{"id":"sense","path":"si/sampling.json","sampling_windows":[{"id":"clock","port":"far","start_ps":1950,"stop_ps":2050,"limit_v":0.001}]}
+```
+
+这段时间内的最大干扰约为 0.236 mV，低于 1 mV 限值。`worst_case_budget` 的取值包括 `within`（限值内）、`exceeded`（超限）、`uncertain`（数值误差足以影响判断）和 `not_requested`（未设限值）。
+
+</details>
+
+### 处理评测结果
+
+- **逐行检查 `status`。** 仅在改版比较返回 `ok` 时读取 `result.metrics.direction`。同板报告为 `partial` 时逐项检查 `result.analyses`。遇到 `abstain` 时保留原因，不要把缺失的指标填成零。
+- **区分超限线段和观测点。** `markers` 能标出阻抗超限的线段。接收端的标记只说明干扰在哪里超限，不能直接定位干扰源。
+- **区分退出码。** `stream`、`feedback.stream` 和 `review` 全部算完返回 `0`，有拒算且无输入错误返回 `3`，输入无效或为空返回 `2`。`physics` 即使某行无效也可能返回 `0`，调用方要逐行检查。
+
+<details>
+<summary>批处理、JSON Schema 与并行设置</summary>
+
+```sh
+python -m pcbphys.stream --root examples --input examples/evaluations.jsonl --stats
+python -m pcbphys.stream --schema request
+python -m pcbphys.stream --schema result
+```
+
+[九条示例](examples/evaluations.jsonl)中七条有结果，两条拒算，预期退出码为 `3`。[逐行输出](artifacts/stream/examples.jsonl)写到标准输出，`--stats` 将统计信息写到标准错误。也可直接查看[请求格式](docs/stream.request.schema.json)和[返回格式](docs/stream.result.schema.json)。
+
+`pcbphys.stream` 的 `provenance` 和 `evaluation_sha256` 可用于核对输入、版本和计算结果。同时启动多个进程时，可设置 `OPENBLAS_NUM_THREADS=1`、`MKL_NUM_THREADS=1` 和 `OMP_NUM_THREADS=1`，避免每个进程再开多组计算线程。
+
+</details>
+
+### 负载不确定时，怎么比较两版布线？
+
+拿不到厂商完整的寄生参数时，可以先算板上的无源网络，再把接收端电容设为一个范围。两版布线用同一组负载比较，看看结论会不会随器件参数变化。
+
+![两段走线的干扰曲线随负载电容变化而交叉。另一组采样线在 2.79 pF 附近超过 1 mV，三个离散测试点均未超限。](docs/receiver-sweeps.svg)
+
+- **左图为远端干扰。** 两版走线的总长和间距相同。原版连续平行 12 mm，改版分成两个 6 mm 平行段，中间 16 mm 按理想隔离处理。接收端为 0.5 pF 时，远端干扰峰值从 8.17% 升到 13.00%。换成 5 pF，峰值却从 2.10% 降到 1.52%。如果只知道电容在 0.5–5 pF 之间，程序会返回 `load_reversal`，列出[两组相反的结果](artifacts/coupling/candidates/sections.jsonl)。这里的百分比以开路源电压为基准。
+- **右图为模拟采样误差。** 线距为 0.30 mm，采样窗为 3.15–3.25 ns。接收端电容取 2、5、10 pF 时，误差都小于 1 mV。在 [2–10 pF 范围内连续搜索](artifacts/stream/caprange-check.json)，却发现 2.79 pF 附近的误差达到 **1.056 mV**。线距加到 0.80 mm 后，整个范围内的最大误差降到 **0.394 mV**。
+
+### 计算速度
+
+[常驻进程测试](artifacts/stream/timing.json)中，关闭结果缓存后连续评测 32 组不同的几何参数，平均每组 **36.18 ms**。固定走线，只移动采样时间窗，128 次查询平均每次 **2.21 ms**。两组数据都按 7 轮总耗时的中位数折算，包含 JSON 读写，不含进程启动。
+
+直流分析还可以复用端口阻抗矩阵 `Z` 和采样传递矩阵 `H`。在共享回流试板上，首次提取约需 1.22 s。保持几何和材料不变，只改负载电流，评测 [10 万组电流](artifacts/throughput.json)共用 **33.2 ms**，其中 82,528 组通过数值检查。
+
+| 测试项目 | Python | C++17（`--core`） |
+| --- | ---: | ---: |
+| 嘉立创四层板，读板并完成四项分析 | 111.37 ms | **84.70 ms** |
+| KiCad 双线，四端口 S 参数与直流压降 | 333.35 ms | **109.86 ms** |
+| 六层供电结构，稳态电热耦合 | 15.95 s | **4.81 s** |
+
+[以上测试](artifacts/physics/reference.json)在 Windows x86-64 上运行，线性代数库使用单线程。前两项取预热后 5 次运行的中位数，电热算例为单次计时。均不含进程启动和报告写盘。
+
+## 支持的物理分析
+
+| 分析项目 | 计算结果 | 模块与文档 |
 | --- | --- | --- |
-| EDA 规则检查 | 间距、连接、孔径是否满足设定规则？ | 排除几何与连接违规 |
-| **PCBPhys** | 在相同激励、负载和预算下，哪次改动有可分辨的收益？ | 反复比较候选，保留超限与拒算证据 |
-| 3D 全波与台架测量 | 有限平面、端头、封装和真实器件会引入多大偏差？ | 复核关键结构，检验模型假设 |
+| 信号完整性 | 特性阻抗、RLGC、S 参数、阶跃响应、TDR、PRBS7 眼高与眼宽 | [si](docs/si.md) · [eye](docs/eye.md) · [s4p](docs/s4p.md) |
+| 电源完整性 | 自阻抗与转移阻抗、超限频段、谐振峰对 R/L/C 的灵敏度、地弹峰值 | [pdn](docs/pdn.md) · [planes](docs/planes.md) |
+| 回流与换层 | 开槽增加的电感、孔筒段外电感、回流孔分流比、参考层连续性与过孔残桩 | [loop](docs/loop.md) · [transition](docs/multilayer.md) |
+| 串扰与模拟采样 | 互容、互感、NEXT/FEXT、采样时间窗内的最大误差、最不利的负载电容 | [coupling](docs/coupling.md) · [caprange](docs/caprange.md) |
+| 直流与稳态电热 | 压降、铜耗、电流密度、Kelvin 采样误差、各层温度分布和热阻矩阵 | [直流](docs/physics.md) · [取样](docs/analog.md) · [thermal](docs/thermal.md) |
+| 器件与负载 | 无源负载比较、实测 S1P 单谐振拟合、按样本分组校准和验证 | [loads](docs/loads.md) · [devices](docs/devices.md) · [calibration](docs/calibration.md) |
+| 读板与报告 | 筛选关键网络、定位走线和焊盘、导出 HTML 与 Touchstone 文件 | [board](docs/board.md) · [嘉立创](docs/jlceda.md) · [KiCad](docs/kicad.md) |
+| EMI 初筛 | 估算小回路和短共模导体的远场辐射 | [emi](docs/transients.md) |
 
-## 两种容易误判的改线决策
+### 电热耦合示例
 
-**A · 同一个接收端，哪版干扰更小？** 保持两条线的总长分别为 50 mm 和 80 mm，净距为 0.27 mm。把 12 mm 平行段拆成两个 6 mm 段，中间 16 mm 按理想隔离建模。每行的两版共用一个负载。表中给出受扰端电压与开路源幅值之比的峰值，频带为 1.85–2.15 GHz，共 61 点。
+[两条并联铜带](examples/thermal/electrothermal.thermal)共承担 8 A 电流。给 A 支路额外加热 100 mW 后，铜温升高，电阻增大，一部分电流转到 B 支路。达到稳态时，最高温度为 **58.21 °C**，B 支路电流从 **3.922 A 增至 3.986 A**。
 
-| 接收端 | 连续 12 mm | 两段各 6 mm | 改版后的远端干扰 |
-| --- | ---: | ---: | --- |
-| 1 MΩ 并联 0.5 pF | 8.17% | 13.00% | 增大 |
-| 1 MΩ 并联 2 pF | 8.25% | 6.02% | 减小 |
-| 1 MΩ 并联 5 pF | 2.10% | 1.52% | 减小 |
-
-电容改变反射相位，两段耦合产生的电压可能相加，也可能抵消。只知道电容落在 0.5–5 pF 时，PCBPhys 返回 `load_reversal`，保留两种相反工况，整体方向留空。[频带与端接](docs/loads.md) · [逐点结果](artifacts/coupling/loads.json)
-
-![左图的两条改版曲线交叉。右图中，0.30 mm 线距在约 2.79 pF 处超过 1 mV 预算，三处空心圆均在预算内。](docs/receiver-sweeps.svg)
-
-**B · 参数有偏差时，还能满足采样预算吗？** 换一组模拟采样线，检查 3.15–3.25 ns 内的最坏干扰。0.30 mm 线距在 2、5、10 pF 下都满足 1 mV 预算。把 2–10 pF 作为连续范围搜索，约 2.79 pF 处却达到 **1.056 mV**。线距增至 0.80 mm，整个范围的最坏值降到 **0.394 mV**。[区间与电路对照](artifacts/stream/caprange-check.json)
-
-按整个电容范围的最坏值选，宽间距胜出。若接收端恰好是 5 pF，反而是窄间距的误差更小。
-
-**没有厂商模型时怎么办？** 先提取板级端口响应，把接收端留作变量。已知 RC 范围就比较同一负载下的候选，只知道端口无源时可在指定频点检查允许的反射范围。拿到实测 S1P 后可拟合单谐振模型。随包器件库含一个有公开依据的直流分流器和五个假设模型，程序不会猜测缺失的封装寄生。
+![并联铜带的温度分布、支路电流和焦耳损耗](docs/copper-heating.svg)
 
 ## 快速上手
 
-建议使用独立的 64 位 Python 3.11+ 虚拟环境。首次安装需要联网或已有依赖缓存。以下示例可离线运行，无需安装 EDA 客户端、外部场求解器或 C++ 编译器。
+建议使用 64 位 Python 3.11 或更新版本。安装依赖后，以下示例可以离线运行，无需安装 EDA 客户端、外部场求解器或 C++ 编译器。
 
 ```sh
 git clone https://github.com/Eric98712/PCBPhys.git
 cd PCBPhys
 python -m pip install .
-python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
+```
+
+### 1. 批量评测与改版比较
+
+```sh
+python -m pcbphys.physics --root examples examples/physics.jsonl
 python examples/compare_routes.py
 ```
 
-打开 `run/mixed.html` 查看[四层试板](examples/board/mixed.json)的曲线和标记。最后一条命令[现场比较五个候选](examples/compare_routes.py)，输出如下。
+第一条命令运行本页开头的八个任务，省略 `examples/physics.jsonl` 即可从标准输入读取请求。第二条命令[比较五个布线方案](examples/compare_routes.py)，输出如下。
 
 ```text
 wide  ok  NEXT 8.225% -> 2.564% (lower)
@@ -62,219 +190,54 @@ segmented  abstain  load_reversal
 wider  ok  receiver peak lower
 ```
 
-`slot` 的缺口位于 KiCad 的 `In1.Cu`。程序给出坐标，停止沿用连续参考面模型。若要估算矩形槽引入的局部额外电感，可另跑局部回流模型。
-
-## 接入 AI 设计循环
-
-### 每次只发一份候选板
-
-启动[常驻比较器](docs/candidates.md)，固定基准、频带和近端串扰指标。所有候选都和原版比较，上一条结果不会改变下一条的基准。
+### 2. 生成单板报告
 
 ```sh
-python -m pcbphys.feedback.stream examples/coupling/partial-4.json --boards examples/coupling/boards --metric next
+python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
+python -m pcbphys.board examples/board/kicad.json -o run/kicad.json --html run/kicad.html --touchstone run/kicad.s4p
 ```
 
-向标准输入每次写一行 UTF-8 JSON 并刷新，从标准输出读一行。下面是两条输入和对应回复的字段摘录，回复已换行以便阅读。
-
-```jsonl
-{"id":"wider-gap","board":"partial-4-wide.kicad_pcb"}
-{"id":"slot","board":"partial-4-slot.kicad_pcb"}
-```
-
-```json
-{
-  "id": "wider-gap", "status": "ok",
-  "result": {
-    "metric": "next", "units": "1", "metrics": {"direction": "lower"},
-    "scenarios": [{
-      "baseline": {"readout": {"value": 0.08225380524110242}},
-      "candidate": {"readout": {"value": 0.025635759042524606}}
-    }]
-  }
-}
-```
-
-```json
-{
-  "id": "slot", "status": "abstain",
-  "result": {
-    "metrics": null, "reasons": ["candidate_abstained"],
-    "scenarios": [{"candidate": {
-      "reasons": ["reference_gap"], "affected_reference": "In1.Cu",
-      "coordinates_mm": [125.0, 76.0]
-    }}]
-  }
-}
-```
-
-只有 `ok` 才读取 `result.metrics.direction`。这里 `next` 的读数是无量纲幅值比，0.02564 约为 2.56%。拒算时保留原因、坐标或负载反例。对报告中的 `markers`，要区分超标线段和观测端口，后者只说明在哪里测到超限。
+用浏览器打开 `run/mixed.html` 查看四层板，或打开 `run/kicad.html` 查看 KiCad 双线。`.s2p` 和 `.s4p` 文件分别保存二端口和四端口 S 参数。
 
 <details>
-<summary>Python 接口、批处理与退出码</summary>
-
-```python
-import json
-from pathlib import Path
-from pcbphys.feedback.stream import CandidateStudy
-
-base = Path("examples/coupling")
-study = CandidateStudy(
-    json.loads((base / "partial-4.json").read_bytes()),
-    base_dir=base,
-    boards=base / "boards",
-    metric="next",
-)
-for line in (base / "candidates/boards.jsonl").read_bytes().splitlines():
-    row = study.evaluate(line)
-    result = row["result"]
-    if row["status"] == "ok":
-        print(row["id"], result["metrics"]["direction"])
-    elif row["status"] == "abstain":
-        print(row["id"], result["reasons"])
-    else:
-        print(row.get("id"), row["error"])
-```
-
-[请求 Schema](docs/feedback.stream.request.schema.json) · [回复 Schema](docs/feedback.stream.result.schema.json) · [附相反工况的回复](artifacts/coupling/candidates/sections.jsonl)
-
-用 `--input` 从文件读取，`--stats` 将统计信息写到标准错误。以下两批都含拒算，预期退出码为 3。
+<summary>嘉立创 EDA 专业版工程与电热算例</summary>
 
 ```sh
-python -m pcbphys.feedback.stream examples/coupling/contiguous.json --load examples/coupling/loads/band.load --input examples/coupling/candidates/sections.jsonl --stats
+python -m pcbphys.jlceda solve examples/jlceda/step.jlc -o run/step.json --html run/step.html
 python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --stats
-```
-
-| 退出码 | `feedback.stream` 与 `review` |
-| --- | --- |
-| 0 | 全部完成，仍可能超出预算 |
-| 3 | 输入有效，至少一条拒算 |
-| 2 | 输入无效或批次为空 |
-
-</details>
-
-### 混合评测一批物理任务
-
-```sh
-python -m pcbphys.physics --root examples examples/physics.jsonl
-```
-
-[8 条请求](examples/physics.jsonl)覆盖 7 类任务。省略最后的输入文件即可常驻。这个入口逐行报告错误，进程退出码 0 也要检查[每条回复](artifacts/physics/responses.jsonl)。`status=ok` 表示完成计算，设置了预算的任务还要看 `result.verdict`。同板任务返回 `partial` 时逐项读取 `result.analyses`，不要把缺失的量填成零。
-
-## 从信号到供电的三个工程案例
-
-### 嘉立创 EDA 专业版的五块试板
-
-解压后用浏览器打开 `artifacts/review/index.html`，可切换试板、定位走线与焊盘，或比较九组器件假设。
-
-| 试板 | 设计约束 | 计算结果 |
-| --- | --- | --- |
-| 四层等宽线 | 5 Gb/s，中心眼高 ≥ 0.94 V | 0.960 V，通过 |
-| 四层线宽突变 | 同一眼高要求，阻抗 50 ± 7 Ω | [中段 78.33 Ω，眼高 0.880 V](artifacts/review/step.png)，同时标出 20.32 mm 窄段和接收端 |
-| 共享电源 | 负载到采样端的转移阻抗 ≤ 25 mΩ | [SENSE 端约 13.07 MHz 处达到 281.4 mΩ](artifacts/review/plane.png) |
-| 六层内层差分 | 2.5 Gb/s，L3 信号参考 L2 与 L4 | 中心眼高 0.975 V，通过 |
-| 四层跨槽 | 通道需要连续参考铜 | L2 在 (34.29, 24.13) mm 处缺铜，拒算眼图 |
-
-[逐行回复](artifacts/review/review.jsonl) · [S2P](artifacts/physics/mixed.s2p) · [S4P](artifacts/physics/kicad.s4p)
-
-### KiCad 双线，快速模型与 openEMS 对照
-
-![四层 KiCad 板在两种净距下的近端串扰。实线为 PCBPhys，圆点为 openEMS 细网格结果。](docs/spacing.svg)
-
-12 mm 平行段的净距从 0.27 增至 0.67 mm，50 Ω 匹配时，近端串扰峰值从 **8.225% 降至 2.564%**。openEMS 细网格对应 **8.545% → 2.636%**。两组均为仿真，按入射波归一化。0.25–2 GHz 共 141 个对照频点，图中每十点标一个圆点。[输入板](examples/coupling/boards/) · [四端口数据](artifacts/coupling/reference/)
-
-### 电源板上的电流如何随温度重新分配
-
-![两条并联铜带承担 8 A。铜带 A 额外加热 100 mW，稳态温度场峰值 58.21 °C，铜带 B 的电流增加约 64 mA。](docs/copper-heating.svg)
-
-两条[并联铜带](examples/thermal/electrothermal.thermal)共承担 8 A，A 支路额外加热 100 mW。铜温上升后，求解器更新电阻、重算分流，再把焦耳热送回热模型。达到稳态后，B 支路从 **3.922 A 增至 3.986 A**。两条铜带和跨接电阻的总焦耳热增加约 8.8 mW。
-
-<details>
-<summary>复算温度场，以及三个容易遗漏的物理问题</summary>
-
-```sh
 python -m pcbphys.thermal examples/thermal/electrothermal.thermal --field -o run/thermal.json
 ```
 
-- **采样参考点的极性。** 在[共享铜面的解析算例](docs/analog.md)中，从 B 端注入 1 A，近端偏移 −31.68 µV，远端 +7.98 µV。只看绝对值会丢掉极性。
-- **误差出现的时刻。** [另一组采样试验](docs/sampling.md)中，接收电容从 2 增至 10 pF，全程峰值从 68.58 降至 31.55 mV，1.95–2.05 ns 窗内的最坏干扰却从 0.020 增至 1.594 mV。
-- **多加一个地孔是否值得。** 单地孔改对称双孔，两种边界下的局部电感改善分别为 0.241 和 0.192 nH。要求至少改善 0.05 nH 时方向一致，要求 [0.22 nH](artifacts/loop/via-uncertain.json) 时拒判。
+`step.jlc` 是 PCBPhys 的任务文件，指定嘉立创工程、板名、网络和眼图要求。[批量检查](docs/review.md)含跨槽样例，预期退出码为 `3`。解压后打开 `artifacts/review/index.html`，可对照等宽线、线宽突变、共享电源、六层差分线和跨槽五块试板。最后一条命令输出电热算例的温度场。
 
 </details>
 
-## 求解器与接口
+## 数值验证与使用边界
 
-```mermaid
-flowchart LR
-    A["嘉立创 · KiCad · JSON"] --> B["提取几何与端口<br/>检查模型适用性"]
-    B --> C["Python 或 C++17<br/>复用截面、网格与通道"]
-    C --> D["核对数值变化<br/>比较工况与预算"]
-    B -->|结构不支持| E["拒算原因与位置"]
-    D -->|方向无法分辨| E
-    D --> F["指标与标记<br/>JSON · HTML · S2P / S4P"]
-```
+![KiCad 四层板上两种线距的近端串扰曲线，实线为 PCBPhys，圆点为 openEMS 细网格结果](docs/spacing.svg)
 
-| 工程问题 | 入口 | 核心输出 |
-| --- | --- | --- |
-| 哪些网值得检查 | [`board`](docs/board.md) · [`jlceda`](docs/jlceda.md) | 候选网与理由、板文件摘要、对象 ID、坐标 |
-| 反射和眼图余量 | [`si`](docs/si.md) · [`eye`](docs/eye.md) | 截面阻抗、RLGC、S 参数、阶跃、TDR、PRBS7 眼高与眼宽 |
-| 串扰与敏感采样线 | [`coupling`](docs/coupling.md) · [`caprange`](docs/caprange.md) | 互容与互感、NEXT/FEXT、采样窗极值和达到该值的电容 |
-| 直流、共地与 Kelvin 取样 | [`solve`](docs/contract.md) · [`ranges`](docs/ranges.md) | 压降、铜耗、电流密度、有符号误差及电流区间最坏值 |
-| 回流与换层 | [`loop`](docs/loop.md) · [`transition`](docs/multilayer.md) | 开槽增量电感、孔筒段外电感、回流孔分流、参考层和残桩检查 |
-| 电源平面与去耦 | [`pdn`](docs/pdn.md) · [`planes`](docs/planes.md) | 多端口自阻抗与转移阻抗、目标超限频段、谐振峰对 R/L/C 的灵敏度 |
-| 稳态热与电热反馈 | [`thermal`](docs/thermal.md) | 分层温度场、热阻矩阵、热点与电流重分布 |
-| 地弹与 EMI 风险 | [`bounce` / `emi`](docs/transients.md) | 给定 R/L 和激励下的地弹峰值，小回路和短共模导体的远场估计 |
-| 负载或器件参数不全 | [`loads`](docs/loads.md) · [`devices`](docs/devices.md) | 同一未知负载下的比较、标注来源的模型卡、S1P 单谐振拟合 |
-| 外部数据与误差校准 | [`s4p`](docs/s4p.md) · [`calibration`](docs/calibration.md) | 外部四端口对照、分组留出误差、逐件残差与外推拒绝 |
+[KiCad 双线](examples/coupling/boards/)平行 12 mm，两端按 50 Ω 匹配。净距从 0.27 mm 增加到 0.67 mm，PCBPhys 算出的近端串扰峰值从 **8.225% 降到 2.564%**，[openEMS](artifacts/coupling/reference/multiport.json) 细网格结果从 **8.545% 降到 2.636%**。两组仿真都以入射波为基准。
 
-## 速度与复用
+| 验证项目 | 结果 |
+| --- | --- |
+| [192 组改版比较](docs/coupling-validation.md) | 在相同的准 TEM 假设下，默认设置能判断其中 146 组的优劣，均与独立实现一致。其余 46 组未作判断。 |
+| [矩形电源平面](docs/pdn-reference.md) | 与有限体积法对照 490 个复阻抗值，最大相对差约为 0.0635%。 |
+| ngspice 眼图与采样窗 | 共用传输线参数。最细时间步下，三组眼图波形逐点最大差为 19.05 µV，24 个采样窗的判定一致。 |
+| [C++17 与 NumPy](artifacts/pdn/adaptive.json) | 100 个合成任务中，106,258 个频点的判定和 125 个标记一致。 |
+| [第三方实测数据](validation/README.md) | 用未参与拟合的 50 mm 传输线验证，0.1–6 GHz 内 S₂₁ 幅度和相位的平均绝对误差分别为 0.023 dB 和 1.60°。对 3 件未参与拟合的七匝线圈，校准后平均绝对百分比误差从 4.08% 降至 1.84%。 |
 
-**只改电流。** 直流求解器从分层铜面和孔壁提取端口阻抗矩阵 $Z$ 与采样传递矩阵 $H$。固定铜形、材料、端接和探针后，换一组电流 $I$ 就能计算压降 $ZI$、采样偏移 $HI$ 和总耗散 $I^{\mathsf{T}} Z I$。共享回流试片完整提取约 1.22 s。复用矩阵评测同一块板的 [10 万组电流](artifacts/throughput.json)用时 **33.2 ms**，其中 82,528 组通过数值检查，其余拒算。
+**PCBPhys 用于设计阶段的筛查和方案比较。** 公开实测数据只覆盖对应的结构和指标。项目自建试板尚无同板实测，不能据此保证其他板型的精度或完成硬件签核。
 
-**改几何。** 二维场解给出截面参数，传输线级联得到通道响应。64 段等分通道改一段长度，可复用 63 段，只重做 6 次合并。改线宽须重算该截面，换板须核对连接与参考面。[统一 C++17 库](docs/native-core.md)负责主要数值计算，Python 负责工程解析、调度、校准和报告。
+- **板型与通道。** 已有二、四、六层示例。眼图按准 TEM 模型计算，要求分段直线、连续参考面和匹配端接，未计入完整跨层通道、有源收发器与随机抖动，不能用于协议合规判定。
+- **电源与辐射。** 嘉立创同板分析的投影端口限于相邻矩形平面对。独立多边形任务要求两个平面轮廓相同且无孔。复杂封装和任意铺铜的整板全波分析超出范围，EMI 结果仅供初筛。
+- **扫频与仿真时长。** 离散扫频可能漏掉窄峰。上图的 openEMS 双线仿真在约 3.75 ns 停止，剩余能量尚未降到设定的 −100 dB。
 
-| 本机任务 | Python 参考 | C++17 加速 | 计时条件 |
-| --- | ---: | ---: | --- |
-| [只移动采样窗](artifacts/core/signal.json) | 1.085 ms | **0.834 ms** | 固定通道，31 次 |
-| 改一段线宽 | 20.24 ms | **14.82 ms** | 复用其余结构，31 次 |
-| [五端口 PDN，587 点](artifacts/pdn/backend.json) | 8.00 / 10.83 ms | **2.31 / 4.75 ms** | 复用 / 重建几何，各 61 次 |
-| [嘉立创同板四项](artifacts/physics/reference.json) | 111.37 ms | **84.70 ms** | 含读板，5 次 |
-| KiCad 双线四端口与直流 | 333.35 ms | **109.86 ms** | 含读板，5 次 |
-| 六层供电结构稳态电热 | 15.95 s | **4.81 s** | 含网格与迭代，单次 |
+## 架构与文档导航
 
-特定试片，Windows x86-64，单线程线性代数。表内多次计时取预热后中位数，排除进程启动和输出写盘。[逐行往返时间](docs/review.md)另计。
+Python 负责读板、校验输入、调度求解和生成报告。默认使用 Python 参考实现，支持加速的命令可通过 `--core` 加载 [C++17 数值库](docs/native-core.md)。
 
-<details>
-<summary>启用 C++17 加速或直接调用原生库</summary>
-
-```sh
-python tools/build_core.py --fetch-eigen
-python -m pcbphys.physics --core build/core/pcbphys_core.dll --root examples examples/physics.jsonl
-```
-
-第一条命令允许下载并校验 Eigen 3.4.0。已有头文件可用 `--eigen DIR`。Linux 和 macOS 使用构建输出的库路径，省略 `--core` 走 Python 参考实现。也可使用 C++17 和 C99 接口，见[独立调用示例](native/core/examples/line.cpp)。
-
-</details>
-
-## 哪些结论有独立证据
-
-| 证据类型 | 对照对象 | 已观察到的结果 |
-| --- | --- | --- |
-| 独立数值实现 | [192 项改版比较](docs/coupling-validation.md)，共享准 TEM 假设 | 默认 146 项给出方向，全部同向。46 项拒判中，加密后另有 3 项同向 |
-| 三维仿真 | [24 次 openEMS 端口激励](artifacts/coupling/reference/multiport.json) | 两种净距、三档网格，细网格与快速模型均显示增大净距后近端串扰降低 |
-| 电路仿真 | ngspice 眼图与采样窗 | 共用提取参数。最细档三例眼图波形最大差 19.05 µV，24 个采样窗预算结论一致 |
-| 独立空间离散 | [矩形 PDN 有限体积解](docs/pdn-reference.md) | 490 个复阻抗值的最大相对差约 0.0635% |
-| 后端一致性 | [C++ 与 NumPy 扫频](artifacts/pdn/adaptive.json) | 100 个合成任务，共 106,258 次逐点判限、125 个标记一致 |
-| 第三方实测 | 印制线圈按匝数整组留出 | 留出 7 匝组的 3 件样本，平均绝对百分比误差从 4.08% 降至 1.84%。拟合用的 3 匝组误差反而上升 |
-| 第三方实测 | [公开 mTRL 套件](validation/README.md)留出 50 mm 线 | 0.1–6 GHz 内 S₂₁ 幅度与包裹相位的平均绝对误差为 0.023 dB、1.60° |
-
-### 使用边界
-
-- **实板证据有限。** 公开测量只检验对应结构和观测量。项目自建试板尚无同板实测，不提供跨板型精度保证或硬件签核。
-- **几何有适用条件。** 已覆盖二、四、六层试样。关键网筛选只提供候选，端口、叠层、铜厚和激励须确认。嘉立创适配面向受控结构，复杂封装和任意铺铜的全板分析超出范围。
-- **通道有明确假设。** 眼图采用连续参考面上的分段直线准 TEM 模型和匹配端接，未含完整跨层通道、有源收发器、随机抖动或协议合规判定。
-- **电源平面与辐射。** 同板投影端口限于嘉立创相邻矩形平面对。独立多边形任务要求一对同轮廓无孔平面。灵敏度只说明局部变化，EMI 估计只供筛查。
-- **离散扫频可能漏峰。** 上述 openEMS 双线试样保留端头，约 3.75 ns 时停止，尚未达到 −100 dB 剩余能量判据。
-
-[复算方法](docs/release.md) · [软件检查](artifacts/quality.json) · [证据审计](artifacts/checks.json) · [贡献指南](CONTRIBUTING.md) · [反馈问题](https://github.com/Eric98712/PCBPhys/issues)
+- [使用手册](GUIDE.md) · [模块文档与 JSON Schema](docs/)
+- [示例工程](examples/) · [离线报告](artifacts/) · [验证方法](docs/validation.md) · [复算步骤](docs/release.md)
+- [软件检查](artifacts/quality.json) · [证据审计](artifacts/checks.json) · [贡献指南](CONTRIBUTING.md) · [反馈问题](https://github.com/Eric98712/PCBPhys/issues)
 
 Copyright © 2026 PCBPhys contributors. 原创代码、示例和文档采用 GNU GPL v3.0 only，不提供担保。[第三方材料](THIRD_PARTY.md)保留各自许可。
