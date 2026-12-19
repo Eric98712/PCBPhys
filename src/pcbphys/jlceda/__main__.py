@@ -24,7 +24,7 @@ def main(argv=None):
     run.add_argument("task", type=Path)
     run.add_argument("--html", type=Path)
     run.add_argument("--summary", action="store_true")
-    run.add_argument("--native", type=Path, help="Trusted C++ termination library for PDN analysis")
+    run.add_argument("--native", type=Path, help="Trusted C++ SI or PDN library matching the task")
     schema = commands.add_parser("schema")
     for sub in (inspect, run):
         sub.add_argument(
@@ -61,11 +61,14 @@ def main(argv=None):
         )
         solver = None
         if args.native:
-            from ..pdn.native import NativeTermination
+            if job.analysis.kind == "eye":
+                from ..eye.native import NativeEye
 
-            if job.analysis.kind != "pdn":
-                raise ValueError("The native termination backend only applies to PDN")
-            solver = NativeTermination(args.native)
+                solver = NativeEye(args.native)
+            else:
+                from ..pdn.native import NativeTermination
+
+                solver = NativeTermination(args.native)
         result = solve(
             job,
             base_dir=args.task.parent,

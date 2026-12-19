@@ -15,7 +15,7 @@ python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --
 ```
 
 - `path` 相对进程启动时指定的 `--root`。嵌套工程相对任务目录解析，所有引用均需留在指定根目录内。可改用 `{"id":"…","task":{…}}` 直接发送完整任务，内联任务的工程路径相对 `--root`。
-- `--native` 由进程启动方显式指定[可信的本机共享库](native.md)，仅作用于 PDN。新版库的 `quality.frequency_backend` 为 `cpp17_adaptive_v1`。同一几何的支路和目标可逐行改变，每次独立寻找峰值。逐行请求禁止指定动态库、外部程序和输出路径。该接口用于受信任的本机项目，不作为远程执行隔离环境。
+- 进程启动方可同时指定 `--eye-native` 对应的[信号通道库](native-si.md)和 `--native` 对应的[电源平面库](native.md)。各自省略时用默认 Python 实现。眼图的 `source.backend` 以 `cpp17/si1:` 开头，电源原生扫频的 `quality.frequency_backend` 为 `cpp17_adaptive_v1`。提取阶段排除的任务可能尚未调用求解器。逐行请求禁止指定动态库、外部程序和输出路径。该接口仅供受信任的本机项目使用。
 - `status=ok` 后再读取 `verdict` 和 `metrics`。`pass` 与 `fail` 表示该组限值下的数值结论。没设眼图限值时为 `not_evaluated`，仍保留实算指标。`status=abstain` 或 `invalid` 时 `metrics=null`，查看 `reasons`。该行失败不终止后续请求。
 - `markers[].kind` 区分 `section_impedance` 超限线段、`receiver_observation` 远端观测、`impedance_excess` 电源端口超标、`model_exclusion` 模型排除的位置。最后一项不能当作实测失效。转移阻抗的测量口 `at_mm` 和激励口 `drive_mm` 分开保存。没有原始坐标的显式传输线仅提供沿线距离。
 - `source` 保留原始输入、逐行接口及求解器的可用摘要，`review_code_sha256` 标识评测接口的代码。`result_sha256` 可用 `pcbphys.contract.digest` 复算去掉该字段后的 JSON 对象。源文件在每个请求中重新读取，缓存仅复用与几何和参数匹配的数值结构。
@@ -41,15 +41,17 @@ for case in ("control", "step", "plane", "slot"):
 
 | 同一试板上的请求 | 后端 | 中位 ms | 第 95 百分位 ms |
 | --- | --- | ---: | ---: |
-| 线宽突变，速率 4–5.5 Gb/s，步进 25 Mb/s | 默认眼图 | 7.87 | 9.13 |
-| 共享电源，C2 有效电容 60–150 nF，步进 1.5 nF | NumPy | 9.92 | 11.45 |
-| 同一批 C2 假设 | C++17 自适应扫频 | 5.07 | 5.94 |
-| 重复读取同一跨槽任务，返回缺口位置 | 提取后拒算 | 2.33 | 2.80 |
+| 线宽突变，速率 4–5.5 Gb/s，步进 25 Mb/s | 默认眼图 | 9.53 | 10.72 |
+| 同一批码率 | C++17 眼图 | 5.89 | 6.65 |
+| 共享电源，C2 有效电容 60–150 nF，步进 1.5 nF | NumPy | 10.83 | 13.25 |
+| 同一批 C2 假设 | C++17 自适应扫频 | 5.60 | 6.93 |
+| 重复读取同一跨槽任务，返回缺口位置 | 提取后拒算 | 2.26 | 3.09 |
 
-每一项都读取原始板文件并检查结果摘要。两种电源后端交替先后顺序，核对每个任务的判定和标记位置，峰值最大差约 3.41 × 10⁻¹³ mΩ。完整往返的中位加速为 1.96 倍。[单独的计算计时](native.md)使用显式平面和另一组端口几何，分别测量复用几何和每次重建几何的耗时。以上往返时间只覆盖固定试样的不同工作条件，复杂工程需另测。
+每次都读原始板文件、核对输入和结果摘要。默认和原生进程交替先后顺序。眼图的 305 项判限和 122 个标记一致，眼高最大差约 1.45 × 10⁻¹⁵ V，完整往返中位加速 1.62 倍。电源峰值最大差约 3.41 × 10⁻¹³ mΩ，中位加速 1.93 倍。单独的[眼图](native-si.md)和[电源](native.md)计时另列几何重建的开销。这些数字只覆盖固定试样的不同工作条件，复杂工程需另测。
 
-复算可运行以下命令，输出路径需为尚不存在的文件。未编译本机库时省略 `--native` 和库路径。
+构建两套本机库后，可运行以下命令。第一条含跨槽拒算，预期退出 3。第二条要求新的输出路径。未编译的库可省略对应参数和路径。
 
 ~~~sh
-python -m benchmarks.review_latency --native build/pdn/pcbphys_pdn.dll --out run/review-timing.json
+python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --eye-native build/si/pcbphys_si.dll --native build/pdn/pcbphys_pdn.dll --stats
+python -m benchmarks.review_latency --eye-native build/si/pcbphys_si.dll --native build/pdn/pcbphys_pdn.dll --out run/review-timing.json
 ~~~

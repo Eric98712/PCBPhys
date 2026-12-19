@@ -15,7 +15,9 @@ python tools/review_demo.py --out run/review
 
 第四条预期退出 3。最后一条只在指定目录生成离线页、案例摘录和逐行反馈。可加 `--check-with lceda-pro` 重跑已安装的专业版格式检查。示例板的几何、层序和模型范围见[原生工程说明](jlceda.md)。可选的 [C++17 代码](native.md)从源文件单独编译，安装包不自动加载共享库。CMake 可在无 Python 环境生成 `pcbphys_plane` 静态库、`pcbphys_pdn` 共享库和 `pdn_example` 示例，支持固定频率、独立自适应扫频与参数组复算。源码包包含 C 和 C++ 调用测试及[100 个合成算例的对照记录](../artifacts/pdn/adaptive.json)。
 
-开发环境用 `python -m pytest -q tests/test_review_demo.py` 检查图中读数、板上标记、批处理响应和证据摘要。完整质量检查包含 C++ 后端测试，需准备 C++17 编译器。在装有 Playwright 和浏览器的环境，还能运行 `python tools/review_browser_check.py --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"`。浏览器路径按本机调整。离线检查使用五种窗口宽度，覆盖两种阻抗、九组参数、基准切换和拒算界面。
+[信号通道库](native-si.md)另有独立的 `native/si` 构建目录。CMake 生成 `pcbphys_channel` 静态库、`pcbphys_si` 共享库和 `si_example` 示例。源码包含[逐点对照、回波积分和 ngspice 记录](../artifacts/eye/native.json)。Python wheel 自带两种原生接口的绑定，需在本机单独编译要使用的库。
+
+开发环境用 `python -m pytest -q tests/test_review_demo.py tests/test_eye_native.py` 检查图中读数、板上标记、批处理响应、通道复算和证据摘要。完整质量检查包含 C++ 后端测试，需准备 C++17 编译器。在装有 Playwright 和浏览器的环境，还能运行 `python tools/review_browser_check.py --chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"`。浏览器路径按本机调整。离线检查使用五种窗口宽度，覆盖两种阻抗、九组参数、基准切换和拒算界面。
 
 ## 既有求解器与发布包
 

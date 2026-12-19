@@ -81,6 +81,25 @@ def run() -> dict:
         )
         split = load("eye_split", *eye_cli, "solve", examples / "eye/split.eye", expected=3)
         check(split["status"] == "abstain" and split["metrics"] is None)
+        for label, path, shape in (
+            ("sections_step", "eye/step.eye", "3 1 50 0"),
+            ("sections_inner", "eye/buried-6.eye", "1 2 50 0"),
+            ("sections_jlc", "jlceda/step.jlc", "3 1 50 0"),
+        ):
+            rows = call(label, *eye_cli, "sections", examples / path).splitlines()
+            check(rows[:2] == ["pcbphys.si.sections/1", shape])
+            check(len(rows) == 4 + 3 * int(shape.split()[0]))
+        check(not call("sections_gap", *eye_cli, "sections", examples / "jlceda/slot.jlc", expected=3))
+        wrong = call(
+            "eye_invalid_library",
+            *eye_cli,
+            "solve",
+            examples / "eye/step.eye",
+            "--native",
+            examples / "eye/step.eye",
+            expected=2,
+        )
+        check("trusted PCBPhys SI" in wrong)
         pdn = load("pdn_shared", *pdn_cli, "solve", examples / "pdn/shared.pdn", "--summary")
         check(
             pdn["verdict"] == "fail"

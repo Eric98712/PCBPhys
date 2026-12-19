@@ -6,7 +6,8 @@ from hashlib import sha256
 from math import isclose
 from pathlib import Path
 
-from benchmarks import pdn_adaptive, pdn_backend, pdn_standalone, review_latency
+from benchmarks import eye_native, pdn_adaptive, pdn_backend, pdn_standalone, review_latency
+from benchmarks.external import eye_spice
 
 from pcbphys.contract import decode, digest
 from pcbphys.eye.analysis import eye_code_hash
@@ -113,7 +114,7 @@ def _replay(folder, stats):
         _require((a["status"] == "ok") == (a["metrics"] is not None), "withheld metrics")
 
 
-def _latency(doc, stats, timing):
+def _latency(doc, stats, timing, channel):
     _require(doc["benchmark_sha256"] == _source(ROOT / "benchmarks/review_latency.py"), "latency script")
     for name, solver in (("step", eye_code_hash()), ("slot", None), ("plane", pdn_code_hash())):
         row = doc["cases"][name]
@@ -122,12 +123,21 @@ def _latency(doc, stats, timing):
         _require(row["review_sha256"] == code_hash() and row["solver_sha256"] == solver, "timed source")
         _require(row["requests_sha256"] == digest(list(review_latency.packets(name))), "timed packets")
         _require(sum(row["verdict_counts"].values()) == review_latency.COUNT, "review count")
-        for backend in ("numpy", "native") if name == "plane" else ("numpy",):
+        for backend in ("numpy", "native") if name != "slot" else ("numpy",):
             t = row[backend]
             ms = t["round_trips_ms"]
             _require(len(ms) == review_latency.COUNT and min(ms) > 0, "round trip times")
             fresh = review_latency._timing(ms)
             _require(all(isclose(t[k], fresh[k]) for k in ("median_ms", "p95_ms")), "timing summary")
+    step = doc["cases"]["step"]
+    _require(step["backend"] == channel["native"], "same SI library")
+    _require(step["matched_checks"] == 5 * review_latency.COUNT, "timed eye checks")
+    _require(step["matched_markers"] == 2 * review_latency.COUNT, "timed eye coordinates")
+    _require(max(step["max_eye_delta"].values()) < 1e-10, "timed eye metrics")
+    _require(
+        isclose(step["speedup"], step["numpy"]["median_ms"] / step["native"]["median_ms"]),
+        "timed eye speedup",
+    )
     plane = doc["cases"]["plane"]
     _require(plane["backend"] == timing["native"], "same PDN library")
     _require(plane["frequency_backend"] == "cpp17_adaptive_v1", "review adaptive solver")
@@ -136,6 +146,104 @@ def _latency(doc, stats, timing):
         isclose(plane["speedup"], plane["numpy"]["median_ms"] / plane["native"]["median_ms"]),
         "AI speedup",
     )
+
+
+def _native_eye(doc, reference, stats):
+    _require(doc["native"].startswith("cpp17/si1:"), "SI C ABI")
+    _require(doc["source_sha256"] == eye_native.sources(), "native channel sources")
+    _require(doc["code_sha256"] == eye_code_hash(), "eye backend source")
+    _require(doc["jlceda_sha256"] == jlceda_code_hash(), "eye adapter source")
+    _require(doc["hardware_validation"] == "not_established", "native channel scope")
+    cases = doc["cases"]
+    _require(set(cases) == set(dict(eye_native.fixtures())), "native eye case set")
+    for name, path in eye_native.fixtures():
+        row = cases[name]
+        _require(_source(path) == row["file_sha256"], name + " input")
+        if name.startswith("jlceda/"):
+            saved = stats["cases"][path.stem]
+            _require(row["board_sha256"] == saved["board"]["board_sha256"], name + " board")
+            _require(row["verdict"] == saved["verdict"], name + " decision")
+        if path.stem in {"slot", "split", "buried-6-gap"}:
+            _require(
+                row["status"] == "abstain" and row["reason"] == "reference_gap" and "samples" not in row,
+                name + " exclusion",
+            )
+            continue
+        _require(row["status"] == "ok" and row["samples"] == 127 * 256, name + " samples")
+        _require(
+            row["ports"] in (2, 4)
+            and row["matrix_entries"] == 3 * row["ports"] ** 2 * row["frequencies"],
+            name + " matrix",
+        )
+        for key in ("complex_max_abs", "voltage_max_abs_v", "height_delta_v", "width_delta_ui"):
+            _require(0 <= row[key] < 2e-11, name + " " + key)
+        standalone = row["standalone"]
+        _require(
+            standalone["matrix_entries"] * 3 == row["matrix_entries"]
+            and standalone["samples"] == row["samples"],
+            name + " standalone size",
+        )
+        for key in (
+            ("stdin", "builtin")
+            if path.suffix == ".eye" and path.stem in eye_native.BUILTIN
+            else ("stdin",)
+        ):
+            _require(max(standalone[key].values()) < 2e-11, name + " " + key)
+    for field in ("matrix_entries", "samples", "checks", "markers"):
+        _require(
+            doc["totals"][field] == sum(v.get(field, 0) for v in cases.values()), "native total " + field
+        )
+    stress = doc["line_stress"]
+    _require(
+        stress["cases"] == 48
+        and stress["matrix_entries"] == 31200
+        and max(stress["max_abs"].values()) < 1e-9,
+        "native ABCD",
+    )
+    _require([x["ohm"] for x in doc["pulse_echoes"]] == [32, 50, 95], "echo cases")
+    for row in doc["pulse_echoes"]:
+        _require(row["max_abs_v"] < min(row["tail_v"], 3e-8), "independent echo series")
+    _require(doc["ngspice"]["library_sha256"] == reference["library_sha256"], "channel circuit library")
+    for name in eye_spice.CASES:
+        levels = doc["ngspice"]["cases"][name]
+        eye_spice.check_levels(levels)
+        ref = reference["cases"][name]
+        row = cases["eye/" + name]
+        _require(
+            row["input_sha256"] == ref["task_sha256"] and row["board_sha256"] == ref["board_sha256"],
+            name + " ngspice input",
+        )
+        for level, source in zip(levels, ref["levels"], strict=True):
+            _require(
+                level["netlist_sha256"] == source["netlist_sha256"]
+                and level["ngspice"] == source["ngspice"],
+                name + " netlist",
+            )
+            for k in ("max_abs_difference_v", "height_difference_v", "width_difference_ui"):
+                _require(isclose(level[k], source[k], abs_tol=2e-11), name + " " + k)
+    _require(tuple(t["case"] for t in doc["timing"]) == eye_native.TIMED, "channel timing cases")
+    for row in doc["timing"]:
+        for label in ("cold_summary", "warm_summary", "prepared"):
+            t = row[label]
+            rates = row["varying_rates_bps"]
+            n = len(set(rates))
+            if label == "cold_summary":
+                n = min(21, n)
+                _require(
+                    len(set(t["rates_bps"])) == n and set(t["rates_bps"]) <= set(rates), "cold tasks"
+                )
+            for backend in ("python", "native"):
+                values = t[backend + "_ms"]
+                _require(len(values) == n and min(values) > 0, label + " samples")
+                fresh = review_latency._timing(values)
+                for field in ("median_ms", "p95_ms"):
+                    _require(isclose(t[backend + "_" + field], fresh[field]), label + " " + field)
+            _require(
+                t["trials"] == n
+                and min(t["python_median_ms"], t["native_median_ms"]) > 0
+                and isclose(t["median_speedup"], t["python_median_ms"] / t["native_median_ms"]),
+                label,
+            )
 
 
 def _adaptive(doc, timing):
@@ -189,6 +297,8 @@ def audit_review():
     stats = record("review/results.json")
     _replay(OUT / "review", stats)
     eye = record("eye/reference.json")
+    channel = record("eye/native.json")
+    _native_eye(channel, eye, stats)
     pdn = record("pdn/reference.json")
     timing = record("pdn/backend.json")
     adaptive = record("pdn/adaptive.json")
@@ -214,7 +324,7 @@ def audit_review():
         "standalone 13 MHz",
     )
     latency = record("review/latency.json")
-    _latency(latency, stats, timing)
+    _latency(latency, stats, timing, channel)
     src = ROOT / "benchmarks/external"
     _require(eye["solver_code_sha256"] == eye_code_hash(), "eye sources")
     _require(eye["driver_sha256"] == _source(src / "eye_spice.py"), "eye driver")
@@ -248,6 +358,14 @@ def audit_review():
             "board_bytes_unchanged": stats["board_bytes_unchanged"],
             "archived_format_checks": len(stats["native_format"]["checks"]),
             "eye_cases": len(eye["cases"]),
+            "native_eye_sha256": channel["result_sha256"],
+            "native_eye_samples": channel["totals"]["samples"],
+            "native_eye_matrix_entries": channel["totals"]["matrix_entries"],
+            "native_eye_checks": channel["totals"]["checks"],
+            "native_eye_markers": channel["totals"]["markers"],
+            "native_eye_max_abs_v": max(
+                c.get("voltage_max_abs_v", 0) for c in channel["cases"].values()
+            ),
             "eye_finest_max_waveform_difference_v": max(
                 v["levels"][-1]["max_abs_difference_v"] for v in eye["cases"].values()
             ),

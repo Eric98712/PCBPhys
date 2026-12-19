@@ -1501,12 +1501,12 @@
       "result_sha256": "1daa8da58e9b91a30c732c49578ed1d25b009b1d651afec2e6c33c8c7890a1d3"
     }
   },
-  "eye_code_sha256": "62ec362ebf184e04d65e07f866d6926868093e9955ddaefa9b68b9559875f4dd",
+  "eye_code_sha256": "9c80b472a7aedec3156b0bbfe1fda5e6d239399a8871a82d1164be8cd05f2d74",
   "pdn_code_sha256": "9e4073ed3aa9a7027576deea2159e875048dbb4b25428a425b105bdf984b41df",
-  "jlceda_code_sha256": "844060c0749e3aed427247d3cb7f98730e4b8d20f909744bf976623a70d00f04",
-  "review_code_sha256": "9c341e4a2656aac1301c57ac8f568a1c350a8e804f81c7e32da7337c2de9a1ec",
+  "jlceda_code_sha256": "e32cbadda77b4da7f6e7174dd6fcff9dd48898d5f5c97f2a52a04ad17bea118f",
+  "review_code_sha256": "e0edc818004faea4612d0dfdeead082e53cf4542de6fdac6fc4dd54d51de2109",
   "review": {
-    "demo_sha256": "ffc337ba44820630390c6752886d432927d7c39c1624925c328539bf483c4dc6",
+    "demo_sha256": "b036a13df71d7f36846ebe2f63534daf17603e9bed2e7647f6e6253553180950",
     "mixed_reviews": {
       "total": 7,
       "ok": 6,
@@ -1518,6 +1518,12 @@
     "board_bytes_unchanged": true,
     "archived_format_checks": 5,
     "eye_cases": 3,
+    "native_eye_sha256": "c10a8d4f5095dc5dd6833c6f87da735cb74a6a4ae361d168447eb66de8b21692",
+    "native_eye_samples": 292608,
+    "native_eye_matrix_entries": 102228,
+    "native_eye_checks": 34,
+    "native_eye_markers": 10,
+    "native_eye_max_abs_v": 2.1649348980190553e-15,
     "eye_finest_max_waveform_difference_v": 1.9047160470242464e-05,
     "pdn_grid_elements": 490,
     "pdn_grid_max_relative_complex_difference": 0.0006350362389056467,
@@ -1531,7 +1537,7 @@
     "adaptive_limits": 106258,
     "adaptive_observations": 125,
     "adaptive_analytic_max_relative_difference": 3.383008256010153e-06,
-    "latency_sha256": "58fa9983a9730fa58d371557272876bba268476e49cfa392f6709397cb93b804",
+    "latency_sha256": "102cd6a65f6d2a1a726a07fe3b1bca34a4bc05ce15f88ba6c31e77ddc783aba7",
     "native_max_difference_ohm": 1.0174974457029638e-13,
     "hardware_validation": "not_established"
   },
@@ -1975,7 +1981,7 @@
       ]
     }
   },
-  "local_markdown_links": 1181,
+  "local_markdown_links": 1211,
   "hardware_validation": "not_established",
   "scope": "Saved numerical evidence and file consistency. No fabrication or measurement."
 }

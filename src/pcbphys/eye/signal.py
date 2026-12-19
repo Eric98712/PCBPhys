@@ -121,11 +121,15 @@ def measure(period_v: np.ndarray, bits: np.ndarray, ui_ps: float) -> dict:
     missed = int(np.sum(signed[:, n // 2] <= 0))
     if missed:
         left, right = None, None
-        width = 0.0
     else:
         left = _crossing(signed, n, -1)
         right = _crossing(signed, n, +1)
-        width = right - left
+    return eye_metrics(high, low, i, j, missed, left, right, ui_ps)
+
+
+def eye_metrics(high, low, i, j, missed, left, right, ui_ps) -> dict:
+    """The same voltage, clock and closed-eye conventions for both backends."""
+    width = 0.0 if missed else right - left
     return {
         "height_v": max(0.0, high - low),
         "signed_height_v": high - low,

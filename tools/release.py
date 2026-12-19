@@ -64,7 +64,25 @@ REVIEW_FILES = {
     "native/pdn/pcbphys_scan.h",
     "native/pdn/test_scan.c",
     "native/pdn/test_adaptive.cpp",
+    *(
+        f"native/si/{name}"
+        for name in (
+            "CMakeLists.txt",
+            "channel.hpp",
+            "channel.cpp",
+            "period.hpp",
+            "period.cpp",
+            "eye.cpp",
+            "api.cpp",
+            "pcbphys_si.h",
+            "example.cpp",
+            "test_api.c",
+            "test_channel.cpp",
+        )
+    ),
     "artifacts/eye/reference.json",
+    "artifacts/eye/native.json",
+    "docs/native-si.md",
     "artifacts/pdn/reference.json",
     "artifacts/pdn/backend.json",
     "artifacts/pdn/standalone.json",
@@ -76,12 +94,14 @@ REVIEW_FILES = {
     "artifacts/review/step.png",
     "artifacts/review/plane.png",
     "benchmarks/external/eye_spice.py",
+    "benchmarks/eye_native.py",
     "benchmarks/external/pdn_reference.py",
     "benchmarks/pdn_backend.py",
     "benchmarks/pdn_standalone.py",
     "benchmarks/pdn_adaptive.py",
     "benchmarks/review_latency.py",
     "tools/build_pdn.py",
+    "tools/build_si.py",
     "tools/review_demo.py",
     "tools/review_browser_check.py",
     "tools/review_inspector.html",
@@ -89,7 +109,7 @@ REVIEW_FILES = {
     *(
         f"src/pcbphys/{group}/{module}.py"
         for group, modules in {
-            "eye": ("analysis", "cli", "markers", "report", "schema", "signal"),
+            "eye": ("analysis", "cli", "markers", "native", "report", "schema", "sections", "signal"),
             "jlceda": ("extract", "geometry", "reader", "report", "schema"),
             "pdn": (
                 "adaptive",
@@ -111,6 +131,7 @@ REVIEW_FILES = {
         f"tests/test_{name}.py"
         for name in (
             "eye_contract",
+            "eye_native",
             "eye_ngspice",
             "eye_physics",
             "jlceda",

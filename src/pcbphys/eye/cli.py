@@ -12,6 +12,7 @@ from tempfile import NamedTemporaryFile
 from .analysis import solve
 from .report import render_html
 from .schema import load_task, schema_for
+from .signal import UnresolvedEye
 
 
 def _outputs(inputs: list[Path], out: Path | None, html: Path | None) -> None:
@@ -61,9 +62,12 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="action", required=True)
     run = commands.add_parser("solve", help="Evaluate a JSON .eye task. Exit 3 on model abstention")
     run.add_argument("task", type=Path)
+    run.add_argument("--native", type=Path, help="Trusted optional C++17 SI library")
     view = run.add_mutually_exclusive_group()
     view.add_argument("--html", type=Path, help="Write a standalone two-UI eye diagram")
     view.add_argument("--summary", action="store_true", help="Omit the full period from JSON")
+    sections = commands.add_parser("sections", help="Export a .eye or .jlc channel to si_example stdin")
+    sections.add_argument("task", type=Path)
     schema = commands.add_parser("schema", help="Export a JSON Schema")
     schema.add_argument("kind", choices=("task", "route", "result"), nargs="?", default="task")
     for cmd in (run, schema):
@@ -71,6 +75,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         page = None
+        if args.action == "sections":
+            from .sections import export_sections
+
+            _write(export_sections(args.task), None)
+            return 0
         if args.action == "schema":
             _outputs([], args.out, None)
             result = schema_for(args.kind)
@@ -80,13 +89,23 @@ def main(argv: list[str] | None = None) -> int:
             if task.channel.kicad:
                 inputs.append(args.task.parent / task.channel.kicad.path)
             _outputs(inputs, args.out, args.html)
-            result = solve(task, base_dir=args.task.parent, include_waveform=not args.summary)
+            solver = None
+            if args.native:
+                from .native import NativeEye
+
+                solver = NativeEye(args.native)
+            result = solve(
+                task, base_dir=args.task.parent, include_waveform=not args.summary, solver=solver
+            )
             if args.html:
                 page = render_html(result)
         text = json.dumps(result, indent=2, sort_keys=True, ensure_ascii=False, allow_nan=False)
         _write(text + "\n", args.out)
         if page is not None:
             _write(page, args.html)
+    except UnresolvedEye as exc:
+        print(f"Channel excluded ({exc.code}): {exc}", file=sys.stderr)
+        return 3
     except (OSError, ValueError, RecursionError, RuntimeError) as exc:
         print(f"Invalid channel eye task or output: {exc}", file=sys.stderr)
         return 2

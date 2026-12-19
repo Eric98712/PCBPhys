@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import platform
+from collections import OrderedDict
+from copy import deepcopy
 from functools import lru_cache
 from itertools import groupby
 from pathlib import Path
+from threading import Lock
+from typing import TYPE_CHECKING
 
 import numpy as np
 import scipy
@@ -14,13 +18,61 @@ from scipy.constants import c
 
 from .. import __version__
 from ..contract import digest
-from ..si.analysis import Geometry, Model, _modal_change, _source, geometry, prepare, si_code_hash
+from ..si.analysis import (
+    Geometry,
+    Model,
+    _modal_change,
+    _source,
+    prepare,
+    si_code_hash,
+)
+from ..si.analysis import geometry as _extract_geometry
 from ..si.board import UnsupportedBoard
 from ..si.network import inspect_network, modal_network, single_ended
 from ..si.schema import Broadband, Lossless
 from .markers import evaluate_limits, section_reports
 from .schema import EyeTask, Route
 from .signal import Drive, coarsen, make_drive, measure
+
+if TYPE_CHECKING:
+    from .native import Sampling
+
+_boards: OrderedDict[tuple[str, str], Geometry] = OrderedDict()
+_board_lock = Lock()
+
+
+def clear_geometry_cache() -> None:
+    """Discard saved KiCad geometry. The SI cross-section cache is independent."""
+    with _board_lock:
+        _boards.clear()
+
+
+def geometry(channel, base_dir) -> Geometry:
+    """Reuse only successful extractions, always keyed by the actual board bytes."""
+    if channel.kicad is None:
+        return _extract_geometry(channel, base_dir)
+    path = Path(base_dir) / channel.kicad.path
+    board = hashlib.sha256(path.read_bytes()).hexdigest()
+    inputs = channel.model_dump(exclude={"name", "edge", "sweep", "victim", "reference_ohm"})
+    key = board, digest(inputs)
+    with _board_lock:
+        hit = _boards.get(key)
+        if hit is not None:
+            _boards.move_to_end(key)
+    if hit is not None:
+        return deepcopy(hit)
+    # The SI reader opens the board independently. Never cache a parse of a
+    # different snapshot under the first hash, even during a concurrent save.
+    value = _extract_geometry(channel, base_dir)
+    if value.provenance["board_sha256"] != board:
+        raise UnsupportedBoard("board_changed", "KiCad source changed during geometry extraction")
+    saved = deepcopy(value)
+    with _board_lock:
+        _boards[key] = saved
+        _boards.move_to_end(key)
+        if len(_boards) > 32:
+            _boards.popitem(last=False)
+    return value
 
 
 @lru_cache(maxsize=1)
@@ -33,7 +85,7 @@ def eye_code_hash() -> str:
     return sha.hexdigest()
 
 
-def _screen(model: Model, drive: Drive, info: dict) -> tuple[dict, list[str]]:
+def _screen(model: Model, drive: Drive | Sampling, info: dict) -> tuple[dict, list[str]]:
     """Same geometric gates as SI, applied to the harmonics actually used here."""
     job = model.job
     stack = job.stackup
@@ -85,20 +137,13 @@ def _screen(model: Model, drive: Drive, info: dict) -> tuple[dict, list[str]]:
     return checks, issues
 
 
-def _waveforms(job: EyeTask, model: Model, drive: Drive, checks: dict, issues: list[str]):
+def _waveforms(job: EyeTask, model: Model, drive: Drive, checks: dict):
     channel, edge = model.job, model.job.edge
-    cfg = channel.settings
     f = drive.frequency_hz
     mode = job.mode
     delay_ps = float(model.delays[mode])
     nominal = modal_network(model.lines, f, channel.reference_ohm, channel.loss)
     checks.update(inspect_network(single_ended(nominal), isinstance(channel.loss, Lossless)))
-    if checks["max_singular_value"] > 1 + 1e-8:
-        issues.append("nonpassive")
-    if checks["reciprocity_max_abs"] > 1e-9:
-        issues.append("nonreciprocal")
-    if (checks["unitarity_max_abs"] or 0) > 1e-8:
-        issues.append("nonunitary_lossless")
     through = nominal[1][:, mode]
     period = drive.period(through, delay_ps) * edge.incident_v
     metrics = measure(period, drive.bits, job.ui_ps)
@@ -108,8 +153,6 @@ def _waveforms(job: EyeTask, model: Model, drive: Drive, checks: dict, issues: l
     checks["period_mean_expected_v"] = float(
         drive.coefficients[0].real * through[0].real * edge.incident_v
     )
-    if abs(checks["period_mean_v"] - checks["period_mean_expected_v"]) > 1e-10 * edge.incident_v:
-        issues.append("dc_inconsistency")
     sensitivity = {}
 
     def compare(label: str, other: np.ndarray):
@@ -121,10 +164,6 @@ def _waveforms(job: EyeTask, model: Model, drive: Drive, checks: dict, issues: l
             "width_ui": abs(metrics["width_ui"] - alt["width_ui"]),
         }
         sensitivity[label] = delta
-        if max(delta["waveform_v"], delta["signed_height_v"]) > cfg.step_atol * edge.incident_v:
-            issues.append(label + "_voltage_change")
-        if delta["width_ui"] > cfg.step_atol:
-            issues.append(label + "_width_change")
 
     # Keep the same nominal clock in all perturbations. Retiming each one
     # separately would erase phase uncertainty from the sensitivity check.
@@ -134,23 +173,45 @@ def _waveforms(job: EyeTask, model: Model, drive: Drive, checks: dict, issues: l
             max(np.max(abs(a[:, mode] - b[:, mode])) for a, b in zip(nominal, alt, strict=True))
         )
         checks[label + "_s_change_abs"] = change
-        if change > cfg.scattering_atol:
-            issues.append(label + "_s_change")
         compare(label, drive.period(alt[1][:, mode], delay_ps) * edge.incident_v)
     compare("lower_band", drive.period(through, delay_ps, cut=True) * edge.incident_v)
     for phase in (0, 1):
         compare("sampling_" + str(phase), coarsen(period, phase))
     checks["sensitivity"] = sensitivity
+    return period, metrics, None
+
+
+def _assess(channel, drive, checks: dict, issues: list[str]) -> dict:
+    """Keep numerical gates and the empirical uncertainty bands backend-independent."""
+    cfg, edge = channel.settings, channel.edge
+    if checks["max_singular_value"] > 1 + 1e-8:
+        issues.append("nonpassive")
+    if checks["reciprocity_max_abs"] > 1e-9:
+        issues.append("nonreciprocal")
+    if (checks["unitarity_max_abs"] or 0) > 1e-8:
+        issues.append("nonunitary_lossless")
+    if abs(checks["period_mean_v"] - checks["period_mean_expected_v"]) > 1e-10 * edge.incident_v:
+        issues.append("dc_inconsistency")
+    sensitivity = checks["sensitivity"]
+    for label, delta in sensitivity.items():
+        if label in ("mesh", "extent") and checks[label + "_s_change_abs"] > cfg.scattering_atol:
+            issues.append(label + "_s_change")
+        if max(delta["waveform_v"], delta["signed_height_v"]) > cfg.step_atol * edge.incident_v:
+            issues.append(label + "_voltage_change")
+        if delta["width_ui"] > cfg.step_atol:
+            issues.append(label + "_width_change")
     changes = {
         key: sum(sensitivity[k][key] for k in ("mesh", "extent", "lower_band"))
         + max(sensitivity[k][key] for k in ("sampling_0", "sampling_1"))
         for key in ("height_v", "width_ui")
     }
     changes["height_v"] += 2 * drive.tail_abs * edge.incident_v
-    return period, metrics, changes
+    return changes
 
 
-def _signal(job: EyeTask, drive: Drive, period: np.ndarray, delay_ps: float, include: bool) -> dict:
+def _signal(
+    job: EyeTask, drive: Drive | Sampling, period: np.ndarray, delay_ps: float, include: bool
+) -> dict:
     edge = job.channel.edge
     return {
         "pattern": "PRBS7",
@@ -189,15 +250,17 @@ def _unavailable(checks: dict, issues: list[str]) -> dict:
     }
 
 
-def _analyse(job: EyeTask, model: Model, info: dict, include: bool) -> dict:
-    drive = make_drive(job)
+def _analyse(job: EyeTask, model: Model, info: dict, include: bool, solver=None) -> dict:
+    drive = make_drive(job) if solver is None else solver.plan(job)
     checks, issues = _screen(model, drive, info)
     if issues:
         return _unavailable(checks, issues)
-    period, metrics, changes = _waveforms(job, model, drive, checks, issues)
+    run = _waveforms if solver is None else solver.waveforms
+    period, metrics, values = run(job, model, drive, checks)
+    changes = _assess(model.job, drive, checks, issues)
     if issues:
         return _unavailable(checks, issues)
-    sections = section_reports(model, job, info)
+    sections = section_reports(model, job, info, values)
     return {
         "status": "ok",
         "quality": {**checks, "passed": True, "reasons": []},
@@ -215,6 +278,7 @@ def solve(
     base_dir: str | Path = ".",
     route: Route | dict | None = None,
     include_waveform: bool = True,
+    solver=None,
 ) -> dict:
     """Evaluate a periodic, matched passive channel without writing design data."""
     job = EyeTask.model_validate(task)
@@ -249,7 +313,7 @@ def solve(
                 [{**s, "start_mm": s["end_mm"], "end_mm": s["start_mm"]} for s in row]
                 for row in reversed(info["slices"])
             ]
-        data = _analyse(job, model, info, include_waveform)
+        data = _analyse(job, model, info, include_waveform, solver)
     except (ArithmeticError, np.linalg.LinAlgError, UnsupportedBoard) as exc:
         if hasattr(exc, "board_sha256"):
             info.update(getattr(exc, "geometry", {}))
@@ -297,6 +361,7 @@ def solve(
             "input_sha256": digest(job.model_dump()),
             "route_sha256": digest(location.model_dump()) if location else None,
             "code_sha256": eye_code_hash(),
+            **({"backend": solver.backend} if solver is not None else {}),
         },
         **data,
     }

@@ -23,6 +23,10 @@ def test_offline_report_matches_local_replay_without_native_tools(monkeypatch):
     assert review["mixed_reviews"] == {"total": 7, "ok": 6, "invalid": 0, "fail": 3, "abstain": 1}
     assert review["archived_format_checks"] == 5 and review["fixed_layout_variants"] == 9
     assert review["eye_cases"] == 3 and review["eye_finest_max_waveform_difference_v"] < 2e-5
+    assert review["native_eye_samples"] == 292608
+    assert review["native_eye_matrix_entries"] == 102228
+    assert review["native_eye_max_abs_v"] < 1e-11
+    assert review["native_eye_checks"] == 34 and review["native_eye_markers"] == 10
     assert review["pdn_grid_elements"] == 490 and review["pdn_ngspice_decks"] == 31
     assert review["pdn_grid_max_relative_complex_difference"] < 0.001
     assert review["native_max_difference_ohm"] < 1.1e-13
@@ -60,6 +64,30 @@ def test_timed_requests_preserve_board_and_change_analysis_conditions():
     assert cases["slot"]["verdict_counts"] == {"inconclusive": 61}
     assert cases["plane"]["max_peak_delta_mohm"] < 1e-7
     assert cases["plane"]["backend"].startswith("cpp17/2:")
+    assert cases["step"]["backend"].startswith("cpp17/si1:")
+    assert cases["step"]["matched_checks"] == 305
+    assert cases["step"]["matched_markers"] == 122
+    assert max(cases["step"]["max_eye_delta"].values()) < 1e-10
+
+
+def test_native_eye_audit_rejects_inconsistent_circuit_and_sampling_claims():
+    def load(name):
+        return decode((ROOT / "artifacts" / name).read_bytes())
+
+    reference = load("eye/reference.json")
+    stats = load("review/results.json")
+    cpp = load("eye/native.json")
+    cpp["ngspice"]["cases"]["step"][-1]["netlist_sha256"] = "a" * 64
+    with pytest.raises(ValueError, match="netlist"):
+        review_audit._native_eye(cpp, reference, stats)
+    cpp = load("eye/native.json")
+    cpp["cases"]["eye/step"]["samples"] = 1
+    with pytest.raises(ValueError, match="samples"):
+        review_audit._native_eye(cpp, reference, stats)
+    cpp = load("eye/native.json")
+    cpp["timing"][0]["prepared"]["native_ms"].pop()
+    with pytest.raises(ValueError, match="prepared samples"):
+        review_audit._native_eye(cpp, reference, stats)
 
 
 def test_demo_display_binds_raw_ids_to_copper_and_planes():

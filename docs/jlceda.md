@@ -6,6 +6,8 @@
 
 ## 安装与复现
 
+可选 C++17 库由启动命令指定。给 `solve` 加 `--native build/si/pcbphys_si.dll` 可计算眼图任务，电源任务使用 `--native build/pdn/pcbphys_pdn.dll`。混合调用时按[常驻接口](review.md)同时提供两个库。[分段导出](native-si.md)也支持眼图类 `.jlc` 文件。两种路径都检查原板和参考面。
+
 需要 Python 3.11+。在本仓库根目录执行以下命令。默认输出到标准输出，`-o` 和 `--html` 选择独立报告路径。在 Windows PowerShell 里同样可以逐行执行。
 
 ```sh

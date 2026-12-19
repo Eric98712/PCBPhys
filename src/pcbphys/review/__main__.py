@@ -20,6 +20,9 @@ def main(argv=None):
     parser.add_argument(
         "--native", type=Path, help="Trusted optional C++17 PDN backend, not request-selectable"
     )
+    parser.add_argument(
+        "--eye-native", type=Path, help="Trusted optional C++17 SI backend, not request-selectable"
+    )
     parser.add_argument("--stats", action="store_true", help="Print summary counts on stderr")
     parser.add_argument("--schema", choices=["request", "result"])
     args = parser.parse_args(argv)
@@ -32,7 +35,12 @@ def main(argv=None):
             from ..pdn.native import NativeTermination
 
             solver = NativeTermination(args.native)
-        reviewer = Reviewer(args.root, solver=solver)
+        eye_solver = None
+        if args.eye_native is not None:
+            from ..eye.native import NativeEye
+
+            eye_solver = NativeEye(args.eye_native)
+        reviewer = Reviewer(args.root, solver=solver, eye_solver=eye_solver)
         with args.input.open("rb") if args.input else nullcontext(sys.stdin.buffer) as stream:
             counts = run(stream, sys.stdout.buffer, reviewer)
     except (ValueError, OSError, AttributeError, RuntimeError) as exc:

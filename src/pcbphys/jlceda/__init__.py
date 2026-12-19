@@ -56,7 +56,7 @@ def solve(
             from ..eye import solve as eye
 
             model, route, provenance = channel(board, job)
-            result = eye(model, route=route, include_waveform=not summary)
+            result = eye(model, route=route, include_waveform=not summary, solver=solver)
         else:
             from ..pdn import solve as pdn
 

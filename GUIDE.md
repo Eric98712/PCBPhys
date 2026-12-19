@@ -17,7 +17,7 @@ python -m pcbphys.review --root examples --input examples/jlceda/review.jsonl --
 1. [眼图](docs/eye.md)用有限上升时间的 PRBS7 序列激励匹配通道。打开 [Step 截图](artifacts/review/step.png)，红线是标称阻抗 78.33 Ω 的窄段，红圈是眼高 0.88005 V 的接收端。两个限值独立比较。改用 `slot.jlc` 时，参考层缺口会让程序拒算并标示缺口。
 2. [目标阻抗](docs/pdn.md)用一次多端口解算得到不同观测位置的电压与注入电流之比。[共享供电截图](artifacts/review/plane.png)标记的是模拟采样供电端。改变 C2 有效电容与安装电感后，13 MHz 单点会在通过和超标之间切换。九种假设在整个采样频段内都出现过超标。
 3. [逐行接口](docs/review.md)返回量值、限值、可用坐标、原始图元 ID 和证据摘要。示例有一次拒算，退出 3。对批量调用，逐行检查 `status`。只有 `ok` 才能使用 `metrics`。评测接口不会移动元件或修改布线。
-4. [原生内核](docs/native.md)可独立完成电源平面自适应扫频。将可信共享库交给常驻进程的 `--native` 参数，或直接运行 `pdn_example shared --adaptive`。用 `pdn_example shared --variants` 可查看九组器件假设下的单点与频带对比。默认 NumPy 路径可用于复查。数值一致性和[物理方程复算](docs/pdn-reference.md)分别检验。
+4. 常驻进程可同时使用两个原生库。用 `--eye-native` 指定[信号通道库](docs/native-si.md)，用 `--native` 指定[电源平面库](docs/native.md)。可独立运行 `si_example step` 查看窄段阻抗和接收端眼图指标，或运行 `pdn_example shared --variants` 对比九组器件假设。默认 Python 路径保留，用于复查数值和定位差异。
 
 ## 双线耦合与改版比较
 

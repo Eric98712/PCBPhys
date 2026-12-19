@@ -5,7 +5,7 @@ from __future__ import annotations
 from .schema import EyeTask
 
 
-def section_reports(model, job: EyeTask, info: dict) -> list[dict]:
+def section_reports(model, job: EyeTask, info: dict, values=None) -> list[dict]:
     result = []
     offset = 0.0
     flight = 0.0
@@ -13,10 +13,13 @@ def section_reports(model, job: EyeTask, info: dict) -> list[dict]:
     for i, (spec, line, coarse, small) in enumerate(
         zip(model.geometry.segments, model.lines, model.coarse, model.small_domain, strict=True)
     ):
-        z, z_coarse, z_small = (
-            float(a.z_ohm[job.mode]) * job.channel.lines for a in (line, coarse, small)
-        )
-        delay = float(line.delay_ps[job.mode])
+        if values is None:
+            z, z_coarse, z_small = (
+                float(a.z_ohm[job.mode]) * job.channel.lines for a in (line, coarse, small)
+            )
+            delay = float(line.delay_ps[job.mode])
+        else:
+            z, z_coarse, z_small, delay = values[i]
         result.append(
             {
                 "index": i,

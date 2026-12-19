@@ -175,9 +175,9 @@
   "library_sha256": "44fc701b514080a3f9bf37afe3dd333ddb0b5f2e5e508ec8a2896a802e90ca91",
   "ngspice": "46",
   "periods_after_warmup": 2,
-  "result_sha256": "7845843b0dc9941459bff22e88ca246f967fb1745a189242452eb1d502a7a4e9",
+  "result_sha256": "edfee7451d96dceecdf6ef3f6e2e246c28854bef0732acac75bf840614d04143",
   "scope": "Independent PRBS7 pulse integral and ngspice T-line transient with shared nominal impedances and delays. The pair uses a single odd-mode equivalent. No independent field extraction, lossy-line check, device model or board measurement.",
-  "solver_code_sha256": "62ec362ebf184e04d65e07f866d6926868093e9955ddaefa9b68b9559875f4dd",
+  "solver_code_sha256": "9c80b472a7aedec3156b0bbfe1fda5e6d239399a8871a82d1164be8cd05f2d74",
   "spinit_missing_warning": true,
   "warmup_ui": 24
 }

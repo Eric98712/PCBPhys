@@ -126,13 +126,14 @@ def _short(report: dict):
 
 
 class Reviewer:
-    """The caller fixes a trusted project root and optional native library once."""
+    """The caller fixes a trusted project root and optional native libraries once."""
 
-    def __init__(self, root: str | Path = ".", *, solver=None):
+    def __init__(self, root: str | Path = ".", *, solver=None, eye_solver=None):
         self.root = Path(root).resolve(strict=True)
         if not self.root.is_dir():
             raise ValueError("Expected a project directory")
         self.solver = solver
+        self.eye_solver = eye_solver
 
     def _file(self, base: Path, name: str, allowed: set[str]) -> Path:
         arg = Path(name)
@@ -160,12 +161,13 @@ class Reviewer:
 
             if task.channel.kicad:
                 self._file(folder, task.channel.kicad.path, {".kicad_pcb"})
-            return solve(task, base_dir=folder, include_waveform=False)
+            return solve(task, base_dir=folder, include_waveform=False, solver=self.eye_solver)
         if isinstance(task, JlcTask):
             from ..jlceda import solve
 
             self._file(folder, task.project, {".epcb2", ".eprj3"})
-            return solve(task, base_dir=folder, summary=True, solver=self.solver)
+            backend = self.eye_solver if task.analysis.kind == "eye" else self.solver
+            return solve(task, base_dir=folder, summary=True, solver=backend)
         from ..pdn import solve
 
         options = {} if self.solver is None else {"solver": self.solver}

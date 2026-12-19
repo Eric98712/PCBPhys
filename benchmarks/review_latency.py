@@ -67,10 +67,12 @@ def _exchange(proc, request):
 
 
 @contextmanager
-def _start(native):
+def _start(native, eye_native=None):
     cmd = [sys.executable, "-m", "pcbphys.review", "--root", str(EX)]
     if native is not None:
         cmd.extend(("--native", str(native.resolve(strict=True))))
+    if eye_native is not None:
+        cmd.extend(("--eye-native", str(eye_native.resolve(strict=True))))
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"), **THREADS)
     with subprocess.Popen(
         cmd, cwd=ROOT, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE
@@ -119,6 +121,35 @@ def _compare(a, b):
     return max(delta)
 
 
+def _compare_eye(a, b):
+    for key in ("status", "verdict", "reasons"):
+        if a[key] != b[key]:
+            raise ValueError(f"Eye {key} mismatch")
+    for key in ("input_sha256", "route_sha256", "board_sha256", "request_sha256"):
+        if a["source"][key] != b["source"][key]:
+            raise ValueError(f"Eye {key} mismatch")
+    p, q = a["metrics"], b["metrics"]
+    if p["observation"] != q["observation"] or p["mode"] != q["mode"]:
+        raise ValueError("Eye observation mismatch")
+    for x, y in zip(p["checks"], q["checks"], strict=True):
+        for key in ("metric", "relation", "limit", "verdict", "section"):
+            if x[key] != y[key]:
+                raise ValueError(f"Eye limit {key} mismatch")
+        np.testing.assert_allclose(
+            [x[k] for k in ("value", "change", "margin")],
+            [y[k] for k in ("value", "change", "margin")],
+            rtol=0,
+            atol=1e-10,
+        )
+    for x, y in zip(a["markers"], b["markers"], strict=True):
+        for key in ("kind", "metrics", "section", "port", "locations", "offset_mm", "length_mm"):
+            if x.get(key) != y.get(key):
+                raise ValueError(f"Eye marker {key} mismatch")
+    keys = ("height_v", "width_ui", "sample_margin_v")
+    np.testing.assert_allclose([p[k] for k in keys], [q[k] for k in keys], rtol=0, atol=1e-10)
+    return [abs(p[k] - q[k]) for k in keys]
+
+
 def _case(name, processes):
     tasks = list(packets(name))
     for proc in processes.values():
@@ -127,6 +158,7 @@ def _case(name, processes):
     times = {k: [] for k in processes}
     results = []
     max_delta = 0.0
+    eye_delta = []
     for i, packet in enumerate(tasks):
         responses = {}
         for key in list(processes)[:: -1 if i % 2 else 1]:
@@ -139,7 +171,9 @@ def _case(name, processes):
                 raise ValueError("Expected explicit model exclusion")
             times[key].append(ms)
             responses[key] = answer
-        if "native" in responses:
+        if name == "step" and "native" in responses:
+            eye_delta.append(_compare_eye(responses["numpy"], responses["native"]))
+        elif "native" in responses:
             max_delta = max(max_delta, _compare(responses["numpy"], responses["native"]))
         results.append(responses["numpy"])
     source = results[0]["source"]
@@ -161,22 +195,36 @@ def _case(name, processes):
     if "native" in times:
         item["native"] = _timing(times["native"])
         item["backend"] = responses["native"]["source"]["backend"]
-        item["frequency_backend"] = responses["native"]["quality"].get(
-            "frequency_backend", "python_with_native_blocks"
-        )
         item["speedup"] = item["numpy"]["median_ms"] / item["native"]["median_ms"]
-        item["max_peak_delta_mohm"] = max_delta
+        if name == "step":
+            item["max_eye_delta"] = dict(
+                zip(
+                    ("height_v", "width_ui", "sample_margin_v"),
+                    np.max(eye_delta, axis=0).tolist(),
+                    strict=True,
+                )
+            )
+            item["matched_checks"] = sum(len(r["metrics"]["checks"]) for r in results)
+            item["matched_markers"] = sum(len(r["markers"]) for r in results)
+        else:
+            item["frequency_backend"] = responses["native"]["quality"].get(
+                "frequency_backend", "python_with_native_blocks"
+            )
+            item["max_peak_delta_mohm"] = max_delta
     return item
 
 
-def run(native=None):
+def run(native=None, eye_native=None):
     with ExitStack() as stack:
         numpy = stack.enter_context(_start(None))
-        cases = {name: _case(name, {"numpy": numpy}) for name in ("step", "slot")}
         pair = {"numpy": numpy}
-        if native is not None:
-            pair["native"] = stack.enter_context(_start(native))
-        cases["plane"] = _case("plane", pair)
+        if native is not None or eye_native is not None:
+            pair["native"] = stack.enter_context(_start(native, eye_native))
+        cases = {
+            "step": _case("step", pair if eye_native is not None else {"numpy": numpy}),
+            "slot": _case("slot", {"numpy": numpy}),
+            "plane": _case("plane", pair if native is not None else {"numpy": numpy}),
+        }
     result = {
         "format": "pcbphys.review.latency/1",
         "system": platform.system(),
@@ -184,7 +232,7 @@ def run(native=None):
         "python": platform.python_version(),
         "numpy": np.__version__,
         "threads": THREADS,
-        "method": "One in-flight UTF-8 line. Includes client JSON encoding/decoding, pipes, board reads, solver and server JSON. Three warm-ups per group. Alternating paired PDN trials.",
+        "method": "One in-flight UTF-8 line. Includes client JSON encoding/decoding, pipes, board reads, solver and server JSON. Three warm-ups per group. Alternating paired trials when a native library is provided.",
         "scope": "Unchanged synthetic boards. Excludes process start and first geometry build. No design edits, native format validation or rendering.",
         "benchmark_sha256": hashlib.sha256(
             Path(__file__).read_bytes().replace(b"\r\n", b"\n")
@@ -198,6 +246,7 @@ def run(native=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", type=Path, help="Optional trusted local PDN library")
+    parser.add_argument("--eye-native", type=Path, help="Optional trusted local SI library")
     parser.add_argument("--out", type=Path, help="New detached JSON file, defaults to stdout")
     args = parser.parse_args()
     out = args.out
@@ -205,7 +254,10 @@ if __name__ == "__main__":
         if out.suffix.lower() != ".json" or out.exists() or out.resolve().is_relative_to(EX.resolve()):
             parser.error("Choose a new JSON file outside the source project")
         out.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(run(args.native), ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    text = (
+        json.dumps(run(args.native, args.eye_native), ensure_ascii=False, indent=2, allow_nan=False)
+        + "\n"
+    )
     if out:
         with out.open("x", encoding="utf-8", newline="\n") as f:
             f.write(text)

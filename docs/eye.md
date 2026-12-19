@@ -94,6 +94,8 @@ python -m pcbphys.eye schema result -o run/eye/result.schema.json
 
 ## 独立计算复核
 
+在 `solve` 命令中加 `--native build/si/pcbphys_si.dll` 可改用[原生 C++17 信号通道](native-si.md)。激励、级联、逆变换和眼图测量由 C++ 完成，数值门限和标记规则与默认路径共用。`python -m pcbphys.eye sections examples/eye/step.eye` 可将三套已求解的截面参数输出给独立程序。见[十二组输入的对照记录](../artifacts/eye/native.json)和[自动测试](../tests/test_eye_native.py)。
+
 [物理测试](../tests/test_eye_physics.py)用逐位高斯脉冲积分核对纯延迟和衰减，再用均匀失配线的多次反射级数核对时域波形。另将差分结果与四端口反相激励的端电压之差比较。[接口测试](../tests/test_eye_contract.py)覆盖拒算、三类标记、原板保护、坐标映射和 HTML 复现。
 
 [ngspice 复核脚本](../benchmarks/external/eye_spice.py)独立生成位序列和分段线性戴维南激励。ngspice 46 使用无损 T 线元件做瞬态积分，匹配电阻和每段标称阻抗、时延与 PCBPhys 相同。预热 24 UI 后取连续两个完整周期，先核对首尾周期的一致性，再把第二个周期与 PCBPhys 的 32,512 个时刻逐点比较。每 UI 的激励采样密度从 64 加密至 128、256 点。
