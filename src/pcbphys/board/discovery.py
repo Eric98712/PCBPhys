@@ -142,17 +142,21 @@ def parallel_spans(layout, run, excluded_nets, max_gap, mates=None):
     axis = LineString([run["start_mm"], run["end_mm"]])
     radius = run["width_mm"] / 2
     found, seen = [], set()
-    for f in layout.nearby(run["layer"], axis, radius + max_gap):
-        if f.kind != "LINE" or not f.net or f.net in excluded_nets:
-            continue
-        if mates is not None:
-            other = mates.get(f.uid)
-            if other is None or other["id"] in seen:
+
+    def candidates():
+        for f in layout.nearby(run["layer"], axis, radius + max_gap):
+            if f.kind != "LINE" or not f.net or f.net in excluded_nets:
                 continue
-            seen.add(other["id"])
-            line = LineString([other["start_mm"], other["end_mm"]])
-        else:
-            other, line = None, f.support
+            if mates is None:
+                yield f, None, f.support
+                continue
+            # A single CAD line may have been split into several runs at a tap.
+            for other in mates.get(f.uid, ()):
+                if other["id"] not in seen:
+                    seen.add(other["id"])
+                    yield f, other, LineString([other["start_mm"], other["end_mm"]])
+
+    for f, other, line in candidates():
         projection = _parallel(axis, line)
         if projection is None:
             continue

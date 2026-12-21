@@ -89,10 +89,28 @@ def edge(item):
     if kind == "poly":
         pts = k._points(item)
         return pts if pts[0] == pts[-1] else [*pts, pts[0]]
-    if kind in ("line", "rect") and not k._children(item, "radius"):
+    if kind == "rect":
+        a, b = k._xy(item, "start"), k._xy(item, "end")
+        x, u = sorted((a[0], b[0]))
+        y, v = sorted((a[1], b[1]))
+        r = k._number(k._one(item, "radius")) if k._children(item, "radius") else 0
+        if x == u or y == v or not 0 <= 2 * r <= min(u - x, v - y):
+            raise ValueError("Invalid Edge.Cuts rectangle or corner radius")
+        if not r:
+            return list(sh.box(*a, *b).exterior.coords)
+        points = []
+        for origin, start, end in (
+            ((u - r, y + r), (u - r, y), (u, y + r)),
+            ((u - r, v - r), (u, v - r), (u - r, v)),
+            ((x + r, v - r), (x + r, v), (x, v - r)),
+            ((x + r, y + r), (x, y + r), (x + r, y)),
+        ):
+            points.extend(_samples(origin, r, start, end, math.pi / 2))
+        return list(sh.remove_repeated_points(sh.LineString([*points, points[0]])).coords)
+    if kind == "line" and not k._children(item, "radius"):
         a, b = k._xy(item, "start"), k._xy(item, "end")
         if a != b:
-            return [a, b] if kind == "line" else list(sh.box(*a, *b).exterior.coords)
+            return [a, b]
     raise ValueError(f"Unsupported or degenerate Edge.Cuts {kind}")
 
 

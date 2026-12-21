@@ -8,6 +8,7 @@ from math import copysign
 import shapely as sh
 
 from ..jlceda.geometry import Exclusion
+from . import route_coplanar
 from .discovery import parallel_spans
 from .route_reference import _range
 from .route_windows import _clip, _gap, check_span
@@ -117,7 +118,9 @@ def _intervals(s, req, run, p, neighbors):
             continue
         try:
             local = _axis(_range(middle, lo, hi))
-            field = check_span(s, req, envelope, local)
+            cp = route_coplanar.section(envelope, lo, hi)
+            field = check_span(s, req, envelope, local, coplanar=bool(cp))
+            part.update(cp)
         except (ValueError, sh.errors.GEOSException) as exc:
             yield {**part, "reasons": [getattr(exc, "reason", "geometry_overlay")]}, None
         else:
@@ -157,7 +160,12 @@ def _continuations(traces):
 def parallel_windows(s, req, runs, solve, mates=None, *, aggressor_net=None, aggressor_runs=()):
     """Prioritize closest gaps for a named aggressor, otherwise longest windows first."""
     excluded, queue, accepted = [], [], []
-    by_id = {uid: r for r in mates for uid in r["line_ids"]} if mates is not None else None
+    by_id = None
+    if mates is not None:
+        by_id = defaultdict(list)
+        for r in mates:
+            for uid in r["line_ids"]:
+                by_id[uid].append(r)
     continuous = _continuations(aggressor_runs)
     settings = req.pair or req.crosstalk
     count = 0

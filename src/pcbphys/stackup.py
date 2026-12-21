@@ -76,7 +76,7 @@ def _plies(row, kind):
         yield ply
 
 
-def parse_stackup(root: list) -> dict:
+def parse_stackup(root: list, *, conditional_route=False) -> dict:
     names = k._layer_names(root)
     entries = [x for s in k._children(root, "setup") for x in k._children(s, "stackup")]
     if len(entries) != 1:
@@ -137,14 +137,34 @@ def parse_stackup(root: list) -> dict:
     if len(general) > 1:
         raise ValueError("Duplicate general block")
     nominal = None
+    condition = {}
     if general and k._children(general[0], "thickness"):
         nominal = k._number(k._one(general[0], "thickness"))
-        if (
-            nominal <= 0
-            or min(abs(nominal - t) for t in (total, total + fsum(coatings))) > 0.00100000001
-        ):
+        coated = round(total + fsum(coatings), 12)
+        closest = min((total, coated), key=lambda t: abs(nominal - t))
+        delta = round(nominal - closest, 12)
+        mismatch = abs(delta) > 0.00100000001
+        if nominal <= 0 or (mismatch and not conditional_route):
             raise StackError(
                 "stackup_thickness", "General thickness differs from saved copper and dielectrics"
+            )
+        if mismatch:
+            condition = {
+                "basis": "conditional_nominal_stackup",
+                "signoff_eligible": False,
+                "thickness_check": {
+                    "nominal_mm": nominal,
+                    "bare_mm": total,
+                    "with_mask_mm": coated,
+                    "mask_in_closest_total": closest != total,
+                    "mask_in_field": False,
+                    "residual_mm": delta,
+                    "residual_um": round(delta * 1000, 9),
+                    "rescaled": False,
+                },
+            }
+            warnings.append(
+                f"Nominal thickness residual {delta:g} mm. Unscaled saved stack for screening only."
             )
     if any(p["er"] is None for g in gaps for p in g["plies"]):
         warnings.append("Missing dielectric permittivity. Do not infer it from a material name.")
@@ -154,6 +174,7 @@ def parse_stackup(root: list) -> dict:
         "copper_count": len(layers),
         "face_to_face_mm": total,
         "nominal_mm": nominal,
+        **condition,
         "warnings": warnings,
     }
 

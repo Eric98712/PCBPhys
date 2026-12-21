@@ -36,6 +36,9 @@ STYLE = """
 @media print{.route{break-inside:auto}.route-overview{overflow:visible}.route svg{max-height:235px}}
 """
 REASONS = {
+    "not_attempted": "导体身份不确定或缺少可配对直段，未执行配对",
+    "coplanar_circuit": "共面接地仅支持局部截面，不能按孤立线级联",
+    "stackup_thickness": "总厚与逐层记录不符，仅按保存的逐层值估算，不能签核",
     "reference_unresolved": "探测点缺少完整参考铜",
     "reference_net_change": "参考网络变化",
     "reference_obstructed": "参考区有孔或其他铜",
@@ -274,18 +277,18 @@ def _circuit(r, plot):
     if series := r["summary"].get("series_resistor"):
         a, b = series["nets"]
         bits.append(
-            f'<p>{_e(a)} → <b>{_e(series["reference"])} 串联 {series["series_ohm"]:g} Ω</b> → {_e(b)}'
-            '。采用标称阻值，忽略封装寄生。</p>'
+            f"<p>{_e(a)} → <b>{_e(series['reference'])} 串联 {series['series_ohm']:g} Ω</b> → {_e(b)}"
+            "。采用标称阻值，忽略封装寄生。</p>"
         )
     if notices := r["summary"].get("disturbances"):
         items = "".join(
-            f'<li>{_e(d["run"])} · {_e(d["layer"])} · {_e(d["object_id"])}　'
-            f'{_xy(d["at_mm"])} mm，净距 {d["gap_mm"]:.3f} mm，影响长度 {d["length_mm"]:.3f} mm</li>'
+            f"<li>{_e(d['run'])} · {_e(d['layer'])} · {_e(d['object_id'])}　"
+            f"{_xy(d['at_mm'])} mm，净距 {d['gap_mm']:.3f} mm，影响长度 {d['length_mm']:.3f} mm</li>"
             for d in notices
         )
         bits.append(
-            f'<details><summary>净空边缘局部扰动（{len(notices)}），未计算附加耦合</summary>'
-            f'<ul>{items}</ul></details>'
+            f"<details><summary>净空边缘局部扰动（{len(notices)}），未计算附加耦合</summary>"
+            f"<ul>{items}</ul></details>"
         )
     for b in r["barrels"]:
         label = " → ".join(map(str, b["reference_layers"]))
@@ -327,8 +330,8 @@ def _circuit(r, plot):
                 for layer, shape in p.get("antipad_geometry_by_layer", {}).items():
                     bits.append(
                         f'<p class="muted">{_e(layer)} 反焊盘偏心 {shape["center_offset_mm"]:.3f} mm，'
-                        f'最大与最小半径之比 {shape["roundness_ratio"]:.3f}，'
-                        f'孔盘最小净距 {shape["min_land_clearance_mm"]:.3f} mm。</p>'
+                        f"最大与最小半径之比 {shape['roundness_ratio']:.3f}，"
+                        f"孔盘最小净距 {shape['min_land_clearance_mm']:.3f} mm。</p>"
                     )
         for uid, load in spec["loads"].items():
             desc = (
@@ -454,7 +457,13 @@ def _pair_card(r, board, markers):
         for k in s["skew_checks"]
     )
     rows = "".join(
-        f"<tr><td>{_e(w['id'])} · {_e(w['layer'])}</td><td>{_span(w)}<br>{_span(w['mate'])}</td>"
+        f"<tr><td>{_e(w['id'])} · {_e(w['layer'])}"
+        + (
+            f"<br>CPWG · 两侧各 {w['geometry']['coplanar_gap_mm'][0]:g} mm"
+            if w.get("basis") == "grounded_coplanar"
+            else ""
+        )
+        + f"</td><td>{_span(w)}<br>{_span(w['mate'])}</td>"
         f"<td>{w['length_mm']:.3f}</td><td>{w['gap_mm']:.3f}</td><td>{w['z_diff_ohm']:.3f}</td>"
         f"<td>{w['odd_flight_ps']:.3f}</td></tr>"
         for w in s["windows"]
@@ -523,12 +532,25 @@ def card(index, name, item, board, badge, plot):
     if not r:
         where = " ".join(_xy(m["at_mm"]) for m in item["markers"] if m.get("at_mm"))
         return title + f"<p>{_reason(item['reasons'])}　{_e(item['detail'] or '')} {where}</p></article>"
+    if condition := r.get("thickness_check"):
+        title += (
+            f'<p class="notice">逐层原值条件估算，板厚残差 {condition["residual_um"]:g} µm。'
+            "未缩放介质，不能签核。</p>"
+        )
+    if r["summary"].get("reference_conditions"):
+        title += '<p class="notice">仅检查冲突区以外的局部参考铜，未验证全程回流。</p>'
     if r["scope"] == "differential_route_review":
         return title + _pair_card(r, board, item["markers"]) + "</article>"
     s, g, req = r["summary"], r["topology"], r["specification"]
     pads = "、".join(_e(p["id"]) for p in g["pads"]) or "未找到端点焊盘"
     ws = "".join(
-        f"<tr><td>{_e(w['id'])} · {_e(w['layer'])}</td><td>{w['length_mm']:.3f}</td>"
+        f"<tr><td>{_e(w['id'])} · {_e(w['layer'])}"
+        + (
+            f"<br>CPWG · 两侧各 {w['geometry']['coplanar_gap_mm'][0]:g} mm"
+            if w.get("basis") == "grounded_coplanar"
+            else ""
+        )
+        + f"</td><td>{w['length_mm']:.3f}</td>"
         f"<td>{w['z0_ohm']:.3f}</td><td>{w['flight_ps']:.3f}</td></tr>"
         for w in s["windows"]
     )

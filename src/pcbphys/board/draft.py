@@ -141,7 +141,7 @@ def draft_task(
     task = job.model_dump(exclude_none=True)
     review = task["review"] = _review(source, candidates, inventory)
     try:
-        stack = board.physical if job.kicad else _easy_stack(board, thickness_unit)
+        stack = board.route_stack if job.kicad else _easy_stack(board, thickness_unit)
         gaps = stack["gaps"]
         review["checklist"].extend(stack["warnings"])
     except ValueError as exc:

@@ -6,7 +6,7 @@ from math import log
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, model_serializer, model_validator
 
 from ..contract import decode
 from ..schema import Name, Spec
@@ -132,8 +132,20 @@ class Segment(Spec):
     length_mm: Length
     width_mm: Width
     gap_mm: Width | None = Field(default=None, description="Edge-to-edge. Omit for a single trace.")
+    coplanar_gap_mm: Width | None = Field(
+        default=None, description="Equal outer edge gaps to both grounded rails."
+    )
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler):
+        data = handler(self)
+        if self.coplanar_gap_mm is None:
+            data.pop("coplanar_gap_mm", None)
+        return data
 
     def check_shape(self, h: float):
+        if self.coplanar_gap_mm is not None and not 0.03 <= self.coplanar_gap_mm / h <= 1000:
+            raise ValueError("Invalid coplanar gap/height ratio")
         for dim in (self.width_mm, self.gap_mm):
             if dim is not None and not 0.03 <= dim / h <= 30:
                 raise ValueError("width/height and gap/height must be between 0.03 and 30")

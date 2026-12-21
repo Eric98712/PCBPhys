@@ -46,6 +46,18 @@ def _xy(node: list, key: str) -> tuple[float, float]:
 
 
 def _at(node: list) -> tuple[float, float, float]:
+    if str(node[0]) == "footprint" and _children(node, "transform"):
+        fields = _field(node, "transform")
+        if _children(node, "at") or any(
+            not isinstance(f, list) or not f or str(f[0]) not in {"translate", "rotate", "scale"}
+            for f in fields
+        ):
+            raise ValueError("Conflicting or unknown footprint transform")
+        transform = ["transform", *fields]
+        if _children(transform, "scale") and _xy(transform, "scale") != (1, 1):
+            raise ValueError("Unsupported non-unit footprint scale")
+        angle = _number(_one(transform, "rotate")) if _children(transform, "rotate") else 0.0
+        return (*_xy(transform, "translate"), angle)
     values = _field(node, "at")
     if len(values) == 2:
         values.append(0)
@@ -117,27 +129,34 @@ def _check_layers(board: list, layers: list[str]):
                 raise ValueError("KiCad stackup and layers table disagree on copper layers")
 
 
+def _net_atom(value):
+    # KiCad 5 writes simple names unquoted. Never stringify lists, IDs or booleans.
+    return value.value() if isinstance(value, sexpdata.Symbol) else value
+
+
 class _Nets:
     def __init__(self, board: list):
         self.ids: dict[int, str] = {}
         self.names: set[str] = set()
         for entry in _children(board, "net"):
             if len(entry) == 3:
-                _, code, name = entry
+                _, code, raw = entry
+                name = _net_atom(raw)
                 if type(code) is not int or code < 0 or code in self.ids or (code == 0) != (name == ""):
                     raise ValueError(f"Invalid or duplicate KiCad net ID {code!r}")
                 self.ids[code] = name
             elif len(entry) == 2:
-                name = entry[1]
+                name = _net_atom(entry[1])
             else:
                 raise ValueError("Malformed KiCad net declaration")
-            if type(name) is not str or name in self.names:
+            if type(name) is not str or (name and not name.strip()) or name in self.names:
                 raise ValueError(f"Invalid or duplicate KiCad net name {name!r}")
             self.names.add(name)
         self.names.discard("")
 
     def resolve(self, node: list) -> str:
         value, *extra = _field(node, "net")
+        value = _net_atom(value)
         if type(value) is int:
             name = self.ids.get(value)
         elif type(value) is str and not extra:
@@ -147,7 +166,7 @@ class _Nets:
         if not name or not name.strip() or (self.names and name not in self.names):
             raise ValueError(f"Unassigned or unknown KiCad net {value!r} on {node[0]}")
         for inline in (extra, _field(node, "net_name", optional=True)):
-            if inline and inline != [name]:
+            if inline and [_net_atom(v) for v in inline] != [name]:
                 raise ValueError(f"KiCad net name mismatch on {node[0]} for {name!r}")
         return name
 

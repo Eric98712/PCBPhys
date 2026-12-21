@@ -64,6 +64,11 @@ def _projection(s, req, run, axis):
 def corridor_obstacles(s, req, run, axis, refs, radius, between=()):
     """Same boundary and metal conventions for adjacent and nonadjacent projections."""
     lid = run["layer"]
+    for marker, region in s.local_reference(req.reference_net):
+        if region.distance(axis) <= radius + 1e-5:
+            offsets = _ranges(axis, axis.intersection(region.buffer(_clearance(radius), quad_segs=32)))
+            if offsets:
+                yield {**marker, "offsets_mm": offsets}
     key = lid, tuple(refs), req.reference_net, radius
     if key not in s.inset_cache:
         shapes = [(lid, s.layout.outline), *((r, s.planes[r, req.reference_net]) for r in refs)]
@@ -85,7 +90,14 @@ def corridor_obstacles(s, req, run, axis, refs, radius, between=()):
                 continue
             if layer in refs and g.kind == "FILL" and g.net == req.reference_net:
                 continue
-            mask = g.support.buffer(_clearance(radius + g.radius), quad_segs=32)
+            # A large saved pour often borders hundreds of consecutive runs.
+            # The offset is invariant within this snapshot and exact radius.
+            cache_key = layer, g.uid, radius, g.radius
+            mask = s.fill_cache.get(cache_key)
+            if mask is None:
+                mask = g.support.buffer(_clearance(radius + g.radius), quad_segs=32)
+                if g.kind == "FILL" and len(s.fill_cache) < 128:
+                    s.fill_cache[cache_key] = mask
             offsets = _ranges(axis, axis.intersection(mask))
             if offsets:
                 yield {

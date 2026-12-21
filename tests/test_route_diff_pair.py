@@ -76,8 +76,14 @@ def test_slot_original_coordinates_and_missing_ground(tmp_path):
 
 def test_branch_and_out_of_bounds_are_located(tmp_path):
     report, s = review(pair_task(tmp_path, branch=True))
-    assert report["status"] == "abstain"
-    assert s["skew_ps"] is s["skew_mm"] is None and not s["windows"]
+    assert report["status"] == "partial"
+    assert s["skew_ps"] is s["skew_mm"] is None and s["windows"]
+    assert all(
+        w["layer"] != "F.Cu"
+        or min(w["start_mm"][0], w["end_mm"][0]) > 8
+        or max(w["start_mm"][0], w["end_mm"][0]) < 8
+        for w in s["windows"]
+    )
     assert any(m["reason"] == "unpaired_branch" and m["at_mm"] == [8, 10] for m in report["markers"])
     outside = board.solve(pair_task(tmp_path, extra=12))
     assert outside["status"] == "abstain"

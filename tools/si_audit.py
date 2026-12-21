@@ -57,12 +57,14 @@ def _reports(code, schemas):
         r = read(OUT / path.name)
         schemas["result"].validate(r)
         require(r["specification"] == job.model_dump(), path.name + " task")
-        _hashes(r, code, r["specification"])
+        # Diagnose a mismatched input board independently of the archive's
+        # release version. Both source and complete report hashes remain mandatory.
         if job.kicad:
             require(
                 r["geometry"]["board_sha256"] == file_hash(EX / job.kicad.path),
                 path.name + " board",
             )
+        _hashes(r, code, r["specification"])
         if path.stem == "split":
             require(
                 r["status"] == "abstain"

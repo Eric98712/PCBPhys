@@ -8,6 +8,7 @@ import numpy as np
 from shapely.errors import GEOSException
 
 from ..contract import digest
+from ..jlceda.geometry import Exclusion
 from ..si.analysis import _series, frequency_metrics
 from ..si.network import inspect_network, modal_network
 from .route_auto_via import barrel_resistance
@@ -137,6 +138,8 @@ def _notch_probes(f, main, half):
 
 
 def _solve(s, req, graph, traces, vias):
+    if any(w.get("basis") == "grounded_coplanar" for tr in traces for w in tr["windows"]):
+        raise Exclusion("coplanar_circuit", "Coplanar windows do not qualify an isolated-line cascade")
     at, links, models = build(s, req, graph, traces, vias)
     c = req.circuit
     order = _order(links, [at[p] for p in c.ports])

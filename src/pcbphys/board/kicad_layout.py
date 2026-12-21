@@ -53,6 +53,10 @@ class Snapshot(list):
     def physical(self):
         return parse_stackup(self)
 
+    @cached_property
+    def route_stack(self):
+        return parse_stackup(self, conditional_route=True)
+
     def inspect(self, *, include_terminals=False):
         layout = self.layout
         data = layout.inventory()
@@ -63,7 +67,7 @@ class Snapshot(list):
                     terminals[f.net].append(layout.describe(uid))
             data["terminals_by_net"] = dict(sorted(terminals.items()))
             try:
-                data["stackup"] = self.physical
+                data["stackup"] = self.route_stack
             except ValueError as exc:
                 data["stackup"] = {
                     "unavailable": str(exc)[:512],
@@ -75,7 +79,7 @@ class Snapshot(list):
     def routing(self):
         from .route_layout import Routing
 
-        return Routing(self.layout, self.physical, self.board_sha256, True)
+        return Routing(self.layout, self.route_stack, self.board_sha256, True)
 
     @cached_property
     def layout(self):
@@ -279,7 +283,10 @@ class KiLayout(Layout):
         self.curved = bool(
             self.joins
             or any(
-                str(item[0]) in ("gr_arc", "gr_circle", "fp_arc", "fp_circle")
+                (
+                    str(item[0]) in ("gr_arc", "gr_circle", "fp_arc", "fp_circle")
+                    or (str(item[0]) in ("gr_rect", "fp_rect") and k._children(item, "radius"))
+                )
                 and "Edge.Cuts" in obstacles.layers(item)
                 for parent in (root, *k._children(root, "footprint"))
                 for item in parent[1:]

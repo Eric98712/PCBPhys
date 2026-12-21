@@ -104,6 +104,7 @@ def _summary(req, graph, traces, vias, barrels, circuit):
             "layer": tr["layer"],
             **({"net": tr["net"]} if "net" in tr else {}),
             "line_ids": tr["line_ids"],
+            **{k: w[k] for k in ("basis", "geometry") if k in w},
             **{k: w[k] for k in ("start_mm", "end_mm", "length_mm", "z0_ohm", "flight_ps")},
             "max_s11_abs": w["result"]["metrics"]["max_s11_abs"],
         }
@@ -192,8 +193,7 @@ def _summary(req, graph, traces, vias, barrels, circuit):
 
 def _geometry(s, req, series=None):
     nets = series["nets"] if series else [req.net]
-    if s.is_kicad:
-        s.layout.require({*nets, req.reference_net})
+    s.require_route(nets, req)
     graph = joined_topology(s, series) if series else topology(s, req.net)
     vias = transitions(s, req, graph)
     if series:
@@ -204,6 +204,10 @@ def _geometry(s, req, series=None):
 
 
 def route(s, req, code, session=None, *, components=()):
+    # Check strict whole-route dependencies even when the geometry plan
+    # was cached by an earlier local-only request.
+    if s.is_kicad and (req.circuit or req.barrels):
+        s.layout.require({req.reference_net})
     if set(req.side_er_by_layer) - {str(lid) for lid in s.order[1:-1]}:
         raise Exclusion("missing_layer", "Specify side_er_by_layer only for known inner copper layers")
     if req.nets:
@@ -211,7 +215,12 @@ def route(s, req, code, session=None, *, components=()):
         complete = all(m["kind"] == "route_skew" and m["reason"] == "skew_exceeded" for m in markers)
         if req.circuit:
             # Local coverage markers remain useful even when all lengths are modelled.
-            complete = usable = data["circuit"]["status"] == "ok"
+            complete = data["circuit"]["status"] == "ok"
+            summary = data["summary"]
+            local_only = summary["path_issues"] or any(
+                w.get("basis") == "grounded_coplanar" for w in summary["windows"]
+            )
+            usable = complete or (local_only and summary["windows_ok"])
         return _report(s, req, code, data, markers, complete, usable, checks)
     series = select_series(s, req, components)
     graph, vias, plan = (
@@ -283,7 +292,28 @@ def route(s, req, code, session=None, *, components=()):
 
 
 def _report(s, req, code, data, markers, complete, usable, checks):
+    from .route_contract import annotate
+
+    if local := s.local_reference(req.reference_net):
+        complete = False
+        markers.extend(dict(marker) for marker, _ in local)
+        data["summary"]["reference_conditions"] = [dict(marker) for marker, _ in local]
+        data["limitations"].append(
+            "Local saved reference only. Excluded reference conflicts are not resolved. "
+            "No net-tie continuity, global return or layout compliance is inferred."
+        )
+    if "thickness_check" in s.stack:
+        complete = False
+        markers.append(
+            {
+                "kind": "route_stackup",
+                "reason": "stackup_thickness",
+                "net": data["summary"]["net"],
+                **s.stack["thickness_check"],
+            }
+        )
     status = "ok" if complete else "partial" if usable else "abstain"
+    annotate(data, s, req, checks)
     excluded = list(
         dict.fromkeys(
             reason

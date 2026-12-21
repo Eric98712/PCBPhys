@@ -113,6 +113,8 @@ def _leg(s, req, graph, runs, leg, small_mm, launches, pair_ids, windows):
 
 def _plan(s, req, data):
     summary = data["summary"]
+    if any(w.get("basis") == "grounded_coplanar" for w in summary["windows"]):
+        raise Exclusion("coplanar_circuit", "Coplanar windows do not qualify an isolated-line cascade")
     vias = {v["id"]: v for v in data["transitions"]}
     if vias and req.sweep.stop_hz >= 1e9:
         v = next(iter(vias.values()))
@@ -127,7 +129,10 @@ def _plan(s, req, data):
             raise Exclusion(
                 m["reason"], "Unresolved differential path", at=m["at_mm"], uid=m["object_id"]
             )
-        if any(n["kind"] in ("branch", "tap") for n in graph["nodes"].values()):
+        if any(
+            n["kind"] in ("branch", "tap") or (n["pads"] and len(n["edges"]) > 1)
+            for n in graph["nodes"].values()
+        ):
             raise Exclusion("unpaired_branch", "Branches and taps are outside the cascade model")
 
     count = len(data["runs"]) + len(vias) + 2 * len(summary["windows"])

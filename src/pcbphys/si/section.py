@@ -138,13 +138,17 @@ class _Gap:
     energy: float
 
 
-def _gap(edges: np.ndarray, start: int, stop: int, t: float, odd: bool, strip: bool) -> _Gap:
+def _gap(
+    edges: np.ndarray, start: int, stop: int, t: float, odd: bool, strip: bool, rail: int | None = None
+) -> _Gap:
     """Rectangles adjacent to vertical copper walls, with q=0 at each wall
     after subtracting the baseline. Odd x excitation adds a linear potential
     between the symmetry ground and inner wall. Even/odd here refer to y.
     """
     coords = _nodes(edges)
     free = coords.size - (2 * (stop - start) + 1) - int(odd)
+    if rail is not None:
+        free -= coords.size - 2 * rail
     if t == 0:
         return _Gap(np.zeros((free, free)), np.zeros((free, free)), np.ones(free), 0.0)
     regions = []
@@ -156,7 +160,18 @@ def _gap(edges: np.ndarray, start: int, stop: int, t: float, odd: bool, strip: b
             a = edges[start]
             baseline[: 2 * start - 1] = coords[1 : 2 * start] / a
             energy = (t / 2 if strip else t) / a
-    regions.append(_modes(edges[stop:], left=True, right=False))
+    if rail is None:
+        regions.append(_modes(edges[stop:], left=True, right=False))
+    else:
+        # Lift the potential between 1 V and 0 V vertical copper walls.
+        # The homogeneous correction vanishes on BOTH walls. The linear lift
+        # contributes its own Dirichlet energy, including in the vacuum solve.
+        slot = edges[stop : rail + 1]
+        distance = slot[-1] - slot[0]
+        count = 2 * (rail - stop) - 1
+        baseline[-count:] = (slot[-1] - coords[2 * stop + 1 : 2 * rail]) / distance
+        energy += (t / 2 if strip else t) / distance
+        regions.append(_modes(slot, left=True, right=True))
     even_y = block_diag(*(m.admittance(t / 2, grounded=False) for m in regions))
     odd_y = (
         np.zeros_like(even_y)
@@ -173,9 +188,14 @@ def _field(
     trace: np.ndarray,
     t: float,
     strip: bool,
+    rail: int | None = None,
 ) -> tuple[float, float, dict]:
     """Minimize the energy over unconstrained face nodes for a unit excitation."""
     free = ~trace
+    if rail is not None:
+        # Both faces of the coplanar ground are prescribed zero Dirichlet
+        # nodes. Keep the full slab maps above and below the grounded metal.
+        free[rail:] = False
     idx = np.ix_(free, free)
     total = bottom + top
     scale = 1 if strip else 2
@@ -206,6 +226,8 @@ def _field(
     # retaining side-wall charge and the odd-mode symmetry plane.
     charge = (q_low + q_high)[trace].sum() - gap.baseline @ q_gap + gap.energy
     ground = -(q_low + q_high).sum() - (1 - gap.baseline) @ q_gap - gap.energy
+    if rail is not None:
+        ground += (q_low[rail:] + q_high[rail:]).sum()
     residual = np.max(np.abs((q_low + q_high)[free] + q_gap))
     if t > 0 and not strip:
         residual = max(residual, np.max(np.abs((q_low - q_high)[free] + q_odd)))
@@ -241,6 +263,7 @@ def extract(
     lower_plies: tuple[tuple[float, float], ...] = (),
     upper_plies: tuple[tuple[float, float], ...] = (),
     side_er: float | None = None,
+    coplanar_gap_mm: float | None = None,
 ) -> Section:
     """Compute static C0, C and substrate energy for a single line or equal pair.
 
@@ -248,7 +271,9 @@ def extract(
     mirrors its lower stack. List plies from the copper outward. Gap is the
     edge-to-edge distance. Insulated walls are extent * min_gap away from
     the outer copper edges, using the smaller vertical gap. One solve does not
-    certify resolution, truncation error, or the physical model.
+    certify resolution, truncation error, or the physical model. A coplanar
+    gap places mirrored grounded rails outside the signal(s), same copper
+    thickness, measured from the outer trace edges to the inner ground edges.
     """
     core = current()
     return _compute(
@@ -264,6 +289,7 @@ def extract(
         lower_plies=lower_plies,
         upper_plies=upper_plies,
         side_er=side_er,
+        coplanar_gap_mm=coplanar_gap_mm,
     )
 
 
@@ -281,6 +307,7 @@ def _compute(
     lower_plies=(),
     upper_plies=(),
     side_er=None,
+    coplanar_gap_mm=None,
 ) -> Section:
     """Common physical validation for the reference and native field operators."""
     if kind not in ("microstrip", "stripline"):
@@ -290,6 +317,8 @@ def _compute(
     values = [width_mm, height_mm, thickness_mm, er, extent]
     if gap_mm is not None:
         values.append(gap_mm)
+    if coplanar_gap_mm is not None:
+        values.append(coplanar_gap_mm)
     if any(isinstance(v, bool) or not isinstance(v, Real) or not math.isfinite(v) for v in values):
         raise ValueError("Cross-section parameters must be finite real numbers")
     if not (height_mm > 0 and 1 <= er <= 30 and 6 <= extent <= 96):
@@ -323,12 +352,27 @@ def _compute(
     if 0 < t < 1e-10:
         raise ValueError("Use an explicit zero thickness for an ideal sheet")
     n = int(resolution)
-    if kernel is not None:
+    if coplanar_gap_mm is not None and not 0.03 <= coplanar_gap_mm / unit <= 1000:
+        raise ValueError("Expected coplanar gap/height in [0.03, 1000]")
+    # The native symmetric ABI has no grounded rail argument.
+    if kernel is not None and coplanar_gap_mm is None:
         return kernel.symmetric(width_mm, gap_mm, height_mm, thickness_mm, lower, upper, wall, n, extent)
     # The half-height symmetry reduction only applies to homogeneous symmetric stripline.
     strip = bool(upper) and lower == upper and all(e == er for _, e in lower) and wall == er
     layered = not strip and (bool(upper) or len(lower) > 1)
     edges, first, last = _grid(w, g, n, float(extent))
+    rail = None
+    if coplanar_gap_mm is not None:
+        distance = float(coplanar_gap_mm) / unit
+        knee = min(w / 2, distance / 2, 1.0)
+        half = _graded(distance / 2, knee, n)
+        slot = np.r_[half, distance - half[-2::-1]]
+        rail = last + slot.size - 1
+        edges = np.r_[
+            edges[: last + 1],
+            edges[last] + slot[1:],
+            edges[last] + distance + _graded(float(extent), knee, n)[1:],
+        ]
     if not np.all(np.diff(edges) > 0):
         raise ArithmeticError("Unresolved horizontal mesh")
     trace = np.zeros(2 * edges.size - 1, dtype=bool)
@@ -344,15 +388,16 @@ def _compute(
             if strip
             else modes.admittance(top_height / unit if upper else float(extent), grounded=bool(upper))
         )
-        gap = _gap(edges, first, last, t, odd, strip)
+        gap = _gap(edges, first, last, t, odd, strip, rail)
+        rail_node = None if rail is None else 2 * rail - int(odd)
         signal = trace[int(odd) :]
-        c0, part, q0 = _field(bottom, top, gap, signal, t, strip)
+        c0, part, q0 = _field(bottom, top, gap, signal, t, strip, rail_node)
         quality.append(q0)
         if layered:
             lower_y = modes.grounded_stack([(h / unit, e) for h, e in lower])
             upper_y = modes.grounded_stack([(h / unit, e) for h, e in upper]) if upper else top
             scaled = _Gap(gap.even * wall, gap.odd * wall, gap.baseline, gap.energy * wall)
-            cap, sub, q = _field(lower_y, upper_y, scaled, signal, t, False)
+            cap, sub, q = _field(lower_y, upper_y, scaled, signal, t, False, rail_node)
             if upper:
                 # All dielectrics share a common fractional loss law if broadband is requested.
                 sub = cap
@@ -360,7 +405,7 @@ def _compute(
         elif strip or er == 1:
             cap, sub = c0 * er, part * er
         else:
-            cap, sub, q = _field(er * bottom, top, gap, signal, t, strip)
+            cap, sub, q = _field(er * bottom, top, gap, signal, t, strip, rail_node)
             quality.append(q)
         vacuum.append(c0 * factor)
         loaded.append(cap * factor)
@@ -374,6 +419,15 @@ def _compute(
             "resolution": n,
             "extent_h": float(extent),
             "half_section_x_nodes": int(trace.size),
+            **(
+                {
+                    "boundary": "grounded_coplanar",
+                    "coplanar_gap_mm": float(coplanar_gap_mm),
+                    "field_backend": "python_p2",
+                }
+                if rail is not None
+                else {}
+            ),
             **{key: max(row[key] for row in quality) for key in quality[0]},
         },
     )

@@ -39,7 +39,18 @@ def _hash_si() -> str:
 
 
 def _extract_section(
-    kind, width, gap, height, copper, er, resolution, extent, lower=(), upper=(), wall=None
+    kind,
+    width,
+    gap,
+    height,
+    copper,
+    er,
+    resolution,
+    extent,
+    lower=(),
+    upper=(),
+    wall=None,
+    coplanar=None,
 ) -> Section:
     field = extract(
         kind=kind,
@@ -53,6 +64,7 @@ def _extract_section(
         lower_plies=lower,
         upper_plies=upper,
         side_er=wall,
+        coplanar_gap_mm=coplanar,
     )
     for m in (field.c0_f_m, field.c_f_m, field.csub_f_m):
         m.flags.writeable = False
@@ -131,7 +143,7 @@ def prepare(job: SiTask, geo: Geometry) -> Model:
 
     def fields(n, extent):
         return [
-            _cached(
+            (_cached if s.coplanar_gap_mm is None else _reference_sections)(
                 stack.kind,
                 s.width_mm,
                 s.gap_mm,
@@ -143,6 +155,7 @@ def prepare(job: SiTask, geo: Geometry) -> Model:
                 stack.lower,
                 stack.upper,
                 stack.side_er,
+                *((s.coplanar_gap_mm,) if s.coplanar_gap_mm is not None else ()),
             )
             for s in geo.segments
         ]
@@ -299,7 +312,9 @@ def _basic_checks(model: Model, grid):
     df = (job.sweep.stop_hz - job.sweep.start_hz) / (job.sweep.points - 1)
     runs = [
         sum(s.length_mm for s in block)
-        for _, block in groupby(model.geometry.segments, key=lambda s: (s.width_mm, s.gap_mm))
+        for _, block in groupby(
+            model.geometry.segments, key=lambda s: (s.width_mm, s.gap_mm, s.coplanar_gap_mm)
+        )
     ]
     quality = {
         "max_transverse_wavelength_fraction": float(size),
@@ -524,6 +539,13 @@ def _solve_channel(job: SiTask, base_dir, selected: Geometry | None = None) -> d
             "port_order": ["near1", "far1"] if job.lines == 1 else ["near1", "near2", "far1", "far2"],
             "assumptions": [
                 "Uniform cross sections and continuous ideal reference. Mirror symmetry for pairs.",
+                *(
+                    [
+                        "Coplanar rails are continuous ideal grounds of the signal thickness. No slotline mode or stitching inductance."
+                    ]
+                    if any(s.coplanar_gap_mm is not None for s in (job.segments or []))
+                    else []
+                ),
                 "Ideal abrupt junctions. No localized fringing, bends, launches, vias, radiation or mask.",
                 "Real reference impedances. Standard waves use matched ports. Nominal flight times exclude dispersion.",
                 *(

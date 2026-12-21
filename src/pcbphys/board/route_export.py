@@ -68,6 +68,10 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
         raise ValueError("Select one route and either a window ID or its circuit")
     result = item["result"]
     _signed(result)
+    if result.get("basis") == "conditional_nominal_stackup":
+        raise ValueError("Resolve the nominal stackup mismatch before Touchstone export")
+    if result["summary"].get("reference_conditions"):
+        raise ValueError("Resolve the reference conflicts before Touchstone export")
     sha = report["board"]["board_sha256"]
     req = RouteRequest.model_validate(result["specification"])
     if req.nets and not circuit:
@@ -122,6 +126,19 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
         geo = r["geometry"]
         spec = r["specification"]
         net = run.get("net", req.net)
+        segment = {"length_mm": w["length_mm"], "width_mm": run["width_mm"], "gap_mm": None}
+        if w.get("basis") == "grounded_coplanar":
+            rails = w.get("geometry", {})
+            gaps = rails.get("coplanar_gap_mm", [])
+            if (
+                len(gaps) != 2
+                or gaps[0] != gaps[1]
+                or geo.get("section") != rails
+                or geo.get("basis") != w["basis"]
+                or rails.get("grounding") != "ideal_reference_net"
+            ):
+                raise ValueError("Coplanar window geometry mismatch")
+            segment["coplanar_gap_mm"] = gaps[0]
         if (
             w["status"] != "ok"
             or geo["scope"] != "local_straight_window"
@@ -139,12 +156,13 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
             or spec["sweep"] != req.sweep.model_dump()
             or spec["settings"] != req.settings.model_dump()
             or spec["loss"] != req.loss.model_dump()
-            or spec["segments"]
-            != [{"length_mm": w["length_mm"], "width_mm": run["width_mm"], "gap_mm": None}]
+            or spec["segments"] != [segment]
         ):
             raise ValueError("Window source mismatch")
         f, waves = accepted_arrays(r)
         label = f"LOCAL WINDOW {window} - no end-to-end SI. Layer {run['layer']}"
+        if "coplanar_gap_mm" in segment:
+            label += f", CPWG ideal ground each side at {segment['coplanar_gap_mm']:g} mm"
         if geo.get("disturbances"):
             label += ", local corridor-edge disturbances omitted"
         ports = f"{w['start_mm']} to {w['end_mm']} mm"

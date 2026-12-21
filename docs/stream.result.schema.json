@@ -3130,6 +3130,21 @@
     "Segment": {
       "additionalProperties": false,
       "properties": {
+        "coplanar_gap_mm": {
+          "anyOf": [
+            {
+              "maximum": 300,
+              "minimum": 1e-05,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Equal outer edge gaps to both grounded rails.",
+          "title": "Coplanar Gap Mm"
+        },
         "gap_mm": {
           "anyOf": [
             {

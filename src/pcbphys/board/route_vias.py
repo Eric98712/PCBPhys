@@ -91,6 +91,8 @@ def transitions(s, req, graph):
         point = sh.Point(hole.xy)
         nearest = min((ground[i] for i in tree.query_nearest(point)), key=lambda h: h.uid, default=None)
         issues = []
+        if s.local_reference(req.reference_net):
+            issues.append("reference_unresolved")
         arms = []
         if uid in s.layout.pads:
             issues.append("signal_pad_hole")
@@ -122,10 +124,23 @@ def transitions(s, req, graph):
             issues.append("ambiguous_arms")
         probes = []
         regions = []
+        failed_probes = []
         for level, end, width, ids in arms:
             items = _sample(s, req, level, hole, end, width)
             if not items:
                 issues.append("probe_outside_arm")
+                failed_probes.append(
+                    {
+                        "layer": level,
+                        "line_ids": ids,
+                        "straight_mm": dist(hole.xy, end),
+                        "requested_offset_mm": req.probe_offset_mm,
+                        "open_interval_mm": [
+                            hole.land_mm / 2 + width / 2,
+                            dist(hole.xy, end) - width / 2,
+                        ],
+                    }
+                )
             for probe, region in items:
                 at = sh.Point(probe["at_mm"])
                 trace_id = min(ids, key=lambda key: lines[key].distance(at))
@@ -156,6 +171,7 @@ def transitions(s, req, graph):
                 if nearest
                 else None,
                 "reference_probes": probes,
+                "failed_probes": failed_probes,
                 "stubs": _stubs_for(s, layers)
                 if len(layers) == len(arms) == 2 and uid not in s.layout.pads
                 else [],

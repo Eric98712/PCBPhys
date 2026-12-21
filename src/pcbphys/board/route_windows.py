@@ -10,16 +10,17 @@ from .. import si
 from ..contract import digest
 from ..jlceda.geometry import Exclusion
 from ..si.schema import SiTask
+from . import route_coplanar
 from .route_graph import runs
 from .route_reference import _projection, _range, corridor_obstacles, distant_reference
 
 
-def line_job(req, field, width, length, gap=None):
+def line_job(req, field, width, length, gap=None, *, coplanar=None):
     return SiTask(
         format="pcbphys.si/1",
         name="Isolated trace" if gap is None else "Local differential pair",
         stackup=field,
-        segments=[{"width_mm": width, "length_mm": length, "gap_mm": gap}],
+        segments=[{"width_mm": width, "length_mm": length, "gap_mm": gap, "coplanar_gap_mm": coplanar}],
         loss=req.loss,
         sweep=req.sweep,
         reference_ohm=req.reference_ohm,
@@ -118,7 +119,13 @@ def _clip(s, req, run, axis, *, single=False):
             }
         ]
     obstacles = list(corridor_obstacles(s, req, run, axis, refs, radius))
-    if single and (notices := _disturbances(s, req, run, axis, obstacles, field.max_height)):
+    if single or req.nets:
+        route_coplanar.screen(s, req, run, axis, field, obstacles)
+    if (
+        single
+        and not run.get("coplanar_intervals")
+        and (notices := _disturbances(s, req, run, axis, obstacles, field.max_height))
+    ):
         run["disturbances"] = notices
         # One through via has the same ID on every layer. Plane boundaries
         # have no object ID and are always checked, including its antipad.
@@ -136,10 +143,13 @@ def _clip(s, req, run, axis, *, single=False):
     return available, obstacles
 
 
-def check_span(s, req, run, line):
+def check_span(s, req, run, line, *, coplanar=False):
     """Recheck the final clipped axis with actual distances and connected reference islands."""
     lid = run["layer"]
     radius = run["width_mm"] / 2 + req.clearance_mm
+    for marker, region in s.local_reference(req.reference_net):
+        if region.distance(line) <= radius:
+            raise Exclusion(marker["reason"], "Unresolved reference in window", uid=marker["object_id"])
     if not s.layout.outline.covers(line) or s.layout.outline.boundary.distance(line) < radius + getattr(
         s.layout, "edge_guard", 0
     ):
@@ -166,7 +176,7 @@ def check_span(s, req, run, line):
                 continue
             if layer == lid and g.uid in run["line_ids"]:
                 continue
-            if layer != lid and g.kind == "FILL" and g.net == req.reference_net:
+            if (layer != lid or coplanar) and g.kind == "FILL" and g.net == req.reference_net:
                 continue
             raise Exclusion("nearby_copper", "Metal in the final trace corridor", layer=layer, uid=g.uid)
     if len(regions) == 2 and not s.returns(req.reference_net, regions):
@@ -181,8 +191,15 @@ def check_span(s, req, run, line):
 
 def _solve_window(s, req, run, span):
     line = sh.LineString([span["start_mm"], span["end_mm"]])
-    field = check_span(s, req, run, line)
-    spec = line_job(req, field, run["width_mm"], span["length_mm"])
+    cp = route_coplanar.section(run, *span["offset_mm"])
+    field = check_span(s, req, run, line, coplanar=bool(cp))
+    spec = line_job(
+        req,
+        field,
+        run["width_mm"],
+        span["length_mm"],
+        coplanar=cp["geometry"]["coplanar_gap_mm"][0] if cp else None,
+    )
     result = si.solve(spec)
     if result["status"] != "ok":
         return {
@@ -204,6 +221,16 @@ def _solve_window(s, req, run, span):
         "end_mm": span["end_mm"],
     }
     lo, hi = span["offset_mm"]
+    if cp:
+        result["geometry"].update(section=cp["geometry"], basis=cp["basis"])
+    if s.local_reference(req.reference_net):
+        result["geometry"].update(reference_scope="local_only", signoff_eligible=False)
+    if "thickness_check" in s.stack:
+        result["geometry"].update(
+            stack_basis=s.stack["basis"],
+            signoff_eligible=False,
+            thickness_check=s.stack["thickness_check"],
+        )
     local = [
         item
         for item in run.get("disturbances", {}).values()
@@ -218,6 +245,7 @@ def _solve_window(s, req, run, span):
         "status": "ok",
         "reasons": [],
         "z0_ohm": sec["z_quasistatic_ohm"][0],
+        **cp,
         "flight_ps": sec["flight_ps"][0],
         "result": result,
     }

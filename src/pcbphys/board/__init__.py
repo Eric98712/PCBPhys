@@ -25,6 +25,7 @@ from .kicad_layout import Snapshot
 from .magnetic_model import MagneticModel
 from .mesh_policy import with_auto_mesh
 from .recommendations import recommendations
+from .route_contract import compare_pair
 from .route_export import write_route_touchstone
 from .route_session import RouteSession
 from .routes import route, with_routes
@@ -35,6 +36,7 @@ __all__ = [
     "MagneticModel",
     "RouteSession",
     "code_hash",
+    "compare_pair",
     "draft_task",
     "load_task",
     "schema_for",
@@ -175,6 +177,12 @@ def _solve(job, base_dir, session=None):
 
                 locate_exclusion(row["markers"], row["reasons"], board, req)
         _verify_source(row["result"], fingerprint)
+        if req.kind == "route" and routing is not None and "thickness_check" in routing.stack:
+            row["mapping"].update(
+                basis=routing.stack["basis"],
+                signoff_eligible=False,
+                thickness_check=routing.stack["thickness_check"],
+            )
         row.update(kind=req.kind, board_sha256=fingerprint)
         analyses[name] = row
         markers.extend({**m, "analysis": name, "root_cause": None} for m in row["markers"])

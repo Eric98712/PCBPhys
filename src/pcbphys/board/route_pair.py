@@ -20,7 +20,17 @@ from .route_windows import line_job
 
 
 def _section(req, field, part):
-    result = si.solve(line_job(req, field, part["width_mm"], part["length_mm"], part["gap_mm"]))
+    cp = part.get("geometry", {}).get("coplanar_gap_mm")
+    result = si.solve(
+        line_job(
+            req,
+            field,
+            part["width_mm"],
+            part["length_mm"],
+            part["gap_mm"],
+            coplanar=cp[0] if cp else None,
+        )
+    )
     if result["status"] != "ok":
         return {"reasons": result["quality"]["reasons"]}
     section = result["sections"][0]
@@ -119,7 +129,7 @@ def _flight(s, req, graph, windows, cache, *, mate):
     return ps
 
 
-def _unpaired(traces, spans, simple):
+def _unpaired(traces, spans, attempted):
     """Complement of all overlaps, including those rejected by corridor/field checks."""
     by_run = defaultdict(list)
     for w in spans:
@@ -139,19 +149,18 @@ def _unpaired(traces, spans, simple):
                     "run": t["id"],
                     "line_ids": t["line_ids"],
                     "layer": t["layer"],
-                    "reasons": ["uncoupled" if simple else "ambiguous_pairing"],
+                    "reasons": ["uncoupled" if attempted else "not_attempted"],
                 }
 
 
 def review_pair(s, req):
-    if s.is_kicad:
-        s.layout.require({*req.nets, req.reference_net})
+    s.require_route(req.nets, req)
     graphs, legs, vias, lengths, markers = {}, {}, {}, {}, []
     for prefix, net in zip(("P", "N"), req.nets, strict=True):
         g = graphs[net] = topology(s, net)
         markers.extend(g["issues"])
         for n in g["nodes"].values():
-            if n["kind"] in ("branch", "tap"):
+            if n["kind"] in ("branch", "tap") or (n["pads"] and len(n["edges"]) > 1):
                 markers.append(
                     {
                         "kind": "route_topology",
@@ -182,7 +191,10 @@ def review_pair(s, req):
             for i, r in enumerate(runs(g), 1)
         ]
 
-    simple = not any(m["reason"] != "curved_trace" for m in markers)
+    path_issues = list(dict.fromkeys(m["reason"] for m in markers if m["reason"] != "curved_trace"))
+    # A short invalidates the identity of independent conductors. A branch
+    # invalidates path totals but remains a physical obstacle to local fields.
+    attempted = bool(all(legs.values())) and "foreign_contact" not in path_issues
     pairs = list(_via_pairs(list(vias.values()), req.pair))
     for pair in pairs:
         if pair["reasons"]:
@@ -216,16 +228,16 @@ def review_pair(s, req):
                     }
                 )
     markers.extend({**g, "kind": "route_gap", "reason": "reference_gap"} for g in gaps)
-    windows, blocked = parallel_windows(s, req, legs[p], _section, legs[n]) if simple else ([], [])
+    windows, blocked = parallel_windows(s, req, legs[p], _section, legs[n]) if attempted else ([], [])
     excluded = [{**part, "net": p} for part in blocked] + list(
-        _unpaired(traces, windows + blocked, simple)
+        _unpaired(traces, windows + blocked, attempted)
     )
     for row in excluded:
         markers.append({**row, "kind": "route_gap", "reason": row["reasons"][0]})
 
     skew_mm = skew_ps = None
     checks = []
-    if simple:
+    if not path_issues:
         skew_mm = abs(lengths[p]["total_length_mm"] - lengths[n]["total_length_mm"])
         cache = {}
         try:
@@ -258,6 +270,8 @@ def review_pair(s, req):
         "net": " / ".join(req.nets),
         "whole_route_si_evaluated": False,
         "lengths": lengths,
+        "path_issues": path_issues,
+        "pairing_status": "attempted" if attempted else "not_attempted",
         "skew_mm": skew_mm,
         "skew_ps": skew_ps,
         "skew_checks": checks,
@@ -313,4 +327,4 @@ def review_pair(s, req):
                     "reasons": circuit["quality"]["reasons"],
                 },
             )
-    return data, markers, checks, simple
+    return data, markers, checks, not path_issues or bool(windows)

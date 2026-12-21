@@ -36,4 +36,11 @@
 - [x] **M11：Phase 2 全量 `pytest` 回归 + 真实开源 4/6 层 KiCad PCB 批量兼容性压测**
   - 已完成（`FULL_TEST_REPORT.txt` + `OSS_COMPAT_REPORT.md`）：全量 `2,963/3,025` 通过（62 项失败全为旧版 `artifacts/` 指纹锁，0 数值越界）；7 块真实开源 4/6 层 KiCad 板 × 2 轮（Python + DLL）全部 **0 Crash、0 超时、草稿 100% 过 Schema**，精准摸出 5 大真板阻塞卡点。
 - [x] **M12：真实开源板 Top 5 通用兼容性加固 + 扩展盲测集（Holdout）防过拟合验证**
-  - 已完成验收（`tests/test_oss_hardening.py` 62 项 + 相关套件 670/670 全绿，零触碰 `artifacts/`）：Dev 7 板读板 `ok` 5→7、可用分析 11→31（差分 0→16）、无源解析 509→705、电源岛 155→244；严格冻结代码后对 8 块全新盲测板（含 KiCad 5.1.9 与 2026 新版）实测，暴露 4 类全新真实生态缺口（旧版无引号网名 `ValueError`、新版封装 `transform`/圆角 `gr_rect`、叠层 1 µm 死锁、空心环形自定义焊盘/泪滴自交）。
+  - 已完成验收（`tests/test_oss_hardening.py` 62 项 + 相关套件 670/670 全绿，零触碰 `artifacts/`）：Dev 7 板读板 `ok` 5→7、可用分析 11→31（差分 0→16）、无源解析 509→705、电源岛 155→244；已升级版本号至 `v0.9.0` 并干净提交。
+
+## Phase 4：辩论共识落地——分级降级契约与共面地铜（CPWG）突破
+
+- [x] **M13：Holdout 前置读取/叠层解耦 + 解除 `route_pair.py:185` 整网连坐 + 防作弊契约（`board/route_contract.py` + `tests/test_m13_contract.py`）**
+  - 已完成验收：修复 KiCad 5 无引号网名（`foc` 首次跑通全流程）、KiCad 2026 封装 `transform`/圆角 `gr_rect`；解耦总厚残差（按原存逐层值出条件估算 `conditional_nominal_stackup`、`signoff_eligible=false`，绝不缩放介质）；拆掉整网连坐并固化两条防作弊回归测试（加支桩不改善 skew、挖参考铜制造盲区不改善阻抗）。
+- [x] **M14：同层共面地铜（CPWG）2D 截面建模（`si/section.py` + `board/route_coplanar.py` + `tests/test_cpwg_section.py`）**
+  - 已完成验收：40 个测试文件 / **1,089 项测试全绿**；与保角映射椭圆积分解最大相对误差 `0.0014%`；15/15 块真实开源板 **0 Crash、0 超时、0 未捕获异常**；Dev 差分 $Z_{\text{diff}}$ 窗口 `0 → 40`（35 个 CPWG，CM5 `route_2` 突破 10 个窗口 / 94.36 Ω），Holdout 原 63 项可用率 `1.59% → 25.40%`（差分窗口 `0 → 13`）。零触碰 `artifacts/`。
