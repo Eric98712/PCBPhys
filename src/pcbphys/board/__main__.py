@@ -89,7 +89,8 @@ def _run(args, parser):
                 selected = ids[0]
             if selected not in ids:
                 raise ValueError("Select a unique SI channel, or a route with --window ID or --circuit")
-            count = 2 if route_export else 2 * len(job.analyses[selected].nets)
+            nets = job.analyses[selected].nets
+            count = 4 if nets and len(nets) == 2 and args.window is None else 2
             if args.touchstone.suffix.lower() != f".s{count}p":
                 raise ValueError("Touchstone extension must match the requested port count")
         report = solve(job, base_dir=args.task.parent)

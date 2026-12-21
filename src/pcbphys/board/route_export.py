@@ -1,4 +1,4 @@
-"""Detached two-port exports. Never choose a local window in place of a circuit."""
+"""Detached two- and four-port exports. Never substitute a local window for a circuit."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from ..contract import digest
 from ..si.export import accepted_arrays
 from ..si.network import inspect_network
 from .route_network import SCOPE
+from .route_pair_network import PORTS
+from .route_pair_network import SCOPE as PAIR_SCOPE
 from .route_schema import RouteRequest
 from .schema import BoardResult
 
@@ -23,10 +25,11 @@ def _signed(d):
 
 
 def _circuit_arrays(raw, req):
+    n = 4 if req.nets else 2
     if (
         not req.circuit
         or raw.get("format") != "pcbphys.route.circuit/1"
-        or raw.get("scope") != SCOPE
+        or raw.get("scope") != (PAIR_SCOPE if req.nets else SCOPE)
         or raw.get("specification") != req.model_dump()
         or raw.get("port_order") != req.circuit.ports
         or raw.get("reference_ohm") != req.reference_ohm
@@ -37,7 +40,7 @@ def _circuit_arrays(raw, req):
     a, b = (np.asarray(z[k], float) for k in ("s_real", "s_imag"))
     if (
         a.shape != b.shape
-        or a.shape != (req.sweep.points, 2, 2)
+        or a.shape != (req.sweep.points, n, n)
         or not np.array_equal(f, np.linspace(req.sweep.start_hz, req.sweep.stop_hz, req.sweep.points))
     ):
         raise ValueError("Inconsistent circuit grid")
@@ -67,8 +70,8 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
     _signed(result)
     sha = report["board"]["board_sha256"]
     req = RouteRequest.model_validate(result["specification"])
-    if req.nets:
-        raise ValueError("Differential screening does not produce a two-port route")
+    if req.nets and not circuit:
+        raise ValueError("Differential routes require an accepted four-port circuit")
     if (
         result.get("format") != "pcbphys.route.result/1"
         or item["board_sha256"] != sha
@@ -77,24 +80,37 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
     ):
         raise ValueError("Route, task or board mismatch")
     if circuit:
-        r = result["circuit"]
+        r = result.get("circuit")
         if not req.circuit or not r or r["status"] != "ok" or r["quality"]["passed"] is not True:
             raise ValueError("Circuit unavailable")
         _signed(r)
         if r["board_sha256"] != sha:
             raise ValueError("Circuit source mismatch")
-        label = "CONDITIONAL CIRCUIT - ideal junctions, supplied loads, explicit or automatic via models"
-        net = req.net
-        series = result["summary"].get("series_resistor")
-        if series != r["provenance"].get("series_resistor"):
-            raise ValueError("Inconsistent series resistor")
-        if series:
-            if series["nets"][0] != req.net:
+        if req.nets:
+            if (
+                item["status"] != "ok"
+                or result["status"] != "ok"
+                or r["provenance"].get("port_roles") != PORTS
+                or (result["transitions"] and req.sweep.stop_hz >= 1e9)
+            ):
+                raise ValueError("Inconsistent differential circuit")
+            label = f"Scope {PAIR_SCOPE} - ideal pads and bends, coupling on accepted windows only"
+            net = " / ".join(req.nets)
+        else:
+            label = (
+                "CONDITIONAL CIRCUIT - ideal junctions, supplied loads, explicit or automatic via models"
+            )
+            net = req.net
+            series = result["summary"].get("series_resistor")
+            if series != r["provenance"].get("series_resistor"):
                 raise ValueError("Inconsistent series resistor")
-            net = " / ".join(series["nets"])
-            label += f", {series['reference']} series {series['series_ohm']:g} ohm"
-        if r["provenance"].get("disturbances_by_run"):
-            label += ", local corridor-edge disturbances omitted"
+            if series:
+                if series["nets"][0] != req.net:
+                    raise ValueError("Inconsistent series resistor")
+                net = " / ".join(series["nets"])
+                label += f", {series['reference']} series {series['series_ohm']:g} ohm"
+            if r["provenance"].get("disturbances_by_run"):
+                label += ", local corridor-edge disturbances omitted"
         ports = ", ".join(req.circuit.ports)
         f, waves = _circuit_arrays(r, req)
     else:
@@ -133,14 +149,15 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
             label += ", local corridor-edge disturbances omitted"
         ports = f"{w['start_mm']} to {w['end_mm']} mm"
     out = Path(path)
+    suffix = ".s4p" if req.nets else ".s2p"
     if (
-        out.suffix.lower() != ".s2p"
+        out.suffix.lower() != suffix
         or ":" in out.name
         or any(p.suffix.lower() == ".eprj3" for p in out.resolve().parents)
         or out.is_symlink()
         or (out.exists() and (not out.is_file() or out.stat().st_nlink != 1))
     ):
-        raise ValueError("Use a detached regular .s2p")
+        raise ValueError(f"Use a detached regular {suffix}")
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = None
     try:
@@ -157,7 +174,16 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
                 "Numerical model only. No hardware validation.",
             ):
                 stream.write("! PCBPhys " + " ".join(line.splitlines()) + "\n")
-            if circuit and any(
+            if req.nets:
+                stream.write("! Ports: near1, near2, far1, far2\n")
+                stream.write("! PCBPhys Port order " + ", ".join(PORTS) + "\n")
+                stream.write(f"! PCBPhys Single-ended reference {req.reference_ohm:.17g} ohm per port\n")
+                stream.write("! PCBPhys Provenance " + " ".join(req.circuit.source.splitlines()) + "\n")
+                if result["transitions"]:
+                    stream.write(
+                        "! PCBPhys Symmetric quasi-static via pi pairs <1 GHz, mutual coupling omitted.\n"
+                    )
+            elif circuit and any(
                 l["kind"] == "via" and l["model"].get("scope") == "automatic_quasistatic_via_pi"
                 for l in r["links"].values()
             ):
@@ -166,9 +192,10 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
                 )
             stream.write(f"# Hz S RI R {req.reference_ohm:.17g}\n")
             for hz, m in zip(f, waves, strict=True):
-                stream.write(
-                    f"{hz:.17g} " + " ".join(f"{x.real:.17g} {x.imag:.17g}" for x in m.T.flat) + "\n"
-                )
+                # Only two-port files use the 11,21,12,22 exception to row order.
+                for i, row in enumerate(m if req.nets else m.T.reshape(1, 4)):
+                    prefix = f"{hz:.17g} " if i == 0 else "  "
+                    stream.write(prefix + " ".join(f"{x.real:.17g} {x.imag:.17g}" for x in row) + "\n")
         tmp.replace(out)
     finally:
         if tmp is not None:
