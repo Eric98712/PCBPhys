@@ -164,7 +164,7 @@ def _solve(job, base_dir, session=None):
                         if session is None
                         else session._snapshot(board, job, fingerprint, snapshot)
                     )
-                row = route(routing, req, code_hash(), session)
+                row = route(routing, req, code_hash(), session, components=inventory["components"])
             else:
                 row = analyze(job, req, board, base_dir, name, inventory)
         except (ValueError, ArithmeticError, GEOSException) as exc:

@@ -91,6 +91,12 @@ REASONS = {
     "keepout_conflict": "保留区与已保存铜发生冲突",
     "overlap": "中心线局部重叠",
     "missing_port": "端口焊盘不在本网络上",
+    "missing_series_resistor": "端口所在的两网之间未找到串联电阻",
+    "ambiguous_series_resistor": "两网之间存在多个可能的串联电阻",
+    "unresolved_series_resistor": "无法确认两脚串联端接电阻及其阻值",
+    "ambiguous_series_pad": "串联电阻焊盘无法唯一接入",
+    "series_pad_conflict": "串联电阻焊盘重复用作端口或负载",
+    "electrically_large_resistor": "串联电阻跨距超过集总模型的电尺寸限制",
     "antipad_geometry": "反焊盘形状或参考层外形不匹配",
     "short_discontinuity_region": "相邻节点间距不足",
     "outside_auto_via_band": "自动过孔准静态模型仅适用于不高于 1 GHz",
@@ -264,6 +270,22 @@ def _via_rows(r):
 
 def _circuit(r, plot):
     bits = []
+    if series := r["summary"].get("series_resistor"):
+        a, b = series["nets"]
+        bits.append(
+            f'<p>{_e(a)} → <b>{_e(series["reference"])} 串联 {series["series_ohm"]:g} Ω</b> → {_e(b)}'
+            '。采用标称阻值，忽略封装寄生。</p>'
+        )
+    if notices := r["summary"].get("disturbances"):
+        items = "".join(
+            f'<li>{_e(d["run"])} · {_e(d["layer"])} · {_e(d["object_id"])}　'
+            f'{_xy(d["at_mm"])} mm，净距 {d["gap_mm"]:.3f} mm，影响长度 {d["length_mm"]:.3f} mm</li>'
+            for d in notices
+        )
+        bits.append(
+            f'<details><summary>净空边缘局部扰动（{len(notices)}），未计算附加耦合</summary>'
+            f'<ul>{items}</ul></details>'
+        )
     for b in r["barrels"]:
         label = " → ".join(map(str, b["reference_layers"]))
         result = (
@@ -301,6 +323,12 @@ def _circuit(r, plot):
                     f"有效上限 {card['valid_to_hz'] / 1e6:g} MHz。电容为经验近似，误差未经实物标定；"
                     f"未解析孔口扩散、内部电感与邻近效应。径向镀厚 {card['resistance_model']['plating_um']:g} µm 为假设值。</p>"
                 )
+                for layer, shape in p.get("antipad_geometry_by_layer", {}).items():
+                    bits.append(
+                        f'<p class="muted">{_e(layer)} 反焊盘偏心 {shape["center_offset_mm"]:.3f} mm，'
+                        f'最大与最小半径之比 {shape["roundness_ratio"]:.3f}，'
+                        f'孔盘最小净距 {shape["min_land_clearance_mm"]:.3f} mm。</p>'
+                    )
         for uid, load in spec["loads"].items():
             desc = (
                 "开路"

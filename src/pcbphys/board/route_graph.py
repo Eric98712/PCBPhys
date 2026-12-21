@@ -14,7 +14,7 @@ from ..jlceda.geometry import Exclusion
 TOL = 5e-7
 
 
-def _vertices():
+def _vertices(prefix):
     buckets = defaultdict(list)
     nodes = {}
 
@@ -25,7 +25,7 @@ def _vertices():
                 for key in buckets.get((level, i, j), ()):
                     if dist(nodes[key]["at_mm"], xy) <= TOL:
                         return key
-        key = f"N{len(nodes) + 1}"
+        key = f"{prefix}N{len(nodes) + 1}"
         nodes[key] = {"id": key, "layer": level, "at_mm": list(xy), "edges": [], "pads": []}
         buckets[level, x, y].append(key)
         return key
@@ -108,7 +108,7 @@ def _copper_groups(routing, objects):
     return [sorted(group, key=lambda x: (x["object_id"], x["part"])) for group in groups.values()]
 
 
-def topology(routing, net):
+def topology(routing, net, *, prefix=""):
     objects = routing.by_net.get(net, [])
     lines = sorted(((lid, f) for lid, f in objects if f.kind == "LINE"), key=lambda pair: pair[1].uid)
     curves = [(lid, f) for lid, f in objects if f.kind == "ARC"]
@@ -118,7 +118,7 @@ def topology(routing, net):
     if len(lines) + len(curves) > 4096:
         raise Exclusion("route_complexity", "Select at most 4096 signal LINEs per route")
     groups = _copper_groups(routing, objects)
-    nodes, vertex = _vertices()
+    nodes, vertex = _vertices(prefix)
     edges, events = {}, {}
     taps = defaultdict(dict)
     pad_nodes = defaultdict(set)
@@ -142,7 +142,7 @@ def topology(routing, net):
         if a == b or length <= 0:
             issue("degenerate_edge", nodes[a]["layer"], nodes[a]["at_mm"], uid)
             return
-        key = f"E{len(edges) + 1}"
+        key = f"{prefix}E{len(edges) + 1}"
         e = edges[key] = {"id": key, "kind": kind, "a": a, "b": b, "object_id": uid, "length_mm": length}
         if kind in ("trace", "arc"):
             e.update(layer=nodes[a]["layer"], width_mm=width)
@@ -340,6 +340,7 @@ def runs(graph):
             continue
         yield {
             "layer": edge["layer"],
+            **({"net": edge["net"]} if "net" in edge else {}),
             "width_mm": edge["width_mm"],
             "start_mm": a,
             "end_mm": b,

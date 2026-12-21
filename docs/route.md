@@ -55,6 +55,25 @@ python -m pcbphys.board examples/board/mixed.json --route-review -o run/combined
 
 以上命令预期退出 3。`channel` 保留原有结果，`channel.route` 独立给出局部覆盖情况。`board.with_routes(task)` 提供同一操作，不修改输入。
 
+### 单端通道跨串联端接电阻
+
+对于 `U1.1 → CLK_MCU → R1(22R) → CLK → U2.1`，在单端任务中设置 `"net": "CLK_MCU"`，并加入以下字段。端口顺序决定 S 参数方向。
+
+```json
+{
+  "net": "CLK_MCU",
+  "circuit": {
+    "model": "ideal_junction_tree",
+    "ports": ["U1.1", "U2.1"],
+    "source": "按原板标称阻值计算，焊盘及拐角理想化"
+  }
+}
+```
+
+只有两个端口分属不同网络且其中一个在指定网上时，才自动查找连接这两网的唯一电阻。该器件须由器件清单识别为 `series_termination_candidate`，两端各有一个同层居中的表贴接入点。多脚、阻值不明、存在多个候选或无法配对时，分析项返回 `abstain` 和原板坐标。两个电阻焊盘不再填入 `loads`，两网上其余非端口焊盘仍需声明负载。
+
+`summary.series_resistor` 和 `circuit.provenance.series_resistor` 给出位号、两侧网名、焊盘 ID 和 `series_ohm`。两段铜箔分开统计，电阻跨距不计入线长。电路将标称电阻作为串联两端口级联，忽略封装寄生。50 Ω 端口、无损走线且无其他负载时，22 Ω 电阻的直流 |S₂₁| 为 100/122 ≈ 0.820。
+
 ### 差分对与对内失配
 
 将上例 `path` 的 `net` 替换为 `"nets": ["USB_P", "USB_N"]`，保留其余公共参数。可选的 `"pair": {"max_gap_mm": 1.0, "max_via_spacing_mm": 2.0, "max_return_mm": 5.0, "max_skew_mm": 1, "max_skew_ps": 10}` 中，前三项是默认搜索净距、配对孔中心距和直连回流孔距离上限。后两项是示例预算，省略时只报告失配。单端电路和孔筒探测参数仅适用于 `net`。
@@ -82,6 +101,7 @@ python -m pcbphys.board examples/board/mixed.json --route-review -o run/combined
 | `r.summary.coverage_fraction` | 通过几何、截面和数值检查的直线长度除以所有原始走线中心线总长，分支计入，过孔垂直长度不计。重复绘制的线按图元计，并标出重叠。覆盖率不能直接作为优化目标 |
 | `r.runs[].windows` | 每段的 `id`、层、图元、坐标、阻抗、飞行时延及局部两端口扫频。`W1` 等编号按候选长度从长到短分配，失败时可能跳号。跨次比较应同时核对图元和端点 |
 | `r.runs[].excluded` | 未算区间与原因。`obstacles` 索引指向同一段的 `obstacles` 数组，其中含相关层、阻挡对象和投影偏移区间 |
+| `r.summary.disturbances` | 单端净空边缘的局部扰动，列出图元、坐标、实际净距和影响区间。窗口与电路仍按孤立线估算，忽略附加耦合 |
 | `r.transitions` | 每个镀孔的接入层、两臂探测、直连回流孔及残桩。`nearest_reference_via` 只有孔心几何距离，`direct_returns` 还需确认同一组参考铜区域的直接连接 |
 | `r.barrels` | 应请求对指定一对内层之间的孔筒求外电感。孔筒外电感不能直接代表过孔两端的全部寄生 |
 | `r.circuit` | 没有指定模型时为空。只有 `status=ok` 才能使用其 `metrics` 和 `sweep`。`summary.whole_route_si_evaluated` 始终为假 |
@@ -104,7 +124,8 @@ python -m pcbphys.board examples/board/mixed.json --route-review -o run/combined
 
 ## 模型依据
 
-- **局部截面**。同宽、共线且中间没有端点或分支的图元可以合并。走线到板边、孔、焊盘和邻近铜至少留出 `clearance_mm`，指定参考铜还要覆盖线宽和该净空。净空至少为较厚一侧介质高度的 5 倍。对保留下来的每段再按实际距离复查。`min_window_mm` 默认等于净空。`max_windows` 默认 64，最大 256，乘以频点数不能超过 262144。每网最多 4096 条直线。
+- **局部截面**。同宽、共线且中间没有端点或分支的图元可以合并。按 `clearance_mm` 筛查板边、孔、焊盘和邻近铜，指定参考铜还要覆盖线宽和该净空。净空至少为较厚一侧介质高度 h 的 5 倍。对保留下来的每段再按实际距离复查。`min_window_mm` 默认等于净空。`max_windows` 默认 64，最大 256，乘以频点数不能超过 262144。每网最多 4096 条直线。
+- **单端局部扰动**。仅对净距达到 4h 且不小于指定净空 75% 的异网图元放宽。允许近似正交（偏离不超过 15°）的细线末端或孤立过孔，线宽不超过本线及 0.25 mm，孔盘直径不超过 0.8 mm。每处沿线影响不超过 8h，合计不超过该直线段的 20%。平行线、实际接触、参考铜缺口和板边检查保持原判据。
 - **带状线**。内层参考区域需由同一个过孔直接连通。两侧接触的介质不同，需要用 `side_er_by_layer` 指定导体侧壁介电常数，键用 KiCad 层名或嘉立创层号的十进制字符串。无依据时留空，保留拒算原因。线损可选 [`lossless` 或 `broadband`](si.md)。
 - **换层**。选用两条接在孔中心的直线，沿各臂在相邻参考层上检查走线宽度内的实铜。可指定 `probe_offset_mm`，超出可放置区间时会拒判。省略时按孔盘、线宽与臂长选择。孔的结构长度由已保存的层叠求出，四分之一波长只是场景估计。盲埋孔、背钻、含糊的多臂、异网参考转换与经电容转移的回流不由该模型推断。
 - **孔筒外电感**。`barrels` 只用于单信号通孔、两层相邻内参考面有同心近圆避空且存在 1 至 12 个直连回流孔的受限试片。`drill_basis="finished"` 需提供 `plating_um`，`"tool"` 表示给出的钻径按孔筒外径处理。参见[多层板模型](multilayer.md)。
@@ -124,7 +145,9 @@ python -m pcbphys.board examples/board/assembly/auto-via-route.json --analysis p
 
 在已有 `circuit` 中设置 `"auto_via_model": true`，即可估算 `vias` 未覆盖的信号孔。`vias` 中完整的手填模型始终优先，继续按其自己的 `valid_to_hz` 检查；不开启自动模式则保留原来的严格覆盖要求。端口、负载和理想转角假设仍需由任务声明。45° 转角按相邻直线段级联，不引入额外弯角寄生，也不拼接跨越未解释参考缺口的局部窗口。
 
-自动模型只接受无残桩、两臂接入的短镀铜通孔。`stop_hz <= 1 GHz`，完整孔筒/回流环路尺寸不超过最短介质波长的 1/20；最近回流孔还必须位于每个跨越参考层的同一连通参考铜内，距离不超过 `auto_via_max_return_mm`（默认 5 mm，可调小）。每个中间层均需保存指定参考网实铜及独立、同心、近圆的反焊盘。缺少这些信息、回流过远、几何异常、超频或存在残桩都会 `abstain`，标出孔 ID、坐标与原因，不输出通道 S 参数。
+自动模型只接受无残桩、两臂接入的短镀铜通孔。`stop_hz <= 1 GHz`，完整孔筒/回流环路尺寸不超过最短介质波长的 1/20。最近回流孔还必须位于每个跨越参考层的同一连通参考铜内，距离不超过 `auto_via_max_return_mm`（默认 5 mm，可调小）。每个中间层均需保存指定参考网实铜及独立、近圆的反焊盘。缺少这些信息、回流过远、几何异常、超频或存在残桩都会 `abstain`，标出孔 ID、坐标与原因，不输出通道 S 参数。
+
+反焊盘形心与孔心偏差不超过 0.05 mm，相对形心的最大与最小半径之比不超过 1.25。按真实孔心检查孔盘最小净距为正，并用最远顶点复查电尺寸。`model.provenance.antipad_geometry_by_layer` 逐层记录 `center_offset_mm`、`roundness_ratio`、`min_land_clearance_mm` 和 `outer_radius_mm`。独立的 `barrels` 均匀孔筒试片仍使用原有严格判据。
 
 模型使用以下工程近似，不能据此声称实物误差为 1%–2%：
 

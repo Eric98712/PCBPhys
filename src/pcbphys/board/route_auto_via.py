@@ -21,6 +21,28 @@ SCOPE = "automatic_quasistatic_via_pi"
 RHO = 1.724e-8  # Copper at 20 C, ohm metre.
 
 
+def antipad_geometry(aperture, hole):
+    """Screen shape about its own centroid, but clearance and span about the actual bore."""
+    point = sh.Point(hole.xy)
+    centre = aperture.centroid
+    offset = centre.distance(point)
+    clearance = aperture.boundary.distance(point) - hole.land_mm / 2
+    if clearance <= 0 or offset > 0.05 + 1e-9 or not aperture.contains(centre):
+        return None
+    vertices = aperture.exterior.coords
+    inner = aperture.boundary.distance(centre)
+    xy0 = centre.coords[0]
+    ratio = max(dist(xy0, xy) for xy in vertices) / inner
+    if ratio > 1.25 + 1e-9:
+        return None
+    return {
+        "center_offset_mm": offset,
+        "roundness_ratio": ratio,
+        "min_land_clearance_mm": clearance,
+        "outer_radius_mm": max(dist(hole.xy, xy) for xy in vertices),
+    }
+
+
 def barrel_resistance(model, frequency_hz):
     """Finite-wall slab skin correction, mapped to the annular copper area.
 
@@ -59,9 +81,9 @@ def estimate(s, req, via):
     if not np.isfinite(length) or length <= 0:
         reject("auto_via_geometry", "Signal taps must have a positive vertical separation")
 
-    # Every crossed internal reference must have an actual, separate circular
+    # Every crossed internal reference must have an actual, separate near-round
     # antipad. A zone clearance setting alone is not evidence of saved metal.
-    apertures, regions = {}, []
+    apertures, geometry, regions = {}, {}, []
     point = sh.Point(signal.xy)
     for lid in s.order[first + 1 : last]:
         plane = s.planes.get((lid, req.reference_net))
@@ -74,14 +96,11 @@ def estimate(s, req, via):
         if len(found) != 1:
             reject("auto_via_reference_geometry", f"No separate reference antipad on layer {lid}")
         piece, aperture = found[0]
-        radius = aperture.boundary.distance(point)
-        outer = max(dist(signal.xy, xy) for xy in aperture.exterior.coords)
-        if (
-            radius <= signal.land_mm / 2
-            or aperture.centroid.distance(point) > 1e-4
-            or outer > 1.05 * radius
-        ):
-            reject("antipad_geometry", f"Need a centred, nearly circular antipad on layer {lid}")
+        shape = antipad_geometry(aperture, signal)
+        if shape is None:
+            reject("antipad_geometry", f"Insufficient clearance or irregular antipad on layer {lid}")
+        geometry[str(lid)] = shape
+        outer = shape["outer_radius_mm"]
         if any(
             f.net != req.reference_net and f.uid != signal.uid
             for f in s.layout.nearby(lid, point, outer)
@@ -109,7 +128,8 @@ def estimate(s, req, via):
             or plating / 1000 > hole.drill_mm / 8
         ):
             reject("auto_via_geometry", "Invalid bore, annular land or thin copper wall")
-    if separation <= max(apertures.values()) / 2 + ground.land_mm / 2:
+    outer = max(row["outer_radius_mm"] for row in geometry.values())
+    if separation <= outer + ground.land_mm / 2:
         reject("auto_via_geometry", "Return land intersects the signal aperture")
 
     gaps = s.stack["gaps"][first:last]
@@ -117,7 +137,7 @@ def estimate(s, req, via):
     if not er or any(e is None or not np.isfinite(e) or e < 1 for e in er):
         reject("missing_permittivity", "Automatic via model needs every crossed dielectric")
     # Enclose the full loop, rather than testing just the signal length.
-    span = max(length, separation + (signal.land_mm + ground.land_mm) / 2, *apertures.values())
+    span = max(length, separation + (signal.land_mm + ground.land_mm) / 2, 2 * outer)
     valid_to = min(1e9, 0.05 * c * 1e3 / (span * sqrt(max(er))))
     if req.sweep.stop_hz > valid_to:
         reject("electrically_long_via", "The via loop exceeds one twentieth of a dielectric wavelength")
@@ -168,6 +188,7 @@ def estimate(s, req, via):
             "effective_length_mm": length,
             "return_via": nearest,
             "antipad_diameter_mm_by_layer": {str(k): v for k, v in apertures.items()},
+            "antipad_geometry_by_layer": geometry,
             "series_ohm_frequency_hz": req.sweep.stop_hz,
             "dc_loop_ohm": float(barrel_resistance(resistance_model, 0)),
             "plating_basis": "Assumed radial plating on finished bores, copper at 20 C",

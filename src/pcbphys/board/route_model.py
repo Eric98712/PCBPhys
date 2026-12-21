@@ -11,26 +11,38 @@ from scipy.constants import c
 from ..jlceda.geometry import Exclusion
 from ..jlceda.windows import _clearance
 from ..si.analysis import _basic_checks, geometry, prepare
-from .route_auto_via import estimate
+from .route_auto_via import antipad_geometry, estimate
 from .route_graph import TOL
 from .route_windows import line_job
 
 
 def _endpoints(graph, run):
-    """List only the objects actually touching either of the two model nodes."""
+    """Identify junctions and the two launches of a selected lumped resistor."""
     contacts = defaultdict(list)
     for end in run["nodes"]:
         n = graph["nodes"][end]
         for pad in n["pads"]:
             contacts[pad].append(n)
         for key in n["edges"]:
-            if key not in run["edges"]:
-                contacts[graph["edges"][key]["object_id"]].append(n)
+            if key in run["edges"]:
+                continue
+            edge = graph["edges"][key]
+            if edge["kind"] == "series_resistor":
+                # A small chip's opposite pad and outgoing lead may lie inside
+                # the launch clearance. Still test that lead for foldback.
+                other = graph["nodes"][edge["b"] if edge["a"] == end else edge["a"]]
+                for pad in other["pads"]:
+                    contacts[pad].append(other)
+                for arm in other["edges"]:
+                    if arm != key:
+                        contacts[graph["edges"][arm]["object_id"]].append(other)
+            else:
+                contacts[edge["object_id"]].append(n)
     return contacts
 
 
 def _restore(plane, lands, small_mm):
-    """Replace only a centred, nearly circular antipad by its provided incremental via model."""
+    """Apply the same aperture screen at the launch and in the automatic pi estimate."""
     if not lands:
         return plane
     patches = []
@@ -41,16 +53,15 @@ def _restore(plane, lands, small_mm):
                 pt = sh.Point(hole.xy)
                 if not aperture.contains(pt):
                     continue
-                r = ring.distance(pt)
-                outer = max(dist(hole.xy, v) for v in ring.coords)
-                if r <= hole.land_mm / 2 or aperture.centroid.distance(pt) > 1e-4 or outer > 1.05 * r:
+                shape = antipad_geometry(aperture, hole)
+                if shape is None:
                     raise Exclusion(
                         "unresolved_launch",
-                        "The provided via model requires a centred circular antipad",
+                        "The via model requires a separate near-round antipad with land clearance",
                         uid=hole.uid,
                         at=list(hole.xy),
                     )
-                if 2 * outer > small_mm:
+                if 2 * shape["outer_radius_mm"] > small_mm:
                     raise Exclusion(
                         "electrically_large_launch",
                         "Antipad exceeds the lumped size screen",
@@ -112,6 +123,8 @@ def _corridor(s, req, graph, run, small_mm):
         )
     for layer in [lid, *s.adjacent(lid)]:
         for f in s.layout.nearby(layer, axis, radius):
+            if f.uid in run.get("disturbances", {}):
+                continue
             if layer != lid and f.net == req.reference_net and f.kind == "FILL":
                 continue
             if layer == lid and f.uid in run["line_ids"]:
@@ -143,6 +156,9 @@ def _corridor(s, req, graph, run, small_mm):
 def build(s, req, graph, traces, vias):
     circuit = req.circuit
     pad_ids = set(circuit.ports) | set(circuit.loads)
+    series = graph.get("series_resistor")
+    if series:
+        pad_ids.update(series["pad_ids"])
     pads = {p["id"]: p for p in graph["pads"]}
     if not set(circuit.ports) <= pads.keys():
         raise Exclusion("missing_port", "Use two physical pads on this net")
@@ -158,7 +174,8 @@ def build(s, req, graph, traces, vias):
         raise Exclusion(
             m["reason"], "Unresolved trace graph", uid=m["object_id"], layer=m["layer"], at=m["at_mm"]
         )
-    if len(traces) + len(vias) > 128 or (len(traces) + len(vias)) * req.sweep.points > 262144:
+    edge_count = len(traces) + len(vias) + int(bool(series))
+    if edge_count > 128 or edge_count * req.sweep.points > 262144:
         raise Exclusion("circuit_budget", "Reduce the number of edges or frequency points")
     er = [p["er"] for gap in s.stack["gaps"] for p in gap["plies"]]
     if None in er:
@@ -251,6 +268,7 @@ def build(s, req, graph, traces, vias):
         links[run["id"]] = {
             "kind": "line",
             "nodes": run["nodes"],
+            **({"net": run["net"]} if "net" in run else {}),
             "run": run["id"],
             "z0_ohm": float(model.lines[0].z_ohm[0]),
             "flight_ps": float(model.delays[0]),
@@ -261,6 +279,33 @@ def build(s, req, graph, traces, vias):
     if (req.sweep.stop_hz - req.sweep.start_hz) / (req.sweep.points - 1) * delay * 1e-12 > 1 / 16:
         raise Exclusion("coarse_frequency_grid", "Frequency spacing is too coarse for the tree")
     for e in graph["edges"].values():
+        if e["kind"] == "series_resistor":
+            ends = [e["a"], e["b"]]
+            a, b = (nodes[k]["at_mm"] for k in ends)
+            if dist(a, b) > small_mm:
+                raise Exclusion(
+                    "electrically_large_resistor",
+                    "Series span exceeds the lumped size screen",
+                    uid=e["reference"],
+                    at=e["at_mm"],
+                )
+            # An ideal series element may not jump an unmodelled plane cut.
+            span = {
+                "layer": e["layer"],
+                "nodes": ends,
+                "edges": [e["id"]],
+                "line_ids": [],
+                "start_mm": a,
+                "end_mm": b,
+                "width_mm": max(
+                    graph["edges"][arm]["width_mm"]
+                    for end in ends
+                    for arm in nodes[end]["edges"]
+                    if arm != e["id"]
+                ),
+            }
+            _corridor(s, req, graph, span, small_mm)
+            links[e["id"]] = {"kind": e["kind"], "nodes": ends, **series}
         if e["kind"] == "via":
             key = e["object_id"]
             links[e["id"]] = {

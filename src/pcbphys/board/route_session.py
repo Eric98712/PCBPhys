@@ -74,25 +74,28 @@ class RouteSession:
             self._routing = make(board, job, fingerprint)
         return self._routing
 
-    def _geometry(self, s, req, make):
+    def _geometry(self, s, req, make, series=None):
         # Every input used by topology, transitions, _projection, _clip and
         # minimum-length selection is included. Numerical parameters, ports,
         # loads and via cards are re-evaluated on every call.
         key = digest(
-            req.model_dump(
-                include={
-                    "net",
-                    "reference_net",
-                    "clearance_mm",
-                    "min_window_mm",
-                    "probe_offset_mm",
-                    "side_er_by_layer",
-                    "loss",
-                }
-            )
+            [
+                series,
+                req.model_dump(
+                    include={
+                        "net",
+                        "reference_net",
+                        "clearance_mm",
+                        "min_window_mm",
+                        "probe_offset_mm",
+                        "side_er_by_layer",
+                        "loss",
+                    }
+                ),
+            ]
         )
         if key not in self._plans:
-            plan = make(s, req)
+            plan = make(s, req, series)
             if len(self._plans) >= 32:
                 self._plans.popitem(last=False)
             self._plans[key] = plan
