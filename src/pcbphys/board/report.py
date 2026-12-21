@@ -197,8 +197,10 @@ def _power_loop(raw, mapping):
     if "loop_nh" not in raw:
         return magnetic_report.diagnostics(raw.get("magnetic", {}))
     parts = [
-        f"<p>板内热回路 <strong>{raw['loop_nh']:.5g} nH</strong> · 直流电阻 "
-        f"<strong>{raw['dc_resistance_ohm'] * 1000:.5g} mΩ</strong></p>",
+        (
+            f"<p>板内热回路 <strong>{raw['loop_nh']:.5g} nH</strong> · 直流电阻 "
+            f"<strong>{raw['dc_resistance_ohm'] * 1000:.5g} mΩ</strong></p>"
+        ),
         magnetic_report.card(raw["magnetic"], mapping),
     ]
     if study := raw.get("crosstalk"):
@@ -283,6 +285,11 @@ def _geometry_inventory(data):
         text.append(
             f"<p>同心机械孔 {_vector(record['at_mm'])} mm 按并集扣铜，孔宽 {record['union_width_mm']:.5g} mm。请核对钻孔文件。</p>"
         )
+    for row in data.get("geometry_notes", []):
+        text.append(
+            f"<p>几何复核 <code>{_e(row['object_id'])}</code> · {_e(row['reason'])} · "
+            f"{_e(row['net'])} · {_e(row['layer'])} · {_vector(row['at_mm'])} mm</p>"
+        )
     for row in data["bounded_obstacles"]:
         text.append(
             f"<p>按外包范围检查 <code>{_e(row['object_id'])}</code> · {_e(row['reason'])} · {_vector(row['at_mm'])} mm</p>"
@@ -350,8 +357,10 @@ def _pdn_notes(mapping):
     if "component_count" not in mapping:
         return ""
     notes = [
-        f"重叠区 {mapping['component']} / {mapping['component_count']}，"
-        f"面积 {mapping['area_mm2']:.5g} mm²，内孔 {mapping['holes']} 个。"
+        (
+            f"重叠区 {mapping['component']} / {mapping['component_count']}，"
+            f"面积 {mapping['area_mm2']:.5g} mm²，内孔 {mapping['holes']} 个。"
+        )
     ]
     if source.get("tan_delta_source") == "missing_assumed_lossless":
         notes.append("层叠未给出损耗角正切，本次按无介质损耗计算。")

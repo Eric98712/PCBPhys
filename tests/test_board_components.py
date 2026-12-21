@@ -26,7 +26,7 @@ from pcbphys.pdn.schema import Shunt
         ("0nF", None),
         ("10", None),
         ("104X", None),
-        ("100nF/16V", None),
+        ("100nF/16V", 100),
         ("1MF", None),
         ("-1u", None),
         ("DNP", None),
@@ -57,7 +57,7 @@ def test_capacitance(value, nf):
         ("nan", None),
         ("10mF", None),
         ("-1", None),
-        ("4.7k 1%", None),
+        ("4.7k 1%", 4700),
     ],
 )
 def test_resistance(value, ohm):

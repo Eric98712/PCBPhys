@@ -28,5 +28,12 @@
   - 已完成合入与验收：支持 `CLK_MCU --[R1 22R/33R]-- CLK` 跨网端到端追踪与串联电阻两端口级联（`|S21|` 与 `2*Z0/(2*Z0+R)`、`S11` 与 `R/(2*Z0+R)` 在 `1%` 内吻合，满足无源/互易性并导出 `.s2p`），无效阻值/多脚器件保守 `abstain` 标原坐标 marker；真实板微偏心/多边形反焊盘与短距正交跨线放宽已落地，零触碰 `artifacts/`。
 - [x] **M9：DC-DC 开关电源热回路专项体检 + 结构化“可改线”修复建议（`board/power_loop.py` + `board/recommendations.py`）**
   - 已完成验收：新增 `kind: "power_loop"` 专项分析（紧凑 4 mm vs 拉长 18 mm Buck 回路 `loop_nh` 与 `dc_resistance_ohm` 提升 >3 倍且与解析直流公式 2% 内吻合，`provenance.scope = "pcb_copper_only"` 明确排除 MOSFET 寄生，检出 `SW→FB` 耦合段并随拉距衰减 >50%）；新增结构化 `recommendations` 建议层（覆盖缺回流孔/过远、skew 补偿 mm、跨槽、串扰、PDN 超限并做去重与 HTML 转义），`tests/test_board_power_loop.py` 与 `tests/test_board_recommendations.py` 全覆盖，零触碰 `artifacts/`。
-- [/] **M10：差分对端到端 4 端口 `.s4p` 级联与共模转换（$S_{cd21}$）评估（并行中，独立 worktree `E:\LLM4PCB\PCBPhys-M10`）**
-  - 独立进阶：带转弯/换层的真实差分对端到端 4 端口混合模式 S 参数（$S_{dd21}$ / $S_{dd11}$ / $S_{cd21}$）与差分过孔对自动模型。
+- [x] **M10：差分对端到端 4 端口 `.s4p` 级联与共模转换（$S_{cd21}$）评估（`board/route_pair_network.py` + `tests/test_route_diff_s4p.py`）**
+  - 已完成合入与验收：支持 4/6 层带 45° 转角、非耦合引出段、八边形反焊盘与对称差分过孔对的 7 段 4×4 级联网络，严格校验无源性（$\le 1+10^{-8}$）、互易性（$S=S^T$）、DC 环路电阻极限、混合模式 $S_{dd21}/S_{dd11}/S_{cd21}$（对称通道 $|S_{cd21}| < 10^{-9}$，+5 mm skew 时 900 MHz 处 $|S_{cd21}|$ 与解析式 $\sin(\pi f \cdot \Delta t)$ 在 2% 内吻合）及标准 `.s4p` 导出回读；工作区零冲突、零触碰 `artifacts/`。
+
+## Phase 3：全量回归与真实开源 PCB 兼容性压测
+
+- [x] **M11：Phase 2 全量 `pytest` 回归 + 真实开源 4/6 层 KiCad PCB 批量兼容性压测**
+  - 已完成（`FULL_TEST_REPORT.txt` + `OSS_COMPAT_REPORT.md`）：全量 `2,963/3,025` 通过（62 项失败全为旧版 `artifacts/` 指纹锁，0 数值越界）；7 块真实开源 4/6 层 KiCad 板 × 2 轮（Python + DLL）全部 **0 Crash、0 超时、草稿 100% 过 Schema**，精准摸出 5 大真板阻塞卡点。
+- [x] **M12：真实开源板 Top 5 通用兼容性加固 + 扩展盲测集（Holdout）防过拟合验证**
+  - 已完成验收（`tests/test_oss_hardening.py` 62 项 + 相关套件 670/670 全绿，零触碰 `artifacts/`）：Dev 7 板读板 `ok` 5→7、可用分析 11→31（差分 0→16）、无源解析 509→705、电源岛 155→244；严格冻结代码后对 8 块全新盲测板（含 KiCad 5.1.9 与 2026 新版）实测，暴露 4 类全新真实生态缺口（旧版无引号网名 `ValueError`、新版封装 `transform`/圆角 `gr_rect`、叠层 1 µm 死锁、空心环形自定义焊盘/泪滴自交）。

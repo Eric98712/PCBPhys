@@ -18,28 +18,53 @@ _UNCERTAINTY = (
     "capacitance with bias and temperature. Verify datasheet and add mounting/contact R and L."
 )
 _NUMBER = r"(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)"
-_PASSIVE = re.compile(r"[CR](?:[0-9_?-].*|[A-Z]+[0-9]+)", re.I)
+_PASSIVE = re.compile(r"(?:[CR][0-9_?-].*|(?:RN|RA|CA)[0-9]+)", re.IGNORECASE)
+_LABEL = re.compile(r"([CR])_([^_]+)_([0-9]{4})", re.IGNORECASE)
+_TOLERANCE = re.compile(rf"(?:\s*±\s*|\s+)({_NUMBER})\s*%$")
+_VOLTAGE = re.compile(rf"\s*/\s*({_NUMBER})\s*[vV]$")
+
+
+def _nominal(value, kind):
+    """Strip only complete engineering annotations, preserving SI prefix case."""
+    text = value.strip()
+    label = _LABEL.fullmatch(text)
+    if label:
+        if label[1].upper() != kind:
+            return ""
+        text = label[2]
+    tolerance = _TOLERANCE.search(text)
+    if tolerance and 0 < float(tolerance[1]) < 100:
+        text = text[: tolerance.start()]
+    voltage = _VOLTAGE.search(text) if kind == "C" else None
+    if voltage and 0 < float(voltage[1]) < math.inf:
+        text = text[: voltage.start()]
+    return text
 
 
 def parse_capacitance_nf(value: str) -> float | None:
     """An explicit SI unit or a three-digit capacitor marking in pF."""
-    text = value.strip().replace("μ", "u").replace("µ", "u")
+    text = _nominal(value, "C").replace("μ", "u").replace("µ", "u")
     if re.fullmatch(r"[1-9][0-9]{2}", text):
         exponent = int(text[2])
         # EIA multipliers 8 and 9 stand for 0.01 and 0.1.
         if exponent >= 8:
             exponent -= 10
         return int(text[:2]) * 10.0 ** (exponent - 3)
-    match = re.fullmatch(rf"({_NUMBER})\s*([pPnNuUm])[fF]?", text)
-    if not match:
-        return None
-    nf = float(match[1]) * {"p": 0.001, "n": 1, "u": 1000, "m": 1e6}[match[2].lower()]
+    embedded = re.fullmatch(r"([0-9]*)([pPnNuUm])([0-9]+)[fF]?", text)
+    if embedded:
+        number, unit = f"{embedded[1]}.{embedded[3]}", embedded[2]
+    else:
+        match = re.fullmatch(rf"({_NUMBER})\s*([pPnNuUm])[fF]?", text)
+        if not match:
+            return None
+        number, unit = match.groups()
+    nf = float(number) * {"p": 0.001, "n": 1, "u": 1000, "m": 1e6}[unit.lower()]
     return nf if 1e-6 <= nf <= 1e10 else None  # PDN Shunt range
 
 
 def parse_resistance_ohm(value: str) -> float | None:
     """Preserve the distinction between milli and mega, including RKM decimal notation."""
-    text = value.strip()
+    text = _nominal(value, "R")
     scale = {"": 1, "R": 1, "r": 1, "m": 0.001, "k": 1000, "K": 1000, "M": 1e6}
     embedded = re.fullmatch(r"([0-9]+)([RrkKMm])([0-9]+)", text)
     if embedded:
@@ -208,6 +233,9 @@ def inventory(board, candidates, *, table=None, placement=None):
             reasons.append("ambiguous_reference")
         if not package:
             reasons.append("unknown_package")
+        label = _LABEL.fullmatch(value.strip())
+        if label and package and label[3] != package:
+            reasons.append("conflicting_package")
         if nominal is None:
             reasons.append("invalid_value")
         if "unresolved_placement" not in reasons:

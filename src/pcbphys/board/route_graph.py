@@ -108,6 +108,108 @@ def _copper_groups(routing, objects):
     return [sorted(group, key=lambda x: (x["object_id"], x["part"])) for group in groups.values()]
 
 
+def _forward(a, b, c, d):
+    """No backtracking: a hairpin can touch along its sides, beyond the end caps."""
+    dot = (b[0] - a[0]) * (d[0] - c[0]) + (b[1] - a[1]) * (d[1] - c[1])
+    return dot >= -1e-10 * dist(a, b) * dist(c, d)
+
+
+def _terminal_tap(pad, ids, nodes, edges, records):
+    """A single trace ending inside an SMD land may have several vertices there."""
+    tips = [u for u in ids if len(nodes[u]["edges"]) == 1]
+    if len(ids) < 2 or len(tips) != 1:
+        return ids
+    u = tips[0]
+    remaining = set(ids)
+    incoming = None
+    while u in remaining:
+        remaining.remove(u)
+        onward = [k for k in nodes[u]["edges"] if k != incoming]
+        if len(onward) != 1:
+            return ids
+        incoming = onward[0]
+        e = edges[incoming]
+        if e["kind"] != "trace":
+            return ids
+        v = e["b"] if e["a"] == u else e["a"]
+        a, b = (tuple(nodes[n]["at_mm"]) for n in (u, v))
+        if a not in records[e["object_id"]]:
+            return ids
+        if not remaining:
+            return tips if not pad.geom.covers(sh.Point(b)) else ids
+        if b not in records[e["object_id"]] or not pad.geom.covers(sh.LineString([a, b])):
+            return ids
+        u = v
+    return ids
+
+
+def _local_contacts(records, radii, nodes, edges, events, holes, taps):
+    """Resolve only redundant contacts along a short, unbranched centreline.
+
+    Walk exact CAD endpoints, after all intersections and land taps have split
+    the graph. No new connectivity, length or trace area is introduced.
+    """
+    index = {(n["layer"], tuple(n["at_mm"])): n for n in nodes.values()}
+    land_nodes = {u for levels in taps.values() for u in levels.values()}
+
+    def follows(lid, start, first, target, reach):
+        # First edge points towards the contact for a line, away for a via.
+        here = start
+        previous = first
+        prior = None
+        initial = None
+        if first is not None:
+            a, b = records[first]
+            if start not in (a, b):
+                return False
+            prior = initial = (b if a == start else a, start)
+        seen = set()
+        while reach >= 0 and here not in seen:
+            seen.add(here)
+            n = index.get((lid, here))
+            if not n or (previous is not None and n["id"] in land_nodes):
+                return False
+            arms = [edges[key] for key in n["edges"] if edges[key]["kind"] != "via"]
+            if len(arms) != (1 if previous is None else 2) or any(e["kind"] != "trace" for e in arms):
+                return False
+            choices = [e for e in arms if e["object_id"] != previous]
+            if len(choices) != 1:
+                return False
+            edge = choices[0]
+            uid = edge["object_id"]
+            a, b = records[uid]
+            if here not in (a, b) or radii[uid] != radii[target]:
+                return False
+            end = b if here == a else a
+            if prior and (not _forward(*prior, here, end) or not _forward(*initial, here, end)):
+                return False
+            if uid == target:
+                # Require the nearest contact at the two actual endpoints.
+                # In particular a folded chain can also approach mid-record.
+                source = sh.Point(start) if first is None else sh.LineString(records[first])
+                return dist(start, here) <= source.distance(sh.LineString(records[target])) + 1e-9
+            # A split midway along this record can be an actual T connection.
+            other = edge["b"] if edge["a"] == n["id"] else edge["a"]
+            if tuple(nodes[other]["at_mm"]) != end or end == here:
+                return False
+            reach -= dist(here, end)
+            prior = (here, end)
+            initial = initial or prior
+            previous, here = uid, end
+        return False
+
+    for key, marker in list(events.items()):
+        reason, uid, other, lid = key
+        if reason == "side_contact" and radii[uid] == radii[other]:
+            start = tuple(marker["at_mm"])
+            if follows(lid, start, uid, other, radii[uid] + radii[other] + 1e-9):
+                del events[key]
+        elif reason == "off_centre_contact" and uid in holes and lid in taps[uid]:
+            hole = holes[uid]
+            if follows(lid, tuple(hole.xy), None, other, hole.land_mm / 2 + radii[other] + 1e-9):
+                del events[key]
+
+
 def topology(routing, net, *, prefix=""):
     objects = routing.by_net.get(net, [])
     lines = sorted(((lid, f) for lid, f in objects if f.kind == "LINE"), key=lambda pair: pair[1].uid)
@@ -263,16 +365,21 @@ def topology(routing, net, *, prefix=""):
         for la, lb in pairwise(layers):
             edge("via", taps[uid][la], taps[uid][lb], uid, z[lb] - z[la])
 
+    records = {f.uid: tuple(f.support.coords) for _, f in lines}
+    radii = {f.uid: f.radius for _, f in lines}
     pads = []
     for uid, layers in sorted(pad_layers.items()):
         f = routing.layout.pads[uid]
         center = list(f.geom.centroid.coords[0])
         ids = sorted(pad_nodes[uid])
+        if uid not in routing.layout.holes:
+            ids = _terminal_tap(f, ids, nodes, edges, records)
         if len(ids) != 1:
             issue("unconnected_pad" if not ids else "ambiguous_pad_tap", layers[0], center, uid)
         for u in ids:
             nodes[u]["pads"].append(uid)
         pads.append({"id": uid, "layers": layers, "at_mm": center, "nodes": ids})
+    _local_contacts(records, radii, nodes, edges, events, routing.layout.holes, taps)
     parts = _components(nodes, edges)
     if len(groups) > 1:
         issue("disconnected_route", first[0], first[1].support.coords[0], first[1].uid)

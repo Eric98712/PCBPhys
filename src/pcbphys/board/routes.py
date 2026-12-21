@@ -195,9 +195,9 @@ def _geometry(s, req, series=None):
     if s.is_kicad:
         s.layout.require({*nets, req.reference_net})
     graph = joined_topology(s, series) if series else topology(s, req.net)
-    vias = transitions(s, req)
+    vias = transitions(s, req, graph)
     if series:
-        vias.extend(transitions(s, req.model_copy(update={"net": nets[1]})))
+        vias.extend(transitions(s, req.model_copy(update={"net": nets[1]}), graph))
         for via in vias:
             via["net"] = s.layout.holes[via["id"]].net
     return graph, vias, window_plan(s, req, graph)

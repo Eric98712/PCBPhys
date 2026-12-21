@@ -1,4 +1,4 @@
-"""Controlled tessellation of modern KiCad three-point arcs and board profiles (mm)."""
+"""Controlled tessellation of KiCad circular arcs and board profiles (mm)."""
 
 from __future__ import annotations
 
@@ -35,9 +35,30 @@ def _samples(origin, radius, first, last, sweep):
     return points
 
 
+def _arc_points(item):
+    start, end = k._xy(item, "start"), k._xy(item, "end")
+    if not k._children(item, "angle"):
+        return start, k._xy(item, "mid"), end
+    if str(item[0]) not in ("gr_arc", "fp_arc") or k._children(item, "mid"):
+        raise ValueError("Conflicting or unsupported KiCad arc encoding")
+    # Legacy drawing arcs store the centre in start and the first point in end.
+    # Board +Y is down, so a positive sweep is clockwise on the drawing.
+    angle = k._number(k._one(item, "angle"))
+    if not 0 < abs(angle) < 360:
+        raise ValueError("Invalid legacy drawing arc sweep")
+    x, y = start
+    dx, dy = end[0] - x, end[1] - y
+
+    def point(degrees):
+        t = math.radians(degrees)
+        return x + dx * math.cos(t) - dy * math.sin(t), y + dx * math.sin(t) + dy * math.cos(t)
+
+    return end, point(angle / 2), point(angle)
+
+
 def arc(item):
-    """Return the exact centreline length and chords through all three saved points."""
-    a, b, c = (k._xy(item, tag) for tag in ("start", "mid", "end"))
+    """Return chords through all three points and the exact centreline length."""
+    a, b, c = _arc_points(item)
     u, v = b[0] - a[0], b[1] - a[1]
     x, y = c[0] - a[0], c[1] - a[1]
     det = 2 * (u * y - x * v)

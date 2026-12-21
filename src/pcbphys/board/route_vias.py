@@ -9,7 +9,7 @@ import shapely as sh
 from .. import loops
 from ..jlceda.geometry import Exclusion
 from ..transition import _stubs
-from .route_graph import TOL
+from .route_graph import TOL, runs
 
 
 def _stubs_for(s, layers):
@@ -66,8 +66,21 @@ def _sample(s, req, lid, land, end, width):
     return probes
 
 
-def transitions(s, req):
+def transitions(s, req, graph):
     rows = []
+    # Reuse split graph boundaries. A probe may cross a same-width splice,
+    # never a tap, branch, width step, bend or the end of a real arm.
+    straight = {}
+    for run in runs(graph):
+        for near, far in (("start_mm", "end_mm"), ("end_mm", "start_mm")):
+            ids = run["line_ids"] if near == "start_mm" else run["line_ids"][::-1]
+            straight[run["layer"], tuple(run[near]), ids[0]] = run[far], ids
+    off_centre = {
+        (m["object_id"], m["layer"], m["other_id"])
+        for m in graph["issues"]
+        if m["reason"] == "off_centre_contact"
+    }
+    lines = {f.uid: f.support for _, f in s.by_net[req.net] if f.kind == "LINE"}
     ground = [
         h for h in s.layout.holes.values() if h.net == req.reference_net and h.uid not in s.layout.pads
     ]
@@ -98,19 +111,24 @@ def transitions(s, req):
                 elif f.kind == "LINE" and f.net == req.net:
                     a, b = f.support.coords
                     if min(dist(hole.xy, a), dist(hole.xy, b)) > TOL:
-                        issues.append("off_centre_contact")
+                        if (uid, layer, f.uid) in off_centre or f.support.distance(point) <= TOL:
+                            issues.append("off_centre_contact")
                         continue
-                    arms.append((layer, b if dist(a, hole.xy) <= TOL else a, 2 * f.radius, f.uid))
+                    start = a if dist(a, hole.xy) <= TOL else b
+                    end, ids = straight.get((layer, start, f.uid), (start, [f.uid]))
+                    arms.append((layer, end, 2 * f.radius, ids))
         layers = sorted({a[0] for a in arms}, key=s.order.index)
         if len(arms) != 2 or len(layers) != 2:
             issues.append("ambiguous_arms")
         probes = []
         regions = []
-        for level, end, width, trace_id in arms:
+        for level, end, width, ids in arms:
             items = _sample(s, req, level, hole, end, width)
             if not items:
                 issues.append("probe_outside_arm")
             for probe, region in items:
+                at = sh.Point(probe["at_mm"])
+                trace_id = min(ids, key=lambda key: lines[key].distance(at))
                 probes.append({**probe, "line_id": trace_id})
                 if region is None:
                     issues.append(probe["reason"])

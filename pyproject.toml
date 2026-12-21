@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pcbphys"
-version = "0.7.0"
+version = "0.9.0"
 description = "Passive PCB evaluation for DC, signal and power integrity, return paths and electrothermal analysis"
 readme = "README.md"
 license = "GPL-3.0-only"

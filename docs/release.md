@@ -1,6 +1,8 @@
 # 本地交付、复算与检查
 
-## 0.7.0 快速复算
+## 0.9.0 快速复算
+
+本地标签 `v0.9` 对应 PCBPhys 0.9.0。安装源码后，运行 `python -m pcbphys --version` 应输出 `0.9.0`。KiCad 兼容性和盲测范围见 [M12 验证报告](../OSS_COMPAT_REPORT.md)。
 
 [统一 C++17 内核](native-core.md)可从同一份源码生成静态库和共享库，支持 SI、耦合、采样、负载、眼图、稀疏直流、电源平面、热传导和瞬态计算。首次编译需要 C++17 编译器及 Eigen 3.4 头文件。可先运行 `python tools/build_core.py --fetch-eigen`，再把构建输出的完整路径作为 `--core` 参数传给下方求解入口。省略该参数可复现默认的 Python 数值路径。
 
@@ -37,14 +39,14 @@ python tools/review_demo.py --out run/review
 
 ## 安装
 
-从 GitHub 克隆的源码和 GitHub 自动生成的源码压缩包不含预编译安装包。进入项目根目录，在 Python 3.11 或更高版本的独立环境中运行 `python -m pip install .` 即可。已准备好运行依赖、希望直接使用 wheel 时，请下载[发布页](https://github.com/Eric98712/PCBPhys/releases)中名为 `PCBPhys-0.7.0.zip` 的完整包。下方示例按完整包编写，使用源码时把安装命令改为 `& $py -m pip install .`。
+从 GitHub 克隆的源码和 GitHub 自动生成的源码压缩包不含预编译安装包。下方示例从当前源码安装 0.9.0，要求 Python 3.11 或更高版本。已有本地构建的 wheel 时，可将安装命令改为 `& $py -m pip install .\dist\pcbphys-0.9.0-py3-none-any.whl`。复核旧版时可从[发布页](https://github.com/Eric98712/PCBPhys/releases)获取 `PCBPhys-0.7.0.zip`。
 
 PowerShell 从解压后的根目录执行。推荐单独的 64 位 Python 3.13 环境。wheel 内含主求解包，不含依赖、示例和外部场求解软件。首次安装依赖需要联网或使用本地缓存。
 
 ~~~powershell
 python -m venv .venv-run
 $py = ".\.venv-run\Scripts\python.exe"
-& $py -m pip install .\dist\pcbphys-0.7.0-py3-none-any.whl
+& $py -m pip install .
 & $py -m pip check
 & $py -m pcbphys --version
 & $py -m pcbphys coupling examples/coupling/partial-4.json -o run/staggered.json --touchstone run/staggered.s4p
@@ -149,11 +151,11 @@ $ki = "D:\eda\bin\kicad-cli.exe"
 ~~~powershell
 $env:SOURCE_DATE_EPOCH = "1797552000"
 & $dev -m build --wheel --no-isolation
-& $py -m pip install --force-reinstall --no-deps .\dist\pcbphys-0.7.0-py3-none-any.whl
+& $py -m pip install --force-reinstall --no-deps .\dist\pcbphys-0.9.0-py3-none-any.whl
 & $py -I -X utf8 tools/smoke.py --core $env:PCBPHYS_TEST_CORE -o artifacts/installed.json
 & $dev -m tools.release
-& $dev tools/release.py --check .\PCBPhys-0.7.0.zip
-Get-FileHash .\PCBPhys-0.7.0.zip, .\dist\pcbphys-0.7.0-py3-none-any.whl -Algorithm SHA256
+& $dev tools/release.py --check .\PCBPhys-0.9.0.zip
+Get-FileHash .\PCBPhys-0.9.0.zip, .\dist\pcbphys-0.9.0-py3-none-any.whl -Algorithm SHA256
 ~~~
 
 对下载的包，可先将 `Get-FileHash` 输出与外部 `.zip.sha256` 比较。解压后也可将上面 `--check` 的路径改成原压缩包地址，逐项核验内部 `SHA256SUMS`。校验代码只需 Python 3.11 或更高版本。哈希用于完整性检查。发布者身份需要另行独立验证。

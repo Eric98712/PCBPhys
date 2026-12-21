@@ -164,7 +164,7 @@ def review_pair(s, req):
                 )
         one = req.model_copy(update={"net": net, "nets": None, "pair": None})
         # Via coordinates belong to the snapshot and may be reused by a RouteSession.
-        vias[net] = [{**deepcopy(v), "net": net} for v in transitions(s, one)]
+        vias[net] = [{**deepcopy(v), "net": net} for v in transitions(s, one, g)]
         vertical = fsum(e["length_mm"] for e in g["edges"].values() if e["kind"] == "via")
         lengths[net] = {
             "trace_length_mm": g["trace_length_mm"],

@@ -1,47 +1,102 @@
-PCBPhys 全量测试回归报告
-2026-12-21 14:44:46 至 14:48:28（UTC+8）
-工作目录 E:\LLM4PCB\PCBPhys
-运行命令 .venv\Scripts\python.exe -m pytest -q
-使用已有 build\core\pcbphys_core.dll，禁用字节码写入和 pytest 缓存，数值库采用单线程。
+PCBPhys | M11 · Phase 2 全量回归（只读）
+2026-12-21T19:56:20.6588584+08:00 至 2026-12-21T20:00:13.4071497+08:00
+目录 E:\LLM4PCB\PCBPhys
+版本 phase2-base @ 2c6f62c4d05e11768cfda52851c2169b54929dd7（含 M7–M10），沿用当前检出。
+命令 .venv\Scripts\python.exe -m pytest -q
+环境 Python 3.13.9，pytest 9.2.0，PCBPHYS_TEST_CORE 指向已有 build\core\pcbphys_core.dll。
+数值库单线程（OMP、OpenBLAS、MKL、NumExpr、BLIS 等线程数均为 1），禁用字节码和 pytest 缓存。
 
-共 2956 项，passed 2933，failed 23，skipped 0，errors 0
-pytest 总耗时 220.57 秒（约 3 分 41 秒），退出码 1
-23 failed, 2933 passed in 220.57s (0:03:40)
+总计 3025 项 | passed 2963 | failed 62 | skipped 0 | errors 0
+pytest 总耗时 231.97 秒，退出码 1
+62 failed, 2963 passed in 231.97s (0:03:51)
 
-失败摘要
+结论：未全绿。上轮记录的 23 项全部复现，另有 39 项失败，涉及另外 6 个测试文件。
+当前工作区在测试前已有 295 个 artifacts/ 文件与 Git HEAD 不同。62 项的首个阻塞点均涉及已存证据
+和当前代码或输入的指纹校验。未看到单独的求解数值越界断言失败。前置检查会遮蔽后续断言，
+不能据此认定后续数值全部通过，也不能仅凭与上轮的差值归因于 M7–M10。
 
-1. tests/test_core_evidence.py（9 项）
-tools/core_audit.py 第 76 行比较已保存的 code_sha256 与当前 stream_code_hash() 时发现不一致。
-首项直接抛出 “Core evidence mismatch: stream code”。其余 8 个参数化用例在同一检查处提前终止，实际异常信息与各自预期不符。
+已知 23 项
+  9  test_core_evidence.py      tools/core_audit.py:76，Core evidence mismatch: stream code
+ 14  test_physics_evidence.py   tools/physics_audit.py:355，Physics evidence mismatch: sources or inputs
+两组分别有 8 和 13 个负例先触发上述检查，导致预期异常信息正则未命中。
 
-  - test_core_evidence_and_explicit_source_inventory
-  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-spectrum]
-  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-gate]
-  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-response hit]
-  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-median]
-  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-budgets]
-  - test_reject_rehashed_inconsistent_claims[field-<lambda>-field matrix]
-  - test_reject_rehashed_inconsistent_claims[loads-<lambda>-load inputs]
-  - test_reject_rehashed_inconsistent_claims[dc-<lambda>-layer reuse]
-
-2. tests/test_physics_evidence.py（14 项）
-tools/physics_audit.py 第 355 行发现已保存的 fingerprints 与当前源码或输入的指纹不一致。
-首项直接抛出 “Physics evidence mismatch: sources or inputs”。其余 13 个参数化用例在同一检查处提前终止，实际异常信息与各自预期不符。
-
-  - test_physics_inventory_and_scopes
-  - test_reject_rehashed_bad_physics[<lambda>-shared core]
-  - test_reject_rehashed_bad_physics[<lambda>-detached outputs]
-  - test_reject_rehashed_bad_physics[<lambda>-analytic peak slope]
-  - test_reject_rehashed_bad_physics[<lambda>-magnetic integral]
-  - test_reject_rehashed_bad_physics[<lambda>-magnetic matrix]
-  - test_reject_rehashed_bad_physics[<lambda>-fixed point]
-  - test_reject_rehashed_bad_physics[<lambda>-thermal parity]
-  - test_reject_rehashed_bad_physics[<lambda>-board scope]
-  - test_reject_rehashed_bad_physics[<lambda>-timings]
-  - test_reject_rehashed_bad_physics[<lambda>-ngspice transient]
-  - test_reject_rehashed_bad_physics[<lambda>-one-port fit]
-  - test_reject_rehashed_bad_physics[<lambda>-VNA split]
-  - test_reject_rehashed_bad_physics[<lambda>-winding holdout]
+其余 39 项（按测试文件汇总）
+ 23  test_loop_lab.py           tools/loop_lab.py:89–90，slot-control 预测的 code_sha256 与 loop_code_hash() 不符。
+                                  22 项 ValueError，另 1 项命令行返回 2，见 tests/test_loop_lab.py:213。
+ 11  test_lab.py                tools/lab.py:57–59，return_analog 9 项、four_wire 2 项。
+                                  重新比对 provenance，仅 code_sha256 不符。含 2 项命令行 SystemExit(2)。
+  2  test_review_demo.py        tools/review_audit.py:73，step board 重放仅 adapter_sha256 不同。
+                                  同文件第 154 行 eye backend source 检查早于预期的 netlist 错误。
+  1  test_calibration07.py      benchmarks/calibration_reference.py:27–28，windings 的 accepted/total 仍为 9/9，
+                                  code_sha256 为 2bd7dd22…，当前 _code_hash() 为 0a10c03e…。
+  1  test_eye_ngspice.py        tests/test_eye_ngspice.py:21，solver_code_sha256 为 58c62962…，当前为 39179251…。
+  1  test_stream_windows.py     benchmarks/stream_windows.py:184–190，ngspice metadata 校验失败。
+                                  复核格式、生成脚本、网表脚本和用例集合均匹配，只有 SI code_sha256 不同。
 
 只读核对
-测试前后，src/、native/ 和 tests/ 的内容哈希保持一致。artifacts/ 下 636 个文件的路径和内容哈希也一致。未重刷基准。
+运行前后按相对路径、SHA-256、修改时间逐个比对，src/ 420、native/ 75、tests/ 247、artifacts/ 636 个文件
+及现有 DLL 均一致。未重建 DLL 或重刷基准。原始日志保存在 run/oss_compat/pytest.log。
+
+失败清单（按运行顺序）
+ 1  tests/test_calibration07.py::test_independent_hardware_split_and_actual_input
+ 2  tests/test_core_evidence.py::test_core_evidence_and_explicit_source_inventory
+ 3  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[signal-<lambda>-spectrum]
+ 4  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[signal-<lambda>-gate]
+ 5  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[signal-<lambda>-response hit]
+ 6  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[signal-<lambda>-median]
+ 7  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[signal-<lambda>-budgets]
+ 8  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[field-<lambda>-field matrix]
+ 9  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[loads-<lambda>-load inputs]
+10  tests/test_core_evidence.py::test_reject_rehashed_inconsistent_claims[dc-<lambda>-layer reuse]
+11  tests/test_eye_ngspice.py::test_reference_manifest_and_scope
+12  tests/test_lab.py::test_no_leak_and_complete_round_trip[C0]
+13  tests/test_lab.py::test_no_leak_and_complete_round_trip[D0]
+14  tests/test_lab.py::test_packet_mismatch_fails[digest]
+15  tests/test_lab.py::test_packet_mismatch_fails[set]
+16  tests/test_lab.py::test_packet_mismatch_fails[foreign]
+17  tests/test_lab.py::test_packet_mismatch_fails[wiring]
+18  tests/test_lab.py::test_packet_mismatch_fails[source]
+19  tests/test_lab.py::test_packet_mismatch_fails[repeat]
+20  tests/test_lab.py::test_packet_mismatch_fails[prediction]
+21  tests/test_lab.py::test_packet_mismatch_fails[ledger]
+22  tests/test_lab.py::test_calibration_is_not_a_blind_sample
+23  tests/test_loop_lab.py::test_schema_example_and_closed_operator_view
+24  tests/test_loop_lab.py::test_frozen_synthetic_trial_and_self_contained_replay
+25  tests/test_loop_lab.py::test_swapping_capture_values_reverses_delta_without_repair
+26  tests/test_loop_lab.py::test_blanks_multi_reconnect_and_reversed_order[0.001-ok]
+27  tests/test_loop_lab.py::test_blanks_multi_reconnect_and_reversed_order[0.025-abstain]
+28  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[wrong-seal]
+29  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[changed-plan]
+30  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[bad-sheet]
+31  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[changed-ledger]
+32  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[missing]
+33  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[extra]
+34  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[offgrid]
+35  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[repeated]
+36  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[duplicate-single]
+37  tests/test_loop_lab.py::test_trial_detects_late_edits_or_wrong_material[numeric-as-measured]
+38  tests/test_loop_lab.py::test_standalone_trial_verification_rejects_changes[seal]
+39  tests/test_loop_lab.py::test_standalone_trial_verification_rejects_changes[digest]
+40  tests/test_loop_lab.py::test_standalone_trial_verification_rejects_changes[manifest.json]
+41  tests/test_loop_lab.py::test_standalone_trial_verification_rejects_changes[observation.json]
+42  tests/test_loop_lab.py::test_standalone_trial_verification_rejects_changes[summary.json]
+43  tests/test_loop_lab.py::test_standalone_trial_verification_rejects_changes[capture]
+44  tests/test_loop_lab.py::test_standalone_trial_verification_rejects_changes[plan.json]
+45  tests/test_loop_lab.py::test_cli_does_not_reuse_directory_and_refuses_abstentions
+46  tests/test_physics_evidence.py::test_physics_inventory_and_scopes
+47  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-shared core]
+48  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-detached outputs]
+49  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-analytic peak slope]
+50  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-magnetic integral]
+51  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-magnetic matrix]
+52  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-fixed point]
+53  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-thermal parity]
+54  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-board scope]
+55  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-timings]
+56  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-ngspice transient]
+57  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-one-port fit]
+58  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-VNA split]
+59  tests/test_physics_evidence.py::test_reject_rehashed_bad_physics[<lambda>-winding holdout]
+60  tests/test_review_demo.py::test_offline_report_matches_local_replay_without_native_tools
+61  tests/test_review_demo.py::test_native_eye_audit_rejects_inconsistent_circuit_and_sampling_claims
+62  tests/test_stream_windows.py::test_public_window_examples_replay_against_native_ladders

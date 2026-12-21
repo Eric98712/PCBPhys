@@ -5,6 +5,7 @@ from __future__ import annotations
 from math import dist
 
 import shapely as sh
+from shapely.affinity import rotate
 
 from .. import kicad as k
 from ..jlceda.geometry import Exclusion
@@ -33,11 +34,60 @@ def _width(item):
     return w
 
 
+def _text_box(item, origin):
+    """Local exclusion for literal KiCad stroke text. Never infer conductive glyphs."""
+    try:
+        text = item[2] if str(item[0]) == "fp_text" else item[1]
+        (effects,) = k._children(item, "effects")
+        (font,) = k._children(effects, "font")
+        if (
+            not isinstance(text, str)
+            or not text.strip()
+            or not text.isascii()
+            or not text.replace("\n", "").isprintable()
+            or any(token in text for token in ("${", "%", "{", "}"))
+            or k._children(font, "face")
+            or k._children(font, "line_spacing")
+            or len(k._field(item, "layer")) != 1
+        ):
+            return None
+        x, y, angle = k._at(item)
+        if origin is not None:
+            # Like pads, fp_text has a local anchor but a saved board angle.
+            x, y = k.shapes.pad_position(origin, (x, y, 0))
+        height, width = k._xy(font, "size")
+        if min(height, width) <= 0:
+            return None
+        pen = k._field(font, "thickness", optional=True)
+        thickness = k._number(k._one(font, "thickness")) if pen else max(height, width) / 4
+        if thickness < 0:
+            return None
+        justify = set(map(str, k._field(effects, "justify", optional=True)))
+        if justify - {"mirror", "left", "right", "top", "bottom"}:
+            return None
+    except (IndexError, TypeError, ValueError):
+        return None
+    # Allow wide glyphs, descenders, italic overhang and a full pen margin.
+    # Enclose either reading direction for mirrored/keep-upright justification.
+    lines = text.split("\n")
+    dx = 0.8 * width * max(map(len, lines))
+    dy = height * (0.8 + (len(lines) - 1))
+    if justify & {"left", "right"}:
+        dx *= 2
+    if justify & {"top", "bottom"}:
+        dy *= 2
+    if k._children(font, "italic") or any(str(t) == "italic" for t in font):
+        dx += height / 2
+    dx += thickness
+    dy += thickness
+    return rotate(sh.box(x - dx, y - dy, x + dx, y + dy), -angle, origin=(x, y)).envelope
+
+
 def _envelope(item, origin):
-    """Use a box enclosing all extrema, fill and stroke. Text may span its entire layer."""
+    """Use a box enclosing all extrema, fill and stroke."""
     kind = str(item[0]).split("_", 1)[-1]
     if kind == "text":
-        return None
+        return _text_box(item, origin)
     grow = _width(item) / 2
     if kind == "poly":
         points = k._points(item)

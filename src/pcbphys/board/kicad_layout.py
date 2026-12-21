@@ -16,6 +16,10 @@ from . import kicad_obstacles as obstacles
 from .kicad_curves import JOIN_MM, SAG_MM, arc, contours, edge
 from .kicad_lands import identifier, lands, net_of, via
 
+# Saved pour contours can graze a rule edge after integer grid conversion.
+# This allowance never moves copper or changes track, pad or via clearances.
+_POUR_EDGE_MM = 0.001
+
 
 def _user_layer(row):
     if (
@@ -266,6 +270,8 @@ class KiLayout(Layout):
         self.aliases, self.blockers = defaultdict(list), {}
         self.fp_pads = defaultdict(list)
         self.keepouts, self.apertures = [], []
+        self.geometry_notes = []
+        self.tracks = set()
         self.maskless, self.ids = set(), set()
         self.arc_widths = {}
         self.drill_cuts = []
@@ -304,10 +310,6 @@ class KiLayout(Layout):
         self.ties = []
         obstacles.net_ties(self, root)
 
-    @cached_property
-    def tracks(self):
-        return {f.uid for fs in self.layers.values() for f in fs if f.kind in ("LINE", "ARC")}
-
     def add(self, f, levels):
         if not f.uid or f.uid in self.ids:
             raise Exclusion("duplicate_copper_id", "Nonunique conductor ID", uid=f.uid)
@@ -328,9 +330,42 @@ class KiLayout(Layout):
             "bounds_mm": list(shape.bounds),
         }
 
+    def _degenerate(self, uid, lid, net, start, end, radius):
+        # Check the entire round cap, not just its centre. Use the saved land
+        # before drilling: a coincident drill removes the same metal in both.
+        p = sh.Point(start)
+        if net and radius > 0 and start == end:
+            for f in self.layers[lid]:
+                if f.kind not in ("PAD", "VIA") or f.net != net:
+                    continue
+                if (f.radius >= radius and f.support.distance(p) <= f.radius - radius) or (
+                    f.geom.covers(p) and f.geom.boundary.distance(p) >= radius
+                ):
+                    if uid in self.ids:
+                        raise Exclusion("duplicate_copper_id", "Nonunique conductor ID", uid=uid)
+                    self.ids.add(uid)
+                    self.geometry_notes.append(
+                        {
+                            "reason": "redundant_track",
+                            "object_id": uid,
+                            "layer": lid,
+                            "at_mm": list(start),
+                            "net": net,
+                            "land_id": f.uid,
+                        }
+                    )
+                    return
+        # No positive connectivity evidence. Keep a conservative local support
+        # for other nets and require review on the owning net.
+        x, y, u, v = sh.MultiPoint([start, end]).bounds
+        margin = max(abs(radius), 1e-6)
+        box = sh.box(x - margin, y - margin, u + margin, v + margin)
+        self.block(uid, [lid], net, box, "invalid_track", list(start))
+
     def trace(self, item, i, curved):
         (lid,) = k._copper_layers(item, self.order)
         uid = identifier(item, f"A{i}" if curved else f"L{i}")
+        self.tracks.add(uid)
         net = net_of(self.table, item)
         radius = k._number(k._one(item, "width")) / 2
         try:
@@ -338,9 +373,15 @@ class KiLayout(Layout):
                 line, self.arcs[uid] = arc(item)
                 self.arc_widths[uid] = 2 * radius
             else:
-                line = sh.LineString([k._xy(item, tag) for tag in ("start", "end")])
+                start, end = (k._xy(item, tag) for tag in ("start", "end"))
+                if start == end or radius <= 0:
+                    self._degenerate(uid, lid, net, start, end, radius)
+                    return
+                line = sh.LineString([start, end])
             if not line.length or not line.is_simple or radius <= 0:
                 raise ValueError("Nonpositive or ambiguous track")
+        except Exclusion:
+            raise
         except ValueError as exc:
             raise Exclusion(
                 "invalid_track", str(exc), uid=uid, layer=lid, at=list(k._xy(item, "start"))
@@ -455,14 +496,39 @@ class KiLayout(Layout):
                     spot = sh.shortest_line(self.outline.boundary, f.support).coords[0]
                     self.problems[f.net].append(("board_edge", f.uid, lid, list(spot)))
         for uid, levels, design, ban in self.keepouts:
+            interior = design.buffer(-_POUR_EDGE_MM) if "copperpour" in ban else None
             for lid in levels:
                 for f in self.nearby(lid, design):
-                    if rules.get(f.kind) in ban and (
-                        f.geom.intersection(design).area > 1e-14
-                        or (f.radius and f.support.distance(design) < f.radius)
+                    if rules.get(f.kind) not in ban:
+                        continue
+                    overlap = f.geom.intersection(design)
+                    if not overlap.area and not (f.radius and f.support.distance(design) < f.radius):
+                        continue
+                    spot = list(
+                        overlap.representative_point().coords[0]
+                        if overlap.area
+                        else sh.shortest_line(design, f.support).coords[0]
+                    )
+                    if (
+                        f.kind == "FILL"
+                        and not interior.is_empty
+                        and not design.covers(f.geom)
+                        and not f.geom.intersection(interior).area
                     ):
-                        spot = sh.shortest_line(design, f.geom).coords[0]
-                        self.problems[f.net].append(("keepout_conflict", uid, lid, list(spot)))
+                        self.geometry_notes.append(
+                            {
+                                "reason": "keepout_boundary",
+                                "object_id": uid,
+                                "layer": lid,
+                                "at_mm": spot,
+                                "net": f.net,
+                                "fill_id": f.uid,
+                                "tolerance_mm": _POUR_EDGE_MM,
+                                "overlap_mm2": overlap.area,
+                            }
+                        )
+                        continue
+                    self.problems[f.net].append(("keepout_conflict", uid, lid, spot))
 
     def require(self, nets):
         for net in sorted(nets):
@@ -524,6 +590,7 @@ class KiLayout(Layout):
             "profile_joins": self.joins,
             "cutouts": len(self.outline.interiors),
             "keepouts": len(self.keepouts),
+            "geometry_notes": self.geometry_notes,
             "saved_fills": sum(f.kind == "FILL" for items in self.layers.values() for f in items),
             "bounded_obstacles": list(self.blockers.values()),
             "net_ties": self.ties,

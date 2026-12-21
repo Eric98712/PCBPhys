@@ -70,7 +70,15 @@ def _select(board, job):
 
     # Only the centreline slicer sees this subset. All obstruction and return
     # checks below use the complete unfiltered physical inventory.
-    lines = [board[0], *(s for s in k._children(board, "segment") if net_of(layout.table, s) in nets)]
+    # require() above already rejected every unconfirmed degenerate on these nets.
+    lines = [
+        board[0],
+        *(
+            s
+            for s in k._children(board, "segment")
+            if net_of(layout.table, s) in nets and k._xy(s, "start") != k._xy(s, "end")
+        ),
+    ]
     model = SimpleNamespace(nets=layout.table, layers=layout.order)
     layer = _resolve_layer(lines, model, kicad)
     field = _build_stack(job, routing.stack, routing.order.index(layer))
