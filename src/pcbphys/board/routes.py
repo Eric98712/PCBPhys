@@ -209,6 +209,9 @@ def route(s, req, code, session=None, *, components=()):
     if req.nets:
         data, markers, checks, usable = review_pair(s, req)
         complete = all(m["kind"] == "route_skew" and m["reason"] == "skew_exceeded" for m in markers)
+        if req.circuit:
+            # Local coverage markers remain useful even when all lengths are modelled.
+            complete = usable = data["circuit"]["status"] == "ok"
         return _report(s, req, code, data, markers, complete, usable, checks)
     series = select_series(s, req, components)
     graph, vias, plan = (

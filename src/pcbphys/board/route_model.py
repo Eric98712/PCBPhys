@@ -79,7 +79,7 @@ def _restore(plane, lands, small_mm):
     return sh.union_all([plane, *patches])
 
 
-def _corridor(s, req, graph, run, small_mm):
+def _corridor(s, req, graph, run, small_mm, *, paired_launches=None):
     """Check the whole path again, allowing local junctions but never bridging a skipped span."""
     lid = run["layer"]
     width = run["width_mm"]
@@ -88,6 +88,13 @@ def _corridor(s, req, graph, run, small_mm):
     corridor = axis.buffer(_clearance(radius), quad_segs=32)
     connected = _endpoints(graph, run)
     lands = [s.layout.holes[k] for k in connected if k in s.layout.holes]
+    launch_ids = set()
+    if paired_launches:
+        # Both screened antipads belong to this launch. Keep all other gaps intact.
+        for hole in list(lands):
+            partner, returns = paired_launches[hole.uid]
+            lands.append(s.layout.holes[partner])
+            launch_ids.update((partner, *returns))
     if not s.layout.outline.covers(corridor):
         raise Exclusion(
             "board_edge", "Circuit corridor leaves the outline", layer=lid, at=run["start_mm"]
@@ -129,6 +136,14 @@ def _corridor(s, req, graph, run, small_mm):
                 continue
             if layer == lid and f.uid in run["line_ids"]:
                 continue
+            if f.uid in launch_ids or (
+                paired_launches is not None
+                and layer == lid
+                and f.net in req.nets
+                and f.net != run["net"]
+                and f.kind in ("LINE", "PAD")
+            ):
+                continue
             spot = sh.shortest_line(f.support, axis).coords[-1]
             if f.uid not in connected or (layer != lid and f.uid not in s.layout.holes):
                 raise Exclusion(
@@ -151,6 +166,35 @@ def _corridor(s, req, graph, run, small_mm):
                                 at=origin,
                             )
     return axis
+
+
+def _size_limit(s, req):
+    er = [p["er"] for gap in s.stack["gaps"] for p in gap["plies"]]
+    if None in er:
+        raise Exclusion("missing_permittivity", "The circuit size screen needs the dielectric stack")
+    return 0.05 * c * 1e3 / (req.sweep.stop_hz * sqrt(max(er)))
+
+
+def _pad_nodes(s, graph, pads, small_mm):
+    nodes = graph["nodes"]
+    for p in pads.values():
+        if len(p["nodes"]) != 1 or dist(p["at_mm"], nodes[p["nodes"][0]]["at_mm"]) > TOL:
+            raise Exclusion(
+                "off_centre_pad",
+                "An ideal pad requires a single centred tap",
+                uid=p["id"],
+                at=p["at_mm"],
+            )
+        box = s.layout.pads[p["id"]].geom.bounds
+        size = max(box[2] - box[0], box[3] - box[1])
+        if size > small_mm:
+            raise Exclusion(
+                "electrically_large_pad", "Point-pad size screen failed", uid=p["id"], at=p["at_mm"]
+            )
+    at = {k: p["nodes"][0] for k, p in pads.items()}
+    if len(set(at.values())) != len(at):
+        raise Exclusion("ambiguous_ports", "Two pads select the same network node")
+    return at
 
 
 def build(s, req, graph, traces, vias):
@@ -177,10 +221,7 @@ def build(s, req, graph, traces, vias):
     edge_count = len(traces) + len(vias) + int(bool(series))
     if edge_count > 128 or edge_count * req.sweep.points > 262144:
         raise Exclusion("circuit_budget", "Reduce the number of edges or frequency points")
-    er = [p["er"] for gap in s.stack["gaps"] for p in gap["plies"]]
-    if None in er:
-        raise Exclusion("missing_permittivity", "The circuit size screen needs the dielectric stack")
-    small_mm = 0.05 * c * 1e3 / (req.sweep.stop_hz * sqrt(max(er)))
+    small_mm = _size_limit(s, req)
     via_models = {}
     for v in vias:
         if v["reasons"]:
@@ -214,23 +255,7 @@ def build(s, req, graph, traces, vias):
             raise Exclusion(
                 "unknown_termination", "Unlabelled open end", layer=n["layer"], at=n["at_mm"]
             )
-    for p in pads.values():
-        if len(p["nodes"]) != 1 or dist(p["at_mm"], nodes[p["nodes"][0]]["at_mm"]) > TOL:
-            raise Exclusion(
-                "off_centre_pad",
-                "An ideal pad requires a single centred tap",
-                uid=p["id"],
-                at=p["at_mm"],
-            )
-        box = s.layout.pads[p["id"]].geom.bounds
-        size = max(box[2] - box[0], box[3] - box[1])
-        if size > small_mm:
-            raise Exclusion(
-                "electrically_large_pad", "Point-pad size screen failed", uid=p["id"], at=p["at_mm"]
-            )
-    at = {k: p["nodes"][0] for k, p in pads.items()}
-    if len(set(at.values())) != len(at):
-        raise Exclusion("ambiguous_ports", "Two pads select the same network node")
+    at = _pad_nodes(s, graph, pads, small_mm)
     models = {}
     links = {}
     for run in traces:

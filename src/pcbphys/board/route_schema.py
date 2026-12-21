@@ -54,6 +54,28 @@ class RouteCircuit(Spec):
         return self
 
 
+class PairCircuit(Spec):
+    """A point-to-point differential channel with automatic paired via estimates."""
+
+    model: Literal["differential_pair"] = "differential_pair"
+    ports: list[Name] = Field(
+        min_length=4,
+        max_length=4,
+        json_schema_extra={"uniqueItems": True},
+        description="Physical SMD pad IDs in P_near, N_near, P_far, N_far order",
+    )
+    auto_via_model: bool = True
+    auto_via_plating_um: float = Field(default=20.0, gt=0, le=300)
+    auto_via_max_return_mm: float = Field(default=5.0, gt=0, le=5)
+    source: Name = "Ideal pad centres and bends, symmetric quasi-static via pairs"
+
+    @model_validator(mode="after")
+    def terminals(self) -> Self:
+        if len(set(self.ports)) != 4:
+            raise ValueError("Four distinct differential channel ports are required")
+        return self
+
+
 class BarrelProbe(Spec):
     """Select a vertical interval. The solver must find all direct returns there."""
 
@@ -94,6 +116,7 @@ class RouteRequest(Spec):
                         "net": {"type": "string"},
                         "nets": {"type": "null"},
                         "pair": {"type": "null"},
+                        "circuit": {"properties": {"ports": {"maxItems": 2}}},
                     },
                 },
                 {
@@ -101,7 +124,7 @@ class RouteRequest(Spec):
                     "properties": {
                         "nets": {"type": "array", "uniqueItems": True},
                         "net": {"type": "null"},
-                        "circuit": {"type": "null"},
+                        "circuit": {"properties": {"ports": {"minItems": 4}}},
                         "barrels": {"maxItems": 0},
                         "crosstalk": {"type": "null"},
                     },
@@ -135,7 +158,7 @@ class RouteRequest(Spec):
     )
     settings: Settings = Field(default_factory=Settings)
     barrels: list[BarrelProbe] = Field(default_factory=list, max_length=16)
-    circuit: RouteCircuit | None = None
+    circuit: RouteCircuit | PairCircuit | None = None
 
     @model_serializer(mode="wrap")
     def _serialize_route(self, wrap):
@@ -151,12 +174,12 @@ class RouteRequest(Spec):
         if (self.net is None) == (self.nets is None):
             raise ValueError("Choose either net or the two differential nets")
         if self.nets:
-            if self.circuit or self.barrels or self.crosstalk:
-                raise ValueError("Circuit, barrel and crosstalk requests require a single net")
+            if isinstance(self.circuit, RouteCircuit) or self.barrels or self.crosstalk:
+                raise ValueError("Two-port circuits, barrels and crosstalk require a single net")
             if self.pair is None:
                 self.pair = PairSettings()
-        elif self.pair:
-            raise ValueError("Pair settings require two nets")
+        elif self.pair or isinstance(self.circuit, PairCircuit):
+            raise ValueError("Pair settings and four-port circuits require two nets")
         if self.crosstalk and not isinstance(self.loss, Lossless):
             raise ValueError("Local four-port crosstalk requires lossless lines")
         signals = self.nets or [self.net]

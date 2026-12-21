@@ -48,6 +48,7 @@ REASONS = {
     "unpaired_via": "附近没有相同换层的配对孔",
     "ambiguous_via_pair": "过孔配对不唯一",
     "asymmetric_via_pair": "配对孔的孔径或盘径不一致",
+    "pair_direction": "两线的端口方向或耦合区段顺序不一致",
     "distant_return_via": "直连回流孔超出指定距离",
     "flight_unavailable": "缺少可靠的时延估算",
     "skew_exceeded": "对内失配超限",
@@ -413,6 +414,33 @@ def _optional(value, unit):
     return "—" if value is None else f"{value:.3f} {unit}"
 
 
+def _pair_circuit_reason(reasons):
+    if reasons == ["asymmetric_via_pair"]:
+        return "配对孔或其回流路径不对称"
+    if reasons == ["outside_auto_via_band"]:
+        return "差分过孔对要求扫频上限低于 1 GHz"
+    return _reason(reasons)
+
+
+def _pair_circuit(c):
+    if not c:
+        return ""
+    if c["status"] != "ok":
+        detail = _pair_circuit_reason(c["quality"]["reasons"])
+        return f'<p class="notice">未生成差分四端口响应。{detail}</p>'
+    metrics = c["metrics"]
+    near_p, near_n, far_p, far_n = map(_e, c["port_order"])
+    via = "换层采用低于 1 GHz 的对称 π 型估算，忽略孔间互耦。" if c["provenance"]["via_models"] else ""
+    return (
+        f"<h4>端到端差分四端口　({near_p}, {near_n}) → ({far_p}, {far_n})</h4>"
+        f"<p>最大差模插损 <b>{metrics['max_sdd21_loss_db']:.5g} dB</b>　"
+        f"最大 |Sdd11| <b>{metrics['max_sdd11_abs']:.5g}</b>　"
+        f"最大 |Scd21| <b>{metrics['max_scd21_abs']:.5g}</b></p>"
+        f'<p class="muted">每端口 {c["reference_ohm"]:g} Ω。只在有效平行区段计入耦合，'
+        f"其余走线按各自长度级联。焊盘和拐角理想化。{via}</p>"
+    )
+
+
 def _pair_card(r, board, markers):
     s = r["summary"]
     legs = "".join(
@@ -444,9 +472,10 @@ def _pair_card(r, board, markers):
         layer = _e(m.get("layer") or "—")
         if "reference_layer" in m:
             layer += " → " + _e(m["reference_layer"])
+        describe = _pair_circuit_reason if m["kind"] == "route_circuit" else _reason
         issues.append(
             f"<tr><td>{_e(m.get('net', s['net']))} · {layer}</td><td>{location}</td>"
-            f"<td>{_reason(m.get('reasons') or [m['reason']])}</td></tr>"
+            f"<td>{describe(m.get('reasons') or [m['reason']])}</td></tr>"
         )
     return f"""
 <div class="route-grid">{_draw(r, board)}<div><h4>差分对　{_e(s["net"])}</h4>
@@ -454,7 +483,7 @@ def _pair_card(r, board, markers):
 <p>对内失配　<b>{_optional(s["skew_mm"], "mm")}　{_optional(s["skew_ps"], "ps")}</b>　{checks}</p>
 <p>耦合长度 {s["coupled_length_mm"]:.3f} mm　·　两线平面总长覆盖率 {s["coverage_fraction"]:.2%}</p>
 <p class="muted">耦合区段按奇模估算，其他走线用理想连续参考下的单线截面，孔筒仅计接入层之间的介质传播。未计入弯角、残桩和缺口的附加时延。路径不唯一时仅汇总铜长。</p></div></div>
-<div class="overflow"><table><tr><th>区段 · 层</th><th>两线端点 mm</th><th>长度 mm</th><th>净距 mm</th><th>差分阻抗 Ω</th><th>奇模时延 ps</th></tr>{rows}</table></div>
+{_pair_circuit(r.get("circuit"))}<div class="overflow"><table><tr><th>区段 · 层</th><th>两线端点 mm</th><th>长度 mm</th><th>净距 mm</th><th>差分阻抗 Ω</th><th>奇模时延 ps</th></tr>{rows}</table></div>
 {vias}{_via_rows(r)}
 <details><summary>未耦合、受阻区段和检查标记（{len(issues)}）</summary>
 <div class="overflow"><table><tr><th>网络 · 层</th><th>位置 mm</th><th>原因</th></tr>{"".join(issues)}</table></div></details>"""

@@ -12,6 +12,7 @@ from scipy.constants import c
 from .. import si
 from .analysis import _limit
 from .route_graph import runs, topology
+from .route_pair_network import solve_pair_circuit
 from .route_parallel import _axis, parallel_windows
 from .route_reference import _projection, _range, _subtract
 from .route_vias import transitions
@@ -289,4 +290,27 @@ def review_pair(s, req):
             "Lengths on ambiguous paths are copper inventories only. No end-to-end SI or compliance verdict.",
         ],
     }
+    if req.circuit:
+        circuit = data["circuit"] = solve_pair_circuit(s, req, data)
+        summary.update(
+            circuit_status=circuit["status"],
+            conditional_metrics=circuit["metrics"],
+            whole_route_si_evaluated=circuit["status"] == "ok",
+        )
+        data["limitations"] = [
+            "Coverage counts screened parallel windows only. Isolated segments also enter the cascade.",
+            data["limitations"][1],
+            *circuit["assumptions"],
+        ]
+        if circuit["status"] != "ok":
+            markers.insert(
+                0,
+                {
+                    **(circuit.get("marker") or {}),
+                    "kind": "route_circuit",
+                    "net": summary["net"],
+                    "reason": circuit["quality"]["reasons"][0],
+                    "reasons": circuit["quality"]["reasons"],
+                },
+            )
     return data, markers, checks, simple
