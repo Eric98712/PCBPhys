@@ -26,7 +26,7 @@ class Request(Spec):
 def code_hash():
     from .common import sources
 
-    return sources(*FAMILIES, "jlceda", "si", "pdn", "eye", "s4p", "review")
+    return sources(*FAMILIES, "jlceda", "si", "pdn", "eye", "s4p", "review", "loops")
 
 
 def _inside(root, base, name, suffixes):
@@ -43,6 +43,20 @@ def _inside(root, base, name, suffixes):
     if not path.is_relative_to(root) or path.suffix.lower() not in suffixes or not path.is_file():
         raise ValueError("Missing or disallowed file under the host root")
     return path
+
+
+def _sheet_summary(item):
+    mapping = item["mapping"]
+    out = {k: mapping[k] for k in ("mesh_attempts", "mesh_budget") if k in mapping}
+    if item["kind"] == "dc" and item["status"] == "ok":
+        raw = item["result"]
+        out["dc"] = {
+            "ports": raw["ports"],
+            "z_ohm": raw["z_ohm"],
+            "mesh_change_ohm": raw["mesh_delta"]["z_ohm"],
+            "terminals": mapping["terminals"],
+        }
+    return out
 
 
 def _summary(kind, report):
@@ -66,8 +80,33 @@ def _summary(kind, report):
         out.update(
             board_sha256=report["board"]["board_sha256"],
             critical_nets=report["critical_nets"],
+            **(
+                {"geometry": report["discovery"]["geometry"]}
+                if report["discovery"].get("geometry")
+                else {}
+            ),
             analyses={
-                k: {name: v[name] for name in ("status", "verdict", "reasons", "checks")}
+                k: {
+                    **{name: v[name] for name in ("status", "verdict", "reasons", "checks")},
+                    **_sheet_summary(v),
+                    **(
+                        {"route": v["mapping"]["route_summary"]}
+                        if "route_summary" in v["mapping"]
+                        else {}
+                    ),
+                    **(
+                        {"magnetic": v["mapping"]["magnetic_summary"]}
+                        if "magnetic_summary" in v["mapping"]
+                        else {}
+                    ),
+                    **(
+                        {"magnetic_diagnostics": v["result"]["quality"]["worst"]}
+                        if v["kind"] == "magnetic"
+                        and v["status"] == "abstain"
+                        and (v["result"] or {}).get("quality", {}).get("worst")
+                        else {}
+                    ),
+                }
                 for k, v in report["analyses"].items()
             },
         )
@@ -101,7 +140,7 @@ def _summary(kind, report):
     return out
 
 
-def evaluate(request, *, root="."):
+def evaluate(request, *, root=".", route_session=None):
     """Each row is independent. The host alone controls the root and numerical backend."""
     req = Request.model_validate(request.model_dump() if isinstance(request, Request) else request)
     root = Path(root).resolve(strict=True)
@@ -129,7 +168,10 @@ def evaluate(request, *, root="."):
         job = module.ThermalTask.model_validate(task)
         if job.electrical and job.electrical.job.kicad:
             _inside(root, base, job.electrical.job.kicad.path, {".kicad_pcb"})
-    report = module.solve(task, base_dir=base)
+    if route_session is not None and kind == "board":
+        report = route_session.solve(task, base_dir=base)
+    else:
+        report = module.solve(task, base_dir=base)
     response = {
         "format": "pcbphys.physics.response/1",
         "id": req.id,

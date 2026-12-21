@@ -201,11 +201,16 @@ public:
 // Extract the constrained, grounded matrix in a single ordered pass.
 // One sparse factorization serves all independent unit-current drives.
 class Factor {
-    Eigen::SimplicialLDLT<Sparse> solver_;
+    // Eigen 3.4 AMD accumulates many neighboring vertex IDs in a StorageIndex
+    // before taking the bucket modulus. A large via/contact mesh can overflow
+    // 32 bits here even when every individual index and nnz count fits.
+    // Keep the assembly compact, but widen ordering and factorization.
+    using Matrix = Eigen::SparseMatrix<double, Eigen::ColMajor, int64_t>;
+    Eigen::SimplicialLDLT<Matrix> solver_;
 public:
     Factor(const Laplacian &g, const std::vector<int> &free, int unknowns) {
         require(unknowns > 0, PCBPHYS_DC_NUMERICAL);
-        Sparse a(unknowns, unknowns);
+        Matrix a(unknowns, unknowns);
         a.reserve(g.lower.nonZeros() + unknowns);
         for (int j = 0; j < g.lower.outerSize(); ++j) {
             const int col = free[j];

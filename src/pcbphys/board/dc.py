@@ -1,203 +1,286 @@
-"""Read explicit EasyEDA copper, then use the same 2.5D sheet solver as KiCad."""
+"""Bind physical terminals to selected copper nets on one immutable board snapshot."""
 
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import replace
 
 import shapely as sh
 
-from ..evaluate import solve as solve_dc
-from ..jlceda.geometry import Exclusion, pad_info, polygon, screen_board, stack
-from ..jlceda.reader import COPPER, layer_no, mm, number
+from ..evaluate import _solve_prepared
+from ..geometry import prepare
+from ..jlceda.geometry import Exclusion, stack
 from ..schema import Job
+from .mesh_policy import run_mesh
 
 
-def _shape(kind, uid, row):
-    lid = layer_no(row.get("layerId"))
-    if row.get("partitionId") or lid in (11, 12):
-        raise Exclusion("unsupported_layer", f"Ambiguous {kind} layer or partition", uid=uid, layer=lid)
-    if lid not in COPPER:
-        return None
-    if kind == "PAD":
-        if lid not in (1, 2):
-            raise Exclusion("unsupported_pad", "Expected top or bottom copper pad", uid=uid, layer=lid)
-        (x, y), (w, h) = pad_info(uid, row)
-        return sh.box(
-            round(x - w / 2, 12), round(y - h / 2, 12), round(x + w / 2, 12), round(y + h / 2, 12)
+def _via(hole, req, layers):
+    if req.hole_diameter != "finished_inside":
+        raise Exclusion(
+            "unknown_hole_diameter",
+            "Confirm hole_diameter=finished_inside for vias and plated pads, not tool diameter.",
+            uid=hole.uid,
+            at=hole.xy,
         )
-    if kind == "LINE":
-        start = [mm(row.get(k)) for k in ("startX", "startY")]
-        end = [mm(row.get(k)) for k in ("endX", "endY")]
-        width = mm(row.get("width"))
-        if start == end or width <= 0:
-            raise Exclusion(
-                "invalid_line", "Nonpositive trace length or width", at=start, uid=uid, layer=lid
-            )
-        return sh.LineString([start, end]).buffer(width / 2, quad_segs=16)
+    if req.plating_um is None or hole.drill_mm + 2e-3 * req.plating_um >= hole.land_mm:
+        raise Exclusion(
+            "missing_or_invalid_plating",
+            "Supply plating_um compatible with the annular land",
+            uid=hole.uid,
+            at=hole.xy,
+        )
+    return {
+        "id": hole.uid,
+        "net": hole.net,
+        "at_mm": hole.xy,
+        "drill_mm": hole.drill_mm,
+        "plating_um": req.plating_um,
+        "layers": [layers[0]["id"], layers[-1]["id"]],
+        "model": req.via_model,
+    }
+
+
+def _clean(part, lid, net):
+    """Coalesce sub-nanometre adjacent vertices created by a round cap overlay."""
+    tol = 5e-7  # mm, at most 0.5 nm
+    clean = sh.remove_repeated_points(part, tolerance=tol)
+    if sh.get_num_coordinates(clean) == sh.get_num_coordinates(part):
+        return part, 0
     if (
-        kind != "FILL"
-        or row.get("fillStyle") != "SOLID"
-        or number(row.get("width"), "fill stroke") != 0
-        or row.get("isBridgingCopper")
-        or row.get("networkList")
-        or row.get("refs")
-        or not isinstance(row.get("path"), list)
-        or len(row["path"]) != 1
+        clean.is_empty
+        or not clean.is_valid
+        or not clean.boundary.is_simple
+        or len(clean.interiors) != len(part.interiors)
+        or abs(clean.length - part.length)
+        > 2 * tol * (sh.get_num_coordinates(part) - sh.get_num_coordinates(clean))
+        or clean.symmetric_difference(part).area > min(part.length * tol, part.area * 1e-6)
     ):
         raise Exclusion(
-            "unresolved_copper",
-            "Use explicit SOLID zero-stroke FILL. A POUR boundary is not saved copper.",
-            layer=lid,
-            uid=uid,
+            "unstable_overlay", f"{net}: coordinate cleanup could change copper topology", layer=lid
         )
-    return polygon(row["path"][0])
+    return clean, int(sh.get_num_coordinates(part) - sh.get_num_coordinates(clean))
 
 
-def _via(uid, row, req, layers, selected):
-    at = [mm(row.get(k)) for k in ("centerX", "centerY")]
-    if (
-        row.get("viaType") != "NORMAL"
-        or row.get("ruleName") != ""
-        or row.get("unusedInnerLayers")
-        or row.get("partitionId")
-        or "layerId" in row
-        or not isinstance(row.get("netName"), str)
-    ):
-        raise Exclusion(
-            "unsupported_via",
-            "Need ordinary through vias, no layer rule or hidden lands",
-            uid=uid,
-            at=at,
-        )
-    hole, land = [mm(row.get(k)) for k in ("holeDiameter", "viaDiameter")]
-    if not 0 < hole < land:
-        raise Exclusion(
-            "invalid_via", "Expected a positive finished hole and annular land", uid=uid, at=at
-        )
-    barrel = None
-    if row.get("netName") in selected:
-        if req.hole_diameter != "finished_inside":
+def _piece(lid, net, shape):
+    def ring(r):
+        return [list(p) for p in r.coords[:-1]]
+
+    return {
+        "layer": str(lid),
+        "net": net,
+        "outline_mm": ring(shape.exterior),
+        "holes_mm": [ring(r) for r in shape.interiors],
+    }
+
+
+def _terminal(t, board):
+    uid = t.pad_id
+    item = board.placement.resolve(uid)
+    pad = board.layout.pads[uid]
+    through = uid in board.layout.holes
+    lid = (t.layer or 1) if through else item["layerId"]
+    if t.layer is not None and t.layer != lid:
+        raise Exclusion("wrong_pad_layer", "Select the actual surface pad layer", layer=t.layer, uid=uid)
+    shape = pad.geom
+    radius = getattr(t, "radius_mm", None)
+    if radius is not None:
+        disk = shape.centroid.buffer(radius, quad_segs=16)
+        if (
+            disk.is_empty
+            or not shape.covers(disk)
+            or (through and radius <= board.layout.holes[uid].drill_mm / 2)
+        ):
             raise Exclusion(
-                "unknown_hole_diameter",
-                "Confirm hole_diameter=finished_inside. Tool diameter cannot substitute for the bore.",
+                "contact_outside_pad",
+                "Requested contact must fit inside the pad and include copper outside the hole",
+                layer=lid,
                 uid=uid,
-                at=at,
             )
-        if req.plating_um is None or hole + 2e-3 * req.plating_um >= land:
-            raise Exclusion(
-                "missing_or_invalid_plating",
-                "Supply measured plating_um compatible with the annular land",
-                uid=uid,
-                at=at,
-            )
-        barrel = {
-            "id": uid,
-            "net": row["netName"],
-            "at_mm": at,
-            "drill_mm": hole,
-            "plating_um": req.plating_um,
-            "layers": [layers[0]["id"], layers[-1]["id"]],
-            "model": req.via_model,
-        }
-    return sh.Point(at).buffer(land / 2, quad_segs=req.settings.via_sides // 4), barrel
-
-
-def _ring(shape):
-    return [list(p) for p in shape.exterior.coords[:-1]]
+        shape = disk
+    return _piece(lid, pad.net, shape)
 
 
 def _jlc(board, job, req):
-    # Every removed VIA is handled below, including foreign lands in the short check.
-    outline = screen_board(replace(board, atoms={k: v for k, v in board.atoms.items() if k != "VIA"}))
     layers, z = [], 0.0
     for row in stack(board, job.thickness_unit).layers:
         t = row["thickness_mm"]
         if row["copper"]:
             layers.append({"id": str(row["id"]), "z_mm": z + t / 2, "thickness_um": t * 1000})
         z += t
-    lids = [int(row["id"]) for row in layers]
-    selected = set()
-    for term in [*req.contacts, *req.probes]:
-        pad = board.atoms.get("PAD", {}).get(term.pad_id)
-        if not pad or not isinstance(pad.get("netName"), str) or not pad["netName"].strip():
-            raise Exclusion("missing_pad", "Select a named PCB-level surface PAD", uid=term.pad_id)
-        selected.add(pad["netName"])
-    shapes, pads, copper_ids, vias = defaultdict(list), {}, defaultdict(list), []
-    copper = []
+    layout = board.layout
+    pads = {t.id: _terminal(t, board) for t in (*req.contacts, *req.probes)}
+    selected = {item["net"] for item in pads.values()}
+    copper, copper_ids, removed = _copper(layout, selected)
+    vias = [_via(h, req, layers) for h in layout.holes.values() if h.net in selected]
+    return _assemble(board, layers, vias, copper, copper_ids, removed, pads, selected)
 
-    def add(uid, lid, net, shape):
-        if not isinstance(net, str):
-            raise Exclusion("invalid_net", "Expected a copper net name", uid=uid, layer=lid)
-        if lid not in lids or not outline.covers(shape):
-            raise Exclusion(
-                "invalid_extent", "Copper outside stack or board outline", uid=uid, layer=lid
-            )
-        shapes[lid].append((uid, net, shape))
-        if net in selected:
-            piece = {"layer": str(lid), "net": net, "outline_mm": _ring(shape)}
-            copper.append(piece)
-            copper_ids[net].append(uid)
-            return piece
-        return None
 
-    for kind in ("PAD", "LINE", "FILL", "POUR"):
-        for uid, row in board.rows(kind):
-            shape = _shape(kind, uid, row)
-            if shape is None:
+def _copper(layout, selected):
+    shapes, copper_ids = defaultdict(list), defaultdict(list)
+    for lid, items in layout.layers.items():
+        for f in items:
+            if f.net not in selected:
                 continue
-            piece = add(uid, row["layerId"], row.get("netName"), shape)
-            if kind == "PAD" and piece:
-                pads[uid] = piece
-    for uid, row in board.rows("VIA"):
-        land, via = _via(uid, row, req, layers, selected)
-        for lid in lids:
-            add(uid, lid, row.get("netName"), land)
-        if via:
-            vias.append(via)
-    # Discarding inactive nets before this check could conceal a short to the rail.
-    for lid, items in shapes.items():
-        tree = sh.STRtree([part for _, _, part in items])
-        for uid, net, part in items:
-            if net not in selected:
-                continue
-            for j in tree.query(part, predicate="intersects"):
-                foreign_id, other, shape = items[j]
-                if net != other:
-                    location = part.intersection(shape).representative_point()
+            # Screen foreign metal and NC pads before selecting any nets.
+            for other in layout.nearby(lid, f.support, f.radius):
+                if f.net != other.net:
+                    if (
+                        f.kind == "FILL"
+                        and other.kind == "VOID"
+                        and f.geom.distance(other.support) >= other.radius - 1e-10
+                    ):
+                        continue
+                    if other.kind in ("UNRESOLVED", "VOID"):
+                        reason = (
+                            "mechanical_hole"
+                            if other.kind == "VOID"
+                            else layout.blockers[other.uid]["reason"]
+                        )
+                        point = sh.shortest_line(f.geom, other.geom).coords[-1]
+                        raise Exclusion(
+                            reason,
+                            f"{f.uid} on {f.net} may overlap {other.uid}",
+                            uid=other.uid,
+                            layer=lid,
+                            at=list(point),
+                        )
+                    location = sh.get_point(sh.shortest_line(f.geom, other.geom), -1)
                     raise Exclusion(
                         "copper_short",
-                        f"{uid} on {net} touches {foreign_id} on {other}",
-                        uid=foreign_id,
+                        f"{f.uid} on {f.net} touches {other.uid} on {other.net or 'unassigned copper'}",
+                        uid=other.uid,
                         layer=lid,
                         at=list(location.coords[0]),
                     )
+            shapes[lid, f.net].append(f.geom)
+            copper_ids[f.net].append(f.uid)
+    copper = []
+    removed = 0
+    for (lid, net), parts in shapes.items():
+        merged = sh.union_all(parts)
+        if not merged.is_valid or not merged.boundary.is_simple:
+            raise Exclusion(
+                "ambiguous_islands", f"{net}: point contact or invalid copper union", layer=lid
+            )
+        cleaned = []
+        for part in sh.get_parts(merged):
+            clean, count = _clean(part, lid, net)
+            if count:
+                if not layout.outline.covers(clean):
+                    raise Exclusion(
+                        "unstable_overlay",
+                        f"{net}: coordinate cleanup crossed the board boundary",
+                        layer=lid,
+                    )
+                for other in layout.nearby(lid, clean):
+                    if other.net != net:
+                        if (
+                            other.kind == "VOID"
+                            and clean.distance(other.support) >= other.radius - 1e-10
+                        ):
+                            continue
+                        raise Exclusion(
+                            "unstable_overlay",
+                            f"{net}: cleanup could touch {other.uid}",
+                            layer=lid,
+                            uid=other.uid,
+                        )
+            removed += count
+            cleaned.append(clean)
+            copper.append(_piece(lid, net, clean))
+        if len(cleaned) > 1 and (
+            not sh.MultiPolygon(cleaned).is_valid or not sh.MultiPolygon(cleaned).boundary.is_simple
+        ):
+            raise Exclusion("unstable_overlay", f"{net}: changed island connectivity", layer=lid)
+    return copper, copper_ids, removed
+
+
+def _assemble(board, layers, vias, copper, copper_ids, removed, pads, selected):
     mapping = {
         "copper_ids_by_net": {n: sorted(set(ids)) for n, ids in copper_ids.items()},
         "scope": "Entire selected nets including disconnected islands. Other nets screened for direct shorts.",
-        "trace_end_model": "Round caps, 64-sided circle",
-        "via_assumption": "NORMAL through vias with finished inside holeDiameter and all annular lands present.",
+        "trace_end_model": "Round caps, 64-sided circle. Circular lands use 96 sides.",
+        "via_assumption": "Normal through vias and plated component holes with finished inside diameter and all lands present.",
+        "plated_hole_ids": [v["id"] for v in vias],
+        "overlay_vertices_removed": removed,
+        "fill_cutouts": {
+            k: len(x["path"]) - 1
+            for k, x in board.rows("FILL")
+            if x.get("netName") in selected and k in copper_ids[x["netName"]] and len(x["path"]) > 1
+        },
+    }
+    return {"layers": layers, "copper": copper, "vias": vias}, pads, mapping
+
+
+def _kicad(board, req, magnetic):
+    layout = board.layout
+    layers = board.physical["layers"]
+    pads = {}
+    warnings = list(board.physical["warnings"])
+    for anchor in (*req.contacts, *req.probes):
+        f = layout.pad(anchor.pad_id)
+        pads[anchor.id] = _piece(layout.faces[f.uid], f.net, f.geom)
+        if f.uid in layout.maskless:
+            warnings.append(f"{f.uid}: verify solder mask and physical access")
+    selected = {p["net"] for p in pads.values()}
+    layout.require(selected)
+    vias = []
+    for h in layout.holes.values():
+        if h.net not in selected:
+            continue
+        if h.vector and (magnetic or req.via_model == "shell"):
+            raise Exclusion(
+                "slot_model",
+                "Plated slots require the axial DC model. Magnetic and shell kernels require round holes.",
+                uid=h.uid,
+                at=h.xy,
+            )
+        land = layout.pads.get(h.uid)
+        ring = land.geom.boundary.distance(h.axis) if land else h.land_mm / 2
+        if h.drill_mm / 2 + req.plating_um * 1e-3 >= ring:
+            raise Exclusion(
+                "missing_or_invalid_plating", "Plating exceeds the available land", uid=h.uid, at=h.xy
+            )
+        vias.append(
+            {
+                "id": h.uid,
+                "at_mm": h.xy,
+                "net": h.net,
+                "plating_um": req.plating_um,
+                "drill_mm": h.drill_mm,
+                "layers": [layout.order[0], layout.order[-1]],
+                "model": req.via_model,
+                **({"slot_vector_mm": list(h.vector)} if h.vector else {}),
+            }
+        )
+    copper, ids, removed = _copper(layout, selected)
+    mapping = {
+        "scope": "Complete selected KiCad nets, including disconnected islands. Other metal and mechanical bores remain obstacles.",
+        "copper_ids_by_net": {n: sorted(set(items)) for n, items in ids.items()},
+        "plated_hole_ids": [v["id"] for v in vias],
+        "plated_slot_ids": [v["id"] for v in vias if "slot_vector_mm" in v],
+        "overlay_vertices_removed": removed,
+        "via_assumption": "Finished bore, full-stack plating. Through pads contacted on F.Cu.",
+        "trace_end_model": "Round caps, 128 sides. Three-point arcs tessellated to 0.1 um centreline sag.",
+        "source_warnings": warnings,
     }
     return {"layers": layers, "copper": copper, "vias": vias}, pads, mapping
 
 
 def dc(job, req, board, base_dir, name):
+    run, mapping = dc_run(job, req, board, base_dir, name)
+    return run.report, mapping
+
+
+def dc_run(job, req, board, base_dir, name, *, magnetic=False):
+    """Keep the validated FEM solution for consumers of physical current fields."""
     if job.kicad:
-        data = {
-            "layers": "from_board",
-            "kicad": {
-                "path": job.project,
-                "plating_um": req.plating_um,
-                "via_model": req.via_model,
-            },
-        }
-        mapping = {"scope": "Saved KiCad copper, pad labels use Reference.Pad"}
+        data, pads, mapping = _kicad(board, req, magnetic)
     else:
         data, pads, mapping = _jlc(board, job, req)
 
     def terminal(t):
-        geometry = {"pad": t.pad_id} if job.kicad else pads[t.pad_id]
-        return {**t.model_dump(exclude={"pad_id"}), **geometry}
+        geometry = pads[t.id]
+        return {**t.model_dump(exclude={"pad_id", "layer", "radius_mm"}), **geometry}
 
     model = Job(
         format="pcbphys.dc/1",
@@ -213,16 +296,34 @@ def dc(job, req, board, base_dir, name):
         material=req.material,
         temperature_c=req.temperature_c,
     )
-    run = solve_dc(model, base_dir=base_dir)
+
+    def resolve(task):
+        physical = prepare(task, base_dir)
+        if job.kicad:
+            physical.hashes["kicad_sha256"] = board.board_sha256
+            physical.warnings.extend(mapping["source_warnings"])
+            physical.warnings.append("Saved KiCad copper only. Refill and save all zones before import.")
+        return physical
+
+    def solve_dc(physical):
+        return _solve_prepared(physical, physical.job.model_dump_json(), base_dir)
+
+    eligible = bool(job.kicad or board.placement.origins or model.vias)
+    run = run_mesh(model, req, mapping, resolve, solve_dc, eligible=eligible)
     resolved = run.board.job
     anchors = {a.id: a.pad_id for a in [*req.contacts, *req.probes]}
     mapping["terminals"] = {
         t.id: {
             "object_id": anchors[t.id],
+            **(
+                board.layout.anchors[anchors[t.id]]
+                if job.kicad
+                else board.placement.origins.get(anchors[t.id], {})
+            ),
             "net": t.net,
             "layer": t.layer,
             "at_mm": list(sh.Polygon(t.outline_mm).centroid.coords[0]),
         }
         for t in [*resolved.contacts, *resolved.probes]
     }
-    return run.report, mapping
+    return run, mapping

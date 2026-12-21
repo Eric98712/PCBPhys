@@ -14,7 +14,7 @@
 
 ## 批量评测 SI、PI、直流与热
 
-以这块[四层示例板](examples/board/mixed.json)为例，PCBPhys 一次算出时钟线的 S 参数和眼图、3.3 V 电源走线的压降，以及负载端到采样端的转移阻抗。使用 C++17 后端时，读板和计算共需 **84.70 ms**（本机 5 次测试的中位数）。
+以这块[四层示例板](examples/board/mixed.json)为例，PCBPhys 一次算出时钟线的 S 参数和眼图、3.3 V 电源走线的压降，以及负载端到采样端的转移阻抗。在 v0.7.0 的 C++17 测试中，读板和计算共需 **84.70 ms**（本机 5 次测试的中位数）。
 
 ![四层板上的时钟走线、接收端眼图、直流压降和电源转移阻抗曲线](docs/board-feedback.svg)
 
@@ -130,11 +130,11 @@ python -m pcbphys.stream --schema result
 - **左图为远端干扰。** 两版走线的总长和间距相同。原版连续平行 12 mm，改版分成两个 6 mm 平行段，中间 16 mm 按理想隔离处理。接收端为 0.5 pF 时，远端干扰峰值从 8.17% 升到 13.00%。换成 5 pF，峰值却从 2.10% 降到 1.52%。如果只知道电容在 0.5–5 pF 之间，程序会返回 `load_reversal`，列出[两组相反的结果](artifacts/coupling/candidates/sections.jsonl)。这里的百分比以开路源电压为基准。
 - **右图为模拟采样误差。** 线距为 0.30 mm，采样窗为 3.15–3.25 ns。接收端电容取 2、5、10 pF 时，误差都小于 1 mV。在 [2–10 pF 范围内连续搜索](artifacts/stream/caprange-check.json)，却发现 2.79 pF 附近的误差达到 **1.056 mV**。线距加到 0.80 mm 后，整个范围内的最大误差降到 **0.394 mV**。
 
-### 计算速度
+### 计算速度（v0.7.0 发布版）
 
-[常驻进程测试](artifacts/stream/timing.json)中，关闭结果缓存后连续评测 32 组不同的几何参数，平均每组 **36.18 ms**。固定走线，只移动采样时间窗，128 次查询平均每次 **2.21 ms**。两组数据都按 7 轮总耗时的中位数折算，包含 JSON 读写，不含进程启动。
+[常驻进程测试](https://github.com/Eric98712/PCBPhys/blob/v0.7.0/artifacts/stream/timing.json)中，关闭结果缓存后连续评测 32 组不同的几何参数，平均每组 **36.18 ms**。固定走线，只移动采样时间窗，128 次查询平均每次 **2.21 ms**。两组数据都按 7 轮总耗时的中位数折算，包含 JSON 读写，不含进程启动。
 
-直流分析还可以复用端口阻抗矩阵 `Z` 和采样传递矩阵 `H`。在共享回流试板上，首次提取约需 1.22 s。保持几何和材料不变，只改负载电流，评测 [10 万组电流](artifacts/throughput.json)共用 **33.2 ms**，其中 82,528 组通过数值检查。
+直流分析还可以复用端口阻抗矩阵 `Z` 和采样传递矩阵 `H`。在共享回流试板上，首次提取约需 1.22 s。保持几何和材料不变，只改负载电流，评测 [10 万组电流](https://github.com/Eric98712/PCBPhys/blob/v0.7.0/artifacts/throughput.json)共用 **33.2 ms**，其中 82,528 组通过数值检查。
 
 | 测试项目 | Python | C++17（`--core`） |
 | --- | ---: | ---: |
@@ -142,7 +142,7 @@ python -m pcbphys.stream --schema result
 | KiCad 双线，四端口 S 参数与直流压降 | 333.35 ms | **109.86 ms** |
 | 六层供电结构，稳态电热耦合 | 15.95 s | **4.81 s** |
 
-[以上测试](artifacts/physics/reference.json)在 Windows x86-64 上运行，线性代数库使用单线程。前两项取预热后 5 次运行的中位数，电热算例为单次计时。均不含进程启动和报告写盘。
+[以上测试](https://github.com/Eric98712/PCBPhys/blob/v0.7.0/artifacts/physics/reference.json)在 Windows x86-64 上运行，线性代数库使用单线程。前两项取预热后 5 次运行的中位数，电热算例为单次计时。均不含进程启动和报告写盘。
 
 ## 支持的物理分析
 
@@ -151,6 +151,7 @@ python -m pcbphys.stream --schema result
 | 信号完整性 | 特性阻抗、RLGC、S 参数、阶跃响应、TDR、PRBS7 眼高与眼宽 | [si](docs/si.md) · [eye](docs/eye.md) · [s4p](docs/s4p.md) |
 | 电源完整性 | 自阻抗与转移阻抗、超限频段、谐振峰对 R/L/C 的灵敏度、地弹峰值 | [pdn](docs/pdn.md) · [planes](docs/planes.md) |
 | 回流与换层 | 开槽增加的电感、孔筒段外电感、回流孔分流比、参考层连续性与过孔残桩 | [loop](docs/loop.md) · [transition](docs/multilayer.md) |
+| 板上部分电感 | 从指定焊盘之间的直流分流提取部分自感、带符号互感，比较不同回流组合 | [磁场模型](docs/magnetic.md) · [四层双线示例](examples/board/magnetic.json) |
 | 串扰与模拟采样 | 互容、互感、NEXT/FEXT、采样时间窗内的最大误差、最不利的负载电容 | [coupling](docs/coupling.md) · [caprange](docs/caprange.md) |
 | 直流与稳态电热 | 压降、铜耗、电流密度、Kelvin 采样误差、各层温度分布和热阻矩阵 | [直流](docs/physics.md) · [取样](docs/analog.md) · [thermal](docs/thermal.md) |
 | 器件与负载 | 无源负载比较、实测 S1P 单谐振拟合、按样本分组校准和验证 | [loads](docs/loads.md) · [devices](docs/devices.md) · [calibration](docs/calibration.md) |
@@ -197,7 +198,24 @@ python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/m
 python -m pcbphys.board examples/board/kicad.json -o run/kicad.json --html run/kicad.html --touchstone run/kicad.s4p
 ```
 
+当前源码还提供[带封装的四层板](examples/board/assembly/placed.json)。可以按 `J1.1` 这类位号和脚号选端点，直接从工程读取镀通孔、内层避空和走线。信号跨层或转弯时，可以单独评估一段有连续参考面的直线。[查看端点、自动选段与网格设置](docs/board.md)。
+
+KiCad 工程里有重号焊盘、槽孔或弧线时，先查[物理端点和障碍位置](docs/engineering.md)。直流和磁场任务可加 `--auto-mesh 1600000`，在节点上限内重试并保留每次记录。
+
+```sh
+python -m pcbphys.board examples/board/assembly/placed.json -o run/placed.json --html run/placed.html
+```
+
 用浏览器打开 `run/mixed.html` 查看四层板，或打开 `run/kicad.html` 查看 KiCad 双线。`.s2p` 和 `.s4p` 文件分别保存二端口和四端口 S 参数。
+
+**遇到转弯、分支或换层怎么办？** 当前源码里的 [`route`](docs/route.md) 能沿整条单端网查找可算区段，在原坐标上标出参考铜缺口和换层位置。比如[四层分支板](examples/board/assembly/tree.json)长 70.10 mm，其中 52.79 mm 可以分成 6 段计算阻抗和时延。余下部分可展开查看原因。
+
+```sh
+python -m pcbphys.board examples/board/assembly/tree.json -o run/tree.json --html run/tree.html
+python -m pcbphys.board examples/board/assembly/via-route.json -o run/via-route.json --circuit --touchstone run/via-route.s2p
+```
+
+[六层试片](examples/board/assembly/via-route.json)显式给出了端口和过孔等效参数。导出的两端口响应只在这些假设下成立。实际工程缺少参数时仍可单独查看局部结果。原有 `si` 的整网判据保持不变。
 
 <details>
 <summary>嘉立创 EDA 专业版工程与电热算例</summary>

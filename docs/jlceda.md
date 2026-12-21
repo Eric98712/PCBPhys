@@ -4,6 +4,17 @@
 
 [自建 Probe 工程](../examples/jlceda/Probe/Probe.eprj3) · [五组任务](../examples/jlceda/) · [完整离线演示](../artifacts/review/index.html) · [数值与格式校验记录](../artifacts/review/results.json)
 
+## 带器件的工程
+
+`pcbphys.jlceda inspect` 同时列出内嵌封装的焊盘和直线 ID。要从这些端点算直流压降、采样误差，或只分析一段局部直线，请使用 [`pcbphys.board`](board.md)。下面的[四层样例](../examples/board/assembly/placed.json)直接读取保存的 PCB，保留转弯、异网焊盘和内层避空。
+
+```sh
+python -m pcbphys.jlceda inspect examples/board/assembly/Placed.epcb2 -o run/placed-pads.json
+python -m pcbphys.board examples/board/assembly/placed.json -o run/placed.json --html run/placed.html
+```
+
+`placement.pads` 的键可以用作直流任务的 `pad_id`。同号物理焊盘分别列在 `placement.ambiguous_pad_ids`。查 `trace_segments` 可以指定 `line_ids`，也可以用 `auto_window=true` 自动寻找单网的可用直线段。局部结果不代表整条跨层通道。以下 `.jlc` 试片接口仍使用更严格的模型范围。
+
 ## 安装与复现
 
 可选 C++17 库由启动命令指定。给 `solve` 加 `--native build/si/pcbphys_si.dll` 可计算眼图任务，电源任务使用 `--native build/pdn/pcbphys_pdn.dll`。混合调用时按[常驻接口](review.md)同时提供两个库。[分段导出](native-si.md)也支持眼图类 `.jlc` 文件。两种路径都检查原板和参考面。

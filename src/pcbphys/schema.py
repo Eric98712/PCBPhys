@@ -10,6 +10,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_valid
 
 from .contract import decode
 
+# Absolute floor for a branch transfer coefficient, in A per unit A.
+LINK_ABS_A_PER_A = 1e-5
+
 Name = Annotated[str, Field(min_length=1, max_length=256, pattern=r"^\S(?:.*\S)?$")]
 Positive = Annotated[float, Field(gt=0)]
 Point = Annotated[list[float], Field(min_length=2, max_length=2)]
@@ -66,6 +69,24 @@ class Via(Spec):
     layers: Annotated[list[Name], Field(min_length=2, max_length=2)]
     material: Material | None = None
     model: Literal["axial", "shell"] = "axial"
+    slot_vector_mm: Point | None = Field(
+        default=None,
+        description="Vector between semicircle centres of a plated slot, centred at at_mm. "
+        "drill_mm is its finished minor width. Axial model only.",
+    )
+
+    @model_validator(mode="after")
+    def slot(self) -> Self:
+        if self.slot_vector_mm is not None and (self.model != "axial" or not any(self.slot_vector_mm)):
+            raise ValueError("A plated slot requires a nonzero vector and the axial model")
+        return self
+
+    @model_serializer(mode="wrap")
+    def _save(self, wrap):
+        data = wrap(self)
+        if self.slot_vector_mm is None:
+            data.pop("slot_vector_mm", None)
+        return data
 
 
 class KiCad(Spec):
@@ -159,6 +180,19 @@ class Settings(Spec):
     via_sides: int = Field(default=48, ge=12, le=512, multiple_of=4)
     relative_tolerance: float = Field(default=0.01, ge=0, le=1)
     absolute_tolerance_ohm: float = Field(default=1e-7, ge=0)
+    adaptive_passes: int | None = Field(
+        default=None,
+        ge=0,
+        le=16,
+        description="Local flux-driven passes before the normal nested checks. Zero disables them. Omit for the standard mesh (populated EasyEDA board requests may retry).",
+    )
+
+    @model_serializer(mode="wrap")
+    def _preserve_standard_mesh_protocol(self, handler):
+        result = handler(self)
+        if self.adaptive_passes is None:
+            result.pop("adaptive_passes", None)
+        return result
 
 
 def _unique(items: list, label: str) -> set[str]:

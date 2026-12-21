@@ -37,7 +37,7 @@ class Net:
     pairs: dict = field(default_factory=dict)
 
 
-def _jlc(board, nets, add):
+def _jlc(board, nets, add, ignored):
     declarations = defaultdict(list)
     for key, row in board.rows("NET"):
         name = keyed("NET", key)
@@ -51,8 +51,14 @@ def _jlc(board, nets, add):
         if len(members) == 2 and {p for _, p in members if type(p) in (bool, int)} == {0, 1}:
             a, b = members[0][0], members[1][0]
             nets[a].pairs[b] = nets[b].pairs[a] = "declared_pair"
+    try:
+        pads = board.placement.pads.items()
+    except ValueError:
+        # Discovery is a partial inventory, even when precise extraction has to abstain.
+        pads = board.rows("PAD")
+        ignored["unresolved_placement"] += 1
     for kind in ("LINE", "PAD", "FILL", "VIA", "ARC", "POUR"):
-        for uid, row in board.rows(kind):
+        for uid, row in pads if kind == "PAD" else board.rows(kind):
             lid = row.get("layerId")
             if kind == "VIA":
                 add(row.get("netName"), uid, kind, [], row)
@@ -179,7 +185,7 @@ def discover(board, *, kicad=False):
     if kicad:
         _kicad(board, nets, add, ignored)
     else:
-        _jlc(board, nets, add)
+        _jlc(board, nets, add, ignored)
     _pair_names(nets)
     truncated = _neighbors(nets, lines)
     candidates = []

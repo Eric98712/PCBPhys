@@ -1,0 +1,31 @@
+{
+  "format": "pcbphys.board/1",
+  "name": "Signed partial inductance of two parallel traces",
+  "project": "../multilayer/boards/surface-4.kicad_pcb",
+  "source": "Synthetic four-layer coupon. Uniform pad injection, nominal 20 C copper, 25 um plating. Other nets are open. No external closure.",
+  "analyses": {
+    "pair": {
+      "kind": "magnetic",
+      "contacts": [
+        {"id": "a0", "pad_id": "P0A.1", "mode": "uniform"},
+        {"id": "a1", "pad_id": "P0B.1", "mode": "uniform"},
+        {"id": "b0", "pad_id": "P1A.1", "mode": "uniform"},
+        {"id": "b1", "pad_id": "P1B.1", "mode": "uniform"}
+      ],
+      "ports": [
+        {"id": "a", "positive": "a0", "negative": "a1"},
+        {"id": "b", "positive": "b0", "negative": "b1"}
+      ],
+      "modes": {
+        "a_only": {"a": 1},
+        "b_only": {"b": 1},
+        "opposite": {"a": 1, "b": -1},
+        "same": {"a": 1, "b": 1}
+      },
+      "plating_um": 25,
+      "cell_mm": 0.05,
+      "max_partial_nh": {"opposite": 50},
+      "mutual_limits": [{"modes": ["a_only", "b_only"], "max_abs_nh": 40}]
+    }
+  }
+}

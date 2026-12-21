@@ -8,6 +8,7 @@ from html import escape
 import numpy as np
 
 from ..eye.report import _eye_plot
+from . import magnetic_report, route_report
 from .schema import BoardResult
 
 _STYLE = """
@@ -37,14 +38,27 @@ _STATE = {
     "partial": "部分完成",
     "abstain": "拒算",
 }
-_KIND = {"si": "S 参数", "eye": "PRBS7 眼图", "dc": "直流压降", "pdn": "平面对阻抗"}
+_KIND = {
+    "si": "S 参数",
+    "eye": "PRBS7 眼图",
+    "dc": "直流压降",
+    "pdn": "平面对阻抗",
+    "magnetic": "板上部分电感",
+}
 _MARK = {
     "dc_observation": "压降端点",
+    "magnetic_observation": "电感预算观测端点",
     "receiver_observation": "接收端",
     "section_impedance": "局部阻抗",
     "s_parameter_observation": "散射参数观测",
     "impedance_excess": "阻抗端口",
     "model_exclusion": "模型边界",
+    "mesh_resolution": "网格未收敛",
+    "route_gap": "未覆盖区段",
+    "route_transition": "换层检查",
+    "route_topology": "中心线连接",
+    "route_barrel": "孔筒区间",
+    "route_circuit": "等效电路",
 }
 
 
@@ -61,6 +75,8 @@ def _vector(xy):
 
 
 def _places(marker):
+    if marker.get("choices"):
+        return [{**p, "object_id": p["pad_id"]} for p in marker["choices"]]
     return marker.get("locations") or [marker]
 
 
@@ -120,7 +136,7 @@ def _map(report):
         )
     return (
         "".join(svg)
-        + '</svg><p class="note">按原板坐标等比例投影，仅显示已定位的标记。数字对应下表，线段表示局部阻抗超限。点击数字查看坐标。</p>'
+        + '</svg><p class="note">按原板坐标等比例投影，仅显示已定位的标记。数字对应下表。点击数字查看坐标。</p>'
     )
 
 
@@ -151,7 +167,7 @@ def _markers(report):
 
 
 def _frequency_plot(raw, checks):
-    if raw["format"] == "pcbphys.si.result/1":
+    if raw["format"] in ("pcbphys.si.result/1", "pcbphys.route.circuit/1"):
         sweep = raw["sweep"]
         hz = np.asarray(sweep["frequency_hz"])
         x = hz
@@ -186,20 +202,147 @@ def _frequency_plot(raw, checks):
 {threshold}<polyline points="{points}" fill="none" stroke="#50e2c5" stroke-width="1.8"/></svg>"""
 
 
+def _geometry_inventory(data):
+    if not data:
+        return ""
+    if "unavailable" in data:
+        marker = data.get("marker") or {}
+        detail = ""
+        if "gap_mm" in marker:
+            detail = (
+                f" 板框端点 {_vector(marker['at_mm'])} mm 与最近端点 "
+                f"{_vector(marker['nearest_endpoint_mm'])} mm 相距 {marker['gap_mm'] * 1e3:.5g} µm，"
+                f"闭合容差 {marker['join_limit_mm'] * 1e3:.5g} µm 内有 {marker['candidates_in_tolerance']} 个候选端点。"
+            )
+        return f'<p class="note">几何清单不可用。{_e(data["unavailable"])}{detail}</p>'
+    summary = (
+        f"{data['copper_pads']} 个铜焊盘 · {data['plated_holes']} 个金属化孔（含 {data['plated_slots']} 个槽孔）"
+        f" · {data['mechanical_holes']} 条非金属化孔记录 · {data['arc_tracks']} 段圆弧"
+        f" · {data['saved_fills']} 块已保存的填充 · {data['cutouts']} 个板内开口"
+    )
+    text = [f'<h2>KiCad 几何清单</h2><div class="box"><p>{summary}</p>']
+    text.append(
+        f'<p class="note">按保存时的填充求解。识别 {data["keepouts"]} 个保留区，扣除 {len(data["mechanical_fill_cuts"])} 条机械孔与填充的相交记录。未检查保存后填充是否仍然有效。</p>'
+    )
+    for join in data["profile_joins"]:
+        text.append(
+            f"<p>板框端点 {_vector(join['start_mm'])} mm 处连接了 {join['gap_mm'] * 1e6:.3g} nm 间隙。铜层未做吸附。</p>"
+        )
+    for record in data["concentric_npth"]:
+        text.append(
+            f"<p>同心机械孔 {_vector(record['at_mm'])} mm 按并集扣铜，孔宽 {record['union_width_mm']:.5g} mm。请核对钻孔文件。</p>"
+        )
+    for row in data["bounded_obstacles"]:
+        text.append(
+            f"<p>按外包范围检查 <code>{_e(row['object_id'])}</code> · {_e(row['reason'])} · {_vector(row['at_mm'])} mm</p>"
+        )
+    for net, exclusions in data.get("net_exclusions", {}).items():
+        text.append(f"<details><summary>{_e(net)} · {len(exclusions)} 条几何限制</summary>")
+        for row in exclusions:
+            text.append(
+                f"<p><code>{_e(row['object_id'])}</code> · {_e(row['reason'])} · {_e(row['layer'])} · {_vector(row['at_mm'])} mm</p>"
+            )
+        text.append("</details>")
+    if "stackup" in data:
+        stack = data["stackup"]
+        if "unavailable" in stack:
+            text.append(f'<p class="note">叠层不可用。{_e(stack["unavailable"])}</p>')
+        else:
+            text.append(f"<p>读到 {len(stack['layers'])} 个铜层，厚度和介质参数见 JSON。</p>")
+    if "terminals_by_net" in data:
+        text.append("<h3>按网络查找焊盘</h3>")
+        for net, rows in data["terminals_by_net"].items():
+            text.append(f"<details><summary>{_e(net)} · {len(rows)} 个焊盘</summary>")
+            for row in rows:
+                text.append(
+                    f"<p><code>{_e(row['pad_id'])}</code> · {_e(row['layer'])} · {_vector(row['at_mm'])} mm</p>"
+                )
+            text.append("</details>")
+    for alias, rows in data["physical_pads"].items():
+        text.append(f"<details><summary>{_e(alias)} · {len(rows)} 个物理对象</summary>")
+        for row in rows:
+            kind = "机械孔" if row["mechanical"] else row["net"] or "不可选作电气端子"
+            text.append(
+                f"<p><code>{_e(row['pad_id'])}</code> · {_e(kind)} · {_e(row['layer'] or '—')} · {_vector(row['at_mm'])} mm</p>"
+            )
+        text.append("</details>")
+    return "".join(text) + "</div>"
+
+
+def _mesh_attempts(mapping):
+    attempts = mapping.get("mesh_attempts")
+    if not attempts:
+        return ""
+    out = [f"<details><summary>网格检查记录 · {len(attempts)} 次</summary>"]
+    for i, attempt in enumerate(attempts, 1):
+        spec = attempt["settings"]
+        counts = " → ".join(f"{n:,}" for n in attempt.get("nodes", []))
+        out.append(
+            f"<p>{i}. {_badge(attempt['status'])}　起始边长 {spec['max_edge_mm']:.5g} mm，孔周 {spec['via_sides']} 边，局部加密 {spec.get('adaptive_passes', 0)} 轮，上限 {spec['max_nodes']:,} 节点。</p>"
+        )
+        if counts:
+            out.append(
+                f'<p class="note">校验网格节点 {counts}，通量跳变指标 {attempt["flux_indicator"]:.4g}。</p>'
+            )
+        if attempt["reasons"]:
+            out.append(f'<p class="note">{_e(" · ".join(attempt["reasons"]))}</p>')
+        if branch := attempt.get("unresolved_branch"):
+            at = _vector(branch["at_mm"]) + " mm" if "at_mm" in branch else ""
+            out.append(
+                f'<p class="note"><code>{_e(branch["id"])}</code> {at} · 单位激励下的支路电流变化 {branch["change_a_per_a"] * 1e6:.5g} µA，限值 {branch["limit_a_per_a"] * 1e6:.5g} µA。</p>'
+            )
+    return "".join(out) + "</details>"
+
+
 def _card(name, item):
     raw = item["result"] or {}
     parts = [
         f"<h3>{_e(name)} · {_KIND[item['kind']]} {_badge(item['status'])} {_badge(item['verdict'])}</h3>"
     ]
+    if item["mapping"].get("scope") == "local_straight_window":
+        method = "自动选取" if item["mapping"].get("selection") == "longest_clear" else "指定"
+        parts.append(
+            f'<p class="note">仅计算选定的局部直线段，结果不覆盖两端焊盘、过孔和转弯。{method}的区段如下。</p>'
+        )
+        for span in raw.get("geometry", {}).get("slices", [[]])[0]:
+            parts.append(
+                f'<p class="note"><code>{_e(span["uuid"])}</code> · {_vector(span["start_mm"])} → {_vector(span["end_mm"])} mm</p>'
+            )
     if item["status"] == "abstain":
+        if item["kind"] == "magnetic":
+            parts.append(magnetic_report.diagnostics(raw))
         parts.append(
             f'<p>{_e(", ".join(item["reasons"]))}</p><p class="note">{_e(item["detail"] or "")}</p>'
         )
+        if budget := item["mapping"].get("mesh_budget"):
+            planned = budget.get("required_sheet_nodes")
+            known = (
+                f"当前起始网格到第 {budget['levels']} 级至少需要 {planned:,} 个铜层节点。"
+                if planned is not None
+                else "尚无完整的铜层节点计数。"
+            )
+            parts.append(
+                f'<p class="note">节点上限为 {budget["max_nodes"]:,}。{known}'
+                "局部加密和孔壁可能需要更多节点。请复核网格尺寸与可用内存。</p>"
+            )
+        if any(m["kind"] == "mesh_resolution" for m in item["markers"]):
+            parts.append(
+                '<p class="note">下方标记指向网格变化较大的位置，不能据此判定板上存在缺陷。</p>'
+            )
+    elif item["kind"] == "magnetic":
+        parts.append(magnetic_report.card(raw, item["mapping"]))
     elif item["kind"] == "si":
         m = raw["metrics"]
         parts.append(
             f"<p>最大 |S₁₁| <strong>{m['max_s11_abs']:.5g}</strong> · 最大插损 {m['max_insertion_loss_db']:.5g} dB</p>"
         )
+        if item["mapping"].get("scope") == "local_straight_window":
+            section = raw["sections"][0]
+            label = "Z₀" if len(section["z_quasistatic_ohm"]) == 1 else "偶模 / 奇模"
+            values = " / ".join(f"{v:.5g}" for v in section["z_quasistatic_ohm"])
+            parts.append(
+                f"<p>长度 {section['length_mm']:.5g} mm · 线宽 {section['width_mm']:.5g} mm · {label} {values} Ω</p>"
+            )
         if "max_fext_abs" in m:
             parts.append(
                 f"<p>最大 NEXT / FEXT 幅度 {m['max_next_abs']:.5g} / {m['max_fext_abs']:.5g}</p>"
@@ -210,10 +353,20 @@ def _card(name, item):
         parts.append(f"<p>眼高 <strong>{m['height_v']:.5g} V</strong> · 眼宽 {m['width_ui']:.5g} UI</p>")
         parts.append(_eye_plot(raw["eye"], m))
     elif item["kind"] == "dc":
+        if "initial_mesh" in item["mapping"]:
+            parts.append('<p class="note">初始网格未收敛，已按电流变化局部加密后重新检查。</p>')
         for case in raw["cases"]:
             for port, voltage in case["port_v"].items():
                 parts.append(
                     f"<p>{_e(case['id'])} · {_e(port)} <strong>{voltage * 1000:.6g} mV</strong></p>"
+                )
+            for probe, voltage in case["observation_v"].items():
+                parts.append(
+                    f"<p>{_e(case['id'])} · {_e(probe)} <strong>{voltage * 1000:.6g} mV</strong></p>"
+                )
+            for probe, kelvin in case["kelvin"].items():
+                parts.append(
+                    f'<p class="note">{_e(probe)} 相对 {_e(kelvin["resistor"])} 的额外压差 {kelvin["error_v"] * 1000:+.6g} mV</p>'
                 )
             parts.append(f'<p class="note">总损耗 {case["dissipated_w"] * 1000:.6g} mW</p>')
         for terminal, loc in item["mapping"]["terminals"].items():
@@ -228,6 +381,7 @@ def _card(name, item):
             )
         parts.append(_frequency_plot(raw, item["checks"]))
         parts.append('<p class="note">投影端口，未推断焊盘与电源平面的导通关系。</p>')
+    parts.append(_mesh_attempts(item["mapping"]))
     if item["checks"]:
         parts.append(
             "<details><summary>查看预算与数值变化</summary><table><tr><th>检查项</th><th>结果 / 限值</th><th>变化量</th></tr>"
@@ -249,24 +403,42 @@ def render_html(report):
     BoardResult.model_validate(report)
     title, board = _e(report["name"]), report["board"]
     axis = "上" if board["y_axis"] == "up" else "下"
-    cards = "".join(_card(name, item) for name, item in report["analyses"].items())
+    reviews = [(name, item) for name, item in report["analyses"].items() if item["kind"] == "route"]
+    cards = "".join(
+        _card(name, item) for name, item in report["analyses"].items() if item["kind"] != "route"
+    )
+    view = route_report.overview(reviews) + "".join(
+        route_report.card(i, name, item, board, _badge, _frequency_plot)
+        for i, (name, item) in enumerate(reviews, 1)
+    )
+    regular = (
+        {**report, "markers": [m for m in report["markers"] if not m["kind"].startswith("route_")]}
+        if reviews
+        else report
+    )
+    if cards or not reviews:
+        view += f'<h2>同板独立分析</h2><div class="grid">{cards or "<article>仅列出候选网络，尚未指定物理分析。</article>"}</div>\n<h2>超限与拒算位置</h2><div class="box">{_markers(regular)}\n<p class="note">端口坐标表示观测位置。模型未定位引起超限的元件或走线根因。</p></div>'
     nets = "".join(
         f"<tr><td>{_e(n['net'])}</td><td>{_e(', '.join(n['roles']))}</td>"
         f"<td>{n['straight_length_mm']:.5g}</td><td>{_e(', '.join(n['evidence']))}</td></tr>"
         for n in report["critical_nets"]
     )
     count = sum(r["status"] == "ok" for r in report["analyses"].values())
+    completion = f"完成 {count}/{len(report['analyses'])} 项"
+    if reviews:
+        partial = sum(r["status"] == "partial" for r in report["analyses"].values())
+        withheld = len(report["analyses"]) - count - partial
+        completion = f"完整 {count} 项 · 部分 {partial} 项 · 未出仿真值 {withheld} 项"
     warning = "并行邻近搜索达到上限。" if report["discovery"]["parallel_search_truncated"] else ""
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>PCBPhys · {title}</title><style>{_STYLE}</style></head><body>
+<title>PCBPhys · {title}</title><style>{_STYLE}{route_report.STYLE if reviews else ""}</style></head><body>
 <header><small>PCBPhys　 /　 SI + PI　 /　 {_e(board["type"].upper())}</small><h1>{title}</h1>
-{_badge(report["status"])} {_badge(report["verdict"])}　完成 {count}/{len(report["analyses"])} 项　·　{len(report["markers"])} 个位置标记
+{_badge(report["status"])} {_badge(report["verdict"])}　{completion}　·　{len(report["markers"])} 个位置标记
 <p>{_e(board["title"])}　·　层序 {_e(" → ".join(map(str, board["layer_order"])))}　·　Y 轴向{axis}</p></header>
-<h2>同板独立分析</h2><div class="grid">{cards or "<article>仅列出候选网络，尚未指定物理分析。</article>"}</div>
-<h2>超限与拒算位置</h2><div class="box">{_markers(report)}
-<p class="note">端口坐标表示观测位置。模型未定位引起超限的元件或走线根因。</p></div>
+{view}
+{_geometry_inventory(report["discovery"].get("geometry"))}
 <h2>关键网络候选</h2><div class="box"><table>
 <tr><th>网络</th><th>候选用途</th><th>直线总长 mm</th><th>依据</th></tr>{nets}</table>
 <p class="note">{warning}启发式排序仅供复核，未推断电流或速度。另有 {len(report["discovery"]["unclassified"])} 个网络未分类。</p></div>

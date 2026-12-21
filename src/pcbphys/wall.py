@@ -11,7 +11,7 @@ import shapely as sh
 
 from .elements import _gradient, _subdivide
 from .geometry import Board
-from .mesh import LayerMesh
+from .mesh import LayerMesh, MeshBudgetExceeded
 
 
 @dataclass
@@ -90,7 +90,7 @@ def _initial(top, bottom, length, height, sides, edge, limit):
     # whole cylinder. The first and last strips retain every sheet vertex.
     levels = max(1, math.ceil(height / min(pitch, 2 * length / count)))
     if (levels - 1) * count > limit:
-        raise ValueError("Via wall mesh exceeds max_nodes")
+        raise MeshBudgetExceeded("Via wall mesh exceeds max_nodes")
     inner = np.linspace(0, length, count + 1)
     rows = [top] + [inner] * (levels - 1) + [bottom]
     coords = []
@@ -162,7 +162,7 @@ def build_walls(board: Board, rings, xy, dof, n, edge, meshes):
                 meshes[key] = mesh
             ids, n = _attach(mesh, top, bottom, length, h, n)
             if n - origin + len(xy) > job.settings.max_nodes:
-                raise ValueError("Via wall mesh exceeds max_nodes")
+                raise MeshBudgetExceeded("Via wall mesh exceeds max_nodes")
             area, grad = _gradient(mesh.xy_mm[mesh.triangles])
             if not math.isclose(area.sum(), length * h, rel_tol=1e-10):
                 raise ValueError("Via wall area check failed")

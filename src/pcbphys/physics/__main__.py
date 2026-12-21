@@ -17,6 +17,9 @@ from . import MAX_BYTES, Request, evaluate
 
 
 def rows(stream, root):
+    from ..board import RouteSession
+
+    session = RouteSession()
     while raw := stream.readline(MAX_BYTES + 1):
         key = None
         try:
@@ -26,7 +29,7 @@ def rows(stream, root):
                 raise ValueError("Request exceeds 8 MiB")
             request = Request.model_validate(decode(raw))
             key = request.id
-            yield evaluate(request, root=root)
+            yield evaluate(request, root=root, route_session=session)
         except (
             ValueError,
             ArithmeticError,

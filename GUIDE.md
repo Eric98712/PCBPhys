@@ -16,6 +16,29 @@ python -m pcbphys.physics --root examples examples/physics.jsonl
 
 [8 行示例](examples/physics.jsonl)依次覆盖同板评测、[多边形平面与谐振灵敏度](docs/planes.md)、[稳态热与电热反馈](docs/thermal.md)、[地弹与 EMI](docs/transients.md)、[器件模型卡](docs/devices.md)和[实测校准](docs/calibration.md)。详见[逐行结果](artifacts/physics/responses.jsonl)和[13 项能力说明](docs/v0.7.md)。省略最后一个路径时从标准输入逐行接收任务。只在适用范围内比较同一工况下的量，部分完成与拒算需单独处理。
 
+## 从实际工程选择端点
+
+当前源码新增了[带器件的四层样例](examples/board/assembly/placed.json)。在工程目录之外保存任务和报告。嘉立创的 `.eprj3` 索引或 `.epcb2` 可直接使用，无需拆线。先查位号、脚号和层叠，再填写电流、镀厚和接触条件。
+
+~~~sh
+python -m pcbphys.jlceda inspect examples/board/assembly/Placed.epcb2 -o run/pads.json
+python -m pcbphys.board examples/board/assembly/placed.json -o run/placed.json --html run/placed.html
+~~~
+
+`placed.html` 显示旋转焊盘经镀通孔到背面的压降，以及时钟线上指定区段的阻抗。要自动寻找合适的局部直线、读取同号焊盘或设置大面积铜网的局部加密，请参阅[工程入口说明](docs/board.md)。旧版发布包不含这个样例。
+
+## 查看弯折、分支和换层
+
+当前源码支持[沿线检查](docs/route.md)。在已有的整网单端 `si` 任务上加 `--route-review`，程序会在原结果旁追加一项 `.route`。原任务被拒算时，逐段查看新结果中的坐标、参考铺铜、阻抗和时延。也可以只写 `kind="route"`，不必先指定首段在哪一层。
+
+~~~sh
+python -m pcbphys.board examples/board/mixed.json --route-review -o run/combined.json --html run/combined.html
+python -m pcbphys.board examples/board/assembly/tree.json --analysis path --window W1 --touchstone run/w1.s2p -o run/tree.json --html run/tree.html
+python -m pcbphys.board examples/board/assembly/via-route.json --analysis path --circuit --touchstone run/conditional.s2p -o run/via-route.json
+~~~
+
+第一条命令预期退出 3，报告会标出不满足局部模型的部分。第二条只导出一段直线，第三条使用六层试片中明确给定的过孔模型。两种导出的参考面不同。旧版 v0.7.0 发布包不含这组入口。
+
 ## 眼图、目标阻抗和标记
 
 以下示例使用自建的[嘉立创专业版文件夹工程](docs/jlceda.md)。可在浏览器打开[五板离线对照页](artifacts/review/index.html)，也可在项目根目录复算。

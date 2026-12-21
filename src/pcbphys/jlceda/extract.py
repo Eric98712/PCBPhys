@@ -5,31 +5,109 @@ from __future__ import annotations
 from itertools import pairwise
 from math import dist, hypot
 
-from shapely import LineString, box, union_all
+from shapely import LineString, box, shortest_line, union_all
 
 from ..pdn import PdnTask
 from ..si.board import UnsupportedBoard, _slice
 from .geometry import Exclusion, pad_info, planes, screen_board, stack
-from .reader import Board, layer_no, line_net, mm
+from .reader import COPPER, Board, layer_no, line_net, mm
 from .schema import JlcTask
+from .windows import longest_window
 
 TOL = 1e-7
 
 
-def _tracks(board, req):
+def _signal_clearance(layout, req, centers, radius, chosen):
+    """Never drop a pad, via or another part of the selected net inside the window."""
+    lid = req.signal_layer
+    screened = []
+    for layer, items in layout.layers.items():
+        for f in items:
+            if f.uid in chosen:
+                continue
+            if f.net in req.nets and not req.line_ids:
+                raise Exclusion(
+                    "signal_copper",
+                    f"{f.kind} on {f.net} requires a local window (line_ids or auto_window)",
+                    at=list(f.geom.centroid.coords[0]),
+                    layer=layer,
+                    uid=f.uid,
+                )
+            if layer != lid:
+                continue
+            if f.intersects(centers, radius):
+                raise Exclusion(
+                    "nearby_copper",
+                    f"{f.kind} on {f.net or 'unassigned copper'} enters the declared clearance",
+                    at=list(shortest_line(centers, f.geom).coords[-1]),
+                    layer=lid,
+                    uid=f.uid,
+                )
+            if f.kind != "LINE":
+                screened.append(f.uid)
+    return screened
+
+
+def _reference(layout, layer, net, centers, radius):
+    polygons, ids = [], []
+    for f in layout.layers[layer]:
+        if f.kind == "FILL" and f.net == net:
+            polygons.append(f.geom)
+            ids.append(f.uid)
+        elif f.intersects(centers, radius):
+            # Even a same-net plated hole interrupts the uniform reference.
+            raise Exclusion(
+                "ambiguous_plane",
+                f"{f.kind} intersects the reference window",
+                layer=layer,
+                uid=f.uid,
+                at=list(shortest_line(centers, f.geom).coords[-1]),
+            )
+    if not polygons:
+        raise Exclusion("missing_fill", f"No saved {net} FILL on {layer}", layer=layer)
+    return union_all(polygons), ids
+
+
+def _tracks(board, req, layout, trim=None):
+    local = getattr(req, "line_ids", None)
+    if local:
+        for net, uid in zip(req.nets, local, strict=True):
+            row = board.atoms.get("LINE", {}).get(uid)
+            if not row or row.get("netName") != net or row.get("layerId") != req.signal_layer:
+                raise Exclusion(
+                    "missing_line",
+                    f"Select a LINE on {net} and layer {req.signal_layer}",
+                    layer=req.signal_layer,
+                    uid=uid,
+                )
+    elif layout is not None:
+        # Explain a layer transition before picking a bend based on record order.
+        for hole in layout.holes.values():
+            if hole.net in req.nets:
+                raise Exclusion(
+                    "layer_change",
+                    f"{hole.net} contains a plated hole. Use line_ids or auto_window for a local straight span.",
+                    at=hole.xy,
+                    layer=req.signal_layer,
+                    uid=hole.uid,
+                )
     direction = None
     rows = {net: [] for net in req.nets}
     excluded = []
     for uid, line in board.rows("LINE"):
-        net = line_net(line)
+        if local and uid not in local:
+            continue
         layer = layer_no(line.get("layerId"))
+        if layout is not None and layer not in COPPER:
+            continue
+        net = line_net(line)
         p = [mm(line.get("startX")), mm(line.get("startY"))]
         q = [mm(line.get("endX")), mm(line.get("endY"))]
         w = mm(line.get("width"))
         if w <= 0 or dist(p, q) <= TOL:
             raise ValueError(f"Degenerate LINE {uid}")
         if net not in rows:
-            if layer in (req.signal_layer, 12):
+            if layout is None and layer in (req.signal_layer, 12):
                 excluded.append((uid, LineString([p, q]).buffer(w / 2)))
             continue
         if layer != req.signal_layer or line.get("partitionId"):
@@ -58,8 +136,24 @@ def _tracks(board, req):
                 layer=layer,
                 uid=uid,
             )
-        if a > b:
+        backwards = a > b
+        if backwards:
             a, b, p, q = b, a, q, p
+        if local:
+            first, last = trim or (req.port_inset_mm, req.port_inset_mm)
+            if backwards:
+                first, last = last, first
+            if b - a <= first + last + TOL:
+                raise Exclusion(
+                    "invalid_inset",
+                    "No positive length after trimming both ends",
+                    layer=layer,
+                    uid=uid,
+                    at=p,
+                )
+            a += first
+            b -= last
+            p, q = [a * x - h * y, a * y + h * x], [b * x - h * y, b * y + h * x]
         rows[net].append({"a": a, "b": b, "p": p, "q": q, "h": h, "w": w, "uuid": uid})
     traces = list(rows.values())
     for net, parts in rows.items():
@@ -82,6 +176,11 @@ def _tracks(board, req):
     centers = union_all([LineString((r[0]["p"], r[-1]["q"])) for r in traces]).convex_hull
     envelope = centers.buffer(max(s["width_mm"] for s in sections) / 2)
     corridor = envelope.buffer(req.clearance_mm)
+    if layout is not None:
+        chosen = {r["uuid"] for lane in traces for r in lane}
+        radius = max(s["width_mm"] for s in sections) / 2 + req.clearance_mm
+        screened = _signal_clearance(layout, req, centers, radius, chosen)
+        return sections, slices, envelope, corridor, centers, screened
     for kind in ("FILL", "POUR", "PAD"):
         for uid, row in board.rows(kind):
             if layer_no(row.get("layerId")) in (req.signal_layer, 12) or row.get("netName") in req.nets:
@@ -100,24 +199,36 @@ def _tracks(board, req):
                 layer=req.signal_layer,
                 uid=uid,
             )
-    return sections, slices, envelope, corridor
+    return sections, slices, envelope, corridor, centers, []
 
 
-def channel_geometry(board: Board, req, *, thickness_unit: str, source: str):
+def channel_geometry(board: Board, req, *, thickness_unit: str, source: str, layout=None):
     """Share the same corridor, reference and slice checks for sweep and eye models."""
-    outline = screen_board(board)
+    outline = screen_board(board) if layout is None else layout.outline
     physical = stack(board, thickness_unit)
     line = physical.layer(req.signal_layer)
     adjacent = [v for d in (1, -1) if (v := physical.gap(req.signal_layer, d))]
     if not adjacent:
         raise Exclusion("missing_reference", "No adjacent copper in stack")
-    sections, slices, envelope, corridor = _tracks(board, req)
-    if not outline.covers(corridor):
+    selected = None
+    trim = None
+    if getattr(req, "auto_window", False):
+        if layout is None:
+            raise ValueError("Automatic windows require a resolved board layout")
+        selected = longest_window(layout, req, [p["id"] for p, _ in adjacent])
+        trim = selected["trim_from_line_start_mm"], selected["trim_from_line_end_mm"]
+        req = req.model_copy(update={"auto_window": False, "line_ids": selected["line_ids"]})
+    sections, slices, envelope, corridor, centers, screened = _tracks(board, req, layout, trim)
+    radius = max(s["width_mm"] for s in sections) / 2 + req.clearance_mm
+    if not outline.covers(corridor) or centers.distance(outline.boundary) + 1e-9 < radius:
         raise Exclusion("board_edge", "Signal clearance extends beyond the board edge")
     refs = []
     for plane, _ in adjacent:
         layer = plane["id"]
-        copper, ids = planes(board, layer, req.reference_net, outline)
+        if layout is None:
+            copper, ids = planes(board, layer, req.reference_net, outline)
+        else:
+            copper, ids = _reference(layout, layer, req.reference_net, centers, radius)
         for zone, reason in ((envelope, "reference_gap"), (corridor, "reference_margin")):
             if not copper.covers(zone):
                 cut = zone.difference(copper)
@@ -128,6 +239,13 @@ def channel_geometry(board: Board, req, *, thickness_unit: str, source: str):
                     at=[round(x, 9), round(y, 9)],
                     layer=layer,
                 )
+        if centers.distance(copper.boundary) + 1e-9 < radius:
+            raise Exclusion(
+                "reference_margin",
+                "Reference boundary enters the declared clearance",
+                at=list(shortest_line(centers, copper.boundary).coords[-1]),
+                layer=layer,
+            )
         refs.append({"id": layer, "fill_ids": ids})
     bottom = adjacent[0][1]
     cross = {
@@ -154,7 +272,19 @@ def channel_geometry(board: Board, req, *, thickness_unit: str, source: str):
         "y_axis": "up",
         "warnings": ["Bare copper. No vias, pads, launch, active I/O, mask, or other receiver model."],
     }
-    return cross, sections, route, {"reference_planes": refs}
+    provenance = {"reference_planes": refs}
+    if screened:
+        provenance["screened_outside_signal_clearance"] = screened
+    if getattr(req, "line_ids", None):
+        route["warnings"].append(
+            "Local straight LINE window only. No end-to-end response, transitions or bends."
+        )
+        provenance["scope"] = "local_straight_window"
+        provenance.update(
+            selected
+            or {"selection": "explicit", "line_ids": req.line_ids, "port_inset_mm": req.port_inset_mm}
+        )
+    return cross, sections, route, provenance
 
 
 def channel(board: Board, job: JlcTask):

@@ -1,0 +1,143 @@
+# 直接从 PCB 检查跨层单端走线
+
+一条网有分叉、转角和多个过孔时，先看哪些连接可以从原板确认，再看哪些区段满足阻抗模型。`pcbphys.board` 的 `route` 任务接受嘉立创专业版文件夹工程 `.eprj3`、单板 `.epcb2` 和 KiCad `.kicad_pcb`。无需拆线，也不会改写原板。
+
+## 先看两个能复算的例子
+
+在当前源码根目录安装 `python -m pip install .`。可在求解命令末尾追加 `--core build/core/pcbphys_core.dll` 选择已构建的 [C++17 数值库](native-core.md)。其他平台使用对应的动态库路径。
+
+```sh
+python -m pcbphys.board examples/board/assembly/tree.json -o run/tree.json --html run/tree.html
+python -m pcbphys.board examples/board/assembly/via-route.json -o run/six.json --html run/six.html
+```
+
+| 例子 | 从原板读出 | 计算结果 |
+| --- | --- | --- |
+| [四层分支](../examples/board/assembly/tree.json) | 4 个焊盘，1 个 T 形分支、1 个中途抽头、1 个直角、1 个信号孔 | 70.104 mm 中有 6 段共 52.791 mm 满足局部模型。截面阻抗约 52.14 Ω |
+| [六层换层](../examples/board/assembly/via-route.json) | 顶底层各 15 mm 信号线，1 个信号孔，最近的直接回流孔距其 3 mm | 两段局部阻抗约 41.75 Ω。选定 In2.Cu 到 In3.Cu 的均匀孔筒段外电感约 0.344 nH |
+
+打开 HTML，点击网络名。图中绿色部分对应表中有效区段。展开下方条目可以查看实际端点、障碍图元、探测层、孔心距离和中心线投影缺口。坐标及长度统一为 mm，层名和 Y 轴方向沿用源板。线宽和孔径仅作示意。
+
+## 给自己的板建任务
+
+先按[单板入口](board.md)确认工程名、网络名、参考网及层叠单位。以下任务以 [Tree.epcb2](../examples/board/assembly/Tree.epcb2) 所在目录为基准，只查物理上能独立求解的部分，不需要器件参数。
+
+```json
+{
+  "format": "pcbphys.board/1",
+  "name": "检查时钟线与地平面",
+  "project": "Tree.epcb2",
+  "thickness_unit": "0.1mm",
+  "source": "合成四层板，采用保存的介质厚度与介电常数，单端无损近似",
+  "analyses": {
+    "path": {
+      "kind": "route",
+      "net": "DEMO_CLK",
+      "reference_net": "GND",
+      "clearance_mm": 1.0,
+      "min_window_mm": 1.0,
+      "reference_ohm": 50,
+      "sweep": {"start_hz": 0, "stop_hz": 1000000000, "points": 201},
+      "settings": {"extent_h": 96},
+      "loss": {"model": "lossless"}
+    }
+  }
+}
+```
+
+项目路径相对任务文件解析。嘉立创文件夹工程需在多板时另填 `pcb` 标题，厚度单位为 `0.1mm` 或 `mil`。KiCad 不填这两项，需要可读取的内部层叠与保存的填充铜。`reference_ohm` 用于定义端口功率波。示例里的 50 Ω 不能替代实际驱动器或接收器阻抗。
+
+已有整网单端 `si` 任务可直接加 `--route-review`。原请求及预算保持不变，新增的 `<原 ID>.route` 跟踪该网经过的每一层，不继承激励方向、预算或时域边沿。双线、眼图、已裁端或指定局部窗口的任务会跳过。仍受每板最多 32 项限制，重名或没有适用任务会报错。
+
+```sh
+python -m pcbphys.board examples/board/mixed.json --route-review -o run/combined.json --html run/combined.html
+```
+
+以上命令预期退出 3。`channel` 保留原有结果，`channel.route` 独立给出局部覆盖情况。`board.with_routes(task)` 提供同一操作，不修改输入。
+
+## 读懂没有完整结果的网络
+
+假设 `r = report["analyses"]["path"]["result"]`。如果读取该网失败，`r` 可能为空，先查看分析项的 `reasons` 和 `detail`。即使没有任何可算区段，也可能有有效的拓扑和几何信息。
+
+| 字段 | 具体含义 |
+| --- | --- |
+| `r.topology` | 保存的节点、边、焊盘、过孔接入层与铜箔分量。不同层的相同 XY 只有实际镀孔才能相连。按铜宽或焊盘相接但中心线未能唯一拼接，会留下 `centreline_join_unresolved` |
+| `r.summary.projected_reference_fraction` | 信号中心线在所有相邻层同时落在指定参考网已保存铺铜上的长度占比。表层只看内侧，内层取两侧交集。两侧重复缺口只扣一次 |
+| `r.summary.reference_gaps` | 逐参考层列出投影缺口的原板坐标及长度。正常反焊盘、其他网络的铜、缺少保存的铺铜都可能产生缺口。它不提供回流电流、绕行电感或缺陷结论 |
+| `r.summary.distant_reference` | 相邻参考投影缺口内，更远的同名铺铜能覆盖多少中心线，中间层有哪些遮挡。各侧单列，所有长度均为纯几何量。无法完成该检查的走线编号见 `distant_unavailable_runs` |
+| `r.summary.coverage_fraction` | 通过几何、截面和数值检查的直线长度除以所有原始走线中心线总长，分支计入，过孔垂直长度不计。重复绘制的线按图元计，并标出重叠。覆盖率不能直接作为优化目标 |
+| `r.runs[].windows` | 每段的 `id`、层、图元、坐标、阻抗、飞行时延及局部两端口扫频。`W1` 等编号按候选长度从长到短分配，失败时可能跳号。跨次比较应同时核对图元和端点 |
+| `r.runs[].excluded` | 未算区间与原因。`obstacles` 索引指向同一段的 `obstacles` 数组，其中含相关层、阻挡对象和投影偏移区间 |
+| `r.transitions` | 每个镀孔的接入层、两臂探测、直连回流孔及残桩。`nearest_reference_via` 只有孔心几何距离，`direct_returns` 还需确认同一组参考铜区域的直接连接 |
+| `r.barrels` | 应请求对指定一对内层之间的孔筒求外电感。孔筒外电感不能直接代表过孔两端的全部寄生 |
+| `r.circuit` | 没有指定模型时为空。只有 `status=ok` 才能使用其 `metrics` 和 `sweep`。`summary.whole_route_si_evaluated` 始终为假 |
+
+`partial` 表示有可用的局部或条件模型结果，另有未完成的部分。`abstain` 表示没有可接受的求解值，缺失量不能填成零。`ok` 表示通过了所请求模型的检查。请求条件电路时，即使局部直线不能覆盖焊盘和转角，按已声明假设独立检查完整路径后仍可完成电路。局部数值失败、超出计算数量上限或请求的孔筒计算失败仍会影响状态。`route` 不设置设计通过预算。退出码为 0、3、2 的含义见[单板报告](board.md)。
+
+## 中间是布线层时怎么看参考铜
+
+例如四层板的底层信号紧邻一层走线，再向上才是地平面。相邻层没有地铜时，程序保留原来的拒算原因，同时沿板厚方向查看更远的地铜。对每个缺口位置，每侧只记录第一层覆盖该点的同名铺铜。内层的上下两侧可能对应同一段走线，长度不能相加作为全网覆盖率。
+
+| 字段 | 判断方法 |
+| --- | --- |
+| `projected_mm` | 相邻参考投影缺口中，中心线投影落在这层指定铺铜内的长度 |
+| `unobstructed_mm` | 在上一列长度的基础上扣除中间层孔盘、焊盘、走线和铺铜的重叠区间，同网铜也计入遮挡。重叠只扣一次 |
+| `corridor_mm` | 再检查板边、信号层其他图元、中间各层的所有铜、目标层铺铜边界及其他图元。检查半径为半线宽加 `clearance_mm`，此处净空取请求值与两铜面间距 `face_gap_mm` 的 5 倍中较大者 |
+
+在 `r.runs[].distant_reference` 中，`projected`、`unobstructed` 和 `corridor` 给出各段原板端点与沿走线的偏移。中间层挡住中心线的对象及区间列在 `intervening_copper`。圆弧边界保守外扩，长度按投影计算，未应用最短区段条件。空数组表示没有可列出的隔层投影，`null` 表示几何计算未完成。
+
+隔层投影不改变相邻层的统计、过孔判定、局部阻抗结果或电路状态。即使几何上有足够空间，仍需确定中间介质、邻近导体耦合和实际回流连接，才能使用跨越多个介质层的电磁模型。
+
+## 模型依据
+
+- **局部截面**。同宽、共线且中间没有端点或分支的图元可以合并。走线到板边、孔、焊盘和邻近铜至少留出 `clearance_mm`，指定参考铜还要覆盖线宽和该净空。净空至少为较厚一侧介质高度的 5 倍。对保留下来的每段再按实际距离复查。`min_window_mm` 默认等于净空。`max_windows` 默认 64，最大 256，乘以频点数不能超过 262144。每网最多 4096 条直线。
+- **带状线**。内层参考区域需由同一个过孔直接连通。两侧接触的介质不同，需要用 `side_er_by_layer` 指定导体侧壁介电常数，键用 KiCad 层名或嘉立创层号的十进制字符串。无依据时留空，保留拒算原因。线损可选 [`lossless` 或 `broadband`](si.md)。
+- **换层**。选用两条接在孔中心的直线，沿各臂在相邻参考层上检查走线宽度内的实铜。可指定 `probe_offset_mm`，超出可放置区间时会拒判。省略时按孔盘、线宽与臂长选择。孔的结构长度由已保存的层叠求出，四分之一波长只是场景估计。盲埋孔、背钻、含糊的多臂、异网参考转换与经电容转移的回流不由该模型推断。
+- **孔筒外电感**。`barrels` 只用于单信号通孔、两层相邻内参考面有同心近圆避空且存在 1 至 12 个直连回流孔的受限试片。`drill_basis="finished"` 需提供 `plating_um`，`"tool"` 表示给出的钻径按孔筒外径处理。参见[多层板模型](multilayer.md)。
+- **电路**。只有显式指定 `circuit.model="ideal_junction_tree"` 才会计算。给出按顺序排列的两个物理表贴焊盘 ID。其余焊盘各声明开路 `open` 或并联电阻和／或电容 `shunt`。每个信号孔都要提供串联 R、L、两端合计并联 C、有效频带及依据。π 型参数代表整组过渡相对直线模型的增量，需含回流和孔口效应。示例假设为 2 mΩ、1.1 nH、两端各 0.25 pF。它们没有从试片提取，不能套用到其他板上。
+- **电路限制**。只接受单一无环树，理想化焊盘、宽度台阶、直角及钝角节点。走线沿中心线计到节点，完整走廊单独复查。只有符合孔口条件的反焊盘可由指定模型代替。残桩、折返近邻、未解释的缺口、悬空线端、异网接触、负载不全会阻止电路输出。最高频率下孔筒长度、最近直连回流孔距离、反焊盘直径和焊盘尺寸均按最短介质波长的 1/20 筛查。每段至少 3 倍相邻介质高度。最多 128 条电路边，边数乘频点数不超过 262144。
+- **数值复核**。逐支路折算复反射和输入导纳，沿两个端口间的路径级联。检查无源性、互易性、适用时的无损能量守恒、两档截面网格和计算域。另算相邻频点中点，并根据复数 S21 在局部最接近零的位置补算可能的深陷波。插损峰变化超过 0.1 dB 时拒绝输出电路扫频。有限频点检查无法证明任意窄峰都已捕获。
+
+当前入口沿用[嘉立创](jlceda.md)和 [KiCad](kicad.md) 读板边界。无法解释的铜、复杂焊盘或缺失的层叠可能在局部评测前阻止读板。求解不包含任意多导体耦合、封装、有源 I/O、连接器、辐射或三维全波效应。条件电路不能直接当作跨层眼图或整板硬件验证。
+
+## 导出与批量调用
+
+```sh
+python -m pcbphys.board examples/board/assembly/tree.json --analysis path --window W1 --touchstone run/local.s2p -o run/tree.json
+python -m pcbphys.board examples/board/assembly/tree.json --analysis path --circuit --touchstone run/conditional.s2p -o run/tree.json
+```
+
+两者各自使用独立的参考面。`--window` 仅从选定区段的起点到终点，`--circuit` 按声明的两个焊盘排序。导出前复核来源、频率、端口及数值条件。请求未通过的电路不会自动导出局部直线。将报告放在工程目录以外。Python 也可调用 `board.write_route_touchstone(report, path, analysis="path", window="W1")` 或用 `circuit=True` 代替 `window`。
+
+对同一块板反复改变频带、端接或计算精度时，可使用 `RouteSession`。它保存最近一块板的解析数据和最多 32 组几何结果，每次重新进行数值计算并复核文件内容。板文件、工程索引或层叠单位变化时会重新读板。带有其他分析类型的任务按普通入口运行。
+
+```python
+from pathlib import Path
+from pcbphys import board
+
+base = Path("examples/board/assembly")
+job = board.load_task(base / "tree.json").model_dump()
+session = board.RouteSession()
+for pf in (1.0, 4.7, 8.0):
+    job["analyses"]["path"]["circuit"]["loads"]["R1.1"]["capacitance_pf"] = pf
+    item = session.solve(job, base_dir=base)["analyses"]["path"]
+    model = item["result"]["circuit"]
+    print(pf, model["status"], model["metrics"], model["quality"]["reasons"])
+```
+
+`python -m pcbphys.physics --root examples` 也会在同一进程的纯 `route` 任务之间复用几何。向标准输入逐行发送以下请求。默认摘要在 `result.analyses.path.route` 中给出位置和物理量，完整结果需 `"summary":false`。C++17 库加速截面和传输线等已有数值内核，拓扑整理及分支拼接由 Python、Shapely 和 NumPy 完成。
+
+```json
+{"id":"clock","task":"board/assembly/tree.json"}
+```
+
+## 怎样核对电路实现
+
+[测试](../tests/test_route_network.py)独立按图写出 ABCD 矩阵。[ngspice 脚本](../benchmarks/external/route_spice.py)用手工给定的接线和元件值从两个端口分别激励，比较 5 MHz 到 1 GHz 的 200 个交流频点及独立的直流闭式解。对照共用截面阻抗和单位长度时延。它验证分支、端口顺序和级联公式，不能标定介质或过孔模型，也不能给出实物误差。
+
+```sh
+python -m pytest -q tests/test_board_route.py tests/test_route_network.py tests/test_route_session.py tests/test_route_reference.py
+python -m benchmarks.external.route_spice --ngspice /path/to/libngspice.so -o run/route-spice.json
+```
+
+Windows 下可将库路径换成本机的 `ngspice.dll`。保存的 [`routes` 对照结果](../artifacts/physics/reference.json)给出每个方向的最大复数误差、板文件与网表指纹及软件版本。两例的最大绝对差均小于 4 × 10⁻¹²，验收门槛为 10⁻⁸。

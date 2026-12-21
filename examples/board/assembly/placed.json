@@ -1,0 +1,68 @@
+{
+  "format": "pcbphys.board/1",
+  "name": "带封装的四层板",
+  "project": "Placed.epcb2",
+  "thickness_unit": "0.1mm",
+  "source": "Synthetic board. LAYER_PHYS in 0.1 mm. Finished bores, 25 um plating. Ideal pad contacts. Bare trace, lossless local window.",
+  "analyses": {
+    "rail": {
+      "kind": "dc",
+      "contacts": [
+        {
+          "id": "source",
+          "pad_id": "J1.1"
+        },
+        {
+          "id": "load",
+          "pad_id": "face070000000032"
+        }
+      ],
+      "ports": [
+        {
+          "id": "rail",
+          "positive": "source",
+          "negative": "load"
+        }
+      ],
+      "cases": [
+        {
+          "id": "nominal",
+          "currents_a": {
+            "rail": 2
+          }
+        }
+      ],
+      "plating_um": 25,
+      "hole_diameter": "finished_inside",
+      "settings": {
+        "max_edge_mm": 0.5,
+        "levels": 2,
+        "adaptive_passes": 3
+      }
+    },
+    "section": {
+      "kind": "si",
+      "nets": [
+        "SPI_CLK"
+      ],
+      "signal_layer": 1,
+      "reference_net": "GND",
+      "clearance_mm": 1.1,
+      "reference_ohm": 50,
+      "loss": {
+        "model": "lossless"
+      },
+      "settings": {
+        "extent_h": 96
+      },
+      "sweep": {
+        "stop_hz": 6000000000,
+        "points": 301
+      },
+      "line_ids": [
+        "face070000000012"
+      ],
+      "port_inset_mm": 1.5
+    }
+  }
+}

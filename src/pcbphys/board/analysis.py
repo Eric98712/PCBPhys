@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
-
 import numpy as np
-from shapely import LineString, shortest_line, union_all
 
 from .. import eye, pdn, si
 from ..contract import digest
@@ -14,39 +11,7 @@ from ..jlceda import JlcTask
 from ..jlceda.extract import channel_geometry, plane_pair
 from ..jlceda.geometry import Exclusion
 from ..si.schema import SiTask
-from .dc import _shape, dc
-
-
-def _window(board, job, req):
-    """Exclude known foreign top/bottom land geometry only after a distance check."""
-    atoms = board.atoms.copy()
-    local = []
-    for kind in ("PAD", "FILL"):
-        atoms[kind] = {}
-        for uid, item in board.rows(kind):
-            if item.get("layerId") == req.signal_layer and item.get("netName") not in req.nets:
-                local.append((uid, _shape(kind, uid, item)))
-            else:
-                atoms[kind][uid] = item
-    cross, sections, route, mapping = channel_geometry(
-        replace(board, atoms=atoms), req, thickness_unit=job.thickness_unit, source=job.source
-    )
-    if local:
-        start, end = route["slices"][0], route["slices"][-1]
-        axes = [LineString((a["start_mm"], b["end_mm"])) for a, b in zip(start, end, strict=True)]
-        centers = union_all(axes).convex_hull
-        radius = max(s["width_mm"] for s in sections) / 2 + req.clearance_mm
-        for uid, surface in local:
-            if centers.distance(surface) <= radius + 1e-9:
-                raise Exclusion(
-                    "nearby_copper",
-                    "Foreign pad or solid fill enters the declared channel clearance",
-                    uid=uid,
-                    layer=req.signal_layer,
-                    at=list(shortest_line(centers, surface).coords[-1]),
-                )
-        mapping["screened_outside_signal_clearance"] = [uid for uid, _ in local]
-    return cross, sections, route, mapping
+from .dc import dc
 
 
 def _channel(job, req, board, base_dir, name):
@@ -65,7 +30,9 @@ def _channel(job, req, board, base_dir, name):
             },
         }
     else:
-        cross, sections, route, mapping = _window(board, job, req)
+        cross, sections, route, mapping = channel_geometry(
+            board, req, thickness_unit=job.thickness_unit, source=job.source, layout=board.layout
+        )
         source = {"stackup": cross, "segments": sections}
     sweep = req.sweep if req.kind == "si" else {"stop_hz": req.bitrate_bps / 2, "points": 2}
     model = SiTask(
@@ -89,6 +56,10 @@ def _channel(job, req, board, base_dir, name):
                 layer=req.signal_layer,
                 at=route["slices"][0][0]["start_mm"],
             )
+    if job.kicad:
+        from .kicad_channel import select_channel
+
+        selected = select_channel(board, model)
     if req.kind == "eye":
         task = eye.EyeTask(
             format="pcbphys.eye/1",
@@ -100,7 +71,15 @@ def _channel(job, req, board, base_dir, name):
             # EasyEDA direction has already been applied to the physical slices.
             reverse=job.kicad and req.reverse,
         )
+        if job.kicad:
+            from ..eye.analysis import _solve_channel as solve_eye
+
+            return solve_eye(task, base_dir, selected), mapping
         return eye.solve(task, base_dir=base_dir, route=route), mapping
+    if job.kicad:
+        from ..si.analysis import _solve_channel as solve_si
+
+        return solve_si(model, base_dir, selected), mapping
     report = si.solve(model, base_dir=base_dir)
     if route:
         report["geometry"] = route
@@ -234,6 +213,44 @@ def _dc_checks(req, report, mapping):
     return checks, markers
 
 
+def _dc_mesh_markers(report):
+    """Point to unresolved numerical checks, never attribute hardware faults."""
+    quality, spec = report["quality"], report["specification"]
+    flux = quality["flux_indicator"]
+    if not flux["passed"] and (worst := flux.get("worst_edge")):
+        start, end = worst["endpoints_mm"]
+        yield {
+            "kind": "mesh_resolution",
+            "reason": "large_interior_flux_jumps",
+            "layer": spec["layers"][worst["layer_index"]]["id"],
+            "net": worst["net"],
+            "start_mm": start,
+            "end_mm": end,
+            "port": report["ports"][worst["port_index"]]["id"],
+        }
+    vias = {v["id"]: v for v in spec["vias"]}
+    for i, level in enumerate(quality["levels"], 1):
+        change = level["changes"].get("link_a_per_a")
+        if not change or change["passed"]:
+            continue
+        link_index, drive = change["worst_margin_index"]
+        link = report["links"][link_index]
+        if link["kind"] == "via" and link["id"] in vias:
+            via = vias[link["id"]]
+            yield {
+                "kind": "mesh_resolution",
+                "reason": "via_current_not_converged",
+                "level": i,
+                "object_id": via["id"],
+                "at_mm": via["at_mm"],
+                "net": via["net"],
+                "layers": link["layers"],
+                "port": report["ports"][drive]["id"],
+                "change_a_per_a": change["change_at_index"],
+                "limit_a_per_a": change["limit_at_index"],
+            }
+
+
 def verdict(values):
     outcomes = set(values)
     return next((x for x in ("fail", "inconclusive", "pass") if x in outcomes), "not_evaluated")
@@ -244,6 +261,10 @@ def analyze(job, req, board, base_dir, name):
         report, mapping = _channel(job, req, board, base_dir, name)
     elif req.kind == "dc":
         report, mapping = dc(job, req, board, base_dir, name)
+    elif req.kind == "magnetic":
+        from .magnetic import magnetic
+
+        report, mapping = magnetic(job, req, board, base_dir, name)
     else:
         task = JlcTask(
             format="pcbphys.jlceda/1",
@@ -275,6 +296,8 @@ def analyze(job, req, board, base_dir, name):
                 marker["drive_pad_id"] = mapping["pad_ids"][marker["drive"]]
         if req.kind in ("si", "dc"):
             result = verdict(c["verdict"] for c in checks)
+    elif req.kind == "dc":
+        markers.extend(_dc_mesh_markers(report))
     elif not markers and quality.get("coordinates_mm") is not None:
         markers = [
             {

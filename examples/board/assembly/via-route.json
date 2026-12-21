@@ -1,0 +1,57 @@
+{
+  "format": "pcbphys.board/1",
+  "project": "../../multilayer/boards/barrel-6-far.kicad_pcb",
+  "name": "六层通孔与回流",
+  "source": "Synthetic saved stackup. Lossless copper lines, ideal loads and example transition parameters; no hardware claim.",
+  "analyses": {
+    "path": {
+      "kind": "route",
+      "net": "SIG",
+      "reference_net": "GND",
+      "clearance_mm": 1.0,
+      "min_window_mm": 1.0,
+      "probe_offset_mm": 0.85,
+      "reference_ohm": 50,
+      "sweep": {
+        "start_hz": 0,
+        "stop_hz": 1000000000.0,
+        "points": 201
+      },
+      "loss": {
+        "model": "lossless"
+      },
+      "settings": {
+        "extent_h": 96
+      },
+      "circuit": {
+        "model": "ideal_junction_tree",
+        "ports": [
+          "PA.1",
+          "PB.1"
+        ],
+        "source": "Synthetic comparison. Ideal corners and pad taps, illustrative loads.",
+        "loads": {},
+        "vias": {
+          "96e456d1-2e23-52d4-9439-7ddbeb3c6194": {
+            "series_ohm": 0.002,
+            "series_nh": 1.1,
+            "total_shunt_pf": 0.5,
+            "valid_to_hz": 1000000000.0,
+            "source": "Hypothetical incremental pi including both launches and return. Not measured or inferred from barrel L."
+          }
+        }
+      },
+      "barrels": [
+        {
+          "via_id": "96e456d1-2e23-52d4-9439-7ddbeb3c6194",
+          "reference_layers": [
+            "In2.Cu",
+            "In3.Cu"
+          ],
+          "drill_basis": "finished",
+          "plating_um": 20
+        }
+      ]
+    }
+  }
+}

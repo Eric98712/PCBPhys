@@ -282,6 +282,13 @@ def solve(
     solver=None,
 ) -> dict:
     """Evaluate a periodic, matched passive channel without writing design data."""
+    return _solve_channel(task, base_dir, route=route, include_waveform=include_waveform, solver=solver)
+
+
+def _solve_channel(
+    task, base_dir, selected: Geometry | None = None, *, route=None, include_waveform=True, solver=None
+):
+    """Board callers can supply a validated channel on their existing source snapshot."""
     if solver is None and (core := current()) is not None:
         solver = core.eye
     job = EyeTask.model_validate(task)
@@ -300,7 +307,7 @@ def solve(
         if job.channel.stackup != "from_board":
             info.update(signal_layer="F.Cu", reference_layers=["B.Cu"])
     try:
-        geo = geometry(job.channel, base_dir)
+        geo = geometry(job.channel, base_dir) if selected is None else selected
         info.update(geo.provenance)
         if location:
             info.update(location.model_dump(exclude_none=True))

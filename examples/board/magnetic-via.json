@@ -1,0 +1,20 @@
+{
+  "format": "pcbphys.board/1",
+  "name": "Two-layer via and planar copper",
+  "project": "Via.epcb2",
+  "thickness_unit": "0.1mm",
+  "source": "Synthetic EasyEDA Pro board. Full-pad ideal contacts. Finished via bore, assumed 25 um plating, 20 C nominal copper. External closure excluded.",
+  "analyses": {
+    "trace": {
+      "kind": "magnetic",
+      "contacts": [
+        {"id": "a", "pad_id": "face070000000031"},
+        {"id": "b", "pad_id": "face070000000032"}
+      ],
+      "ports": [{"id": "rail", "positive": "a", "negative": "b"}],
+      "hole_diameter": "finished_inside",
+      "plating_um": 25,
+      "settings": {"max_edge_mm": 0.45, "levels": 3}
+    }
+  }
+}

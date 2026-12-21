@@ -98,6 +98,8 @@ def _links(board: Board, d: Domain) -> list[Link]:
         rho = (via.material or job.material).rho(job.temperature_c)
         t_mm = via.plating_um / 1000
         area_mm2 = math.pi * t_mm * (via.drill_mm + t_mm)
+        if via.slot_vector_mm is not None:
+            area_mm2 += 2 * t_mm * math.hypot(*via.slot_vector_mm)
         span = board.spans[via.id]
         for a, b in pairwise(span):
             r = rho * abs(z[a] - z[b]) * 1000 / area_mm2

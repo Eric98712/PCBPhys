@@ -11,7 +11,7 @@ import shapely as sh
 
 from .contract import digest
 from .elements import _subdivide
-from .mesh import LayerMesh, mesh_layer
+from .mesh import LayerMesh, MeshBudgetExceeded, mesh_layer
 
 
 def _arrays(mesh):
@@ -112,7 +112,9 @@ class MeshCache:
                 mesh, _ = record
                 # The remaining budget can shrink after a neighboring edit.
                 if limit < mesh.required_nodes:
-                    raise ValueError("Mesh exceeds max_nodes. Increase max_edge_mm or the node budget")
+                    raise MeshBudgetExceeded(
+                        "Mesh exceeds max_nodes. Increase max_edge_mm or the node budget"
+                    )
                 self._entries.move_to_end(key)
                 self._hits += 1
                 return _copy(mesh, np.ndarray.view)

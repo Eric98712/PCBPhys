@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from shapely import Polygon, box, union_all
 
-from .reader import COPPER, MIL_MM, Board, keyed, layer_no, mm, number
+from .reader import COPPER, DRAWING_LAYERS, MIL_MM, Board, keyed, layer_no, mm, number
 
 
 class Exclusion(ValueError):
@@ -107,7 +107,51 @@ def polygon(path):
     return shape
 
 
-def screen_board(board: Board):
+def solid_fill(uid, item):
+    """Accept simple fills or one explicit shell with oppositely wound linear cutouts."""
+    layer = item.get("layerId")
+    paths = item.get("path")
+    if (
+        item.get("fillStyle") != "SOLID"
+        or number(item.get("width"), "fill stroke") != 0
+        or item.get("isBridgingCopper")
+        or item.get("partitionId")
+        or item.get("networkList")
+        or item.get("refs")
+        or any(item.get(k) for k in ("negative", "isNegative", "keepout", "cutout"))
+        or not isinstance(paths, list)
+        or not paths
+    ):
+        raise Exclusion(
+            "unresolved_copper",
+            "Require explicit single-net zero-stroke solid copper",
+            layer=layer,
+            uid=uid,
+        )
+    try:
+        outer, *holes = [polygon(p) for p in paths]
+    except ValueError as exc:
+        raise Exclusion(getattr(exc, "reason", "invalid_path"), str(exc), layer=layer, uid=uid) from exc
+    if not holes:
+        return outer
+    # R commands have no explicit winding. Do not guess parity, nested islands or
+    # the union of multiple disjoint outer contours.
+    invalid = any(p[0] == "R" or p[:2] != p[-2:] for p in paths)
+    invalid |= any(
+        h.exterior.is_ccw == outer.exterior.is_ccw or not outer.contains_properly(h) for h in holes
+    )
+    shape = Polygon(outer.exterior, [p.exterior for p in holes])
+    if invalid or not shape.is_valid or not shape.boundary.is_simple or shape.area <= 0:
+        raise Exclusion(
+            "unresolved_copper",
+            "Ambiguous fill. Need one shell and disjoint, opposite-winding closed holes",
+            layer=layer,
+            uid=uid,
+        )
+    return shape
+
+
+def screen_board(board: Board, *, placed=False):
     """Fail closed on modifiers whose physical effect cannot be recovered here."""
     # Only records examined here or by the selected extractor can alter the
     # geometry. A newer format's copper cuts must not silently become solid.
@@ -127,7 +171,23 @@ def screen_board(board: Board):
         "PAD",
         "FILL",
         "POUR",
+        "ACTIVE_LAYER",
+        "PREFERENCE",
+        "RULE_TEMPLATE",
+        "RULE",
+        "SILK_OPTS",
+        "PRIMITIVE",
     }
+    # Only an extractor that actually resolves these records may take this path.
+    if placed:
+        known.update({"COMPONENT", "PAD_NET", "ATTR", "VIA"})
+    for uid, item in board.rows("PRIMITIVE"):
+        if set(item) - {"color", "transparency", "display", "pick"}:
+            raise Exclusion("unsupported_object", "Unknown primitive override", uid=uid)
+    for uid, item in board.rows("ACTIVE_LAYER"):
+        if set(item) != {"layerId"}:
+            raise Exclusion("unsupported_object", "Unexpected active-layer fields", uid=uid)
+        layer_no(item["layerId"])
     for k in sorted(set(board.atoms) - known):
         if board.atoms.get(k):
             uid, item = next(iter(board.rows(k)))
@@ -138,7 +198,7 @@ def screen_board(board: Board):
                     break
             raise Exclusion(
                 "unsupported_object",
-                f"{k} requires geometry beyond this coupon reader",
+                f"{k} is not supported by this geometry model",
                 at=at,
                 layer=item.get("layerId"),
                 uid=uid,
@@ -150,18 +210,18 @@ def screen_board(board: Board):
         lid = layer_no(item.get("layerId"))
         if lid == 11 and item.get("polyType") == "BOARD_OUTLINE":
             outlines.append(polygon(item.get("path")))
-        elif lid in COPPER or lid in (11, 12):
+        elif lid not in DRAWING_LAYERS or item.get("polyType") in ("BOARD_OUTLINE", "BOARD_CUTOUT"):
             raise Exclusion(
                 "unsupported_object", "Review copper polygons or board cutouts", layer=lid, uid=uid
             )
     for kind in ("ARC", "OBJ", "IMAGE", "STRING"):
         for uid, item in board.rows(kind):
             lid = item.get("layerId")
-            if lid is None or layer_no(lid) in COPPER | {11, 12}:
+            if lid is None or layer_no(lid) not in DRAWING_LAYERS:
                 raise Exclusion(
                     "unsupported_object", f"Unresolved {kind} on copper or board outline", uid=uid
                 )
-    for uid, row in board.rows("PAD"):
+    for uid, row in () if placed else board.rows("PAD"):
         if row.get("hole") is not None or layer_no(row.get("layerId")) not in (1, 2):
             raise Exclusion(
                 "unsupported_pad", "Through holes or multilayer pads can perforate the plane", uid=uid
@@ -196,15 +256,7 @@ def planes(board: Board, layer: int, net: str, outline):
                     layer=layer,
                     uid=uid,
                 )
-            paths = item.get("path")
-            if not isinstance(paths, list) or len(paths) != 1:
-                raise Exclusion(
-                    "unsupported_fill",
-                    "Require one unambiguous closed polygon per FILL",
-                    layer=layer,
-                    uid=uid,
-                )
-            shapes.append(polygon(paths[0]))
+            shapes.append(solid_fill(uid, item))
             ids.append(uid)
     if not shapes:
         raise Exclusion("missing_fill", f"No explicit solid {net} copper on {layer}", layer=layer)

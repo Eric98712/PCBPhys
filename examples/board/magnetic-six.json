@@ -1,0 +1,18 @@
+{
+  "format": "pcbphys.board/1",
+  "name": "Six-layer through via",
+  "project": "../multilayer/boards/barrel-6-far.kicad_pcb",
+  "source": "Synthetic six-layer KiCad fixture. Uniform injection, 20 um plating and nominal copper at 20 C. Only the signal conductor is driven.",
+  "analyses": {
+    "trace": {
+      "kind": "magnetic",
+      "contacts": [
+        {"id": "a", "pad_id": "PA.1", "mode": "uniform"},
+        {"id": "b", "pad_id": "PB.1", "mode": "uniform"}
+      ],
+      "ports": [{"id": "trace", "positive": "a", "negative": "b"}],
+      "plating_um": 20,
+      "settings": {"max_edge_mm": 0.6, "levels": 4, "adaptive_passes": 3}
+    }
+  }
+}

@@ -17,8 +17,9 @@ from .contract import digest, verify_result
 from .discretize import discretize
 from .flux import flux_indicator
 from .geometry import Board, prepare
+from .mesh import nested_budget
 from .resolution import resolution_screen
-from .schema import Job, LoadCase, Settings, load_job
+from .schema import LINK_ABS_A_PER_A, Job, LoadCase, Settings, load_job
 from .system import Solution, solve_system
 
 
@@ -368,7 +369,7 @@ def _changes(job: Job, previous: dict, current: dict) -> dict:
         if not fine.size:
             continue
         delta = np.abs(fine - previous[name])
-        absolute = 1e-5 if name == "link_a_per_a" else job.settings.absolute_tolerance_ohm
+        absolute = LINK_ABS_A_PER_A if name == "link_a_per_a" else job.settings.absolute_tolerance_ohm
         limit = absolute + job.settings.relative_tolerance * np.abs(fine)
         idx = np.unravel_index(np.argmax(delta - limit), delta.shape)
         result[name] = {
@@ -394,7 +395,7 @@ def _check_case(job: Job, case: LoadCase, previous: dict, current: dict) -> dict
             continue
         value = fine @ amps
         difference = (fine - previous[name]) @ amps
-        absolute = 1e-5 if name == "link_a_per_a" else job.settings.absolute_tolerance_ohm
+        absolute = LINK_ABS_A_PER_A if name == "link_a_per_a" else job.settings.absolute_tolerance_ohm
         scale = magnitude
         if fine.ndim == 3:
             value, difference = value @ amps, difference @ amps
@@ -436,13 +437,34 @@ def solve(job: Job | dict, *, base_dir: str | Path = ".") -> Analysis:
     if not isinstance(job, Job):
         job = Job.model_validate(job)
     board = prepare(job, base_dir)
-    source_json = job.model_dump_json()
+    return _solve_prepared(board, job.model_dump_json(), base_dir)
+
+
+def _solve_prepared(board: Board, source_json: str, base_dir: str | Path) -> Analysis:
+    """Use an already validated board, including any source-bound adapter metadata."""
     job = board.job
     levels, previous, meshes = [], {}, {}
     with np.errstate(divide="raise", invalid="raise", over="raise"):
+        initial = None
+        if job.settings.adaptive_passes:
+            from .adaptive import adaptive_basis
+
+            initial, history = adaptive_basis(board)
+            board.warnings.append(
+                f"Flux-adaptive initial mesh (node counts {history}). Separate nested mesh checks retained."
+            )
         for level in range(job.settings.levels):
             edge = job.settings.max_edge_mm / 2**level
-            sol = solve_system(board, discretize(board, edge, meshes=meshes))
+            domain = discretize(board, edge, meshes=meshes, initial=initial)
+            if level == 0 and initial is None and job.settings.levels > 1:
+                # A planar triangulation has <3V unique edges. Only sort edges
+                # when a uniform refinement may exceed the user's node limit.
+                factor = 4 ** (job.settings.levels - 1)
+                if len(domain.xy) * factor > job.settings.max_nodes:
+                    nested_budget({k: m for k, m in meshes.items() if isinstance(k, str)}, job.settings)
+            sol = solve_system(board, domain)
+            del domain
+            initial = None
             current = _metrics(sol)
             changes = _changes(job, previous, current) if previous else {}
             if previous:

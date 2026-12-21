@@ -28,6 +28,8 @@ def all_vias(task, board):
         if not task.electrical.via_k_w_mk:
             raise ValueError("Specify via_k_w_mk for the electrical barrels")
         for v in board.job.vias:
+            if v.slot_vector_mm is not None:
+                raise Unsupported("unsupported_via", "Thermal barrel model requires circular holes")
             if v.model != "axial":
                 raise Unsupported("unsupported_via", "Electrothermal feedback requires axial vias")
             vias.append(

@@ -7,7 +7,8 @@ import json
 import math
 import subprocess
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 
 from ..contract import decode, digest
@@ -15,6 +16,8 @@ from ..core import current
 
 MIL_MM = 0.0254
 COPPER = {1, 2, *range(15, 47)}
+# Silk, masks, assembly, documentation, component/3D and drill drawings. 47 is HOLE.
+DRAWING_LAYERS = {*range(3, 11), 13, 14, *range(48, 58)}
 
 
 def number(v, name: str = "coordinate") -> float:
@@ -66,7 +69,12 @@ def _parts(row):
 
 
 def records(raw: bytes, uuid: str | None = None):
-    """Reduce the PCB record log, keeping the highest ticket and smallest client."""
+    """Public board-only view. Embedded documents never leak into PCB atoms."""
+    return _documents(raw, uuid)[:3]
+
+
+def _documents(raw: bytes, uuid: str | None):
+    """Reduce each (document type, UUID) independently, including embedded pad libraries."""
     core = current()
     docs = {}
     doc = None
@@ -82,11 +90,13 @@ def records(raw: bytes, uuid: str | None = None):
                 doc = None
                 if not isinstance(item, dict) or not isinstance(item.get("docType"), str):
                     raise ValueError("Missing document type")
-                if item.get("docType") == "PCB":
-                    doc, client = item["uuid"], item["client"]
-                    if not isinstance(doc, str) or not doc or not isinstance(client, str) or not client:
-                        raise ValueError("Missing PCB document or client ID")
-                    docs[doc] = item
+                if item["docType"] in ("PCB", "FOOTPRINT"):
+                    uid, client = item["uuid"], item["client"]
+                    if not isinstance(uid, str) or not uid or not isinstance(client, str) or not client:
+                        raise ValueError("Missing document or client ID")
+                    doc = (item["docType"], uid)
+                    if doc[0] == "PCB":
+                        docs[uid] = item
                 continue
             if kind == "DELETE_DOC":
                 raise ValueError("Deleted document marker. Use a clean, current project snapshot")
@@ -115,16 +125,20 @@ def records(raw: bytes, uuid: str | None = None):
     if uuid not in docs:
         raise ValueError("Project PCB UUID does not match the saved file")
     atoms = defaultdict(dict)
+    footprints = defaultdict(lambda: defaultdict(dict))
     deleted = 0
-    for (doc_id, kind, key), (_, _, item) in winners.items():
-        if doc_id == uuid:
+    for ((doc_type, doc_id), kind, key), (_, _, item) in winners.items():
+        if doc_type == "FOOTPRINT":
+            if item != "":
+                footprints[doc_id][kind][key] = item
+        elif doc_id == uuid:
             if item == "":
                 deleted += 1
             else:
                 atoms[kind][key] = item
     if "META" not in atoms["META"]:
         raise ValueError("Missing PCB metadata")
-    return uuid, dict(atoms), deleted
+    return uuid, dict(atoms), deleted, {k: dict(v) for k, v in footprints.items()}
 
 
 @dataclass(frozen=True)
@@ -136,6 +150,19 @@ class Board:
     deleted: int
     board_sha256: str
     project_sha256: str | None
+    footprints: dict = field(default_factory=dict, repr=False)
+
+    @cached_property
+    def placement(self):
+        from .assembly import place
+
+        return place(self)
+
+    @cached_property
+    def layout(self):
+        from .layout import extract
+
+        return extract(self)
 
     def rows(self, kind):
         return self.atoms.get(kind, {}).items()
@@ -181,7 +208,7 @@ class Board:
                 (mm(row.get("startX")), mm(row.get("startY"))),
                 (mm(row.get("endX")), mm(row.get("endY"))),
             )
-        return {
+        result = {
             "format": "pcbphys.jlceda.board/1",
             "pcb": self.path.stem,
             "uuid": self.uuid,
@@ -193,10 +220,27 @@ class Board:
             "coordinate_unit": "mil",
             "mm_per_mil": MIL_MM,
             "physical_layers": self.stack(),
+            "trace_segments": [
+                {
+                    "id": uid,
+                    "net": line_net(row),
+                    "layer": row["layerId"],
+                    "start_mm": [mm(row["startX"]), mm(row["startY"])],
+                    "end_mm": [mm(row["endX"]), mm(row["endY"])],
+                    "width_mm": mm(row["width"]),
+                }
+                for uid, row in self.rows("LINE")
+                if row["layerId"] in COPPER
+            ],
             "straight_copper": {
                 k: {"count": counts[k], "length_mm": round(lengths[k], 10)} for k in sorted(counts)
             },
         }
+        try:
+            result["placement"] = self.placement.inventory()
+        except ValueError as exc:
+            result["placement"] = {"status": "unresolved", "detail": str(exc)[:1024]}
+        return result
 
     def unchanged(self):
         for path, old in ((self.path, self.board_sha256), (self.project, self.project_sha256)):
@@ -262,7 +306,7 @@ def read_board(path: str | Path, pcb: str | None = None) -> Board:
     elif path.suffix.lower() != ".epcb2" or (pcb is not None and pcb != path.stem):
         raise ValueError("Select an .eprj3 project and PCB title or a matching .epcb2")
     data = path.read_bytes()
-    actual, atoms, deleted = records(data, expected)
+    actual, atoms, deleted, footprints = _documents(data, expected)
     if project and info.get("board") and atoms["META"]["META"].get("board") != info["board"]:
         raise ValueError("META.board differs from the project board assignment")
     if project and info.get("board"):
@@ -273,4 +317,6 @@ def read_board(path: str | Path, pcb: str | None = None) -> Board:
             or info["board"] not in boards
         ):
             raise ValueError("Missing parent board in the project index")
-    return Board(path, project, atoms, actual, deleted, hashlib.sha256(data).hexdigest(), project_hash)
+    return Board(
+        path, project, atoms, actual, deleted, hashlib.sha256(data).hexdigest(), project_hash, footprints
+    )

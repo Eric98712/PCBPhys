@@ -8,6 +8,7 @@ from math import prod
 import numpy as np
 
 from .dc_mesh import MeshCache
+from .mesh import MeshBudgetExceeded
 from .system import Solution
 
 
@@ -254,7 +255,7 @@ class DcKernel:
         # A valid plane triangulation has fewer than twice as many triangles
         # as vertices. Bail out before allocating impossibly large children.
         if n > limit or 2 * t > limit:
-            raise ValueError(message)
+            raise MeshBudgetExceeded(message)
         arrays = _Views()
         xy = arrays.ptr(mesh.xy_mm, (n, 2))
         triangles = arrays.ptr(mesh.triangles, (t, 3), np.int64)
@@ -273,7 +274,7 @@ class DcKernel:
             ct.byref(count),
         )
         if code == 3:
-            raise ValueError(message)
+            raise MeshBudgetExceeded(message)
         _status(code)
         return coords[: count.value], children
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 import tempfile
 from hashlib import sha256
 from pathlib import Path
@@ -11,7 +13,14 @@ from statistics import median
 from time import perf_counter
 
 import numpy as np
-from benchmarks import board07, calibration_reference, core_meta, planes_reference, thermal_reference
+from benchmarks import (
+    board07,
+    calibration_reference,
+    core_meta,
+    magnetic_reference,
+    planes_reference,
+    thermal_reference,
+)
 from benchmarks.external import return_spice
 
 from pcbphys import board, physics, planes
@@ -44,7 +53,14 @@ SAMPLES = (
     "calibration/windings.json",
 )
 EXTRA = (
+    "board/magnetic.json",
+    "board/magnetic-via.json",
+    "board/magnetic-six.json",
     "physics.jsonl",
+    "board/assembly/Tree.epcb2",
+    "board/assembly/tree.json",
+    "board/assembly/via-route.json",
+    "multilayer/boards/barrel-6-far.kicad_pcb",
     "board/Mixed.epcb2",
     "board/Via.epcb2",
     "devices/reference.s1p",
@@ -57,10 +73,12 @@ EXTRA = (
 DRIVERS = (
     "tools/physics_replay.py",
     "benchmarks/board07.py",
+    "benchmarks/magnetic_reference.py",
     "benchmarks/planes_reference.py",
     "benchmarks/thermal_reference.py",
     "benchmarks/calibration_reference.py",
     "benchmarks/external/return_spice.py",
+    "benchmarks/external/route_spice.py",
     "benchmarks/external/si_spice.py",
     "benchmarks/windings.py",
     "validation/rf.py",
@@ -125,6 +143,8 @@ def _file_sha(folder):
 
 def run(core, ngspice, folder):
     start = fingerprints()
+    print("Rectangular conductors, barrels and 2/4/6-layer magnetic checks", flush=True)
+    magnetic = magnetic_reference.run(core)
     with backend(None):
         print("Published grouped holdouts and VNA", flush=True)
         hardware = calibration_reference.run()
@@ -149,6 +169,24 @@ def run(core, ngspice, folder):
         print("Independent ngspice and prescribed-current checks", flush=True)
         transient = return_spice.run(ngspice)
         batch = _batch()
+    # ngspice keeps process-wide callbacks. Use a fresh process for AC excitation.
+    print("Two directions of AC excitation on the four- and six-layer fixtures", flush=True)
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "benchmarks.external.route_spice",
+            "--ngspice",
+            ngspice.resolve(strict=True),
+            "--core",
+            core.path,
+            "-o",
+            (folder / "routes.json").resolve(),
+        ],
+        check=True,
+        cwd=ROOT,
+    )
+    routes = decode((folder / "routes.json").read_bytes())
     if start != fingerprints():
         raise ValueError("Replay source changed while the numerical checks were running")
     if any(r["status"] != "ok" for r in batch):
@@ -171,6 +209,8 @@ def run(core, ngspice, folder):
         "selected_frequencies": {"reference": fast_ref, "cpp17": fast_cpp},
         "thermal": {"reference": heat_ref, "cpp17": heat_cpp},
         "transients": transient,
+        "routes": routes,
+        "magnetic": magnetic,
         "devices": fit_example(),
         "hardware": hardware,
         "outputs": _file_sha(folder),

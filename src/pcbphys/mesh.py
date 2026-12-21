@@ -24,6 +24,42 @@ class LayerMesh:
     required_nodes: int = 0
 
 
+class MeshBudgetExceeded(ValueError):
+    """A resource bound, distinct from invalid geometry or a failed physical check."""
+
+    code = "mesh_budget_exceeded"
+
+    def __init__(self, message, *, sheet_nodes=None):
+        super().__init__(message)
+        self.sheet_nodes = sheet_nodes
+
+
+def nested_node_count(mesh, levels):
+    """Exact vertex count after splitting every edge into 2**(levels-1) parts."""
+    n = len(mesh.xy_mm)
+    parts = 2 ** (levels - 1)
+    if parts == 1:
+        return n
+    tri = mesh.triangles
+    other = tri[:, [1, 2, 0]]
+    edges = len(np.unique(np.minimum(tri, other) * np.int64(n) + np.maximum(tri, other)))
+    return n + (parts - 1) * edges + (parts - 1) * (parts - 2) // 2 * len(tri)
+
+
+def nested_budget(meshes, settings):
+    """Reserve all requested verification levels before solving. Only planar sheets count here."""
+    planned = {key: nested_node_count(m, settings.levels) for key, m in meshes.items()}
+    total = sum(planned.values())
+    if total > settings.max_nodes:
+        raise MeshBudgetExceeded(
+            f"Nested mesh exceeds max_nodes={settings.max_nodes}. The current starting mesh "
+            f"requires {total} sheet nodes at level {settings.levels}, before any local refinement "
+            "or via wall interiors. Review max_edge_mm or the node budget.",
+            sheet_nodes=planned,
+        )
+    return settings.max_nodes - total
+
+
 class _BadMesh(ValueError):
     """Numerically suspect overlay or triangulation, eligible for retry."""
 
@@ -94,7 +130,7 @@ class _Budget:
 
     def check(self, n: float) -> None:
         if n > self.limit - self.consumed:
-            raise ValueError("Mesh exceeds max_nodes. Increase max_edge_mm or the node budget")
+            raise MeshBudgetExceeded("Mesh exceeds max_nodes. Increase max_edge_mm or the node budget")
         self.required = max(self.required, self.consumed + math.ceil(n))
 
 
@@ -182,33 +218,39 @@ def _refine(xy, triangles, owners, edge, limit):
         split = np.hypot(delta[..., 0], delta[..., 1]) > edge * (1 + 1e-12)
         if not np.any(split):
             return xy, triangles, owners
-        pairs = np.column_stack((triangles[split], ends[split]))
-        pairs.sort(axis=1)
-        pairs, ids = np.unique(pairs, axis=0, return_inverse=True)
-        limit.check(len(xy) + len(pairs))
-        mid = np.full_like(triangles, -1)
-        mid[split] = len(xy) + ids.ravel()
-        xy = np.vstack((xy, xy[pairs].mean(axis=1)))
-
-        # Rotate each parent to put a single split at AB, two at AB and BC.
-        count = split.sum(axis=1)
-        rotation = np.where(count == 2, (~split).argmax(axis=1) + 1, split.argmax(axis=1))
-        columns = (np.arange(3) + rotation[:, None]) % 3
-        a, b, c = np.take_along_axis(triangles, columns, axis=1).T
-        ab, bc, ca = np.take_along_axis(mid, columns, axis=1).T
-        chunks = [triangles[count == 0]]
-        labels = [owners[count == 0]]
-        for n, children in (
-            (1, ((a, ab, c), (ab, b, c))),
-            (2, ((a, ab, c), (ab, b, bc), (ab, bc, c))),
-            (3, ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca))),
-        ):
-            mask = count == n
-            for child in children:
-                chunks.append(np.column_stack([v[mask] for v in child]))
-                labels.append(owners[mask])
-        triangles, owners = np.vstack(chunks), np.concatenate(labels)
+        xy, triangles, owners = _split_edges(xy, triangles, owners, split, limit)
     raise _BadMesh("Edge refinement stalled. Check feature sizes and coordinate precision")
+
+
+def _split_edges(xy, triangles, owners, split, limit):
+    """Conforming midpoint templates. The caller marks both sides of every shared edge."""
+    ends = triangles[:, [1, 2, 0]]
+    pairs = np.column_stack((triangles[split], ends[split]))
+    pairs.sort(axis=1)
+    pairs, ids = np.unique(pairs, axis=0, return_inverse=True)
+    limit.check(len(xy) + len(pairs))
+    mid = np.full_like(triangles, -1)
+    mid[split] = len(xy) + ids.ravel()
+    xy = np.vstack((xy, xy[pairs].mean(axis=1)))
+
+    # Rotate each parent to put a single split at AB, two at AB and BC.
+    count = split.sum(axis=1)
+    rotation = np.where(count == 2, (~split).argmax(axis=1) + 1, split.argmax(axis=1))
+    columns = (np.arange(3) + rotation[:, None]) % 3
+    a, b, c = np.take_along_axis(triangles, columns, axis=1).T
+    ab, bc, ca = np.take_along_axis(mid, columns, axis=1).T
+    chunks = [triangles[count == 0]]
+    labels = [owners[count == 0]]
+    for n, children in (
+        (1, ((a, ab, c), (ab, b, c))),
+        (2, ((a, ab, c), (ab, b, bc), (ab, bc, c))),
+        (3, ((a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca))),
+    ):
+        mask = count == n
+        for child in children:
+            chunks.append(np.column_stack([v[mask] for v in child]))
+            labels.append(owners[mask])
+    return xy, np.vstack(chunks), np.concatenate(labels)
 
 
 def _validate(xy, triangles, plate):

@@ -113,12 +113,24 @@ def _span(via: Via, layer_ids: list[str]) -> list[str]:
     return layer_ids[i : j + 1] if i < j else layer_ids[j : i + 1][::-1]
 
 
+def barrel_axis(via: Via):
+    """Distance from this point or line to the wall equals the bore half-width."""
+    if via.slot_vector_mm is None:
+        return sh.Point(via.at_mm)
+    x, y = via.at_mm
+    u, v = via.slot_vector_mm
+    axis = sh.LineString([(x - u / 2, y - v / 2), (x + u / 2, y + v / 2)])
+    if not math.isfinite(axis.length) or axis.length <= EPS_MM:
+        raise ValueError(f"{via.id}: degenerate slot axis")
+    return axis
+
+
 def _barrels(job: Job, sheets: dict[str, Sheet]) -> dict[str, list[str]]:
     """Punch the *outer* barrel diameter once. Unlanded internal layers are skipped."""
     spans = {}
     cuts = defaultdict(list)
     layer_holes = defaultdict(list)
-    positions = [sh.Point(v.at_mm) for v in job.vias]
+    positions = [barrel_axis(v) for v in job.vias]
     radii = [v.drill_mm / 2 + v.plating_um * 1e-3 for v in job.vias]
     spans_all = [_span(v, list(sheets)) for v in job.vias]
     trees = {name: (sh.STRtree(list(s.copper.values())), list(s.copper)) for name, s in sheets.items()}
@@ -253,7 +265,11 @@ def prepare(job: Job, base_dir: Path | str = ".") -> Board:
                         f"KiCad polygon overlay (distance threshold {tol:.3g} mm)"
                     )
                     sheet.copper[net] = clean
-    if any(v.model == "axial" for v in job.vias):
+    if any(v.slot_vector_mm is not None for v in job.vias):
+        warnings.append(
+            "Axial barrels use equipotential rims and uniform plating around the full perimeter"
+        )
+    elif any(v.model == "axial" for v in job.vias):
         warnings.append("Via barrels use equipotential circular rims and uniform axial resistance")
     if any(v.model == "shell" for v in job.vias):
         warnings.append(

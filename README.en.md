@@ -12,7 +12,7 @@ PCBPhys marks violations in a separate report and leaves the layout untouched. I
 
 ## Batch SI, PI, DC and thermal analysis
 
-For this [four-layer example](examples/board/mixed.json), PCBPhys reads one board and computes the clock line’s S parameters and eye diagram, the DC drop on the 3.3 V rail and the transfer impedance from the load to the sense port. The C++17 backend took **84.70 ms** including board input, the median of five runs on our test machine.
+For this [four-layer example](examples/board/mixed.json), PCBPhys reads one board and computes the clock line’s S parameters and eye diagram, the DC drop on the 3.3 V rail and the transfer impedance from the load to the sense port. The v0.7.0 C++17 backend took **84.70 ms** including board input, the median of five runs on our test machine.
 
 ![The SPI clock trace, receiver eye, rail drop and transfer impedance on a four-layer PCB](docs/board-feedback.svg)
 
@@ -128,11 +128,11 @@ If a vendor cannot provide a full parasitic model, solve the passive board netwo
 - **Left, coupled traces.** Keep trace lengths and gap fixed. Split a 12 mm parallel run into two 6 mm sections separated by 16 mm of ideal isolation. At 0.5 pF the far-end interference rises from 8.17% to 13.00% of the open-circuit source voltage. At 5 pF it drops from 2.10% to 1.52%. Given only the range 0.5–5 pF, PCBPhys reports `load_reversal` with [two opposing cases](artifacts/coupling/candidates/sections.jsonl).
 - **Right, analog sampling.** With a 0.30 mm gap, the error stays below 1 mV at 2, 5 and 10 pF during the 3.15–3.25 ns window. A [continuous search from 2 to 10 pF](artifacts/stream/caprange-check.json) finds **1.056 mV** near 2.79 pF. Widening the gap to 0.80 mm reduces the worst case to **0.394 mV**.
 
-### Performance
+### Performance in v0.7.0
 
-In the [streaming benchmark](artifacts/stream/timing.json), 32 different geometries averaged **36.18 ms** per request with full-response caching disabled. Moving the sample window on a fixed trace averaged **2.21 ms** over 128 requests. Each figure is the median batch time over seven runs divided by the row count, including JSON processing and excluding process startup.
+In the [streaming benchmark](https://github.com/Eric98712/PCBPhys/blob/v0.7.0/artifacts/stream/timing.json), 32 different geometries averaged **36.18 ms** per request with full-response caching disabled. Moving the sample window on a fixed trace averaged **2.21 ms** over 128 requests. Each figure is the median batch time over seven runs divided by the row count, including JSON processing and excluding process startup.
 
-The DC solver can reuse the port impedance matrix `Z` and sensing matrix `H`. Extracting the shared-return example took about 1.22 s. With only the currents changing, [100,000 load cases](artifacts/throughput.json) took **33.2 ms** in total. Of those, 82,528 passed numerical checks.
+The DC solver can reuse the port impedance matrix `Z` and sensing matrix `H`. Extracting the shared-return example took about 1.22 s. With only the currents changing, [100,000 load cases](https://github.com/Eric98712/PCBPhys/blob/v0.7.0/artifacts/throughput.json) took **33.2 ms** in total. Of those, 82,528 passed numerical checks.
 
 | Test | Python | C++17 (`--core`) |
 | --- | ---: | ---: |
@@ -140,7 +140,7 @@ The DC solver can reuse the port impedance matrix `Z` and sensing matrix `H`. Ex
 | KiCad pair, four-port S parameters and DC drop | 333.35 ms | **109.86 ms** |
 | Six-layer power structure, steady-state DC and heat | 15.95 s | **4.81 s** |
 
-[These benchmarks](artifacts/physics/reference.json) used Windows x86-64 and single-threaded linear algebra. The first two rows are medians of five warm runs. The thermal example ran once. Timings exclude startup and report output.
+[These benchmarks](https://github.com/Eric98712/PCBPhys/blob/v0.7.0/artifacts/physics/reference.json) used Windows x86-64 and single-threaded linear algebra. The first two rows are medians of five warm runs. The thermal example ran once. Timings exclude startup and report output.
 
 ## Supported analyses
 
@@ -149,6 +149,7 @@ The DC solver can reuse the port impedance matrix `Z` and sensing matrix `H`. Ex
 | **SI**<br>[si](docs/si.md) · [eye](docs/eye.md) · [s4p](docs/s4p.md) | Impedance, RLGC, S parameters, step response, TDR, PRBS7 eye height and width |
 | **PI**<br>[pdn](docs/pdn.md) · [planes](docs/planes.md) | Self and transfer impedance, bands above target, peak sensitivity to R/L/C, ground bounce |
 | **Returns and vias**<br>[loop](docs/loop.md) · [transition](docs/multilayer.md) | Added slot inductance, external via barrel inductance, return current split, reference continuity and stubs |
+| **Partial inductance**<br>[Model](docs/magnetic.md) · [Four-layer pair](examples/board/magnetic.json) | Signed self and mutual terms for selected pad-to-pad DC current fields. Compare combinations of board paths with external closure excluded. |
 | **Coupling**<br>[coupling](docs/coupling.md) · [caprange](docs/caprange.md) | Mutual C and L, NEXT/FEXT, worst in-window error and corresponding load |
 | **DC and heat**<br>[DC](docs/physics.md) · [sensing](docs/analog.md) · [thermal](docs/thermal.md) | Voltage drop, copper loss, current density, Kelvin sense error, layer temperatures and thermal resistance matrix |
 | **Loads**<br>[loads](docs/loads.md) · [devices](docs/devices.md) · [calibration](docs/calibration.md) | Passive load comparisons, single-resonance fits to measured S1P, calibration and group holdouts |
@@ -195,7 +196,24 @@ python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/m
 python -m pcbphys.board examples/board/kicad.json -o run/kicad.json --html run/kicad.html --touchstone run/kicad.s4p
 ```
 
+The current source tree includes a [populated four-layer example](examples/board/assembly/placed.json). Select terminals by reference and pin, such as `J1.1`. The reader resolves plated holes, plane cutouts and traces directly from the project. A local SI request can select an isolated straight section of a longer routed net. Its result applies only to that section. See the [board guide](docs/board.md) for pad IDs, automatic selection and DC refinement.
+
+For KiCad projects with repeated pad numbers, slots or arcs, inspect the [physical pad IDs and obstacles](docs/engineering.md) first. Add `--auto-mesh 1600000` to try alternate DC and magnetic meshes within a node limit and record each attempt.
+
+```sh
+python -m pcbphys.board examples/board/assembly/placed.json -o run/placed.json --html run/placed.html
+```
+
 Open `run/mixed.html` for the four-layer example or `run/kicad.html` for the KiCad pair. The `.s2p` and `.s4p` files contain two-port and four-port S parameters respectively.
+
+**What happens at a bend, branch or via?** In the current source tree, [`route`](docs/route.md) follows a single-ended net across layers. It maps missing reference copper and marks every section that meets the local SI checks. The [four-layer example](examples/board/assembly/tree.json) has 70.10 mm of traces. Six sections covering 52.79 mm yield local impedance and delay. Expand the report to see why the other intervals were excluded.
+
+```sh
+python -m pcbphys.board examples/board/assembly/tree.json -o run/tree.json --html run/tree.html
+python -m pcbphys.board examples/board/assembly/via-route.json -o run/via-route.json --circuit --touchstone run/via-route.s2p
+```
+
+The [six-layer example](examples/board/assembly/via-route.json) supplies ports and a lumped via model. Its two-port response depends on those assumptions. Local results remain available without the model. The existing `si` checks for the full net still apply.
 
 <details>
 <summary>EasyEDA Pro projects and the thermal example</summary>

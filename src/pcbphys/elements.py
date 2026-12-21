@@ -3,7 +3,7 @@
 import numpy as np
 
 from .core import current
-from .mesh import LayerMesh
+from .mesh import LayerMesh, MeshBudgetExceeded
 
 
 def _gradient(coords: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -27,7 +27,9 @@ def _midpoints(mesh: LayerMesh, limit: int) -> tuple[np.ndarray, np.ndarray]:
     codes = np.minimum(tri, ends) * np.int64(n) + np.maximum(tri, ends)
     edges, inverse = np.unique(codes.ravel(), return_inverse=True)
     if n + len(edges) > limit:
-        raise ValueError("Refined mesh exceeds max_nodes. Adjust the starting mesh or node budget")
+        raise MeshBudgetExceeded(
+            "Refined mesh exceeds max_nodes. Adjust the starting mesh or node budget"
+        )
     midpoints = (mesh.xy_mm[edges // n] + mesh.xy_mm[edges % n]) * 0.5
     a, b, c = tri.T
     ab, bc, ca = (inverse.reshape(tri.shape) + n).T

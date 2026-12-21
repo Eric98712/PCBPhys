@@ -912,6 +912,14 @@ def run(core=None) -> dict:
 
         physics_rows = batch_physics("physics_batch")
         board_cli = (python, "-I", "-m", "pcbphys.board")
+        magnetic_task = examples / "board/magnetic.json"
+        magnetic = load("board_magnetic", *board_cli, magnetic_task, "--html", work / "magnetic.html")
+        mode = magnetic["analyses"]["pair"]["result"]["mode_matrix"]
+        check(
+            magnetic["verdict"] == "pass"
+            and math.isclose(mode["partial_nh"][2][2], 45.942926, rel_tol=1e-6)
+            and "板上部分电感" in (work / "magnetic.html").read_text("utf-8")
+        )
         whole = load(
             "single_board",
             *board_cli,
@@ -923,6 +931,47 @@ def run(core=None) -> dict:
         )
         check(whole["status"] == "ok" and len(whole["analyses"]) == 4)
         check((work / "mixed.html").is_file() and (work / "mixed.s2p").is_file())
+        placed = examples / "board/assembly/placed.json"
+        inventory = load("placed_inventory", *jlc_cli, "inspect", placed.with_name("Placed.epcb2"))
+        check(inventory["placement"]["pads"]["J2.1"]["has_hole"])
+        check(inventory["placement"]["ambiguous_pad_ids"]["J1.2"] == ["J1.2#e2", "J1.2#e3"])
+        assembly = load("placed_board", *board_cli, placed)
+        check(assembly["status"] == "ok" and assembly["verdict"] == "not_evaluated")
+        check(assembly["analyses"]["section"]["mapping"]["scope"] == "local_straight_window")
+        check(assembly["analyses"]["rail"]["mapping"]["plated_hole_ids"] == ["J2.1"])
+        tree = load(
+            "route_tree",
+            *board_cli,
+            placed.with_name("tree.json"),
+            "--html",
+            work / "tree.html",
+            "--circuit",
+            "--touchstone",
+            work / "tree.s2p",
+        )
+        solved = tree["analyses"]["path"]["result"]
+        check(solved["summary"]["windows_ok"] == 6 and solved["summary"]["branches"] == 1)
+        check(
+            solved["circuit"]["status"] == "ok"
+            and solved["circuit"]["result_sha256"] in (work / "tree.s2p").read_text("ascii")
+        )
+        check("route-overview" in (work / "tree.html").read_text("utf-8"))
+        six = load(
+            "route_six",
+            *board_cli,
+            placed.with_name("via-route.json"),
+            "--window",
+            "W1",
+            "--touchstone",
+            work / "local.s2p",
+        )
+        check("LOCAL WINDOW W1" in (work / "local.s2p").read_text("ascii"))
+        check(six["analyses"]["path"]["result"]["summary"]["barrels_ok"] == 1)
+        combined = load(
+            "route_review", *board_cli, examples / "board/mixed.json", "--route-review", expected=3
+        )
+        check(combined["analyses"]["channel"] == whole["analyses"]["channel"])
+        check(combined["analyses"]["channel.route"]["mapping"]["route_summary"]["windows_ok"] == 3)
         model = load(
             "device_card",
             python,
@@ -965,6 +1014,12 @@ def run(core=None) -> dict:
             identity = "cpp17/core1:" + sha256(library.read_bytes()).hexdigest()
             extra["core_backend"] = identity
             flags = ("--core", library)
+            compiled_pair = load("core_board_magnetic", *board_cli, magnetic_task, *flags)
+            native_mode = compiled_pair["analyses"]["pair"]["result"]["mode_matrix"]
+            check(
+                compiled_pair["verdict"] == "pass"
+                and math.isclose(native_mode["partial_nh"][0][1], mode["partial_nh"][0][1], rel_tol=1e-6)
+            )
             compiled = batch_physics("core_physics_batch", *flags)
             check(all(row["backend"] == identity for row in compiled if row["kind"] != "calibration"))
             check(
@@ -980,6 +1035,28 @@ def run(core=None) -> dict:
                 work / "coupled.s4p",
             )
             check(board4["status"] == "ok" and (work / "coupled.s4p").is_file())
+            assembled = load("core_placed_board", *board_cli, placed, *flags)
+            check(assembled["status"] == "ok" and assembled["board"] == assembly["board"])
+            native_tree = load("core_route_tree", *board_cli, placed.with_name("tree.json"), *flags)
+            native_path = native_tree["analyses"]["path"]["result"]
+            check(
+                native_path["provenance"]["backend"] == identity
+                and native_path["circuit"]["status"] == "ok"
+            )
+            check(
+                math.isclose(
+                    native_path["circuit"]["metrics"]["max_s11_abs"],
+                    solved["circuit"]["metrics"]["max_s11_abs"],
+                    rel_tol=1e-7,
+                )
+            )
+            check(
+                math.isclose(
+                    assembled["analyses"]["rail"]["result"]["z_ohm"][0][0],
+                    assembly["analyses"]["rail"]["result"]["z_ohm"][0][0],
+                    rel_tol=1e-7,
+                )
+            )
             for label, module, source, status, count in (
                 ("sampling", "stream", "sampling-windows.jsonl", 0, 6),
                 ("mixed", "stream", "evaluations.jsonl", 3, 9),

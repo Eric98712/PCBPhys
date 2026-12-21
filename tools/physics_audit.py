@@ -10,8 +10,10 @@ from statistics import median
 
 import numpy as np
 from benchmarks.calibration_reference import winding_task
+from benchmarks.external.route_spice import _deck
+from benchmarks.magnetic_reference import CASES as MAGNETIC_CASES
 
-from pcbphys import calibration, physics
+from pcbphys import board, calibration, physics
 from pcbphys.board.report import render_html
 from pcbphys.contract import decode, digest
 from pcbphys.si.export import accepted_arrays
@@ -208,6 +210,50 @@ def _transients(record, rows):
         )
 
 
+def _routes(record):
+    r = record["routes"]
+    require(
+        _signed(r)
+        and r["format"] == "pcbphys.route.spice/1"
+        and r["hardware_validation"] == "not_established"
+        and r["ngspice_version"] == record["transients"]["ngspice"]
+        and set(r["examples"]) == {"tree", "via-route"},
+        "route reference scope",
+    )
+    for stem, count in (("tree", 6), ("via-route", 2)):
+        e = r["examples"][stem]
+        task = board.load_task(EX / "board/assembly" / (stem + ".json"))
+        fresh = board.solve(task, base_dir=EX / "board/assembly")
+        result = fresh["analyses"]["path"]["result"]
+        require(
+            fresh["status"] == e["status"] == "ok"
+            and e["board_sha256"] == fresh["board"]["board_sha256"]
+            and e["board_code_sha256"] == board.code_hash()
+            and e["request_sha256"] == digest(task.model_dump())
+            and e["backend"] == record["backend"]
+            and e["windows"] == count == result["summary"]["windows_ok"],
+            "route fixtures",
+        )
+        require(
+            e["ac_points_per_direction"] == 200
+            and e["deck_sha256"]
+            == [sha256(_deck(stem, i, e["z0_ohm"], e["ps_per_mm"]).encode()).hexdigest() for i in (1, 2)]
+            and all(
+                math.isclose(e["circuit_metrics"][k], v, rel_tol=1e-7, abs_tol=1e-9)
+                for k, v in result["circuit"]["metrics"].items()
+            ),
+            "route AC model",
+        )
+        errors = np.asarray(e["max_abs_ac_by_port"])
+        require(
+            errors.shape == (2, 2)
+            and np.min(errors) >= 0
+            and e["dc_closed_form_max_abs"] >= 0
+            and max(e["dc_closed_form_max_abs"], np.max(errors)) == e["max_abs"] <= 1e-8,
+            "route AC discrepancy",
+        )
+
+
 def _measurements(record):
     data = record["hardware"]
     require(_signed(data) and data["scope"] == "published_holdouts_only", "measurement scope")
@@ -241,6 +287,69 @@ def _measurements(record):
     )
 
 
+def _magnetic(record):
+    study = record["magnetic"]
+    integrals = study["integrals"]
+    require(
+        study["scope"] == "board_partial_inductance_frozen_dc"
+        and study["hardware_validation"] == "not_established"
+        and study["backend"] == record["backend"]
+        and integrals["order"] == ["strip_self", "coplanar_mutual", "broadside_mutual", "split_barrel"],
+        "magnetic scope",
+    )
+    independent = np.asarray(integrals["independent_nh"])
+    computed = np.asarray(integrals["computed_nh"])
+    target = [20.1041619051, 11.0076732221, 16.4049315865, 0.677783927374]
+    require(
+        independent.shape == computed.shape == (4,)
+        and np.allclose(independent, target, rtol=1e-9, atol=1e-12)
+        and math.isclose(
+            integrals["max_relative_error"], np.max(abs(computed / independent - 1)), abs_tol=1e-14
+        )
+        and 0 <= integrals["max_relative_error"] < 2e-6
+        and 0 <= integrals["sparse_max_abs_nh"] < 5e-6,
+        "magnetic integral",
+    )
+    # The six-layer reference meshes only the driven net. The dormant ground
+    # plane used to change DC mesh allocation. The import parity test compares
+    # the two geometry paths at equal scope and checks the refined response.
+    for name, count, diagonal in zip(
+        MAGNETIC_CASES, [2, 4, 6], [36.394054, 59.355467, 32.469010], strict=True
+    ):
+        a, b = study["python"][name], study["cpp17"][name]
+        task = board.load_task(EX / f"board/{name}.json")
+        source = sha256((EX / "board" / task.project).read_bytes()).hexdigest()
+        require(
+            a["layers"] == b["layers"] == count
+            and a["board_sha256"] == b["board_sha256"] == source
+            and a["status"] == b["status"] == "ok"
+            and a["verdict"] == b["verdict"] == ("pass" if count == 4 else "not_evaluated")
+            and a["projection"] == "geos_clip"
+            and b["projection"] == "cpp17_clip",
+            "magnetic fixture",
+        )
+        spec = next(iter(task.analyses.values()))
+        weights = np.array([[v.get(p.id, 0) for p in spec.ports] for v in spec.drives.values()])
+        matrix = np.array(a["partial_nh"])
+        require(
+            matrix.shape == (len(spec.ports), len(spec.ports))
+            and np.allclose(np.diag(matrix), diagonal, rtol=1e-6)
+            and np.allclose(matrix, matrix.T)
+            and np.linalg.eigvalsh(matrix).min() > 0
+            and (count != 4 or math.isclose(matrix[0, 1], 36.384004, rel_tol=1e-6))
+            and np.allclose(weights @ matrix @ weights.T, a["mode_nh"], atol=1e-10)
+            and math.isclose(
+                a["axial_nh"][0][0], {2: 0.3560912, 4: 0.0, 6: 0.65685555}[count], abs_tol=1e-6
+            )
+            and all(
+                np.allclose(a[key], b[key], rtol=1e-6, atol=1e-8)
+                for key in ("partial_nh", "mode_nh", "dc_resistance_ohm", "axial_nh", "max_change_nh")
+            )
+            and 0 <= a["max_change_nh"] < 0.05,
+            "magnetic matrix",
+        )
+
+
 def verify(record, folder=DEST):
     require(_signed(record) and record["format"] == "pcbphys.physics.reference/1", "reference digest")
     require(record["fingerprints"] == fingerprints(), "sources or inputs")
@@ -261,11 +370,15 @@ def verify(record, folder=DEST):
     _planes(record, rows)
     _transients(record, rows)
     _measurements(record)
+    _routes(record)
+    _magnetic(record)
     return {
         "physics_code_sha256": physics.code_hash(),
         "physics": {
             "features": list(FEATURES),
             "batch": len(rows),
+            "route_fixtures": len(record["routes"]["examples"]),
+            "magnetic_fixtures": len(record["magnetic"]["cpp17"]),
             "evidence_sha256": record["result_sha256"],
             "backend": core,
             "hardware_scope": "published_kit_and_windings_only",

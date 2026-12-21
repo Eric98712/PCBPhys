@@ -11,7 +11,7 @@
       "calibration": "Published table only. Raw instrument calibration and uncertainty unavailable.",
       "fixture": "Terminal contacts not de-embedded here. Full-width radial DC contacts assumed.",
       "conditions": "70 um nominal copper, 6 mm pitch. 50.65 MS/m DC sheet model. Same paper, no new hardware.",
-      "model_revision": "f5bef4b532dab253ed0cdfe70aa0cb966863f05bbf0a6b6c37cf90d77d5f6eba",
+      "model_revision": "2bd7dd2254fac6269e8bad1f62ad94bfd3e94312b22a8dacf90baa211a8db2a2",
       "evidence": "published",
       "quantity": "resistance_mohm"
     },
@@ -22,7 +22,7 @@
         "group": "3-turn",
         "role": "fit",
         "geometry_sha256": "b4779ece9f4e59c11138d537a8ab020c7ed7938e850f69fa1ef7f877bdd3ba8e",
-        "prediction_sha256": "32a444436fc23a31f661545067cd0af3e857769c41b3f6be36251afb8cf203c1",
+        "prediction_sha256": "68f5e556ed1d206e98243d51450062db134ca3a95bf63bfe22486ce41cbb1c7b",
         "predicted": 25.46066835494671,
         "features": {
           "turns": 3.0,
@@ -37,7 +37,7 @@
         "group": "3-turn",
         "role": "fit",
         "geometry_sha256": "d72014eb95cdf7ba1d5a76e6232f2da3c2bf4048da2189525e2e4c37780fdc4f",
-        "prediction_sha256": "ab1d561c6bd9463819d8fffd2110dd5c1e51e9fb985b6e28f91fdc4f957b2f79",
+        "prediction_sha256": "9bd434947da3f7903f1ac95ca5bc7d0574e30796faef327ab06d3c99c8b6de2c",
         "predicted": 31.869531367403795,
         "features": {
           "turns": 3.0,
@@ -52,7 +52,7 @@
         "group": "3-turn",
         "role": "fit",
         "geometry_sha256": "f573ac42baeaf1956b07b7431d88242bf09b3b2df9f56dfaf2fa6f1e78b74de0",
-        "prediction_sha256": "9a628aeabbe99967542264bb45915af3909cc3ecaf9367155a3f3a5412b46bd7",
+        "prediction_sha256": "4623bb84cedc0b9de49b8a78b1781513a164e7904ded5e22a7acb7d457f71d10",
         "predicted": 42.5386376358485,
         "features": {
           "turns": 3.0,
@@ -67,7 +67,7 @@
         "group": "7-turn",
         "role": "holdout",
         "geometry_sha256": "baca4968f916d1f54a83fa4faf3df3a632d23f5dc89176b1eaf9b44735d02909",
-        "prediction_sha256": "5d766ae8adc89c685f6c0cfca5a93006d15122a4db9ad44e1c0149f21d31ff64",
+        "prediction_sha256": "18743db28316639adf9e6861478072c70fc80f28c0df7497cb2e3694934ac627",
         "predicted": 89.21790305069233,
         "features": {
           "turns": 7.0,
@@ -82,7 +82,7 @@
         "group": "7-turn",
         "role": "holdout",
         "geometry_sha256": "eae22ad4802347e2976481718bddb22403d2f2f0c3dc9b66d146f843f4c77841",
-        "prediction_sha256": "7fd146fe2e88859bf45ad3ad30ac9408ff6db90585ee647f0652d1d3a85b1c76",
+        "prediction_sha256": "8f2f26111d902b9efc0b12deddfcf43b689171118096fd7cb84e72de9371fc2c",
         "predicted": 106.26962877522801,
         "features": {
           "turns": 7.0,
@@ -97,7 +97,7 @@
         "group": "7-turn",
         "role": "holdout",
         "geometry_sha256": "287aedd0d4f09157241ff0b697749ca57b5c8c9cf1a756cd62bcd5978f86a79f",
-        "prediction_sha256": "eb8829aa0fb283f52034ef80d8a12da5f9c6ccbbafc224b0853426aa0d275545",
+        "prediction_sha256": "8ccf6ae93b5b75e5e08c7831b352157c5281d459826d2cf6d53612412e9906c2",
         "predicted": 148.8725406890632,
         "features": {
           "turns": 7.0,
@@ -112,7 +112,7 @@
         "group": "10-turn",
         "role": "fit",
         "geometry_sha256": "75176a965d3bd5f827f46fb747153e5bca707440196357b87bb8ea247654b6fb",
-        "prediction_sha256": "4eb57e4e91d7374821805dde5b3418f17716a2dacad37f8e4f480e3f637d1fd4",
+        "prediction_sha256": "344439c956cab011bcbb608c06f80ab844fdd0900f9e2728459a11090966268b",
         "predicted": 159.3748436987484,
         "features": {
           "turns": 10.0,
@@ -127,7 +127,7 @@
         "group": "10-turn",
         "role": "fit",
         "geometry_sha256": "a9437db894dc91d11120c23b9bd41e0b5fe5ffc9d30d6d5187e31f6209db64c1",
-        "prediction_sha256": "de3cfeede308c34e06d5f9d0420b6522be917ab3f8bfd03df977bb71d876c134",
+        "prediction_sha256": "469ed15b570c55a126fe9cdcebbedd39a6dc84d7f5832cb249e718d1bd5f3f5d",
         "predicted": 199.30793794237175,
         "features": {
           "turns": 10.0,
@@ -142,7 +142,7 @@
         "group": "10-turn",
         "role": "fit",
         "geometry_sha256": "93b2101bb7f8ba02573ca8a67e8aacbd42f575888e1ab73b77b0cee47ed46ddc",
-        "prediction_sha256": "94c01db3474e8e018f979f2bbd054609701b7f570c59e2f54bf2d2954eefbb88",
+        "prediction_sha256": "4005c6616c60945feeec15189780b9b422a435798018dbfe212d31adeaa4d154",
         "predicted": 265.8372616048574,
         "features": {
           "turns": 10.0,
@@ -154,7 +154,7 @@
       }
     ]
   },
-  "plan_sha256": "26b9f4243454c537ac402c9496c4dd7526066aca51af7ea75cc9802f0f5498a5",
+  "plan_sha256": "d7c7224dfb7c1e1b0c97bd1ea32bf60859bf163bd2a204343c78f074262de74b",
   "measurements": [
     {
       "specimen": "group-1-pcb-1",

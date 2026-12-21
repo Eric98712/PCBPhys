@@ -11,7 +11,7 @@ import shapely as sh
 from .core import current
 from .elements import _gradient, _subdivide
 from .geometry import EPS_MM, Board
-from .mesh import LayerMesh, mesh_layer
+from .mesh import LayerMesh, MeshBudgetExceeded, mesh_layer
 from .wall import Wall, build_walls
 
 # A functional is a sparse, normalized linear combination of node voltages.
@@ -128,7 +128,13 @@ def _single(i: int) -> Weights:
     return np.array([i], dtype=np.intp), np.ones(1)
 
 
-def discretize(board: Board, edge_mm: float, *, meshes: dict[str, LayerMesh] | None = None) -> Domain:
+def discretize(
+    board: Board,
+    edge_mm: float,
+    *,
+    meshes: dict[str, LayerMesh] | None = None,
+    initial: dict[str, LayerMesh] | None = None,
+) -> Domain:
     job = board.job
     core = current()
     nodes, cells, layer_ids, net_ids = [], [], [], []
@@ -140,8 +146,16 @@ def discretize(board: Board, edge_mm: float, *, meshes: dict[str, LayerMesh] | N
         if not sheet.copper:
             continue
         limit = job.settings.max_nodes - n_points
+        if limit <= 0:
+            raise MeshBudgetExceeded("Mesh exceeds max_nodes before all layers have been meshed")
         parent = meshes.get(layer.id) if meshes is not None else None
-        if core is not None:
+        if initial is not None:
+            if parent is not None:
+                raise ValueError("An initial mesh cannot replace an existing nested parent")
+            mesh = initial[layer.id]
+            if len(mesh.xy_mm) > limit:
+                raise MeshBudgetExceeded("Adaptive mesh exceeds max_nodes")
+        elif core is not None:
             mesh = core.dc.meshes.get(job, layer, sheet, edge_mm, limit, parent)
         elif parent is not None:
             mesh = _subdivide(parent, limit)

@@ -29,6 +29,11 @@ def test_physics_inventory_and_scopes():
         (lambda d: d.update(backend="different"), "shared core"),
         (lambda d: d["outputs"].update({"mixed.s2p": "b" * 64}), "detached outputs"),
         (lambda d: d["planes"].update(uniform_frequency_log_slope_l=0.5), "analytic peak slope"),
+        (lambda d: d["magnetic"]["integrals"].update(max_relative_error=0.3), "magnetic integral"),
+        (
+            lambda d: d["magnetic"]["cpp17"]["magnetic"]["partial_nh"][0].__setitem__(1, -36),
+            "magnetic matrix",
+        ),
         (lambda d: d["thermal"]["cpp17"].update(strip_error_k=10.0), "fixed point"),
         (lambda d: d["thermal"]["cpp17"]["kicad_regression"][2].update(peak_c=0.0), "thermal parity"),
         (lambda d: d["board"]["reference"].update(hardware_validation="measured"), "board scope"),

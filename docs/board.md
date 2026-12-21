@@ -1,6 +1,6 @@
 # 同一份 PCB 上的 SI 与 PI 评测
 
-`pcbphys.board/1` 从一份保存的 PCB 读取几何，先整理关键网络候选，再运行任务指定的 S 参数、眼图、直流压降或平面对阻抗分析。各分析共用板文件指纹，分别给出适用范围、数值检查和预算结论。工具只读设计，坐标标记和 Touchstone 独立导出。
+`pcbphys.board/1` 从一份保存的 PCB 读取几何，先整理关键网络候选，再运行任务指定的 S 参数、眼图、直流压降、[板上部分电感与互感](magnetic.md)或平面对阻抗分析。各分析共用板文件指纹，分别给出适用范围、数值检查和预算结论。工具只读设计，坐标标记和 Touchstone 独立导出。
 
 ## 运行示例
 
@@ -9,6 +9,9 @@
 ```console
 python -m pcbphys.board examples/board/mixed.json -o run/mixed.json --html run/mixed.html --touchstone run/mixed.s2p
 python -m pcbphys.board examples/board/via.json -o run/via.json
+python -m pcbphys.board examples/board/magnetic.json -o run/magnetic.json --html run/magnetic.html
+python -m pcbphys.jlceda inspect examples/board/assembly/Placed.epcb2 -o run/pads.json
+python -m pcbphys.board examples/board/assembly/placed.json -o run/placed.json --html run/placed.html
 python -m pcbphys.board examples/board/kicad.json -o run/kicad.json --html run/kicad.html --touchstone run/kicad.s4p
 python -m pcbphys.board --schema request -o run/board-request.schema.json
 python -m pcbphys.board --schema result -o run/board-result.schema.json
@@ -20,9 +23,24 @@ python -m pcbphys.board --schema result -o run/board-result.schema.json
 | --- | --- | --- |
 | [mixed.json](../examples/board/mixed.json) | 自制嘉立创专业版四层板 [Mixed.epcb2](../examples/board/Mixed.epcb2) | 顶层 SPI 时钟阻抗阶跃、PRBS7 眼图、底层 3.3 V 供电线压降、内层 1.8 V 平面对的独立端口模型 |
 | [via.json](../examples/board/via.json) | 自制两层板 [Via.epcb2](../examples/board/Via.epcb2) | 两个表贴端点经一只普通通孔相连，给定成品孔径含义和镀厚 |
+| [magnetic.json](../examples/board/magnetic.json) | KiCad 四层双线 | 显式给出焊盘间的电流方向，计算部分电感矩阵和同向、反向组合。外部闭合路径未计入 |
+| [placed.json](../examples/board/assembly/placed.json) | 含两个内嵌封装的四层 [Placed.epcb2](../examples/board/assembly/Placed.epcb2) | 顶层旋转 90° 的表贴焊盘，经镀通孔到背面的导通电阻，以及带拐弯时钟线上的一段局部阻抗 |
+| [tree.json](../examples/board/assembly/tree.json) | 嘉立创四层 [Tree.epcb2](../examples/board/assembly/Tree.epcb2) | T 形支路、负载焊盘、折角和一次换层。逐段阻抗与带明确假设的两端口电路 |
+| [via-route.json](../examples/board/assembly/via-route.json) | KiCad 六层 [barrel-6-far.kicad_pcb](../examples/multilayer/boards/barrel-6-far.kicad_pcb) | 表层引出、回流孔、指定内层间的孔筒外电感与条件电路 |
 | [kicad.json](../examples/board/kicad.json) | 已有 KiCad 四层 [surface-4.kicad_pcb](../examples/multilayer/boards/surface-4.kicad_pcb) | 两条耦合线的四端口扫频，以及在 AGG 两端焊盘均匀注入和抽取 0.1 A 的独立导通实验 |
 
-三个示例都特意设了可触发超限的预算。得到 `status=ok` 和 `verdict=fail` 表示计算满足数值要求且发现超限。
+带预算的任务 `mixed`、`via`、`kicad` 都会触发超限，报告显示 `status=ok`、`verdict=fail`。新增的 `placed` 没有指定预算，预期 `status=ok`、`verdict=not_evaluated`。供电路径约 18.78 mΩ，时钟局部长度 17.32 mm，阻抗约 78.33 Ω。
+
+## 直接读带器件的工程
+
+KiCad 用户可先看[工程读板与网格示例](engineering.md)。空的 `analyses` 可列出重号焊盘的物理 ID 和坐标，程序不会替你选定测试点。
+
+PCBPhys 从已保存的板文件读取图元，不需要拆线、重画试片或导出各层坐标。先用 `python -m pcbphys.jlceda inspect example.eprj3 --pcb Main -o run/inventory.json` 查出焊盘和走线，再在单独的任务文件里声明物理问题。
+
+- `placement.pads` 列出板级 ID 或位号和脚号、网络、中心坐标、层号和通孔标记。`placement.ambiguous_pad_ids` 给出同号物理焊盘的完整 ID。无法展开时检查 `placement.detail`。
+- `trace_segments` 按保存的 `LINE` 给出 ID、网络、起终点、宽度和层号。坐标和宽度以 mm 表示。
+- `project` 相对任务文件所在目录解析。载流端点、孔径含义、镀厚、工作电流和精度预算必须有依据。工具不会从网络名猜测芯片工况。
+- `pcbphys.board` 是带器件板的入口。独立的 `pcbphys.jlceda solve` 用于受限的眼图和平面对试片。使用之前编译的 C++ 库时，先按[构建说明](native-core.md)重新编译，再传入 `--core`。新版直流稀疏排序和分解使用 64 位索引。
 
 ## 用最少输入查找关键网
 
@@ -53,13 +71,43 @@ python -m pcbphys.board --schema result -o run/board-result.schema.json
 | kind | 实际输入和模型 | 主要限制 |
 | --- | --- | --- |
 | `si` | 指定一条线或两条等宽对称线、参考网、信号层、净空、每线参考阻抗、线损模型和扫频网格。可附加边沿与受扰线端接 | 准 TEM 截面级联。要求连续直线、已知参考铜、相邻介质有效且有足够净空。拒算跨槽、换层、分叉或过近的其他铜。局部台阶边缘场、转角、连接器和器件封装未建模 |
+| [`route`](route.md) | 一条单端网、参考网、净空、端口阻抗、线损模型和频带。按实际层序恢复连接，逐段检查参考铺铜、有效区间和镀孔 | 保留局部结果及缺口坐标。等效电路另需明确端口、所有其他焊盘负载及过孔模型，只接受通过完整几何和数值检查的无环网络 |
 | `eye` | 同一通道几何，指定比特率、入射边沿及可选眼高、眼宽和阻抗预算 | 匹配端口、周期 NRZ PRBS7。没有有源器件、随机抖动、时钟恢复、均衡或误码率认证 |
 | `dc` | 按真实焊盘标识选择端点和探针，显式给出端口、每种工况的电流、材料与温度。可指定分立电阻、差分观测和接触模型 | 等温欧姆导电。端口正负端之间必须存在真实导电通路。单条供电线的压降不含未建模的返回线或电源内阻 |
 | `pdn` | 嘉立创相邻矩形电源 / 返回平面、带 ESR / ESL 的元件与观测端口 | 仅支持重合且无孔的矩形平面对。表贴焊盘给出虚拟投影端口的位置和面积，未推断焊盘到内层的直流连接 |
 
 ### 信号通道
 
-嘉立创使用整数层号，KiCad 使用 `F.Cu` 等名称。嘉立创单端或对称双线至少检查五倍相邻最大介质厚度的参考裕量。非目标表贴焊盘或实心铜只有在明确位于整个信号窗口之外时才可忽略，已筛出的对象记录在 `mapping.screened_outside_signal_clearance`。尚不支持把带器件封装、换层过孔及未知铜修改对象的任意嘉立创整板化简成这类通道。KiCad 沿用既有多层窗口检查，可用 `port_inset_mm` 隔离端部结构。嘉立创 `reverse=true` 可反转扫频端口，KiCad 扫频固定使用其规范方向。
+嘉立创使用整数层号，KiCad 使用 `F.Cu` 等名称。默认检查所选完整信号。嘉立创整网遇到换层、弯折、分支、未建模焊盘或邻近铜仍会拒算。表层检查最近的参考层，内层检查上下两侧。必须有完整的参考铜，净空至少为较厚相邻介质的 5 倍。报告保留图元 ID、坐标和排除原因。KiCad 沿用已有多层窗口检查，可用 `port_inset_mm` 隔离端部结构。
+
+### 一次查看整网的可算区段
+
+`--route-review` 为每个完整的单端 `si` 分析追加一个同名带 `.route` 后缀的任务，保留原来的严格计算和预算。也可以直接提交 `kind="route"`。报告分别列出参考铺铜投影比例、局部求解比例和通过换层检查的镀孔数。它们不能用于推断整网眼图或判定实板合格。
+
+```console
+python -m pcbphys.board examples/board/assembly/tree.json -o run/tree.json --html run/tree.html
+```
+
+详见[输入、可复现样例和条件电路的限制](route.md)。`--window W1` 与 `--circuit` 用于选择不同的导出对象。
+
+### 只评估一段走线
+
+嘉立创 `si` 和 `eye` 可选以下两种方法。下列代码读取带拐角的时钟线，计算一段直线的被动响应。
+
+```python
+from pcbphys.board import load_task, solve
+
+job = load_task("examples/board/assembly/placed.json").model_dump()
+clock = job["analyses"]["section"]
+clock.update(auto_window=True, min_window_mm=2.0, line_ids=None, port_inset_mm=0.0)
+report = solve(job, base_dir="examples/board/assembly")
+section = report["analyses"]["section"]
+print(section["status"], section["mapping"].get("line_ids"), section["detail"])
+```
+
+- `auto_window=true` 仅用于单网。在给定层上逐段扣除板边、参考面空洞、过孔、焊盘及其他铜影响的区域，选取剩余的最长连续直线，再按原净空复查。同网的其他图元也参与检查。圆弧边界保守外扩，选段长度可能略短。`min_window_mm` 默认等于 `clearance_mm`，只用于筛选区段。没有足够长的区段时返回 `no_clear_window`。
+- 显式指定 `line_ids` 时按 `nets` 顺序每网给一条真实 `LINE`，可用 `port_inset_mm` 从两头对称内缩。双线仍须等宽、平行并共起止面。示例指定 `["face070000000012"]`，两端各退 1.5 mm。
+- 两种方式都标明 `mapping.scope=local_straight_window`，`result.geometry.slices` 给出实际端点。自动选段还记录相对原图元两端的裁剪长度。可用 `reverse=true` 反转嘉立创的激励方向。局部的阻抗、眼图、S 参数和导出文件只覆盖该区段，不能据此判定整条通道的性能。整网请求失败不会自动降级为局部通过。
 
 单线端口顺序为 near1、far1。双线端口顺序为 near1、near2、far1、far2，第一条为受激线，第二条为受扰线。双线直通量是 S31，NEXT 是 S21，FEXT 是 S41。导出的 `.s4p` 使用单端功率波，混合模态量另存于 `result.sweep.mixed_mode`。差分预算使用两倍奇模阻抗和两倍每线参考阻抗。幅度阈值 `max_s11_abs`、`max_next_abs`、`max_fext_abs`、`max_sdd11_abs` 均为线性无量纲比值，插损阈值使用 dB。
 
@@ -79,11 +127,39 @@ if report["analyses"]["usb"]["status"] == "ok":
 
 ### 直流铜和端点
 
-嘉立创 DC 提取已选网络的全部显式铜。支持有宽度和圆端的直线、单轮廓零描边 `SOLID FILL`、轴对齐的矩形表贴焊盘与普通直通孔。按铜厚和介质厚度累加得到铜层中心位置。删除非选中网之前先检查同层短接。拒算未解析的器件封装、板框切口、圆弧铜、`POUR` 边界、多轮廓填充、盲埋孔、隐藏内层焊盘和自定义过孔层规则。源格式细节参见 [EasyEDA Pro 文件格式](https://github.com/easyeda/easyeda-format-skill)。
+嘉立创 DC 合并所选网络各层的全部显式铜，保留断开的铜岛。异网和未分配焊盘在选网前检查短接。普通过孔和镀通孔按叠层连接全部保留的孔盘，依据铜厚与介质厚度计算各段孔筒长度。支持圆端直线、矩形或圆形焊盘、零描边实心 `FILL`，以及单个外环和方向相反、互不接触的闭合直边内孔。
 
-- 嘉立创的 `pad_id` 指板级 PAD 对象 ID。参与导通的过孔必须为 `NORMAL`，显式设置 `hole_diameter="finished_inside"` 确认成品内径，并填入 `plating_um`。无法确认成品孔径或镀层时应保留拒算。直线圆端用 64 边形近似。镀孔可选 `axial` 等电位圆周模型或 `shell` 薄壁模型。
-- KiCad 的 `pad_id` 使用 `Reference.Pad`，如 `P0A.1`。读取器始终要求 `plating_um`。铜和过孔适用范围见 [KiCad 说明](kicad.md)。
+- 支持板级焊盘和内嵌 `FOOTPRINT` 的顶面器件，允许 0°、90°、180°、270° 旋转。通过器件 ID、脚号和封装内焊盘 ID 匹配 `PAD_NET`。用 `pad_id="J1.1"` 选物理端点。同号焊盘要指定 `J1.2#e2` 这样的唯一标识，裸脚号会返回 `ambiguous_pad`。未分配的焊盘不能作为驱动端。
+- 参与求解的镀孔需要设置 `hole_diameter="finished_inside"` 确认成品内径，并填写 `plating_um`。镀通孔焊盘默认选顶面，也可显式选择 `layer=1` 或 `2`。表贴焊盘使用实际所在面。接触默认覆盖整个焊盘的铜，可用 `radius_mm` 指定居中的圆形接触区。焊盘探针在实际铜面上取面积平均。钻孔面积不计入接触区和探针。
+- 直线圆端按 64 边形、圆形焊盘按 96 边形近似。异网筛查使用实际中心线和半径。布尔合并后只合并距离不超过 0.5 nm 的相邻重复点，并检查面积、孔、岛和短接。报告在 `mapping` 中列出铜图元、镀孔、分割孔和坐标清理计数。
+- 底面或镜像器件、换脚、未解析的封装铜、槽孔、板框切口、圆弧走线、只有边界的 `POUR`、孔嵌套或重叠、盲埋孔及隐藏内层焊盘仍拒算。源格式参见 [EasyEDA Pro 文件格式](https://github.com/easyeda/easyeda-format-skill)。
+- KiCad 单一焊盘用 `P0A.1`。重号或空号要从 `discovery.geometry.physical_pads` 选择完整 ID。读取器始终要求 `plating_um`。铜和过孔适用范围见[工程入口说明](engineering.md)。
 - `ideal` 把整个接触区约束为等电位，`uniform` 在区域内均匀注入或抽取电流，`interface` 需给出 `contact_ohm_mm2`。供电压降预算 `max_drop_mv` 按端口 ID 指定，`max_observation_mv` 按观测 ID 指定。逐工况比较电压绝对值，同时保留极性和以 V 表示的原始输出。网格加密变化在各电流贡献上取绝对值再相加，避免抵消掩盖不稳定。
+
+### 孔多、铺铜面积大的板如何设置网格
+
+DC 的 `settings.adaptive_passes` 控制正式检查前的局部加密。给出 1 到 16 的整数可直接启用，0 只使用常规网格。省略时，KiCad 工程及嘉立创带器件或镀孔的板先做常规求解。若仅有电流通量跳变或粗细网格变化超限，会尝试 6 轮局部加密，小任务还可能调整初始边长。首次未收敛的记录保留在 `mapping.initial_mesh`。自适应支持无过孔或轴向孔筒 `axial`，薄壁 `shell` 仍用常规网格。
+
+局部加密按相邻三角形的电流变化寻找重点区域，另给小电流支路不稳定的孔口增加权重。先给最终的整层加密预留节点，试算结果只用于布网。验收仍比较独立的嵌套网格，并检查所有端口、支路、工况、守恒和通量跳变。单层级不会通过。超过节点上限时应复核起始网格和可用内存，切勿把拒算当作零压降。以下配置可作为大面积回流网的起点，耗时和内存随铜量及端口数增长。
+
+```json
+{
+  "settings": {
+    "max_edge_mm": 1.1,
+    "levels": 2,
+    "max_nodes": 1600000,
+    "adaptive_passes": 10
+  }
+}
+```
+
+需要在指定上限内尝试多种网格时，可运行 `python -m pcbphys.board examples/board/assembly/placed.json --auto-mesh 1600000 -o run/placed.json`。直流和磁场最多尝试四次，保留任务中已指定的更小节点上限及所有验收条件。查看 `mapping.mesh_attempts` 复核过程。设置 `"auto_mesh": false` 可关闭该项任务的重试。
+
+### 区分资源不足与数值未收敛
+
+- `mesh_budget_exceeded` 表示用完了节点预算。默认上限为 250000，入口不会自行提高。若起始网格已生成，程序在电压求解前计算最终均匀加密需要的铜层节点数。超限时查看 `mapping.mesh_budget.required_sheet_nodes` 和 `sheet_nodes_by_layer`。这两个字段不含后续局部加密和孔壁内部的节点，也不保证加密后能收敛。起始网格本身就超限时只返回当前设置。
+- `mesh_change_exceeds_tolerance` 或 `large_interior_flux_jumps` 说明计算已运行，但不同网格的结果还不够稳定。若某条过孔支路的分流变化超限，`markers` 中的 `mesh_resolution` 给出该级超限裕量最大的支路、过孔坐标、层对、端口、变化量和阈值。通量变化超限时给出贡献最大的网格边。它们供检查网格使用，不能当成实板缺陷。
+- 先检查起始尺寸和节点上限，再对比不同划分下的结果。放大资源预算不会改变验收门槛。同一任务中的其他网络仍独立评测，调用方必须逐项检查 `status`。
 
 ## 读报告
 
@@ -101,7 +177,7 @@ if report["analyses"]["usb"]["status"] == "ok":
 ## 验证与速度
 
 ```console
-python -m pytest -q tests/test_board07.py tests/test_board07_boundaries.py
+python -m pytest -q tests/test_board07.py tests/test_board07_boundaries.py tests/test_board_assembly.py tests/test_adaptive.py
 python -m benchmarks.board07 --repeats 5
 python -m benchmarks.board07 --repeats 5 --core build/core/pcbphys_core.dll --mline
 ```
@@ -115,7 +191,7 @@ python -m benchmarks.board07 --repeats 5 --core build/core/pcbphys_core.dll --ml
 | 10 mil 及 4 mil 线宽的微带，介质厚 150 μm、相对介电常数 4.1 | 求解结果 52.1363 Ω 和 78.3332 Ω。scikit-rf 2.3.0 Hammerstad–Jensen 对照为 52.0867 Ω 和 78.3821 Ω |
 | 0 至 6 GHz 的 301 点无损线段级联 | 与独立 Hammerstad–Jensen 参数的 ABCD 级联相比，复数 S11 和 S21 的最大绝对差为 0.00410 和 0.00988 |
 
-Windows 11、i5-12490F、Python 3.13.9、单线程 BLAS 的一次本地记录如下。每项先预热一次，表中为接下来 5 次 `solve()` 的中位数。计入读板、分析、生成报告及计算指纹，未计入进程启动、任务 JSON 读取及写文件。
+下表保留 v0.7.0 在 Windows 11、i5-12490F、Python 3.13.9、单线程 BLAS 上的一次本地记录。每项先预热一次，表中为接下来 5 次 `solve()` 的中位数。计入读板、分析、生成报告及计算指纹，未计入进程启动、任务 JSON 读取及写文件。
 
 | 小试片任务 | Python 参考后端 | C++17 统一库 |
 | --- | ---: | ---: |
@@ -124,6 +200,6 @@ Windows 11、i5-12490F、Python 3.13.9、单线程 BLAS 的一次本地记录如
 | Via 直流通孔 | 108.79 ms | 49.83 ms |
 | KiCad 耦合线与直流 | 333.35 ms | 109.86 ms |
 
-[逐项计时](../artifacts/physics/reference.json)中的候选筛选只用 Python 几何规则，加载统一库不会加速这一步。
+[当前源码的复测记录](../artifacts/physics/reference.json)在 `board` 下保存最近重跑的计时，在 `routes` 下保存跨层试片的独立电路对照。每次复测耗时会随环境变化。候选筛选只用 Python 几何规则，加载统一库不会加速这一步。
 
 两份自制 `.epcb2` 在本机嘉立创 `format validate` 中均得到 0 个错误、0 个警告和 1 条 `REF_UNVERIFIABLE` 信息。格式检查无法替代 EDA 设计规则检查。模型间对照仅针对这些数值样例，不代表任意工程的精度或时限。所有结果保留 `hardware_validation=not_established`。

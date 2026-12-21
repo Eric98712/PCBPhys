@@ -8,7 +8,7 @@ import numpy as np
 import shapely as sh
 
 from .discretize import Domain
-from .geometry import EPS_MM, Board
+from .geometry import EPS_MM, Board, barrel_axis
 
 
 def _via_checks(board: Board) -> list[dict]:
@@ -28,7 +28,7 @@ def _via_checks(board: Board) -> list[dict]:
         labels = list(features)
         search = sh.STRtree([features[k][1] for k in labels])
         ids = list(s.rings)
-        centers = [sh.Point(vias[k].at_mm) for k in ids]
+        centers = [barrel_axis(vias[k]) for k in ids]
         radii = [vias[k].drill_mm / 2 + vias[k].plating_um / 1000 for k in ids]
         neighbors = sh.STRtree(centers)
         largest = max(radii)

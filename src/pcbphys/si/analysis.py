@@ -500,10 +500,14 @@ def finalize(data: dict, job: SiTask, kind: str, code: str | None = None) -> dic
 
 
 def solve(task: SiTask | dict, *, base_dir: str | Path = ".") -> dict:
-    job = SiTask.model_validate(task)
+    return _solve_channel(SiTask.model_validate(task), base_dir)
+
+
+def _solve_channel(job: SiTask, base_dir, selected: Geometry | None = None) -> dict:
+    """Board callers can supply a validated channel on their existing source snapshot."""
     info = {"type": "explicit"} if not job.kicad else {"type": "kicad"}
     try:
-        geo = geometry(job, base_dir)
+        geo = geometry(job, base_dir) if selected is None else selected
         info = geo.provenance
         model = prepare(job, geo)
         info = _source(model)

@@ -1,5 +1,7 @@
 # 从 KiCad 读取分层直流导体
 
+带器件的工程请先用 [`pcbphys.board` 读板和选端点](engineering.md)。它能区分同号焊盘、机械孔和镀槽，保留圆弧和铺铜开口。下文介绍独立的 `read_kicad` 和直流任务入口，适用范围更窄。
+
 四层、六层板可用 `"layers": "from_board"` 读取铜厚和铜层中心坐标，参见[多层任务及假设](multilayer.md)。显式指定完整层表时，程序核对层序，尺寸仍由任务给出。
 
 [示例板](../examples/kicad/dc_via.kicad_pcb)和[配套任务](../examples/kicad/dc_via.json)用于离线检查导入和求解流程。示例为人工构造的 KiCad 8 格式文件，未用于投板或实测。读取过程不改写源文件，也不依赖 KiCad 安装。

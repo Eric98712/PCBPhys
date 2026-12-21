@@ -825,6 +825,21 @@
           "title": "Absolute Tolerance Ohm",
           "type": "number"
         },
+        "adaptive_passes": {
+          "anyOf": [
+            {
+              "maximum": 16,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local flux-driven passes before the normal nested checks. Zero disables them. Omit for the standard mesh (populated EasyEDA board requests may retry).",
+          "title": "Adaptive Passes"
+        },
         "levels": {
           "default": 2,
           "maximum": 5,
@@ -932,6 +947,24 @@
           "exclusiveMinimum": 0,
           "title": "Plating Um",
           "type": "number"
+        },
+        "slot_vector_mm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Vector between semicircle centres of a plated slot, centred at at_mm. drill_mm is its finished minor width. Axial model only.",
+          "title": "Slot Vector Mm"
         }
       },
       "required": [

@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, model_serializer, model_validator
 
 from ..contract import decode
 from ..eye.schema import Limits
@@ -14,10 +14,27 @@ from ..jlceda.schema import Anchor, LayerId, PlaneRequest
 from ..schema import LoadCase, Material, Name, Observation, Pair, Positive, Resistor, Settings, Spec
 from ..si.schema import Broadband, Edge, Er, Lossless, Resistance, Sweep, Victim, Width
 from ..si.schema import Settings as SiSettings
+from .route_schema import RouteRequest
 
 
 class Channel(Spec):
     nets: list[Name] = Field(min_length=1, max_length=2)
+    auto_window: bool = Field(
+        default=False,
+        description="Select the longest clear straight part of one EasyEDA signal on the requested layer. Local response only.",
+    )
+    min_window_mm: float | None = Field(
+        default=None,
+        ge=1e-5,
+        le=100000,
+        description="Shortest automatic window to keep. Defaults to clearance_mm.",
+    )
+    line_ids: list[Name] | None = Field(
+        default=None,
+        min_length=1,
+        max_length=2,
+        description="Explicit local EasyEDA straight window. One physical LINE ID per net, in the same order.",
+    )
     signal_layer: LayerId | Name
     reference_net: Name
     clearance_mm: Width
@@ -30,6 +47,14 @@ class Channel(Spec):
 
     @model_validator(mode="after")
     def signals(self) -> Self:
+        if self.min_window_mm is not None and not self.auto_window:
+            raise ValueError("min_window_mm requires auto_window")
+        if self.auto_window and (self.line_ids or self.port_inset_mm or len(self.nets) != 1):
+            raise ValueError("auto_window requires one net without line_ids or port_inset_mm")
+        if self.line_ids is not None and (
+            len(self.line_ids) != len(self.nets) or len(set(self.line_ids)) != len(self.line_ids)
+        ):
+            raise ValueError("Select one distinct LINE per net for a local window")
         if len({*self.nets, self.reference_net}) != len(self.nets) + 1:
             raise ValueError("Choose distinct signals and a separate reference")
         if isinstance(self.signal_layer, int) and self.signal_layer not in COPPER:
@@ -84,7 +109,21 @@ class EyeRequest(Channel):
         return self
 
 
-class Terminal(Anchor):
+class DcAnchor(Anchor):
+    pad_id: Name = Field(
+        description="Board PAD ID or Designator.Pin. For repeated pins use Designator.Pin#localPadID"
+    )
+    layer: Annotated[int, Field(ge=1, le=2)] | None = Field(
+        default=None,
+        description="EasyEDA plated pad face, default top. Surface pads use their own layer.",
+    )
+
+
+class Terminal(DcAnchor):
+    radius_mm: Positive | None = Field(
+        default=None,
+        description="Optional centered circular contact inside the EasyEDA pad, before drilling",
+    )
     mode: Literal["ideal", "uniform", "interface"] = "ideal"
     contact_ohm_mm2: Positive | None = None
 
@@ -95,10 +134,25 @@ class Terminal(Anchor):
         return self
 
 
-class DcRequest(Spec):
+class SheetRequest(Spec):
+    auto_mesh: bool | None = Field(
+        default=None,
+        description="Opt in to bounded multi-attempt sheet meshing within settings.max_nodes. "
+        "False disables retries. Explicit zero adaptive_passes, single levels and shells remain fixed.",
+    )
+
+    @model_serializer(mode="wrap")
+    def _mesh_option(self, handler):
+        data = handler(self)
+        if self.auto_mesh is None:
+            data.pop("auto_mesh", None)
+        return data
+
+
+class DcRequest(SheetRequest):
     kind: Literal["dc"]
     contacts: list[Terminal] = Field(min_length=2, max_length=256)
-    probes: list[Anchor] = Field(default_factory=list)
+    probes: list[DcAnchor] = Field(default_factory=list)
     resistors: list[Resistor] = Field(default_factory=list)
     ports: list[Pair] = Field(min_length=1, max_length=128)
     observations: list[Observation] = Field(default_factory=list, max_length=2048)
@@ -125,15 +179,102 @@ class DcRequest(Spec):
             o.id for o in self.observations
         }:
             raise ValueError("DC limit names must be actual port or observation IDs")
-        if len({p.pad_id for p in self.contacts}) != len(self.contacts):
+        if len({(p.pad_id, p.layer or 1) for p in self.contacts}) != len(self.contacts):
             raise ValueError("Repeated contact pad")
         if any(c.currents_a.keys() - ports for c in self.cases):
             raise ValueError("Unknown current port")
         return self
 
 
+class MutualLimit(Spec):
+    modes: list[Name] = Field(min_length=2, max_length=2)
+    max_abs_nh: Positive
+
+
+class MagneticRequest(SheetRequest):
+    """Port currents are positive from the positive pad to the negative pad in copper."""
+
+    kind: Literal["magnetic"]
+    contacts: list[Terminal] = Field(min_length=2, max_length=24)
+    ports: list[Pair] = Field(min_length=1, max_length=12)
+    modes: dict[Name, dict[Name, Annotated[float, Field(ge=-100, le=100)]]] = Field(
+        default_factory=dict,
+        max_length=24,
+        description="Signed port A per mode A. Defaults to one unit mode per port.",
+    )
+    temperature_c: float = Field(default=20.0, gt=-273.15)
+    material: Material = Field(default_factory=Material)
+    plating_um: Positive | None = None
+    hole_diameter: Literal["finished_inside"] | None = None
+    settings: Settings = Field(default_factory=Settings)
+    cell_mm: float | None = Field(
+        default=None,
+        ge=0.005,
+        le=10,
+        description="Fine square magnetic cell. Omit for automatic sizing and at most one finer retry.",
+    )
+    relative_tolerance: float = Field(default=0.02, ge=0, le=0.05)
+    absolute_tolerance_nh: float = Field(default=0.005, ge=0, le=0.05)
+    max_partial_nh: dict[Name, Positive] = Field(
+        default_factory=dict, description="Mode diagonal budgets"
+    )
+    mutual_limits: list[MutualLimit] = Field(default_factory=list, max_length=276)
+
+    @property
+    def drives(self):
+        return self.modes or {p.id: {p.id: 1.0} for p in self.ports}
+
+    @model_validator(mode="after")
+    def physical_ports(self) -> Self:
+        contacts = {t.id for t in self.contacts}
+        ports = {p.id for p in self.ports}
+        ends = {c for p in self.ports for c in (p.positive, p.negative)}
+        if len(contacts) != len(self.contacts) or contacts != ends or len(ports) != len(self.ports):
+            raise ValueError("Use unique contacts and ports, and connect every declared contact")
+        if len({(t.pad_id, t.layer or 1) for t in self.contacts}) != len(self.contacts):
+            raise ValueError("Repeated magnetic contact pad")
+        if any(t.mode == "interface" for t in self.contacts):
+            raise ValueError("Magnetic contacts must be ideal or uniform")
+        for name, drive in self.drives.items():
+            if drive.keys() - ports:
+                raise ValueError(f"{name}: unknown magnetic port")
+            balance = dict.fromkeys(contacts, 0.0)
+            for p in self.ports:
+                balance[p.positive] += drive.get(p.id, 0)
+                balance[p.negative] -= drive.get(p.id, 0)
+            if max(map(abs, balance.values())) < 1e-9:
+                raise ValueError(f"{name}: magnetic mode has no net excitation")
+        if self.max_partial_nh.keys() - self.drives.keys():
+            raise ValueError("Unknown magnetic mode limit")
+        seen = set()
+        for limit in self.mutual_limits:
+            pair = frozenset(limit.modes)
+            if len(pair) != 2 or pair - self.drives.keys() or pair in seen:
+                raise ValueError("Use each pair of distinct magnetic modes once")
+            seen.add(pair)
+        return self
+
+    def dc_request(self) -> DcRequest:
+        return DcRequest(
+            kind="dc",
+            auto_mesh=self.auto_mesh,
+            contacts=self.contacts,
+            ports=self.ports,
+            settings=self.settings,
+            temperature_c=self.temperature_c,
+            material=self.material,
+            plating_um=self.plating_um,
+            hole_diameter=self.hole_diameter,
+            cases=[
+                LoadCase(id=str(i), currents_a=u)
+                for i, u in enumerate([*({p.id: 1.0} for p in self.ports), *self.modes.values()])
+            ],
+        )
+
+
 AnalysisRequest = Annotated[
-    SignalRequest | EyeRequest | DcRequest | PlaneRequest, Field(discriminator="kind")
+    SignalRequest | EyeRequest | DcRequest | PlaneRequest | RouteRequest | MagneticRequest,
+    Field(discriminator="kind"),
 ]
 
 
@@ -158,19 +299,38 @@ class BoardTask(Spec):
         elif Path(self.project).suffix.lower() not in {".epcb2", ".eprj3"} or not self.thickness_unit:
             raise ValueError("Select an EasyEDA Pro file with explicit thickness_unit or a .kicad_pcb")
         for req in self.analyses.values():
+            if isinstance(req, RouteRequest) and any(
+                self.kicad != isinstance(layer, str)
+                for probe in req.barrels
+                for layer in probe.reference_layers
+            ):
+                raise ValueError("Select the reference pair by KiCad layer names or EasyEDA integer IDs")
             if isinstance(req, Channel):
                 if self.kicad != isinstance(req.signal_layer, str):
                     raise ValueError("Use KiCad copper names or EasyEDA integer layer IDs")
-                if not self.kicad and (req.port_inset_mm or req.side_er is not None):
-                    raise ValueError("port_inset_mm and side_er require KiCad")
+                if self.kicad and (req.line_ids is not None or req.auto_window):
+                    raise ValueError("line_ids and auto_window select an EasyEDA local window")
+                if not self.kicad and (
+                    req.side_er is not None or (req.port_inset_mm and not req.line_ids)
+                ):
+                    raise ValueError("EasyEDA inset requires line_ids. side_er requires KiCad")
                 if self.kicad and req.kind == "si" and req.reverse:
                     raise ValueError("The KiCad sweep follows its canonical near-to-far axis")
             if self.kicad and req.kind == "pdn":
                 raise ValueError("Projected plane-pair ports require an EasyEDA Pro board")
-            if self.kicad and req.kind == "dc" and req.plating_um is None:
+            if self.kicad and req.kind in ("dc", "magnetic") and req.plating_um is None:
                 raise ValueError("KiCad DC requires plating_um")
-            if self.kicad and req.kind == "dc" and req.hole_diameter is not None:
+            if self.kicad and req.kind in ("dc", "magnetic") and req.hole_diameter is not None:
                 raise ValueError("hole_diameter applies only to the EasyEDA via reader")
+            if (
+                self.kicad
+                and req.kind in ("dc", "magnetic")
+                and (
+                    any(t.layer is not None for t in (*req.contacts, *getattr(req, "probes", ())))
+                    or any(t.radius_mm is not None for t in req.contacts)
+                )
+            ):
+                raise ValueError("Pad face and contact radius apply only to EasyEDA DC")
         return self
 
 
@@ -179,9 +339,9 @@ Sha = Annotated[str, Field(pattern="^[0-9a-f]{64}$")]
 
 
 class AnalysisResult(Spec):
-    kind: Literal["si", "eye", "dc", "pdn"]
+    kind: Literal["si", "eye", "dc", "pdn", "route", "magnetic"]
     board_sha256: Sha
-    status: Literal["ok", "abstain"]
+    status: Literal["ok", "abstain", "partial"]
     verdict: Verdict
     reasons: list[str]
     detail: str | None
@@ -189,6 +349,12 @@ class AnalysisResult(Spec):
     markers: list[dict]
     mapping: dict
     result: dict | None
+
+    @model_validator(mode="after")
+    def partial_route(self) -> Self:
+        if self.status == "partial" and (self.kind != "route" or self.verdict != "inconclusive"):
+            raise ValueError("Only a route with unresolved parts may report partial coverage")
+        return self
 
 
 class BoardSource(Spec):
@@ -226,6 +392,7 @@ class Candidate(Spec):
 
 
 class Discovery(Spec):
+    geometry: dict | None = None
     mode: Literal["heuristic_review_only"]
     nets_seen: int = Field(ge=0)
     unclassified: list[str]

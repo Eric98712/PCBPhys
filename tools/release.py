@@ -200,6 +200,71 @@ REVIEW_FILES = {
         )
     ),
 }
+# Only the published, synthetic assembly fixture belongs in a future archive.
+# Older 0.7 archives predate this group and remain independently verifiable.
+ASSEMBLY_FILES = {
+    "src/pcbphys/adaptive.py",
+    "src/pcbphys/jlceda/assembly.py",
+    "src/pcbphys/jlceda/layout.py",
+    "src/pcbphys/jlceda/windows.py",
+    "examples/board/assembly/Placed.epcb2",
+    "examples/board/assembly/placed.json",
+    "tests/test_adaptive.py",
+    "tests/test_board_assembly.py",
+}
+# A separate group keeps previously published archives independently verifiable.
+ROUTE_FILES = {
+    "docs/route.md",
+    "examples/board/assembly/Tree.epcb2",
+    "examples/board/assembly/tree.json",
+    "examples/board/assembly/via-route.json",
+    "benchmarks/external/route_spice.py",
+    "tests/test_board_route.py",
+    "tests/test_route_network.py",
+    "tests/test_route_session.py",
+    "tests/test_route_reference.py",
+    "src/pcbphys/board/routes.py",
+    *(
+        f"src/pcbphys/board/route_{part}.py"
+        for part in [
+            "export",
+            "graph",
+            "layout",
+            "model",
+            "network",
+            "reference",
+            "report",
+            "schema",
+            "session",
+            "vias",
+            "windows",
+        ]
+    ),
+}
+ENGINEERING_FILES = {
+    "docs/engineering.md",
+    "tests/test_board_kicad_layout.py",
+    "tests/test_board_mesh_policy.py",
+    "src/pcbphys/board/mesh_policy.py",
+    *(
+        f"src/pcbphys/board/kicad_{part}.py"
+        for part in ["channel", "curves", "lands", "layout", "obstacles"]
+    ),
+}
+MAGNETIC_FILES = {
+    "docs/magnetic.md",
+    "benchmarks/magnetic_reference.py",
+    "examples/board/magnetic.json",
+    "examples/board/magnetic-via.json",
+    "examples/board/magnetic-six.json",
+    "tests/test_board_magnetic.py",
+    "tests/test_magnetic_kernel.py",
+    "src/pcbphys/board/magnetic.py",
+    *(
+        f"src/pcbphys/board/magnetic_{part}.py"
+        for part in ["grid", "kernel", "model", "sparse", "report"]
+    ),
+}
 PHYSICS_FILES = {
     "docs/mixed.png",
     *(
@@ -608,6 +673,10 @@ def payload():
         *REVIEW_FILES,
         *CORE_FILES,
         *PHYSICS_FILES,
+        *ASSEMBLY_FILES,
+        *ROUTE_FILES,
+        *MAGNETIC_FILES,
+        *ENGINEERING_FILES,
         "README.md",
         "pyproject.toml",
         ".gitignore",
@@ -717,6 +786,22 @@ def verify(archive):
                     raise ValueError(f"Missing {key}")
         if not all(BASE + "/" + name in expected for name in PUBLIC_FILES):
             raise ValueError("Missing required public distribution files")
+        if any(BASE + "/" + name in expected for name in ASSEMBLY_FILES):
+            for key in sorted(ASSEMBLY_FILES):
+                if BASE + "/" + key not in expected:
+                    raise ValueError(f"Missing {key}")
+        if any(BASE + "/" + name in expected for name in ROUTE_FILES):
+            for key in sorted(ROUTE_FILES | ASSEMBLY_FILES):
+                if BASE + "/" + key not in expected:
+                    raise ValueError(f"Missing {key}")
+        if any(BASE + "/" + name in expected for name in ENGINEERING_FILES):
+            for key in sorted(ENGINEERING_FILES):
+                if BASE + "/" + key not in expected:
+                    raise ValueError(f"Missing {key}")
+        if any(BASE + "/" + name in expected for name in MAGNETIC_FILES):
+            for key in sorted(MAGNETIC_FILES):
+                if BASE + "/" + key not in expected:
+                    raise ValueError(f"Missing {key}")
         for key in sorted(PHYSICS_FILES | CORE_FILES | REVIEW_FILES):
             if BASE + "/" + key not in expected:
                 raise ValueError(f"Missing {key}")

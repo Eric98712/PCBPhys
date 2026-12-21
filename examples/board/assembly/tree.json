@@ -1,0 +1,67 @@
+{
+  "format": "pcbphys.board/1",
+  "project": "Tree.epcb2",
+  "name": "四层分支与换层",
+  "source": "Synthetic saved stackup. Lossless copper lines, ideal loads and example transition parameters; no hardware claim.",
+  "analyses": {
+    "path": {
+      "kind": "route",
+      "net": "DEMO_CLK",
+      "reference_net": "GND",
+      "clearance_mm": 1.0,
+      "min_window_mm": 1.0,
+      "probe_offset_mm": 0.85,
+      "reference_ohm": 50,
+      "sweep": {
+        "start_hz": 0,
+        "stop_hz": 1000000000.0,
+        "points": 201
+      },
+      "loss": {
+        "model": "lossless"
+      },
+      "settings": {
+        "extent_h": 96
+      },
+      "circuit": {
+        "model": "ideal_junction_tree",
+        "ports": [
+          "J1.1",
+          "face080000000032"
+        ],
+        "source": "Synthetic comparison. Ideal corners and pad taps, illustrative loads.",
+        "loads": {
+          "R1.1": {
+            "kind": "shunt",
+            "resistance_ohm": 1000,
+            "capacitance_pf": 4.7
+          },
+          "TP1.1": {
+            "kind": "open"
+          }
+        },
+        "vias": {
+          "face080000000021": {
+            "series_ohm": 0.002,
+            "series_nh": 1.1,
+            "total_shunt_pf": 0.5,
+            "valid_to_hz": 1000000000.0,
+            "source": "Hypothetical incremental pi including both launches and return. Not measured or inferred from barrel L."
+          }
+        }
+      },
+      "barrels": [
+        {
+          "via_id": "face080000000021",
+          "reference_layers": [
+            15,
+            16
+          ],
+          "drill_basis": "finished",
+          "plating_um": 20
+        }
+      ]
+    }
+  },
+  "thickness_unit": "0.1mm"
+}
