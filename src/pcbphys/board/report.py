@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 from html import escape
 
@@ -44,10 +45,13 @@ _KIND = {
     "dc": "直流压降",
     "pdn": "平面对阻抗",
     "magnetic": "板上部分电感",
+    "power_loop": "DC-DC 开关电源热回路",
 }
 _MARK = {
     "dc_observation": "压降端点",
     "magnetic_observation": "电感预算观测端点",
+    "power_loop": "热回路电感超限",
+    "power_loop_crosstalk": "开关节点耦合未覆盖",
     "receiver_observation": "接收端",
     "section_impedance": "局部阻抗",
     "s_parameter_observation": "散射参数观测",
@@ -164,6 +168,53 @@ def _markers(report):
             f"<td>{'<br>'.join(names)}</td><td>{'<br>'.join(places)}</td></tr>"
         )
     return "".join(rows) + "</table>"
+
+
+def _recommendations(report):
+    tips = report.get("recommendations", [])
+    if not tips:
+        return ""
+    levels = {"error": ("fail", "超限"), "warning": ("inconclusive", "复查"), "info": ("", "提示")}
+    rows = [
+        f'<h2>改线与复核建议 · {len(tips)}</h2><div class="box">',
+        '<p class="note">坐标单位为 mm。观测位置供定位，实际改线前请核对净距、连通性与制造规则。</p>',
+        "<table><tr><th>级别 / 分析</th><th>网络 / 坐标</th><th>建议与依据</th></tr>",
+    ]
+    for tip in tips:
+        css, level = levels[tip["severity"]]
+        evidence = tip["evidence"]
+        nets = _e(" / ".join(tip["target_nets"]) or "—")
+        rows.append(
+            f'<tr><td><span class="{css}">{level}</span><br>{_e(evidence.get("analysis", ""))}</td>'
+            f"<td>{nets}<br>{_position(tip)}</td><td><b>{_e(tip['action'])}</b>"
+            f"<br>{_e(tip['rationale'])}<details><summary>{_e(tip['category'])} · 查看证据</summary>"
+            f"<code>{_e(json.dumps(evidence, ensure_ascii=False))}</code></details></td></tr>"
+        )
+    return "".join(rows) + "</table></div>"
+
+
+def _power_loop(raw, mapping):
+    if "loop_nh" not in raw:
+        return magnetic_report.diagnostics(raw.get("magnetic", {}))
+    parts = [
+        f"<p>板内热回路 <strong>{raw['loop_nh']:.5g} nH</strong> · 直流电阻 "
+        f"<strong>{raw['dc_resistance_ohm'] * 1000:.5g} mΩ</strong></p>",
+        magnetic_report.card(raw["magnetic"], mapping),
+    ]
+    if study := raw.get("crosstalk"):
+        parts.append(
+            f"<h3>{_e(study['switch_node'])} → 敏感线局部耦合 {_badge(study['status'])}</h3>"
+            '<p class="note">仅列出已求解的同层平行段，按净距排序。峰值为匹配端口下单位入射波的幅度比。</p>'
+        )
+        for seg in study["segments"]:
+            parts.append(
+                f"<p>{_e(seg['net'])} · {_e(seg['layer'])} · {_position(seg)} mm<br>"
+                f"净距 {seg['gap_mm']:.5g} mm · 平行 {seg['length_mm']:.5g} mm · "
+                f"NEXT {seg['next']['peak_abs']:.4g} · FEXT {seg['fext']['peak_abs']:.4g}</p>"
+            )
+        if not study["segments"] and not study["excluded"]:
+            parts.append("<p>在指定净距内未找到同层平行段。</p>")
+    return "".join(parts)
 
 
 def _frequency_plot(raw, checks):
@@ -319,6 +370,8 @@ def _card(name, item):
     ]
     if item["kind"] == "pdn":
         parts.append(_pdn_notes(item["mapping"]))
+    if item["kind"] == "power_loop":
+        parts.append(_power_loop(raw, item["mapping"]))
     if item["mapping"].get("scope") == "local_straight_window":
         method = "自动选取" if item["mapping"].get("selection") == "longest_clear" else "指定"
         parts.append(
@@ -394,7 +447,7 @@ def _card(name, item):
                 f'<p class="note">{_e(terminal)} · {_e(loc["net"])} · {_e(loc["layer"])} · '
                 f"{_vector(loc['at_mm'])} mm · <code>{_e(loc['object_id'])}</code></p>"
             )
-    else:
+    elif item["kind"] == "pdn":
         for probe in raw["probes"]:
             parts.append(
                 f"<p>{_e(probe['id'])} · <strong>{probe['peak_mohm']:.5g} mΩ</strong> @ {probe['peak_hz'] / 1e6:.5g} MHz</p>"
@@ -457,6 +510,7 @@ def render_html(report):
 <header><small>PCBPhys　 /　 SI + PI　 /　 {_e(board["type"].upper())}</small><h1>{title}</h1>
 {_badge(report["status"])} {_badge(report["verdict"])}　{completion}　·　{len(report["markers"])} 个位置标记
 <p>{_e(board["title"])}　·　层序 {_e(" → ".join(map(str, board["layer_order"])))}　·　Y 轴向{axis}</p></header>
+{_recommendations(report)}
 {view}
 {_geometry_inventory(report["discovery"].get("geometry"))}
 <h2>关键网络候选</h2><div class="box"><table>

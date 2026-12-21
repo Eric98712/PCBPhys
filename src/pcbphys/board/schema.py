@@ -18,7 +18,7 @@ from ..planes.schema import MeshSettings
 from ..schema import LoadCase, Material, Name, Observation, Pair, Positive, Resistor, Settings, Spec
 from ..si.schema import Broadband, Edge, Er, Lossless, Resistance, Sweep, Victim, Width
 from ..si.schema import Settings as SiSettings
-from .route_schema import RouteRequest
+from .route_schema import CrosstalkSettings, RouteRequest
 
 
 class Channel(Spec):
@@ -195,17 +195,11 @@ class MutualLimit(Spec):
     max_abs_nh: Positive
 
 
-class MagneticRequest(SheetRequest):
+class MagneticPaths(SheetRequest):
     """Port currents are positive from the positive pad to the negative pad in copper."""
 
-    kind: Literal["magnetic"]
     contacts: list[Terminal] = Field(min_length=2, max_length=24)
     ports: list[Pair] = Field(min_length=1, max_length=12)
-    modes: dict[Name, dict[Name, Annotated[float, Field(ge=-100, le=100)]]] = Field(
-        default_factory=dict,
-        max_length=24,
-        description="Signed port A per mode A. Defaults to one unit mode per port.",
-    )
     temperature_c: float = Field(default=20.0, gt=-273.15)
     material: Material = Field(default_factory=Material)
     plating_um: Positive | None = None
@@ -219,14 +213,6 @@ class MagneticRequest(SheetRequest):
     )
     relative_tolerance: float = Field(default=0.02, ge=0, le=0.05)
     absolute_tolerance_nh: float = Field(default=0.005, ge=0, le=0.05)
-    max_partial_nh: dict[Name, Positive] = Field(
-        default_factory=dict, description="Mode diagonal budgets"
-    )
-    mutual_limits: list[MutualLimit] = Field(default_factory=list, max_length=276)
-
-    @property
-    def drives(self):
-        return self.modes or {p.id: {p.id: 1.0} for p in self.ports}
 
     @model_validator(mode="after")
     def physical_ports(self) -> Self:
@@ -239,6 +225,29 @@ class MagneticRequest(SheetRequest):
             raise ValueError("Repeated magnetic contact pad")
         if any(t.mode == "interface" for t in self.contacts):
             raise ValueError("Magnetic contacts must be ideal or uniform")
+        return self
+
+
+class MagneticRequest(MagneticPaths):
+    kind: Literal["magnetic"]
+    modes: dict[Name, dict[Name, Annotated[float, Field(ge=-100, le=100)]]] = Field(
+        default_factory=dict,
+        max_length=24,
+        description="Signed port A per mode A. Defaults to one unit mode per port.",
+    )
+    max_partial_nh: dict[Name, Positive] = Field(
+        default_factory=dict, description="Mode diagonal budgets"
+    )
+    mutual_limits: list[MutualLimit] = Field(default_factory=list, max_length=276)
+
+    @property
+    def drives(self):
+        return self.modes or {p.id: {p.id: 1.0} for p in self.ports}
+
+    @model_validator(mode="after")
+    def physical_modes(self) -> Self:
+        contacts = {t.id for t in self.contacts}
+        ports = {p.id for p in self.ports}
         for name, drive in self.drives.items():
             if drive.keys() - ports:
                 raise ValueError(f"{name}: unknown magnetic port")
@@ -273,6 +282,51 @@ class MagneticRequest(SheetRequest):
                 LoadCase(id=str(i), currents_a=u)
                 for i, u in enumerate([*({p.id: 1.0} for p in self.ports), *self.modes.values()])
             ],
+        )
+
+
+class PowerLoopRequest(MagneticPaths):
+    """One ampere along every declared PCB branch, including the directed return."""
+
+    kind: Literal["power_loop"]
+    ports: list[Pair] = Field(
+        min_length=2,
+        max_length=12,
+        description="Distinct pad pairs in current direction, e.g. CIN+ to VIN, PGND to CIN-.",
+    )
+    max_loop_nh: Positive | None = None
+    switch_node: Name | None = None
+    sensitive_nets: list[Name] = Field(default_factory=list, max_length=32)
+    reference_net: Name = "GND"
+    reference_ohm: Resistance = 50.0
+    clearance_mm: Width = 1.0
+    min_window_mm: float | None = Field(default=None, ge=1e-5, le=100000)
+    max_windows: int = Field(default=64, ge=1, le=256)
+    side_er_by_layer: dict[Name, Er] = Field(default_factory=dict, max_length=32)
+    sweep: Sweep = Field(default_factory=lambda: Sweep(stop_hz=1e9, points=101))
+    crosstalk: CrosstalkSettings = Field(default_factory=CrosstalkSettings)
+
+    @model_validator(mode="after")
+    def loop(self) -> Self:
+        if len(self.contacts) != 2 * len(self.ports):
+            raise ValueError("Each hot-loop contact must occur once across the directed branches")
+        if bool(self.switch_node) != bool(self.sensitive_nets):
+            raise ValueError("Specify switch_node and sensitive_nets together")
+        if (
+            len({self.switch_node, self.reference_net, *self.sensitive_nets})
+            != len(self.sensitive_nets) + 2
+        ):
+            raise ValueError("Use distinct switch, reference and sensitive nets")
+        if self.sweep.stop_hz > 1e9 or self.max_windows * self.sweep.points > 262144:
+            raise ValueError("Hot-loop coupling supports at most 1 GHz and 262144 local samples")
+        return self
+
+    def magnetic_request(self) -> MagneticRequest:
+        return MagneticRequest(
+            kind="magnetic",
+            **self.model_dump(include=set(MagneticPaths.model_fields)),
+            modes={"loop": {p.id: 1.0 for p in self.ports}},
+            max_partial_nh={"loop": self.max_loop_nh} if self.max_loop_nh is not None else {},
         )
 
 
@@ -314,7 +368,13 @@ class PlaneRequest(Spec):
 
 
 AnalysisRequest = Annotated[
-    SignalRequest | EyeRequest | DcRequest | PlaneRequest | RouteRequest | MagneticRequest,
+    SignalRequest
+    | EyeRequest
+    | DcRequest
+    | PlaneRequest
+    | RouteRequest
+    | MagneticRequest
+    | PowerLoopRequest,
     Field(discriminator="kind"),
 ]
 
@@ -418,13 +478,13 @@ class BoardTask(Spec):
                 self.kicad != isinstance(layer, str) for layer in (req.power_layer, req.return_layer)
             ):
                 raise ValueError("Select PDN layers by KiCad copper names or EasyEDA integer IDs")
-            if self.kicad and req.kind in ("dc", "magnetic") and req.plating_um is None:
+            if self.kicad and isinstance(req, SheetRequest) and req.plating_um is None:
                 raise ValueError("KiCad DC requires plating_um")
-            if self.kicad and req.kind in ("dc", "magnetic") and req.hole_diameter is not None:
+            if self.kicad and isinstance(req, SheetRequest) and req.hole_diameter is not None:
                 raise ValueError("hole_diameter applies only to the EasyEDA via reader")
             if (
                 self.kicad
-                and req.kind in ("dc", "magnetic")
+                and isinstance(req, SheetRequest)
                 and (
                     any(t.layer is not None for t in (*req.contacts, *getattr(req, "probes", ())))
                     or any(t.radius_mm is not None for t in req.contacts)
@@ -438,7 +498,7 @@ Verdict = Literal["pass", "fail", "inconclusive", "not_evaluated"]
 
 
 class AnalysisResult(Spec):
-    kind: Literal["si", "eye", "dc", "pdn", "route", "magnetic"]
+    kind: Literal["si", "eye", "dc", "pdn", "route", "magnetic", "power_loop"]
     board_sha256: Sha
     status: Literal["ok", "abstain", "partial"]
     verdict: Verdict
@@ -540,6 +600,16 @@ class Discovery(Spec):
     scope: str
 
 
+class Recommendation(Spec):
+    severity: Literal["error", "warning", "info"]
+    category: str
+    target_nets: list[str]
+    at_mm: list[float] | None = Field(min_length=2, max_length=2)
+    action: str
+    rationale: str
+    evidence: dict
+
+
 class BoardResult(Spec):
     format: Literal["pcbphys.board.result/1"]
     name: Name
@@ -553,6 +623,7 @@ class BoardResult(Spec):
     discovery: Discovery
     analyses: dict[Name, AnalysisResult]
     markers: list[dict]
+    recommendations: list[Recommendation] = Field(default_factory=list)
     limitations: list[str]
     result_sha256: Sha
 

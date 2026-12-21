@@ -264,6 +264,10 @@ def analyze(job, req, board, base_dir, name, inventory):
         from .magnetic import magnetic
 
         report, mapping = magnetic(job, req, board, base_dir, name)
+    elif req.kind == "power_loop":
+        from .power_loop import power_loop
+
+        report, mapping = power_loop(job, req, board, base_dir, name)
     else:
         from .plane_pair import solve_pair
 

@@ -75,6 +75,39 @@ python -m pcbphys.board examples/board/magnetic-six.json --auto-mesh 1600000 -o 
 - 在 `analyses.<名称>.mapping.mesh_attempts` 查看每次设置、节点数或失败原因。`unresolved_branch` 可带过孔坐标、激励端口、变化量与限值。网格不稳定的位置用于数值排查，不能直接认定为设计缺陷。
 - 读取 `status` 后再读结果。只有 `ok` 的任务才可把数值反馈给优化器。`abstain` 表示证据不足，不能赋零压降或零耦合。某个任务成功也不等于整板满足指标。只有给定阈值才有相应的合格性判断。报告不能证明实物已经通过测试。
 
+## DC-DC 热回路与改线建议
+
+在 `analyses` 中增加一项 `power_loop`。以下示例假定 Buck 的 VIN 和 PGND 分别由两段板内铜连接。每个端口都沿该支路的实际电流方向填写，每个焊盘只用一次。Boost 应按实际换流路径选取输出电容与开关、整流器件的焊盘。各端口的正负端必须通过板内铜导通，不能跨过器件。
+
+```json
+{
+  "kind": "power_loop",
+  "contacts": [
+    {"id": "in", "pad_id": "CIN.1"},
+    {"id": "vin", "pad_id": "U1.1"},
+    {"id": "pgnd", "pad_id": "U1.2"},
+    {"id": "return", "pad_id": "CIN.2"}
+  ],
+  "ports": [
+    {"id": "feed", "positive": "in", "negative": "vin"},
+    {"id": "back", "positive": "pgnd", "negative": "return"}
+  ],
+  "plating_um": 25,
+  "max_loop_nh": 8,
+  "switch_node": "SW",
+  "sensitive_nets": ["FB", "ADC"],
+  "reference_net": "GND",
+  "clearance_mm": 1.0,
+  "crosstalk": {"max_gap_mm": 1.0},
+  "reference_ohm": 50,
+  "sweep": {"stop_hz": 900000000, "points": 51}
+}
+```
+
+- `result.port_order` 给出 `partial_nh` 的行列顺序。对角线为支路自感，非对角线为带符号的互感。各端口按同一单位电流激励，`loop_nh = self_sum_nh + mutual_sum_nh`，互项已包含对称的两项。`dc_resistance_ohm` 是该组合的总直流电阻。仅计入固定直流分流下的板内铜和孔筒，排除外部闭合路径、器件及封装寄生。未给 `max_loop_nh` 时返回 `not_evaluated`，预算落在数值变化范围内时返回 `inconclusive`。
+- 同时省略 `switch_node` 和 `sensitive_nets` 可只算电感。耦合筛查默认采用 50 Ω 匹配端口，扫频 0 至 1 GHz 共 101 点。`crosstalk.max_gap_mm` 控制搜索净距，`clearance_mm` 控制两线外侧的参考面余量。查看 `result.crosstalk.segments` 和按敏感网索引的 `nearest_by_net`。每段的 `peak_abs` 取 NEXT 和 FEXT 幅度比的最大值，不能直接换算成采样脚电压。未找到同层平行段时没有峰值。若有区段拒算，检查 `excluded` 与坐标标记，整体为 `abstain`。独立电感检查已确认的超限仍保留。
+- `board.solve()` 顶层的 `recommendations` 与 HTML 共用一份建议。`error` 对应超限，`warning` 提示几何或局部耦合复查，`info` 用于模型和数值提示。依据中的 `analysis` 可回查原任务。`at_mm` 取标记点、区段中点或观测端，无坐标依据时为 `null`。补孔半径仅在请求给出距离约束时使用。差分补长按几何等长估计，需另行复算时延。所有建议均须通过净距和连通性检查后再用于改板。
+
 ## 复核
 
 ```sh

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from math import copysign
 
 import shapely as sh
@@ -143,10 +143,22 @@ def _ambiguous(queue, axes):
     return rejected
 
 
-def parallel_windows(s, req, runs, solve, mates=None):
-    """Clip at saved obstructions, then spend the solve budget longest-first."""
+def _continuations(traces):
+    """A record split at a tap can belong to multiple runs. Never extend past such a split."""
+    counts = Counter(uid for r in traces for uid in r["line_ids"])
+    return {
+        uid: r["line_ids"]
+        for r in traces
+        if all(counts[line] == 1 for line in r["line_ids"])
+        for uid in r["line_ids"]
+    }
+
+
+def parallel_windows(s, req, runs, solve, mates=None, *, aggressor_net=None, aggressor_runs=()):
+    """Prioritize closest gaps for a named aggressor, otherwise longest windows first."""
     excluded, queue, accepted = [], [], []
     by_id = {uid: r for r in mates for uid in r["line_ids"]} if mates is not None else None
+    continuous = _continuations(aggressor_runs)
     settings = req.pair or req.crosstalk
     count = 0
     for run in runs:
@@ -156,6 +168,15 @@ def parallel_windows(s, req, runs, solve, mates=None):
         if count > 16384:
             raise Exclusion("route_complexity", "Too many parallel candidates", at=run["start_mm"])
         for p in found:
+            if aggressor_net is not None and p["net"] != aggressor_net:
+                continue
+            if continuous:
+                # A collinear continuation just outside the overlap can otherwise
+                # clip the window at an arbitrary CAD record boundary.
+                ids = p["line_ids"]
+                chain = continuous.get(ids[0])
+                if chain and all(continuous.get(uid) is chain for uid in ids):
+                    p["line_ids"] = chain
             for part, field in _intervals(s, req, run, p, () if req.nets else found):
                 if not req.nets and "net" in run:
                     part["net"] = victim
@@ -163,7 +184,7 @@ def parallel_windows(s, req, runs, solve, mates=None):
                     excluded.append(part)
                 else:
                     queue.append((part, field))
-    queue.sort(key=lambda x: -x[0]["length_mm"])
+    queue.sort(key=lambda x: (x[0]["gap_mm"] if aggressor_net else 0, -x[0]["length_mm"]))
     ambiguous = _ambiguous(queue, {r["id"]: _axis(r) for r in runs + mates}) if req.nets else set()
     used = 0
     for i, (part, field) in enumerate(queue):

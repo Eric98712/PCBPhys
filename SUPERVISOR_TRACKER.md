@@ -24,9 +24,9 @@
 
 - [x] **M7：真板带孔 PDN + 去耦电容自动接通 + 多电源岛重叠区抽取（`board/plane_pair.py` + `planes/overlap.py`）**
   - 已完成验收：支持异形电源岛与相邻地平面按有效投影重叠区建网、保留过孔反焊盘/NPTH/槽孔内孔、支持嘉立创 `BOARD_CUTOUT` 投影与 `auto_decoupling: true` 自动挂 M5 跨接电容；`tests/test_board_perforated_pdn.py` 覆盖 8 孔 L 形电源岛与去耦前后判定翻转，零触碰 `artifacts/`。
-- [/] **M8：跨串联端接电阻整通道拼接 + 真实板防误拒判打磨（并行中，独立 worktree `E:\LLM4PCB\PCBPhys-M8`）**
-  - 合并：串联源端匹配电阻（如 `22R`/`33R`）透传拼通多网通道 + 放宽真实板低边数/微偏心反焊盘及短距正交跨线扫入 `5h` 窗口的过度拒判。
-- [ ] **M9：DC-DC 开关电源热回路专项体检 + 结构化“可改线”修复建议（`board/` + `magnetic` + `report`）**
-  - 合并：Buck/Boost 电源热回路电感与 SW→FB/ADC 耦合专项入口 + 将所有超限/缺失 marker 翻译成可直接给工程师和 AI 消费的结构化 `recommendations`。
-- [ ] **M10：差分对端到端 4 端口 `.s4p` 级联与共模转换（$S_{cd21}$）评估（`board/route_pair.py` + `route_network.py`）**
+- [x] **M8：跨串联端接电阻整通道拼接 + 真实板防误拒判打磨（`board/route_series.py` + `route_auto_via.py` + `route_windows.py`）**
+  - 已完成合入与验收：支持 `CLK_MCU --[R1 22R/33R]-- CLK` 跨网端到端追踪与串联电阻两端口级联（`|S21|` 与 `2*Z0/(2*Z0+R)`、`S11` 与 `R/(2*Z0+R)` 在 `1%` 内吻合，满足无源/互易性并导出 `.s2p`），无效阻值/多脚器件保守 `abstain` 标原坐标 marker；真实板微偏心/多边形反焊盘与短距正交跨线放宽已落地，零触碰 `artifacts/`。
+- [x] **M9：DC-DC 开关电源热回路专项体检 + 结构化“可改线”修复建议（`board/power_loop.py` + `board/recommendations.py`）**
+  - 已完成验收：新增 `kind: "power_loop"` 专项分析（紧凑 4 mm vs 拉长 18 mm Buck 回路 `loop_nh` 与 `dc_resistance_ohm` 提升 >3 倍且与解析直流公式 2% 内吻合，`provenance.scope = "pcb_copper_only"` 明确排除 MOSFET 寄生，检出 `SW→FB` 耦合段并随拉距衰减 >50%）；新增结构化 `recommendations` 建议层（覆盖缺回流孔/过远、skew 补偿 mm、跨槽、串扰、PDN 超限并做去重与 HTML 转义），`tests/test_board_power_loop.py` 与 `tests/test_board_recommendations.py` 全覆盖，零触碰 `artifacts/`。
+- [/] **M10：差分对端到端 4 端口 `.s4p` 级联与共模转换（$S_{cd21}$）评估（并行中，独立 worktree `E:\LLM4PCB\PCBPhys-M10`）**
   - 独立进阶：带转弯/换层的真实差分对端到端 4 端口混合模式 S 参数（$S_{dd21}$ / $S_{dd11}$ / $S_{cd21}$）与差分过孔对自动模型。

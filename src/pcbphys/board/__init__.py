@@ -24,10 +24,11 @@ from .draft import draft_task
 from .kicad_layout import Snapshot
 from .magnetic_model import MagneticModel
 from .mesh_policy import with_auto_mesh
+from .recommendations import recommendations
 from .route_export import write_route_touchstone
 from .route_session import RouteSession
 from .routes import route, with_routes
-from .schema import BoardResult, BoardTask, load_task, schema_for
+from .schema import BoardResult, BoardTask, SheetRequest, load_task, schema_for
 
 __all__ = [
     "BoardTask",
@@ -71,7 +72,7 @@ def _unavailable(exc, req):
     mapping = {}
     if isinstance(exc, Exclusion):
         reason, markers = exc.reason, [exc.marker]
-    elif isinstance(exc, MeshBudgetExceeded) and req.kind in ("dc", "magnetic"):
+    elif isinstance(exc, MeshBudgetExceeded) and isinstance(req, SheetRequest):
         settings = getattr(exc, "attempt_settings", req.settings)
         if hasattr(exc, "attempts"):
             mapping["mesh_attempts"] = exc.attempts
@@ -169,6 +170,10 @@ def _solve(job, base_dir, session=None):
                 row = analyze(job, req, board, base_dir, name, inventory)
         except (ValueError, ArithmeticError, GEOSException) as exc:
             row = _unavailable(exc, req)
+            if req.kind == "power_loop":
+                from .power_loop import locate_exclusion
+
+                locate_exclusion(row["markers"], row["reasons"], board, req)
         _verify_source(row["result"], fingerprint)
         row.update(kind=req.kind, board_sha256=fingerprint)
         analyses[name] = row
@@ -208,6 +213,7 @@ def _solve(job, base_dir, session=None):
         "discovery": inventory,
         "analyses": analyses,
         "markers": markers,
+        "recommendations": recommendations(analyses, job.analyses),
         "limitations": [
             "Independent passive models on one PCB snapshot. No SI/PI feedback or active-device co-simulation.",
             "Review candidates are heuristic, not predicted violations. Stimuli and budgets must be supplied.",
@@ -216,6 +222,10 @@ def _solve(job, base_dir, session=None):
         ],
     }
     for name, row in analyses.items():
+        if row["kind"] == "power_loop":
+            from .power_loop import scope
+
+            body["provenance"].setdefault("power_loop", {})[name] = scope()
         if row["kind"] != "pdn":
             continue
         evidence = row["mapping"].get("provenance", {})

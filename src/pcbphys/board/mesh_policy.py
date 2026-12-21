@@ -7,7 +7,7 @@ from math import ceil, sqrt
 from ..mesh import MeshBudgetExceeded
 from ..resolution import _via_checks
 from ..schema import Settings
-from .schema import BoardTask
+from .schema import BoardTask, SheetRequest
 
 _NUMERICAL = {
     "large_interior_flux_jumps",
@@ -23,7 +23,7 @@ def with_auto_mesh(task: BoardTask | dict, max_nodes: int) -> BoardTask:
     limit = Settings(max_nodes=max_nodes).max_nodes
     data = job.model_dump()
     for name, r in job.analyses.items():
-        if r.kind not in ("dc", "magnetic"):
+        if not isinstance(r, SheetRequest):
             continue
         row = data["analyses"][name]
         if (
