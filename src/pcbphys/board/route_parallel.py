@@ -150,12 +150,15 @@ def parallel_windows(s, req, runs, solve, mates=None):
     settings = req.pair or req.crosstalk
     count = 0
     for run in runs:
-        found = parallel_spans(s.layout, run, {req.net, req.reference_net}, settings.max_gap_mm, by_id)
+        victim = run.get("net", req.net)
+        found = parallel_spans(s.layout, run, {victim, req.reference_net}, settings.max_gap_mm, by_id)
         count += len(found)
         if count > 16384:
             raise Exclusion("route_complexity", "Too many parallel candidates", at=run["start_mm"])
         for p in found:
             for part, field in _intervals(s, req, run, p, () if req.nets else found):
+                if not req.nets and "net" in run:
+                    part["net"] = victim
                 if field is None:
                     excluded.append(part)
                 else:

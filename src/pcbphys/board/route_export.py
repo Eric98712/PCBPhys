@@ -84,6 +84,17 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
         if r["board_sha256"] != sha:
             raise ValueError("Circuit source mismatch")
         label = "CONDITIONAL CIRCUIT - ideal junctions, supplied loads, explicit or automatic via models"
+        net = req.net
+        series = result["summary"].get("series_resistor")
+        if series != r["provenance"].get("series_resistor"):
+            raise ValueError("Inconsistent series resistor")
+        if series:
+            if series["nets"][0] != req.net:
+                raise ValueError("Inconsistent series resistor")
+            net = " / ".join(series["nets"])
+            label += f", {series['reference']} series {series['series_ohm']:g} ohm"
+        if r["provenance"].get("disturbances_by_run"):
+            label += ", local corridor-edge disturbances omitted"
         ports = ", ".join(req.circuit.ports)
         f, waves = _circuit_arrays(r, req)
     else:
@@ -94,6 +105,7 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
         r = w["result"]
         geo = r["geometry"]
         spec = r["specification"]
+        net = run.get("net", req.net)
         if (
             w["status"] != "ok"
             or geo["scope"] != "local_straight_window"
@@ -103,7 +115,8 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
             or geo["reference_net"] != req.reference_net
             or geo["line_ids"] != run["line_ids"]
             or geo["clearance_mm"] != req.clearance_mm
-            or geo["net_names"] != [req.net]
+            or net not in result["summary"].get("series_resistor", {}).get("nets", [req.net])
+            or geo["net_names"] != [net]
             or geo["start_mm"] != w["start_mm"]
             or geo["end_mm"] != w["end_mm"]
             or req.reference_ohm != r["reference_ohm"]
@@ -116,6 +129,8 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
             raise ValueError("Window source mismatch")
         f, waves = accepted_arrays(r)
         label = f"LOCAL WINDOW {window} - no end-to-end SI. Layer {run['layer']}"
+        if geo.get("disturbances"):
+            label += ", local corridor-edge disturbances omitted"
         ports = f"{w['start_mm']} to {w['end_mm']} mm"
     out = Path(path)
     if (
@@ -136,7 +151,7 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
             for line in (
                 label,
                 "Ports " + ports,
-                "Net " + req.net,
+                "Net " + net,
                 "board_sha256 " + sha,
                 "result_sha256 " + r["result_sha256"],
                 "Numerical model only. No hardware validation.",

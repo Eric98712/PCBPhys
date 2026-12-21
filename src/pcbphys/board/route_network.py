@@ -34,6 +34,11 @@ def _shunt(y):
     return reflection, 1 + reflection, reflection
 
 
+def _series_impedance(z):
+    reflection = z / (2 + z)
+    return reflection, 2 / (2 + z), reflection
+
+
 def _pi(m, omega, r):
     resistance = (
         barrel_resistance(m["resistance_model"], omega.imag / (2 * np.pi))
@@ -42,8 +47,7 @@ def _pi(m, omega, r):
     )
     z = (resistance + omega * m["series_nh"] * 1e-9) / r
     side = _shunt(omega * m["total_shunt_pf"] * 0.5e-12 * r)
-    series = z / (2 + z), 2 / (2 + z), z / (2 + z)
-    return _cascade(_cascade(side, series), side)
+    return _cascade(_cascade(side, _series_impedance(z)), side)
 
 
 def _order(links, ports):
@@ -81,6 +85,8 @@ def _evaluate(req, at, links, models, order, f, grid):
         l = links[k]
         if l["kind"] == "via":
             return _pi(l["model"], omega, r)
+        if l["kind"] == "series_resistor":
+            return _series_impedance(l["series_ohm"] / r)
         # Individual lines and pi models are symmetric. Only cascades are oriented.
         lane = {
             "lines": "sweep" if len(f) == req.sweep.points else "mid",
@@ -144,6 +150,7 @@ def _solve(s, req, graph, traces, vias):
     all_freq = np.concatenate((main, half, extra))
     lossless = (
         req.loss.model == "lossless"
+        and not any(l.get("series_ohm") for l in links.values())
         and not any(l["model"]["series_ohm"] for l in links.values() if l["kind"] == "via")
         and not any(l.resistance_ohm for l in c.loads.values())
     )
@@ -240,5 +247,12 @@ def solve_circuit(s, req, graph, traces, vias):
             }
         },
     )
+    if series := graph.get("series_resistor"):
+        r["provenance"]["series_resistor"] = series
+        r["assumptions"].append("Nominal series resistance from the saved component. No package L or C.")
+    disturbances = {tr["id"]: tr["disturbances"] for tr in traces if tr.get("disturbances")}
+    if disturbances:
+        r["provenance"]["disturbances_by_run"] = disturbances
+        r["assumptions"].append("Local coupling to the listed corridor-edge features is omitted.")
     r["result_sha256"] = digest(r)
     return r

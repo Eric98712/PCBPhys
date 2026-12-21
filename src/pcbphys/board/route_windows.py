@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from math import fsum
+from math import fsum, radians, sin
 
 import shapely as sh
 
@@ -37,7 +37,62 @@ def _gap(axis, start, end, obstacles):
     return {**_range(axis, start, end), "reasons": reasons, "obstacles": active}
 
 
-def _clip(s, req, run, axis):
+def _disturbances(s, req, run, axis, obstacles, height):
+    """Allow only short, distant incursions into the outer part of a single-line corridor."""
+    lid = run["layer"]
+    possible = {
+        item["object_id"]: item
+        for item in obstacles
+        if item["layer"] == lid
+        and item.get("kind") in ("LINE", "VIA")
+        and item["net"]
+        and item["net"] != run.get("net", req.net)
+    }
+    if not possible:
+        return {}
+    width = run["width_mm"]
+    radius = width / 2 + req.clearance_mm
+    (x, y), (u, v) = axis.coords
+    notices = {}
+    extent = 0.0
+    for g in s.layout.nearby(lid, axis, radius):
+        if g.uid not in possible:
+            continue
+        gap = g.support.distance(axis) - g.radius - width / 2
+        if gap < max(4 * height, 0.75 * req.clearance_mm):
+            continue
+        if g.kind == "LINE":
+            (a, b), (c, d) = g.support.coords
+            dot = (u - x) * (c - a) + (v - y) * (d - b)
+            # Within 15 degrees of perpendicular. A true same-layer crossing fails the gap test.
+            if (
+                2 * g.radius > min(0.25, width)
+                or abs(dot) > sin(radians(15)) * axis.length * g.support.length
+            ):
+                continue
+        elif 2 * g.radius > 0.8 or any(
+            f.uid != g.uid for f in s.layout.nearby(lid, g.support, g.radius + req.clearance_mm / 2)
+        ):
+            continue
+        offsets = possible[g.uid]["offsets_mm"]
+        length = fsum(b - a for a, b in offsets)
+        if length > 8 * height:
+            continue
+        extent += length
+        feature, on_axis = sh.shortest_line(g.support, axis).coords
+        notices[g.uid] = {
+            **possible[g.uid],
+            "reason": "local_disturbance",
+            "gap_mm": gap,
+            "length_mm": length,
+            "at_mm": list(on_axis),
+            "feature_at_mm": list(feature),
+        }
+    # Many small disturbances do not constitute an isolated line.
+    return notices if extent <= 0.2 * axis.length else {}
+
+
+def _clip(s, req, run, axis, *, single=False):
     lid = run["layer"]
     refs = s.adjacent(lid)
     radius = run["width_mm"] / 2 + req.clearance_mm
@@ -63,6 +118,11 @@ def _clip(s, req, run, axis):
             }
         ]
     obstacles = list(corridor_obstacles(s, req, run, axis, refs, radius))
+    if single and (notices := _disturbances(s, req, run, axis, obstacles, field.max_height)):
+        run["disturbances"] = notices
+        # One through via has the same ID on every layer. Plane boundaries
+        # have no object ID and are always checked, including its antipad.
+        obstacles = [item for item in obstacles if item.get("object_id") not in notices]
     # Every obstruction has already been intersected with this single axis.
     # Its interval union avoids constructing a polygon union of all neighbours.
     available = []
@@ -102,6 +162,8 @@ def check_span(s, req, run, line):
         regions.append(matched[0])
     for layer in [lid, *refs]:
         for g in s.layout.nearby(layer, line, radius):
+            if g.uid in run.get("disturbances", {}):
+                continue
             if layer == lid and g.uid in run["line_ids"]:
                 continue
             if layer != lid and g.kind == "FILL" and g.net == req.reference_net:
@@ -135,12 +197,20 @@ def _solve_window(s, req, run, span):
         "signal_layer": run["layer"],
         "reference_layers": s.adjacent(run["layer"]),
         "reference_net": req.reference_net,
-        "net_names": [req.net],
+        "net_names": [run.get("net", req.net)],
         "clearance_mm": req.clearance_mm,
         "line_ids": run["line_ids"],
         "start_mm": span["start_mm"],
         "end_mm": span["end_mm"],
     }
+    lo, hi = span["offset_mm"]
+    local = [
+        item
+        for item in run.get("disturbances", {}).values()
+        if any(a < hi and b > lo for a, b in item["offsets_mm"])
+    ]
+    if local:
+        result["geometry"]["disturbances"] = local
     result.pop("result_sha256")
     result["result_sha256"] = digest(result)
     sec = result["sections"][0]
@@ -168,7 +238,7 @@ def window_plan(s, req, graph):
         )
         try:
             run["reference_projection"] = _projection(s, req, run, axis)
-            spans, obstacles = _clip(s, req, run, axis)
+            spans, obstacles = _clip(s, req, run, axis, single=True)
         except sh.errors.GEOSException:
             run.setdefault("reference_projection", None)
             spans, obstacles = [], [{"reason": "geometry_overlay", "layer": run["layer"]}]

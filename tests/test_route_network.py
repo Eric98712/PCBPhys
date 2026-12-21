@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -369,12 +370,61 @@ def test_cli_failure_does_not_substitute_a_window_for_an_unavailable_circuit(tmp
     assert out.read_bytes() == b"old"
 
 
+def _analytic_route_record():
+    """A test-only audit input for the original archive, which predates route decks."""
+    from benchmarks.external.route_spice import _deck
+
+    examples = {}
+    for stem in ("tree", "via-route"):
+        report = board.solve_file(EX / (stem + ".json"))
+        route = report["analyses"]["path"]["result"]
+        circuit = route["circuit"]
+        line = next(link for link in circuit["links"].values() if link["kind"] == "line")
+        z, delay = line["z0_ohm"], line["flight_ps"] / line["length_mm"]
+        error = abs(waves(circuit) - abcd(circuit, stem))
+        examples[stem] = {
+            "status": report["status"],
+            "board_sha256": report["board"]["board_sha256"],
+            "board_code_sha256": board.code_hash(),
+            "request_sha256": report["provenance"]["input_sha256"],
+            "backend": "python",
+            "windows": route["summary"]["windows_ok"],
+            "z0_ohm": z,
+            "ps_per_mm": delay,
+            "deck_sha256": [sha256(_deck(stem, i, z, delay).encode()).hexdigest() for i in (1, 2)],
+            "ac_points_per_direction": len(error) - 1,
+            "circuit_metrics": circuit["metrics"],
+            "dc_closed_form_max_abs": float(error[0].max()),
+            "max_abs_ac_by_port": error[1:].max(axis=0).tolist(),
+            "max_abs": float(error.max()),
+        }
+    routes = {
+        "format": "pcbphys.route.spice/1",
+        "hardware_validation": "not_established",
+        "ngspice_version": "synthetic-ABCD",
+        "examples": examples,
+    }
+    sign(routes)
+    return {"routes": routes, "backend": "python", "transients": {"ngspice": "synthetic-ABCD"}}
+
+
 def test_rehashed_ngspice_evidence_cannot_hide_a_bad_direction():
     from tools import physics_audit, physics_replay, release
 
     data = json.loads((physics_replay.DEST / "reference.json").read_bytes())
     for name in release.ROUTE_FILES:
         assert (physics_replay.ROOT / name).is_file()
+    if "routes" not in data:
+        # Only the known, signed pre-route archive gets an independent fixture.
+        # A lost section in any newer archive must still fail this test.
+        assert physics_audit._signed(data)
+        assert (
+            data["result_sha256"] == "3de37589ab2fd8fee73f2f836b365c58c12ffe616d020b6e75e802259d5b3f87"
+        )
+        data = _analytic_route_record()
+        physics_audit._routes(data)
+        data["routes"]["examples"]["tree"]["board_code_sha256"] = "0" * 64
+        sign(data["routes"])
     # Source edits invalidate the archived identity, as the production audit
     # must enforce. Exercise numeric tampering with a synthetic in-memory copy
     # bound to today's code/request, retaining every archived AC/DC value,
@@ -394,10 +444,12 @@ def test_rehashed_ngspice_evidence_cannot_hide_a_bad_direction():
         e["request_sha256"] = identities[stem]
     sign(data["routes"])
     physics_audit._routes(data)
-    data["routes"]["examples"]["tree"]["max_abs_ac_by_port"][1][0] = 1e-4
-    sign(data["routes"])
-    with pytest.raises(ValueError, match="route AC discrepancy"):
-        physics_audit._routes(data)
+    for i, j in ((1, 0), (0, 1)):
+        bad = copy.deepcopy(data)
+        bad["routes"]["examples"]["tree"]["max_abs_ac_by_port"][i][j] = 1e-4
+        sign(bad["routes"])
+        with pytest.raises(ValueError, match="route AC discrepancy"):
+            physics_audit._routes(bad)
 
 
 def test_default_open_load_has_stable_identity_across_api_inputs(tmp_path):

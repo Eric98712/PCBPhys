@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from itertools import pairwise
 from pathlib import Path
 from uuid import uuid4
@@ -113,6 +114,75 @@ def via_model(circuit):
 
 def waves(circuit):
     return np.asarray(circuit["sweep"]["s_real"]) + 1j * np.asarray(circuit["sweep"]["s_imag"])
+
+
+def octagonal_antipad(task, offset):
+    path = Path(task["project"])
+    pcb = sx.loads(path.read_text(encoding="utf8"))
+    # Replace the ring on an actual launch plane, preserving the doubled bridge to the outline.
+    zone = next(x for x in pcb if tag(x) == "zone" and child(x, "layer")[1] == "In1.Cu")
+    pts = child(child(zone, "filled_polygon"), "pts")
+    indices = [i for i, p in enumerate(pts) if tag(p) == "xy" and 124 < p[1] < 126]
+    ring = [
+        [
+            sx.Symbol("xy"),
+            125 + offset - 0.52 * math.cos(i * math.pi / 4),
+            76 + 0.52 * math.sin(i * math.pi / 4),
+        ]
+        for i in range(8)
+    ]
+    pts[indices[0] - 1][2] = pts[indices[-1] + 1][2] = 76
+    pts[indices[0] : indices[-1] + 1] = [*ring, ring[0]]
+    path.write_text(sx.dumps(pcb), encoding="utf8")
+
+
+@pytest.mark.parametrize("layers", [4, 6])
+def test_offset_octagonal_antipad_is_measured_on_launch_and_rechecked(tmp_path, layers):
+    task = fixture(tmp_path, layers=layers, bends=False)
+    octagonal_antipad(task, 0.04)
+    report, circuit = solve(task)
+    assert circuit["status"] == "ok", circuit["quality"]
+    assert "反焊盘偏心 0.040 mm" in render_html(report)
+    p = circuit["provenance"]["via_models"][SIGNAL]
+    shape = p["antipad_geometry_by_layer"]["In1.Cu"]
+    assert shape["center_offset_mm"] == pytest.approx(0.04, rel=0.01)
+    assert shape["roundness_ratio"] == pytest.approx(1 / math.cos(math.pi / 8), rel=0.01)
+    assert shape["min_land_clearance_mm"] > 0
+    assert p["antipad_diameter_mm_by_layer"]["In1.Cu"] == pytest.approx(0.987, rel=0.01)
+    octagonal_antipad(task, 0.06)
+    _, rejected = solve(task)
+    assert rejected["status"] == "abstain" and rejected["sweep"] is None
+    assert rejected["quality"]["reasons"] == ["antipad_geometry"]
+    assert rejected["marker"]["at_mm"] == [125, 76]
+
+
+def test_series_channel_includes_an_automatic_via_on_the_far_net(tmp_path):
+    task = fixture(tmp_path, layers=4, bends=False)
+    octagonal_antipad(task, 0.04)
+    path = Path(task["project"])
+    pcb = sx.loads(path.read_text(encoding="utf8"))
+    driver = next(x for x in pcb if tag(x) == "footprint" and child(x, "layer")[1] == "F.Cu")
+    child(child(driver, "pad"), "net")[1:] = [3, "CLK_MCU"]
+    top = next(x for x in pcb if tag(x) == "segment" and child(x, "layer")[1] == "F.Cu")
+    child(top, "start")[1] = 117
+    pcb.append(sx.loads('(net 3 "CLK_MCU")'))
+    pcb.append(sx.loads('(segment (start 110 76) (end 116 76) (width 0.4) (layer "F.Cu") (net 3))'))
+    pcb.append(
+        sx.loads("""(footprint "R_0402" (layer "F.Cu") (at 116.5 76)
+        (property "Reference" "R1") (property "Value" "22R")
+        (pad "1" smd rect (at -0.5 0) (size 0.5 0.5) (layers "F.Cu") (net 3))
+        (pad "2" smd rect (at 0.5 0) (size 0.5 0.5) (layers "F.Cu") (net 1)))""")
+    )
+    path.write_text(sx.dumps(pcb), encoding="utf8")
+    task["analyses"]["path"]["net"] = "CLK_MCU"
+    report, circuit = solve(task)
+    route = report["analyses"]["path"]["result"]
+    assert route["status"] == "ok", circuit["quality"]
+    assert route["transitions"][0]["net"] == "SIG"
+    assert route["summary"]["trace_length_mm"] == 29
+    assert via_model(circuit)["provenance"]["mode"] == "automatic_quasistatic"
+    assert abs(waves(circuit)[0, 1, 0]) == pytest.approx(100 / 122, rel=0.01)
+    assert "R1 串联 22 Ω" in render_html(report)
 
 
 @pytest.mark.parametrize("layers", [4, 6])

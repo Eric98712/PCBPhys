@@ -14,6 +14,7 @@ from .route_graph import topology
 from .route_network import solve_circuit
 from .route_pair import review_pair
 from .route_parallel import parallel_windows
+from .route_series import joined_topology, select_series
 from .route_vias import barrel_checks, transitions
 from .route_windows import window_plan, windows
 from .schema import BoardTask
@@ -52,7 +53,7 @@ def _markers(req, graph, traces, vias, barrels, circuit):
                 "kind": "route_transition",
                 "reasons": via["reasons"],
                 "reason": via["reasons"][0],
-                "net": req.net,
+                "net": via.get("net", req.net),
                 "layers": via["layers"],
                 "object_id": via["id"],
                 "at_mm": via["at_mm"],
@@ -73,7 +74,7 @@ def _markers(req, graph, traces, vias, barrels, circuit):
             blocked = [tr["obstacles"][i] for i in gap.get("obstacles", [])]
             yield {
                 "kind": "route_gap",
-                "net": req.net,
+                "net": tr.get("net", req.net),
                 "layer": tr["layer"],
                 "line_ids": tr["line_ids"],
                 "object_id": tr["line_ids"][0],
@@ -101,6 +102,7 @@ def _summary(req, graph, traces, vias, barrels, circuit):
             "id": w["id"],
             "run": tr["id"],
             "layer": tr["layer"],
+            **({"net": tr["net"]} if "net" in tr else {}),
             "line_ids": tr["line_ids"],
             **{k: w[k] for k in ("start_mm", "end_mm", "length_mm", "z0_ohm", "flight_ps")},
             "max_s11_abs": w["result"]["metrics"]["max_s11_abs"],
@@ -119,6 +121,7 @@ def _summary(req, graph, traces, vias, barrels, circuit):
     by_kind = Counter(n["kind"] for n in graph["nodes"].values())
     return {
         "net": req.net,
+        **({"series_resistor": graph["series_resistor"]} if "series_resistor" in graph else {}),
         "whole_route_si_evaluated": False,
         "line_count": graph["line_count"],
         **({k: graph[k] for k in ("arc_count", "arc_length_mm")} if graph.get("arc_count") else {}),
@@ -187,32 +190,51 @@ def _summary(req, graph, traces, vias, barrels, circuit):
     }
 
 
-def _geometry(s, req):
+def _geometry(s, req, series=None):
+    nets = series["nets"] if series else [req.net]
     if s.is_kicad:
-        s.layout.require({req.net, req.reference_net})
-    graph = topology(s, req.net)
-    return graph, transitions(s, req), window_plan(s, req, graph)
+        s.layout.require({*nets, req.reference_net})
+    graph = joined_topology(s, series) if series else topology(s, req.net)
+    vias = transitions(s, req)
+    if series:
+        vias.extend(transitions(s, req.model_copy(update={"net": nets[1]})))
+        for via in vias:
+            via["net"] = s.layout.holes[via["id"]].net
+    return graph, vias, window_plan(s, req, graph)
 
 
-def route(s, req, code, session=None):
+def route(s, req, code, session=None, *, components=()):
     if set(req.side_er_by_layer) - {str(lid) for lid in s.order[1:-1]}:
         raise Exclusion("missing_layer", "Specify side_er_by_layer only for known inner copper layers")
     if req.nets:
         data, markers, checks, usable = review_pair(s, req)
         complete = all(m["kind"] == "route_skew" and m["reason"] == "skew_exceeded" for m in markers)
         return _report(s, req, code, data, markers, complete, usable, checks)
-    graph, vias, plan = _geometry(s, req) if session is None else session._geometry(s, req, _geometry)
+    series = select_series(s, req, components)
+    graph, vias, plan = (
+        _geometry(s, req, series) if session is None else session._geometry(s, req, _geometry, series)
+    )
     barrels = barrel_checks(s, req, vias)
     traces = windows(s, req, graph, plan)
     circuit = solve_circuit(s, req, graph, traces, vias)
     summary = _summary(req, graph, traces, vias, barrels, circuit)
+    disturbances = [
+        {"run": tr["id"], **item} for tr in traces for item in tr.get("disturbances", {}).values()
+    ]
+    if disturbances:
+        summary["disturbances"] = disturbances
     markers = list(_markers(req, graph, traces, vias, barrels, circuit))
     segments, skipped = [], []
     if req.crosstalk:
         segments, skipped = parallel_windows(s, req, traces, local_peaks)
         summary["crosstalk"] = ranking(segments, skipped)
         markers.extend(
-            {**part, "kind": "route_crosstalk", "net": req.net, "reason": part["reasons"][0]}
+            {
+                **part,
+                "kind": "route_crosstalk",
+                "net": part.get("net", req.net),
+                "reason": part["reasons"][0],
+            }
             for part in skipped
         )
     # End pads and launches are deliberate local exclusions in a qualified circuit.
