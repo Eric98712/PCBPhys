@@ -11,6 +11,7 @@ from scipy.constants import c
 from ..jlceda.geometry import Exclusion
 from ..jlceda.windows import _clearance
 from ..si.analysis import _basic_checks, geometry, prepare
+from .route_auto_via import estimate
 from .route_graph import TOL
 from .route_windows import line_job
 
@@ -147,7 +148,10 @@ def build(s, req, graph, traces, vias):
         raise Exclusion("missing_port", "Use two physical pads on this net")
     if pad_ids != pads.keys():
         raise Exclusion("load_coverage", "Declare a shunt or open for every other pad on the net")
-    if set(circuit.vias) != {v["id"] for v in vias}:
+    signal_vias = {v["id"] for v in vias}
+    if set(circuit.vias) - signal_vias or (
+        not circuit.auto_via_model and set(circuit.vias) != signal_vias
+    ):
         raise Exclusion("via_model_coverage", "Supply one incremental pi model per signal hole")
     if graph["issues"]:
         m = graph["issues"][0]
@@ -160,13 +164,16 @@ def build(s, req, graph, traces, vias):
     if None in er:
         raise Exclusion("missing_permittivity", "The circuit size screen needs the dielectric stack")
     small_mm = 0.05 * c * 1e3 / (req.sweep.stop_hz * sqrt(max(er)))
+    via_models = {}
     for v in vias:
         if v["reasons"]:
             raise Exclusion(
                 v["reasons"][0], "The reference transfer is unresolved", uid=v["id"], at=v["at_mm"]
             )
-        model = circuit.vias[v["id"]]
-        if model.valid_to_hz < req.sweep.stop_hz:
+        explicit = circuit.vias.get(v["id"])
+        model = explicit.model_dump() if explicit is not None else estimate(s, req, v)
+        via_models[v["id"]] = model
+        if model["valid_to_hz"] < req.sweep.stop_hz:
             raise Exclusion(
                 "outside_via_band", "Sweep exceeds the via model band", uid=v["id"], at=v["at_mm"]
             )
@@ -260,6 +267,6 @@ def build(s, req, graph, traces, vias):
                 "kind": "via",
                 "nodes": [e["a"], e["b"]],
                 "via_id": key,
-                "model": circuit.vias[key].model_dump(),
+                "model": via_models[key],
             }
     return at, links, models

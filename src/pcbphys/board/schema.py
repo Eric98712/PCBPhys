@@ -11,6 +11,7 @@ from ..contract import decode
 from ..eye.schema import Limits
 from ..jlceda.reader import COPPER
 from ..jlceda.schema import Anchor, LayerId, PlaneRequest
+from ..pdn.schema import Shunt
 from ..schema import LoadCase, Material, Name, Observation, Pair, Positive, Resistor, Settings, Spec
 from ..si.schema import Broadband, Edge, Er, Lossless, Resistance, Sweep, Victim, Width
 from ..si.schema import Settings as SiSettings
@@ -278,6 +279,41 @@ AnalysisRequest = Annotated[
 ]
 
 
+Sha = Annotated[str, Field(pattern="^[0-9a-f]{64}$")]
+
+
+class DecapReview(Spec):
+    package: str
+    power_net: str
+    return_net: str
+    at_mm: list[float] = Field(min_length=2, max_length=2, description="Midpoint of the two pads")
+    shunt: Shunt
+    uncertainty: str
+
+
+class DeferredRoute(Spec):
+    nets: list[str] = Field(min_length=1, max_length=2)
+    reason: str
+
+
+class ComponentReview(Spec):
+    reference: str
+    reasons: list[str]
+
+
+class DraftReview(Spec):
+    """Advisory inventory at generation time. Never applies loads, shunts or currents."""
+
+    board_sha256: Sha
+    layer_order: list[int | str]
+    y_axis: Literal["up", "down"]
+    decoupling: list[DecapReview]
+    supplies_needing_current: list[str]
+    unresolved_components: list[ComponentReview]
+    deferred_routes: list[DeferredRoute]
+    checklist: list[str]
+
+
 class BoardTask(Spec):
     format: Literal["pcbphys.board/1"]
     name: Name
@@ -286,6 +322,14 @@ class BoardTask(Spec):
     thickness_unit: Literal["0.1mm", "mil"] | None = None
     source: Name = Field(description="Stackup, materials and operating-point provenance")
     analyses: dict[Name, AnalysisRequest] = Field(default_factory=dict, max_length=32)
+    review: DraftReview | None = None
+
+    @model_serializer(mode="wrap")
+    def _optional_review(self, handler):
+        data = handler(self)
+        if self.review is None:
+            data.pop("review", None)
+        return data
 
     @property
     def kicad(self) -> bool:
@@ -335,7 +379,6 @@ class BoardTask(Spec):
 
 
 Verdict = Literal["pass", "fail", "inconclusive", "not_evaluated"]
-Sha = Annotated[str, Field(pattern="^[0-9a-f]{64}$")]
 
 
 class AnalysisResult(Spec):
@@ -383,6 +426,9 @@ class Candidate(Spec):
     evidence: list[str] = Field(min_length=1)
     priority_points: int = Field(gt=0)
     layers: list[int | str]
+    trace_layers: list[int | str] = Field(default_factory=list)
+    fill_layers: list[int | str] = Field(default_factory=list)
+    declared_positive: bool | None = None
     object_ids_sample: list[str] = Field(max_length=12)
     object_counts: dict[str, int]
     straight_length_mm: float = Field(ge=0)
@@ -391,8 +437,44 @@ class Candidate(Spec):
     parallel_neighbors: dict[str, Neighbor]
 
 
+class ComponentPad(Spec):
+    pad_id: str
+    net: str
+    at_mm: list[float] = Field(min_length=2, max_length=2)
+
+
+class PackageEstimate(Spec):
+    esr_mohm: Positive
+    esl_nh: Positive
+    source: Literal["estimated_package_default"]
+    uncertainty: str
+
+
+class PassiveComponent(ComponentReview):
+    value: str
+    footprint: str
+    package: str | None
+    pads: list[ComponentPad]
+    status: Literal["resolved", "unresolved"]
+    role: Literal[
+        "capacitor",
+        "resistor",
+        "decoupling_candidate",
+        "current_sense_candidate",
+        "series_termination_candidate",
+    ] | None = None
+    at_mm: list[float] | None = Field(default=None, min_length=2, max_length=2)
+    c_nf: Positive | None = None
+    r_ohm: float | None = Field(default=None, ge=0)
+    power_net: str | None = None
+    return_net: str | None = None
+    parasitics: PackageEstimate | None = None
+
+
 class Discovery(Spec):
     geometry: dict | None = None
+    components: list[PassiveComponent] = Field(default_factory=list)
+    shunts: list[Shunt] = Field(default_factory=list)
     mode: Literal["heuristic_review_only"]
     nets_seen: int = Field(ge=0)
     unclassified: list[str]

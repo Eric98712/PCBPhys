@@ -10,11 +10,40 @@ import shapely as shp
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import splu
 
-from ..mesh import mesh_layer
+from ..mesh import _Budget, _split_edges, _validate, mesh_layer
 from ..pdn.cavity import Unsupported, sheet
 from ..pdn.network import _terminate
 from ..pdn.sweep import sweep
 from .schema import PolygonTask, patch
+
+
+def _refine_rims(area, regions, grid, labels, edge, budget):
+    """Resolve current crowding without refining the entire plane to the rim pitch."""
+    xy, cells = grid.xy_mm, grid.triangles
+    rims = shp.STRtree(shp.get_rings(area)[1:])
+    ports = shp.STRtree([region for _, region in regions.values()])
+    limit = _Budget(budget)
+    # Grade from edge/8 at the void wall towards the original edge length.
+    # Both mesh levels scale with edge, so their local resolutions stay distinct.
+    for _ in range(3):
+        points = shp.points(xy)
+        pitch = np.full(len(xy), edge, dtype=float)
+        # Include the port and its near field, where the local spreading
+        # impedance matters most around a self-impedance minimum.
+        for index, target in ((rims, edge / 8), (ports, edge / 2)):
+            near, distance = index.query_nearest(
+                points, max_distance=4 * (edge - target), return_distance=True, all_matches=False
+            )
+            pitch[near[0]] = np.minimum(pitch[near[0]], target + distance / 4)
+        ends = cells[:, [1, 2, 0]]
+        length = np.linalg.norm(xy[cells] - xy[ends], axis=2)
+        # A shared edge must have the same decision on both incident triangles.
+        split = length > np.minimum(pitch[cells], pitch[ends]) * (1 + 1e-12)
+        if not np.any(split):
+            break
+        xy, cells, labels = _split_edges(xy, cells, labels, split, limit)
+    _validate(xy, cells, area)
+    return xy, cells, labels
 
 
 @dataclass(frozen=True)
@@ -39,23 +68,50 @@ class Geometry:
             if not len(ids) or np.any(labels[ids] != -1):
                 raise Unsupported("port_coverage", "Missing or overlapping port triangles")
             labels[ids] = int(key)
+        if area.interiors:
+            try:
+                return _refine_rims(area, regions, grid, labels, self.edge, budget)
+            except (ValueError, shp.errors.GEOSException) as exc:
+                raise Unsupported("mesh_unavailable", str(exc)) from exc
         return grid.xy_mm, grid.triangles, labels
+
+
+def _domain(job: PolygonTask, patches: tuple[shp.Polygon, ...]) -> shp.Polygon:
+    """One connected sheet with open (zero normal current) outer and inner edges."""
+    p = job.plane
+    polygon = shp.Polygon(p.outline_mm, p.holes_mm)
+    if not polygon.is_valid:
+        raise Unsupported("invalid_holes", shp.is_valid_reason(polygon))
+    # OGC validity alone permits two rings to meet at an isolated point.
+    if not polygon.boundary.is_simple:
+        raise Unsupported("invalid_holes", "Holes must be strictly inside and mutually disjoint")
+    for i, ring in enumerate(polygon.interiors):
+        hole = shp.Polygon(ring)
+        for port, region in zip(job.ports, patches, strict=True):
+            if hole.intersects(region):
+                raise Unsupported("port_hole_overlap", f"Port {port.id} touches or overlaps hole {i}")
+    return shp.normalize(shp.remove_repeated_points(polygon))
 
 
 def geometries(job: PolygonTask):
     p, s = job.plane, job.settings
-    if p.holes_mm:
-        raise Unsupported("perforated_plane", "Only a common, unperforated polygon is supported")
-    polygon = shp.normalize(shp.remove_repeated_points(shp.Polygon(p.outline_mm)))
     h = p.dielectric_mm
-    rect = shp.get_coordinates(polygon.minimum_rotated_rectangle)
+    contacts = tuple(patch(port) for port in job.ports)
+    try:
+        polygon = _domain(job, contacts)
+        rect = shp.get_coordinates(polygon.minimum_rotated_rectangle)
+        inset = polygon.buffer(-0.5 * h, join_style="mitre")
+    except shp.errors.GEOSException as exc:
+        raise Unsupported("invalid_geometry", "Could not resolve the plane boundaries") from exc
     spans = np.linalg.norm(np.diff(rect, axis=0), axis=1)
-    inset = polygon.buffer(-0.5 * h, join_style="mitre")
     if (
         min(spans) < 20 * h
         or min(min(port.size_mm) for port in job.ports) < h
         or inset.is_empty
         or not isinstance(inset, shp.Polygon)
+        # A thin bridge can vanish between two holes or to the outer edge
+        # while the rest of the sheet remains connected.
+        or len(inset.interiors) != len(polygon.interiors)
     ):
         raise Unsupported(
             "thin_gap", "Check plane spans, narrow necks and port size relative to the gap"
@@ -68,7 +124,7 @@ def geometries(job: PolygonTask):
         raise Unsupported("wavelength_resolution", "Reduce max_edge_mm or lower the upper frequency")
     if s.max_edge_mm > 2 * min(min(port.size_mm) for port in job.ports):
         raise Unsupported("port_resolution", "Reduce max_edge_mm to resolve the smallest port")
-    patches = tuple(patch(port).wkb for port in job.ports)
+    patches = tuple(region.wkb for region in contacts)
     return tuple(
         Geometry(polygon.wkb, patches, scale * s.max_edge_mm, s.max_nodes, s.steps) for scale in (1, 2)
     )
@@ -229,7 +285,10 @@ class PolygonSweep:
     def refinement(self, job, peak_ohm):
         mesh, order = (self.changes / np.maximum(peak_ohm, 1e-15)).max(axis=1)
         if mesh > job.settings.mesh_rtol:
-            raise Unsupported("mesh_convergence", "Reduce max_edge_mm to resolve the complex response")
+            raise Unsupported(
+                "mesh_convergence",
+                f"Mesh change {mesh:.2%} exceeds {job.settings.mesh_rtol:.2%}. Reduce max_edge_mm",
+            )
         if order > job.settings.rom_rtol:
             raise Unsupported("order_convergence", "Increase steps or split the frequency band")
         return float(mesh), float(order)

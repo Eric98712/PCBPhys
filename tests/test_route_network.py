@@ -375,6 +375,24 @@ def test_rehashed_ngspice_evidence_cannot_hide_a_bad_direction():
     data = json.loads((physics_replay.DEST / "reference.json").read_bytes())
     for name in release.ROUTE_FILES:
         assert (physics_replay.ROOT / name).is_file()
+    # Source edits invalidate the archived identity, as the production audit
+    # must enforce. Exercise numeric tampering with a synthetic in-memory copy
+    # bound to today's code/request, retaining every archived AC/DC value,
+    # board hash and metric. Never rewrite or refresh the historical evidence.
+    identities = {
+        stem: digest(board.load_task(EX / (stem + ".json")).model_dump())
+        for stem in data["routes"]["examples"]
+    }
+    if any(
+        e["board_code_sha256"] != board.code_hash() or e["request_sha256"] != identities[stem]
+        for stem, e in data["routes"]["examples"].items()
+    ):
+        with pytest.raises(ValueError, match="route fixtures"):
+            physics_audit._routes(data)
+    for stem, e in data["routes"]["examples"].items():
+        e["board_code_sha256"] = board.code_hash()
+        e["request_sha256"] = identities[stem]
+    sign(data["routes"])
     physics_audit._routes(data)
     data["routes"]["examples"]["tree"]["max_abs_ac_by_port"][1][0] = 1e-4
     sign(data["routes"])

@@ -20,6 +20,7 @@ from ..si.export import write_touchstone as write_si
 from ..stackup import parse_root
 from .analysis import analyze, verdict
 from .discovery import discover
+from .draft import draft_task
 from .kicad_layout import Snapshot
 from .magnetic_model import MagneticModel
 from .mesh_policy import with_auto_mesh
@@ -33,6 +34,7 @@ __all__ = [
     "MagneticModel",
     "RouteSession",
     "code_hash",
+    "draft_task",
     "load_task",
     "schema_for",
     "solve",

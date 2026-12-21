@@ -245,7 +245,7 @@ The [KiCad traces](examples/coupling/boards/) run in parallel for 12 mm with mat
 **PCBPhys is intended for design screening and layout comparisons.** Public measurements cover specific structures and observables. The project’s own boards have no corresponding bench measurements. These results cannot establish accuracy across board families or support hardware sign-off.
 
 - **Boards and channels.** Examples cover two, four and six layers. The eye model assumes straight quasi-TEM sections, a continuous reference and matched ports. It excludes complete layer transitions, active transceivers, random jitter and protocol qualification.
-- **Power and emissions.** Projected board ports require adjacent rectangular EasyEDA Pro planes. Standalone polygon tasks require matching plane outlines without holes. Whole-board full-wave analysis of complex packages and arbitrary pours is outside the scope. EMI results are for screening only.
+- **Power and emissions.** Projected board ports require adjacent rectangular EasyEDA Pro planes. [Standalone polygon tasks](docs/planes.md) support holes, antipads and enclosed slots shared by both planes. The outer edges and openings must match. Whole-board full-wave analysis of complex packages and arbitrary pours is outside the scope. EMI results are for screening only.
 - **Frequency and time resolution.** Discrete sweeps can miss narrow peaks. The openEMS cases above stopped at about 3.75 ns before reaching the −100 dB residual energy target.
 
 ## Architecture and documentation

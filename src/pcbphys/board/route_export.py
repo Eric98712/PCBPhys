@@ -67,6 +67,8 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
     _signed(result)
     sha = report["board"]["board_sha256"]
     req = RouteRequest.model_validate(result["specification"])
+    if req.nets:
+        raise ValueError("Differential screening does not produce a two-port route")
     if (
         result.get("format") != "pcbphys.route.result/1"
         or item["board_sha256"] != sha
@@ -81,7 +83,7 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
         _signed(r)
         if r["board_sha256"] != sha:
             raise ValueError("Circuit source mismatch")
-        label = "CONDITIONAL CIRCUIT - ideal junctions and supplied loads or via models"
+        label = "CONDITIONAL CIRCUIT - ideal junctions, supplied loads, explicit or automatic via models"
         ports = ", ".join(req.circuit.ports)
         f, waves = _circuit_arrays(r, req)
     else:
@@ -140,6 +142,13 @@ def write_route_touchstone(report, path, *, analysis, window=None, circuit=False
                 "Numerical model only. No hardware validation.",
             ):
                 stream.write("! PCBPhys " + " ".join(line.splitlines()) + "\n")
+            if circuit and any(
+                l["kind"] == "via" and l["model"].get("scope") == "automatic_quasistatic_via_pi"
+                for l in r["links"].values()
+            ):
+                stream.write(
+                    "! Automatic quasi-static via pi estimate <= 1 GHz; uncalibrated empirical capacitance.\n"
+                )
             stream.write(f"# Hz S RI R {req.reference_ohm:.17g}\n")
             for hz, m in zip(f, waves, strict=True):
                 stream.write(

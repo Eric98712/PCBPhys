@@ -14,12 +14,12 @@ from .route_graph import runs
 from .route_reference import _projection, _range, corridor_obstacles, distant_reference
 
 
-def line_job(req, field, width, length):
+def line_job(req, field, width, length, gap=None):
     return SiTask(
         format="pcbphys.si/1",
-        name="Isolated trace",
+        name="Isolated trace" if gap is None else "Local differential pair",
         stackup=field,
-        segments=[{"width_mm": width, "length_mm": length}],
+        segments=[{"width_mm": width, "length_mm": length, "gap_mm": gap}],
         loss=req.loss,
         sweep=req.sweep,
         reference_ohm=req.reference_ohm,

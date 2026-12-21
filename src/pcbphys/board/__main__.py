@@ -8,7 +8,15 @@ from pathlib import Path
 
 from ..core import run_cli
 from ..review import check_outputs, emit
-from . import load_task, schema_for, solve, with_routes, write_route_touchstone, write_touchstone
+from . import (
+    draft_task,
+    load_task,
+    schema_for,
+    solve,
+    with_routes,
+    write_route_touchstone,
+    write_touchstone,
+)
 from .mesh_policy import with_auto_mesh
 from .report import render_html
 
@@ -31,6 +39,23 @@ def _run(args, parser):
         route_export = args.window is not None or args.circuit
         if route_export and not args.touchstone:
             parser.error("Select --touchstone for a window or conditional circuit")
+        if args.draft:
+            if (
+                not args.task
+                or args.schema
+                or args.touchstone
+                or args.html
+                or args.analysis
+                or args.route_review
+                or args.auto_mesh is not None
+            ):
+                parser.error("Use --draft with one PCB and optional --out, --pcb and --thickness-unit")
+            project = args.task.resolve(strict=True)
+            check_outputs(inputs=[project], out=args.out, html=None, protected=project.parent)
+            emit(draft_task(project, pcb=args.pcb, thickness_unit=args.thickness_unit), args.out)
+            return 0
+        if args.pcb is not None or args.thickness_unit is not None:
+            parser.error("--pcb and --thickness-unit require --draft")
         if args.schema:
             if (
                 args.task
@@ -90,7 +115,12 @@ def _run(args, parser):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", nargs="?", type=Path, help="pcbphys.board/1 JSON file")
+    parser.add_argument("task", nargs="?", type=Path, help="pcbphys.board/1 JSON or PCB with --draft")
+    parser.add_argument("--draft", action="store_true", help="Draft a <1 GHz screening task from a PCB")
+    parser.add_argument("--pcb", help="EasyEDA Pro PCB title for --draft")
+    parser.add_argument(
+        "--thickness-unit", choices=["0.1mm", "mil"], help="Required for EasyEDA Pro drafts"
+    )
     parser.add_argument("--schema", choices=["request", "result"])
     parser.add_argument("--out", "-o", type=Path)
     parser.add_argument("--html", type=Path, help="Detached, offline board report")
@@ -99,7 +129,7 @@ def main(argv=None):
     parser.add_argument(
         "--route-review",
         action="store_true",
-        help="Also screen the full routing of each single-ended SI request",
+        help="Also screen the full routing of each single-ended or paired SI request",
     )
     parser.add_argument(
         "--auto-mesh",

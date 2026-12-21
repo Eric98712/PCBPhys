@@ -10,6 +10,7 @@ from shapely.errors import GEOSException
 from ..contract import digest
 from ..si.analysis import _series, frequency_metrics
 from ..si.network import inspect_network, modal_network
+from .route_auto_via import barrel_resistance
 from .route_model import build
 
 SCOPE = "conditional_ideal_junction_tree"
@@ -34,7 +35,12 @@ def _shunt(y):
 
 
 def _pi(m, omega, r):
-    z = (m["series_ohm"] + omega * m["series_nh"] * 1e-9) / r
+    resistance = (
+        barrel_resistance(m["resistance_model"], omega.imag / (2 * np.pi))
+        if "resistance_model" in m
+        else m["series_ohm"]
+    )
+    z = (resistance + omega * m["series_nh"] * 1e-9) / r
     side = _shunt(omega * m["total_shunt_pf"] * 0.5e-12 * r)
     series = z / (2 + z), 2 / (2 + z), z / (2 + z)
     return _cascade(_cascade(side, series), side)
@@ -138,7 +144,7 @@ def _solve(s, req, graph, traces, vias):
     all_freq = np.concatenate((main, half, extra))
     lossless = (
         req.loss.model == "lossless"
-        and not any(v.series_ohm for v in c.vias.values())
+        and not any(l["model"]["series_ohm"] for l in links.values() if l["kind"] == "via")
         and not any(l.resistance_ohm for l in c.loads.values())
     )
     q = inspect_network(all_freq[:65536], lossless)
@@ -220,9 +226,19 @@ def solve_circuit(s, req, graph, traces, vias):
         specification=req.model_dump(),
         assumptions=[
             "One isolated passive tree. Ideal pad centres, bends, width steps and junctions.",
-            "Trace lengths extend to junction centres. Supplied pi elements are incremental, including return and launch effects.",
-            "No extracted via capacitance, stub, distributed coupling, active I/O or radiation. No whole-board SI verdict.",
+            "Trace lengths extend to junction centres. Explicit pi cards take priority over automatic estimates.",
+            "Automatic via pi models, when enabled, are uncalibrated quasi-static estimates up to 1 GHz; see each via provenance.",
+            "No stub, distributed coupling, active I/O or radiation. No whole-board SI verdict.",
         ],
+        provenance={
+            "via_models": {
+                link["via_id"]: link["model"].get(
+                    "provenance", {"mode": "explicit", "source": link["model"]["source"]}
+                )
+                for link in r.get("links", {}).values()
+                if link["kind"] == "via"
+            }
+        },
     )
     r["result_sha256"] = digest(r)
     return r

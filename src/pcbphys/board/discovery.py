@@ -11,18 +11,24 @@ from shapely import LineString, STRtree
 
 from .. import kicad as k
 from ..jlceda.reader import COPPER, keyed, mm
+from . import components
 
 # Match tokens, not embedded strings such as BACKGROUND or CLOCKWISE.
 _ROLES = {
     "return": r"(?:[ADPS]?GND\d*|GND[A-D]|VSS\d*|GROUND|地)",
-    "supply": r"(?:[AD]?V(?:DD|CC|BAT|BUS|IN|OUT|CORE|DDA|CCA)\d*|PWR|[+-]?\d+(?:\.\d+)?V\d*|电源)",
+    "supply": (
+        r"(?:[AD]?V(?:DDA?|CCA?|BAT|BUS|IN|OUT|CORE)(?:\d+(?:V\d+)?)?"
+        r"|PWR|[+-]?\d+(?:\.\d+)?V\d*|电源)"
+    ),
     "sense": r"(?:V?SENSE\d*|I?SEN\d*|FB\d*|VSNS|CSNS|ISENSE|VREF|ADC\d*|AIN\d*|KELVIN|采样|反馈)",
     "switch_node": r"(?:SW\d*|LX\d*|PHASE\d*|BOOT\d*|GATE\d*)",
     "clock": r"(?:[A-Z0-9]*CLK\d*|CLOCK|M?SCK\d*|XTAL\d*|时钟)",
-    "digital": r"(?:USB\d*|PCIE\d*|DDR\d*|MIPI|DQS?\d*|SDIO|HDMI|ETH|RX\d*|TX\d*|MISO|MOSI|DATA\d*)",
+    "digital": (
+        r"(?:USB\d*|PCIE\d*|DDR\d*|MIPI|DQS?\d*|SDIO\d*|HDMI|ETH\d*|RX\d*|TX\d*|MISO|MOSI|DATA\d*)"
+    ),
 }
 _NAME = {role: re.compile(pattern) for role, pattern in _ROLES.items()}
-_PAIR = re.compile(r".+?(?:[._/-]([PN])|([+-])|D([PM]))$")
+_PAIR = re.compile(r".*(?:[._/-]|TX|RX|CLK)([PN])|.+([+-])|.*D([PMN])")
 _MAX_NEIGHBORS = 100_000
 
 
@@ -30,6 +36,9 @@ _MAX_NEIGHBORS = 100_000
 class Net:
     counts: Counter = field(default_factory=Counter)
     layers: set = field(default_factory=set)
+    trace_layers: set = field(default_factory=set)
+    fill_layers: set = field(default_factory=set)
+    declared_positive: bool | None = None
     ids: list = field(default_factory=list)
     length: float = 0.0
     widths: set = field(default_factory=set)
@@ -51,10 +60,14 @@ def _jlc(board, nets, add, ignored):
         if len(members) == 2 and {p for _, p in members if type(p) in (bool, int)} == {0, 1}:
             a, b = members[0][0], members[1][0]
             nets[a].pairs[b] = nets[b].pairs[a] = "declared_pair"
+            for name, positive in members:
+                nets[name].declared_positive = bool(positive)
     try:
-        pads = board.placement.pads.items()
+        placement = board.placement
+        pads = placement.pads.items()
     except ValueError:
         # Discovery is a partial inventory, even when precise extraction has to abstain.
+        placement = None
         pads = board.rows("PAD")
         ignored["unresolved_placement"] += 1
     for kind in ("LINE", "PAD", "FILL", "VIA", "ARC", "POUR"):
@@ -64,6 +77,7 @@ def _jlc(board, nets, add, ignored):
                 add(row.get("netName"), uid, kind, [], row)
             elif type(lid) is int and lid in COPPER | {12}:
                 add(row.get("netName"), uid, kind, [lid], row)
+    return placement
 
 
 def _kicad(root, nets, add, ignored):
@@ -93,6 +107,7 @@ def _kicad(root, nets, add, ignored):
                 kind_for_row = kind
             uid = next((str(k._one(row, t)) for t in ("uuid", "tstamp") if k._children(row, t)), None)
             add(table.resolve(row), uid, kind_for_row, k._copper_layers(row, layers), row)
+    return table
 
 
 def _pair_names(nets):
@@ -110,6 +125,69 @@ def _pair_names(nets):
             nets[other].pairs.setdefault(name, "paired_name")
 
 
+def _parallel(a, b):
+    """Extent of b on a's directed axis and its signed normal distance, in mm."""
+    (x, y), (u, t) = a.coords
+    dx, dy = (u - x) / a.length, (t - y) / a.length
+    along, offsets = zip(
+        *[((xx - x) * dx + (yy - y) * dy, (yy - y) * dx - (xx - x) * dy) for xx, yy in b.coords],
+        strict=True,
+    )
+    if abs(offsets[0] - offsets[1]) <= 1e-7:
+        return min(along), max(along), offsets[0]
+
+
+def parallel_spans(layout, run, excluded_nets, max_gap, mates=None):
+    """Query the saved layer's STRtree. Retain every overlap, including reversed records."""
+    axis = LineString([run["start_mm"], run["end_mm"]])
+    radius = run["width_mm"] / 2
+    found, seen = [], set()
+    for f in layout.nearby(run["layer"], axis, radius + max_gap):
+        if f.kind != "LINE" or not f.net or f.net in excluded_nets:
+            continue
+        if mates is not None:
+            other = mates.get(f.uid)
+            if other is None or other["id"] in seen:
+                continue
+            seen.add(other["id"])
+            line = LineString([other["start_mm"], other["end_mm"]])
+        else:
+            other, line = None, f.support
+        projection = _parallel(axis, line)
+        if projection is None:
+            continue
+        lo, hi, shift = projection
+        gap = abs(shift) - radius - f.radius
+        lo, hi = max(lo, 0.0), min(hi, axis.length)
+        if hi - lo <= 1e-7 or gap > max_gap + 1e-9:
+            continue
+        found.append(
+            {
+                "net": f.net,
+                "width_mm": 2 * f.radius,
+                "gap_mm": round(gap, 10),
+                "lo": lo,
+                "hi": hi,
+                "shift": shift,
+                "line_ids": other["line_ids"] if other else [f.uid],
+                "run": other["id"] if other else None,
+            }
+        )
+
+    # A KiCad record boundary alone should not introduce another pair of ports.
+    def key(p):
+        return p["net"], p["width_mm"], round(p["shift"], 9)
+
+    merged = []
+    for p in sorted(found, key=lambda v: (key(v), v["lo"], v["line_ids"])):
+        if not mates and merged and key(p) == key(merged[-1]) and abs(merged[-1]["hi"] - p["lo"]) < 1e-7:
+            merged[-1]["hi"] = p["hi"]
+            merged[-1]["line_ids"].extend(p["line_ids"])
+        else:
+            merged.append(p)
+    return merged
+
+
 def _neighbors(nets, lines):
     """Find parallel pairs with >=10 widths overlap and <=3 widths edge clearance."""
     shapes = [s[0] for s in lines]
@@ -125,19 +203,13 @@ def _neighbors(nets, lines):
             sampled += 1
             if sampled > _MAX_NEIGHBORS:
                 return True
-            (x, y), (u, t) = a.coords
-            dx, dy = (u - x) / a.length, (t - y) / a.length
-            along, offsets = zip(
-                *[((xx - x) * dx + (yy - y) * dy, (yy - y) * dx - (xx - x) * dy) for xx, yy in b.coords],
-                strict=True,
-            )
-            overlap = min(a.length, max(along)) - max(0, min(along))
-            gap = abs(offsets[0]) - (w + v) / 2
-            if (
-                abs(offsets[0] - offsets[1]) > 1e-7
-                or overlap < 10 * w - 1e-9
-                or not 0 <= gap <= 3 * v + 1e-9
-            ):
+            projection = _parallel(a, b)
+            if projection is None:
+                continue
+            lo, hi, shift = projection
+            overlap = min(a.length, hi) - max(0, lo)
+            gap = abs(shift) - (w + v) / 2
+            if overlap < 10 * w - 1e-9 or not 0 <= gap <= 3 * v + 1e-9:
                 continue
             for first, second in ((name, other), (other, name)):
                 if overlap > nets[first].neighbors.get(second, {}).get("overlap_mm", 0):
@@ -160,6 +232,10 @@ def discover(board, *, kicad=False):
             return
         item = nets[name]
         item.layers.update(layers)
+        if kind == "ARC":
+            item.trace_layers.update(layers)
+        elif kind == "FILL":
+            item.fill_layers.update(layers)
         item.counts[kind] += 1
         if uid and len(item.ids) < 12:
             item.ids.append(uid)
@@ -179,13 +255,12 @@ def discover(board, *, kicad=False):
             ignored["invalid_line"] += 1
             return
         item.length += math.dist(start, end)
+        item.trace_layers.update(layers)
         item.widths.add(width)
         lines.append((LineString((start, end)), name, layers[0], width, uid))
 
-    if kicad:
-        _kicad(board, nets, add, ignored)
-    else:
-        _jlc(board, nets, add, ignored)
+    table = _kicad(board, nets, add, ignored) if kicad else None
+    placement = None if kicad else _jlc(board, nets, add, ignored)
     _pair_names(nets)
     truncated = _neighbors(nets, lines)
     candidates = []
@@ -231,6 +306,9 @@ def discover(board, *, kicad=False):
                 "evidence": evidence,
                 "priority_points": points,
                 "layers": sorted(net.layers),
+                "trace_layers": sorted(net.trace_layers),
+                "fill_layers": sorted(net.fill_layers),
+                "declared_positive": net.declared_positive,
                 "object_ids_sample": net.ids,
                 "object_counts": dict(net.counts),
                 "straight_length_mm": round(net.length, 9),
@@ -241,6 +319,7 @@ def discover(board, *, kicad=False):
         )
     candidates.sort(key=lambda c: (-c["priority_points"], -c["straight_length_mm"], c["net"]))
     return candidates, {
+        **components.inventory(board, candidates, table=table, placement=placement),
         "mode": "heuristic_review_only",
         "nets_seen": len(nets),
         "unclassified": unclassified,

@@ -42,9 +42,34 @@ PCBPhys 从已保存的板文件读取图元，不需要拆线、重画试片或
 - `project` 相对任务文件所在目录解析。载流端点、孔径含义、镀厚、工作电流和精度预算必须有依据。工具不会从网络名猜测芯片工况。
 - `pcbphys.board` 是带器件板的入口。独立的 `pcbphys.jlceda solve` 用于受限的眼图和平面对试片。使用之前编译的 C++ 库时，先按[构建说明](native-core.md)重新编译，再传入 `--core`。新版直流稀疏排序和分解使用 64 位索引。
 
+## 生成 1 GHz 以下的审板草稿
+
+`--draft` 读取保存的板文件，输出可编辑的 `pcbphys.board/1` 任务。草稿使用板文件的绝对路径，输出目录应在设计目录之外。嘉立创专业版需要显式指定层厚单位，多板工程另加 `--pcb 板标题`。
+
+```console
+python -m pcbphys.board --draft examples/board/Mixed.epcb2 --thickness-unit 0.1mm -o run/draft.json
+python -m pcbphys.board run/draft.json -o run/review.json --html run/review.html
+```
+
+```python
+from pcbphys import board
+
+task = board.draft_task("design/main.kicad_pcb")
+report = board.solve(task)
+```
+
+草稿优先采用已声明极性的差分对，其次按成对网名选取。单端时钟和数字线启用多邻线分段串扰检查。参考网优先取相邻层有填充铜的回流网，同分时优先取 `GND`。净空按走线层两侧相邻介质最大厚度的 5 倍向上取整到 0.01 mm，至少 0.1 mm。缺少层叠时暂列 1 mm 并提示补齐，求解仍需有效的层叠及参考铜。
+
+**全部自动默认值仅供工程筛查，不能替代器件手册或最终签核。** 预设为 0–900 MHz 无损扫频 51 点、每线 50 Ω、差分对内偏差上限 1 mm 和 10 ps、单端邻线搜索边距 1 mm。报告中的 `pass` 只覆盖实际执行的预算检查。
+
+- `review.checklist` 列出人工复核项。`supplies_needing_current` 列出待补电流的电源网。草稿只生成 `route`，不会自动施加电流或接入器件。
+- `review.deferred_routes` 记录缺走线、回流网不明确或超出 32 项任务上限的候选及原因。`unresolved_components` 列出无法确认的器件。
+- `discovery.components` 记录位号、原值、封装、焊盘网名及坐标。识别英制 0402、0603、0805、1206。阻值大于零且不超过 0.1 Ω 时提示采样候选。1–220 Ω 电阻至少一端有时钟、数字或差分证据且两端均无供电或回流标记时提示串联端接候选。值、封装、端子或网络不明确的器件标为 `unresolved` 并给出原因。
+- 跨供电与回流网的电容进入 `review.decoupling`。其中 `at_mm` 是两焊盘中心的中点，`shunt` 与报告的 `discovery.shunts` 使用相同的 `pdn` / `planes` 格式。`port` 暂用位号，使用前需核对端口位置、面积、偏压容量和安装寄生。`estimated_package_default` 仅估计器件端 ESR/ESL，见 `uncertainty`。嘉立创坐标已换算为 mm，Y 轴向上，KiCad 的 Y 轴向下。
+
 ## 用最少输入查找关键网
 
-下面的 JSON 以 [examples/board](../examples/board) 为设计路径基准。省略 `analyses` 只做网络筛选，不调用物理求解器。
+下面的 JSON 以 [examples/board](../examples/board) 为设计路径基准。省略 `analyses` 可只读查看网络和无源器件清单，不调用物理求解器。
 
 ```json
 {

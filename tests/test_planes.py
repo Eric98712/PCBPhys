@@ -174,15 +174,22 @@ def test_refinement_refusals(settings, reason):
     _assert_refusal(result)
 
 
-@pytest.mark.parametrize("geometry", ["hole", "thick"])
-def test_unsupported_geometries_are_not_silently_filled(geometry):
-    task = _job()
-    if geometry == "hole":
-        task["pdn"]["plane"]["holes_mm"] = [[[30, 30], [35, 30], [35, 35], [30, 35]]]
-    else:
-        task["pdn"]["plane"]["dielectric_mm"] = 3
+def test_perforated_concave_pair_matches_independent_loaded_circuit():
+    task = planes.load_task(ref.JOBS / "polygon.json")
+    task.pdn.plane.holes_mm = [[[30, 20], [35, 20], [35, 42], [30, 42]]]
+    task.pdn.settings.max_edge_mm = 0.5
+    task.pdn.settings.mesh_rtol = 0.01
     result = planes.solve(task)
-    assert result["reason"] == ("perforated_plane" if geometry == "hole" else "thin_gap")
+    assert result["status"] == "ok", result.get("detail")
+    rows = ref.compare(task.pdn, result, 0.25)
+    assert max(row["max_relative_complex_difference"] for row in rows) < 0.01
+
+
+def test_overly_thick_pair_is_rejected():
+    task = _job()
+    task["pdn"]["plane"]["dielectric_mm"] = 3
+    result = planes.solve(task)
+    assert result["reason"] == "thin_gap"
     _assert_refusal(result)
 
 

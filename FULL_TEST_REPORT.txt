@@ -1,0 +1,47 @@
+PCBPhys 全量测试回归报告
+2026-12-21 14:44:46 至 14:48:28（UTC+8）
+工作目录 E:\LLM4PCB\PCBPhys
+运行命令 .venv\Scripts\python.exe -m pytest -q
+使用已有 build\core\pcbphys_core.dll，禁用字节码写入和 pytest 缓存，数值库采用单线程。
+
+共 2956 项，passed 2933，failed 23，skipped 0，errors 0
+pytest 总耗时 220.57 秒（约 3 分 41 秒），退出码 1
+23 failed, 2933 passed in 220.57s (0:03:40)
+
+失败摘要
+
+1. tests/test_core_evidence.py（9 项）
+tools/core_audit.py 第 76 行比较已保存的 code_sha256 与当前 stream_code_hash() 时发现不一致。
+首项直接抛出 “Core evidence mismatch: stream code”。其余 8 个参数化用例在同一检查处提前终止，实际异常信息与各自预期不符。
+
+  - test_core_evidence_and_explicit_source_inventory
+  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-spectrum]
+  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-gate]
+  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-response hit]
+  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-median]
+  - test_reject_rehashed_inconsistent_claims[signal-<lambda>-budgets]
+  - test_reject_rehashed_inconsistent_claims[field-<lambda>-field matrix]
+  - test_reject_rehashed_inconsistent_claims[loads-<lambda>-load inputs]
+  - test_reject_rehashed_inconsistent_claims[dc-<lambda>-layer reuse]
+
+2. tests/test_physics_evidence.py（14 项）
+tools/physics_audit.py 第 355 行发现已保存的 fingerprints 与当前源码或输入的指纹不一致。
+首项直接抛出 “Physics evidence mismatch: sources or inputs”。其余 13 个参数化用例在同一检查处提前终止，实际异常信息与各自预期不符。
+
+  - test_physics_inventory_and_scopes
+  - test_reject_rehashed_bad_physics[<lambda>-shared core]
+  - test_reject_rehashed_bad_physics[<lambda>-detached outputs]
+  - test_reject_rehashed_bad_physics[<lambda>-analytic peak slope]
+  - test_reject_rehashed_bad_physics[<lambda>-magnetic integral]
+  - test_reject_rehashed_bad_physics[<lambda>-magnetic matrix]
+  - test_reject_rehashed_bad_physics[<lambda>-fixed point]
+  - test_reject_rehashed_bad_physics[<lambda>-thermal parity]
+  - test_reject_rehashed_bad_physics[<lambda>-board scope]
+  - test_reject_rehashed_bad_physics[<lambda>-timings]
+  - test_reject_rehashed_bad_physics[<lambda>-ngspice transient]
+  - test_reject_rehashed_bad_physics[<lambda>-one-port fit]
+  - test_reject_rehashed_bad_physics[<lambda>-VNA split]
+  - test_reject_rehashed_bad_physics[<lambda>-winding holdout]
+
+只读核对
+测试前后，src/、native/ 和 tests/ 的内容哈希保持一致。artifacts/ 下 636 个文件的路径和内容哈希也一致。未重刷基准。

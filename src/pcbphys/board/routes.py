@@ -7,21 +7,25 @@ from math import fsum
 
 from ..contract import digest
 from ..core import provenance
+from ..coupling.local import local_peaks, ranking
 from ..jlceda.geometry import Exclusion
+from .analysis import verdict
 from .route_graph import topology
 from .route_network import solve_circuit
+from .route_pair import review_pair
+from .route_parallel import parallel_windows
 from .route_vias import barrel_checks, transitions
 from .route_windows import window_plan, windows
 from .schema import BoardTask
 
 
 def with_routes(task: BoardTask | dict) -> BoardTask:
-    """Append independent route reviews, retaining the original single-ended SI requests."""
+    """Append independent route reviews, retaining the original SI requests."""
     job = BoardTask.model_validate(task.model_dump() if isinstance(task, BoardTask) else task)
     body = job.model_dump()
     count = 0
     for name, a in job.analyses.items():
-        if a.kind != "si" or len(a.nets) != 1 or a.line_ids or a.auto_window or a.port_inset_mm:
+        if a.kind != "si" or a.line_ids or a.auto_window or a.port_inset_mm:
             continue
         key = f"{name}.route"
         if key in body["analyses"]:
@@ -32,10 +36,11 @@ def with_routes(task: BoardTask | dict) -> BoardTask:
         values["max_windows"] = min(64, 262144 // a.sweep.points)
         if a.side_er is not None:
             values["side_er_by_layer"] = {str(a.signal_layer): a.side_er}
-        body["analyses"][key] = {"kind": "route", "net": a.nets[0], **values}
+        selection = {"net": a.nets[0]} if len(a.nets) == 1 else {"nets": a.nets}
+        body["analyses"][key] = {"kind": "route", **selection, **values}
         count += 1
     if not count:
-        raise ValueError("Route review requires a full, single-ended SI request")
+        raise ValueError("Route review requires a full single-ended or paired SI request")
     return BoardTask.model_validate(body)
 
 
@@ -192,13 +197,24 @@ def _geometry(s, req):
 def route(s, req, code, session=None):
     if set(req.side_er_by_layer) - {str(lid) for lid in s.order[1:-1]}:
         raise Exclusion("missing_layer", "Specify side_er_by_layer only for known inner copper layers")
+    if req.nets:
+        data, markers, checks, usable = review_pair(s, req)
+        complete = all(m["kind"] == "route_skew" and m["reason"] == "skew_exceeded" for m in markers)
+        return _report(s, req, code, data, markers, complete, usable, checks)
     graph, vias, plan = _geometry(s, req) if session is None else session._geometry(s, req, _geometry)
     barrels = barrel_checks(s, req, vias)
     traces = windows(s, req, graph, plan)
     circuit = solve_circuit(s, req, graph, traces, vias)
     summary = _summary(req, graph, traces, vias, barrels, circuit)
     markers = list(_markers(req, graph, traces, vias, barrels, circuit))
-    excluded = list(dict.fromkeys(r for m in markers for r in (m.get("reasons") or [m["reason"]])))
+    segments, skipped = [], []
+    if req.crosstalk:
+        segments, skipped = parallel_windows(s, req, traces, local_peaks)
+        summary["crosstalk"] = ranking(segments, skipped)
+        markers.extend(
+            {**part, "kind": "route_crosstalk", "net": req.net, "reason": part["reasons"][0]}
+            for part in skipped
+        )
     # End pads and launches are deliberate local exclusions in a qualified circuit.
     # A skipped or failed numerical request must still be visible in the task status.
     failed = any(
@@ -208,7 +224,8 @@ def route(s, req, code, session=None):
         for g in tr["excluded"]
     )
     complete = (
-        (circuit["status"] == "ok" if circuit else not excluded)
+        (circuit["status"] == "ok" if circuit else not markers)
+        and not skipped
         and not failed
         and all(v["status"] == "ok" for v in barrels)
     )
@@ -217,24 +234,16 @@ def route(s, req, code, session=None):
         or summary["transitions_ok"]
         or summary["barrels_ok"]
         or summary["circuit_status"] == "ok"
+        or segments
     )
-    status = "ok" if complete else "partial" if usable else "abstain"
-    reasons = [] if complete else excluded
-    body = {
-        "format": "pcbphys.route.result/1",
-        "status": status,
+    data = {
         "scope": "trace_windows_and_transitions",
-        "hardware_validation": "not_established",
-        "board_sha256": s.fingerprint,
-        "specification": req.model_dump(),
         "summary": summary,
-        "provenance": {**provenance(), "code_sha256": code, "input_sha256": digest(req.model_dump())},
         "topology": graph,
         "transitions": vias,
         "barrels": barrels,
         "runs": traces,
         "circuit": circuit,
-        "excluded_reasons": excluded,
         "limitations": [
             "Copper connectivity and a centreline circuit have different resolution.",
             "Coverage counts accepted straight lengths only, excluding vertical distances. It is not a pass score.",
@@ -245,16 +254,39 @@ def route(s, req, code, session=None):
             "No whole-route SI or device verdict. A requested circuit is conditional on its explicit idealizations.",
         ],
     }
+    return _report(s, req, code, data, markers, complete, usable, [])
+
+
+def _report(s, req, code, data, markers, complete, usable, checks):
+    status = "ok" if complete else "partial" if usable else "abstain"
+    excluded = list(
+        dict.fromkeys(
+            reason
+            for m in markers
+            if m["reason"] != "skew_exceeded"
+            for reason in (m.get("reasons") or [m["reason"]])
+        )
+    )
+    body = {
+        "format": "pcbphys.route.result/1",
+        "status": status,
+        "hardware_validation": "not_established",
+        "board_sha256": s.fingerprint,
+        "specification": req.model_dump(),
+        "provenance": {**provenance(), "code_sha256": code, "input_sha256": digest(req.model_dump())},
+        **data,
+        "excluded_reasons": excluded,
+    }
     body["result_sha256"] = digest(body)
     return {
         "status": status,
-        "verdict": "not_evaluated" if complete else "inconclusive",
-        "reasons": reasons,
+        "verdict": verdict(c["verdict"] for c in checks) if complete else "inconclusive",
+        "reasons": [] if complete else excluded,
         "detail": None
         if complete
         else "Inspect uncovered intervals, transition probes and circuit conditions.",
-        "checks": [],
+        "checks": checks,
         "markers": markers,
-        "mapping": {"scope": "route_review", "route_summary": summary},
+        "mapping": {"scope": "route_review", "route_summary": data["summary"]},
         "result": body,
     }

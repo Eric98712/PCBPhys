@@ -41,6 +41,16 @@ REASONS = {
     "reference_obstructed": "参考区有孔或其他铜",
     "reference_margin": "参考面余量不足",
     "reference_gap": "参考面存在缺口",
+    "unpaired_branch": "差分路径含分支或抽头，无法唯一配对",
+    "uncoupled": "未找到满足间距的平行配线",
+    "ambiguous_pairing": "同一区段存在多个配对候选",
+    "unequal_pair_widths": "线宽不同，不适用对称差分截面",
+    "unpaired_via": "附近没有相同换层的配对孔",
+    "ambiguous_via_pair": "过孔配对不唯一",
+    "asymmetric_via_pair": "配对孔的孔径或盘径不一致",
+    "distant_return_via": "直连回流孔超出指定距离",
+    "flight_unavailable": "缺少可靠的时延估算",
+    "skew_exceeded": "对内失配超限",
     "missing_reference": "相邻层没有指定的参考铺铜",
     "insufficient_reference_clearance": "净空小于所需的 5h",
     "short_window": "可用长度不足",
@@ -83,6 +93,10 @@ REASONS = {
     "missing_port": "端口焊盘不在本网络上",
     "antipad_geometry": "反焊盘形状或参考层外形不匹配",
     "short_discontinuity_region": "相邻节点间距不足",
+    "outside_auto_via_band": "自动过孔准静态模型仅适用于不高于 1 GHz",
+    "auto_via_return_too_far": "最近直连回流孔超出自动模型距离上限",
+    "auto_via_geometry": "过孔钻径、镀铜壁或环路几何不符合自动模型",
+    "auto_via_reference_geometry": "自动模型缺少可确认的参考面或独立反焊盘",
 }
 
 
@@ -108,9 +122,11 @@ def _pct(value):
 
 def _draw(r, board):
     points = [item[key] for item in r["runs"] for key in ("start_mm", "end_mm")]
-    curves = r["topology"].get("arc_paths_mm", {})
+    graphs = list(r["topology"].values()) if "nets" in r["summary"] else [r["topology"]]
+    pads = [p for g in graphs for p in g["pads"]]
+    curves = {k: v for g in graphs for k, v in g.get("arc_paths_mm", {}).items()}
     points.extend(pt for path in curves.values() for pt in path)
-    points.extend(v["at_mm"] for v in r["topology"]["pads"] + r["transitions"])
+    points.extend(v["at_mm"] for v in pads + r["transitions"])
     if not points:
         return ""
     xs, ys = zip(*points, strict=True)
@@ -146,19 +162,25 @@ def _draw(r, board):
             body.append(
                 line(g, "#ff9589", 3, f"{t['id']} · 参考铜投影缺口 · {g['length_mm']:.3f} mm", dash)
             )
-    for p in r["topology"]["pads"]:
+    for p in pads:
         x, y = xy(p["at_mm"])
         body.append(
             f'<rect x="{x - 5:.2f}" y="{y - 5:.2f}" rx="1" width="10" height="10" fill="#ffffff"><title>{_e(p["id"])}</title></rect>'
         )
     for w in r["summary"]["windows"]:
-        body.append(line(w, "#42e1b7", 7, f"{w['id']} · {w['length_mm']:.3f} mm · {w['z0_ohm']:.3f} Ω"))
+        if "mate" in w:
+            title = f"{w['id']} · {w['length_mm']:.3f} mm · Zdiff {w['z_diff_ohm']:.3f} Ω"
+            body.extend(line(part, "#42e1b7", 3, title) for part in (w, w["mate"]))
+        else:
+            body.append(
+                line(w, "#42e1b7", 7, f"{w['id']} · {w['length_mm']:.3f} mm · {w['z0_ohm']:.3f} Ω")
+            )
     for p in r["transitions"]:
         x, y = xy(p["at_mm"])
         body.append(
             f'<circle cx="{x:.2f}" cy="{y:.2f}" r="6" fill="#102a3a" stroke="#ffc060" stroke-width="3"><title>{_e(p["id"])}</title></circle>'
         )
-    taken = [xy(p["at_mm"]) for p in r["topology"]["pads"] + r["transitions"]]
+    taken = [xy(p["at_mm"]) for p in pads + r["transitions"]]
     for w in sorted(r["summary"]["windows"], key=lambda w: -w["length_mm"])[:12]:
         x, y = xy(w["start_mm"])
         u, v = xy(w["end_mm"])
@@ -265,10 +287,20 @@ def _circuit(r, plot):
             f"<p>最大 |S₁₁| <b>{m['max_s11_abs']:.5g}</b>　最大插损 <b>{m['max_insertion_loss_db']:.5g} dB</b></p>"
             f'<p class="muted">使用理想拐角、分支和焊盘。{_e(spec["source"])}</p>'
         )
-        for uid, card in spec["vias"].items():
+        cards = {l["via_id"]: l["model"] for l in c["links"].values() if l["kind"] == "via"}
+        for uid, card in cards.items():
             bits.append(
                 f'<p class="muted">过孔 <code>{_e(uid)}</code>　串联 {card["series_ohm"]:.5g} Ω、{card["series_nh"]:.5g} nH，两端合计 {card["total_shunt_pf"]:.5g} pF。{_e(card["source"])}</p>'
             )
+            if card.get("scope") == "automatic_quasistatic_via_pi":
+                p = card["provenance"]
+                bits.append(
+                    f'<p class="muted">自动准静态估算：R 为 {p["series_ohm_frequency_hz"] / 1e6:g} MHz 值，'
+                    f"直流环路 {p['dc_loop_ohm']:.5g} Ω；最近直连地孔 "
+                    f"{p['return_via']['distance_mm']:.3f} mm，有效段 {p['effective_length_mm']:.3f} mm。"
+                    f"有效上限 {card['valid_to_hz'] / 1e6:g} MHz。电容为经验近似，误差未经实物标定；"
+                    f"未解析孔口扩散、内部电感与邻近效应。径向镀厚 {card['resistance_model']['plating_um']:g} µm 为假设值。</p>"
+                )
         for uid, load in spec["loads"].items():
             desc = (
                 "开路"
@@ -349,11 +381,93 @@ def _intervals(r):
     return out
 
 
+def _optional(value, unit):
+    return "—" if value is None else f"{value:.3f} {unit}"
+
+
+def _pair_card(r, board, markers):
+    s = r["summary"]
+    legs = "".join(
+        f"<tr><td>{_e(net)}</td><td>{leg['trace_length_mm']:.3f}</td>"
+        f"<td>{leg['via_length_mm']:.3f}</td><td>{leg['total_length_mm']:.3f}</td>"
+        f"<td>{_optional(leg.get('flight_ps'), 'ps')}</td></tr>"
+        for net, leg in s["lengths"].items()
+    )
+    checks = "　".join(
+        f"{_e(k['metric'])} ≤ {k['limit']:g}　{'超限' if k['verdict'] == 'fail' else '满足'}"
+        for k in s["skew_checks"]
+    )
+    rows = "".join(
+        f"<tr><td>{_e(w['id'])} · {_e(w['layer'])}</td><td>{_span(w)}<br>{_span(w['mate'])}</td>"
+        f"<td>{w['length_mm']:.3f}</td><td>{w['gap_mm']:.3f}</td><td>{w['z_diff_ohm']:.3f}</td>"
+        f"<td>{w['odd_flight_ps']:.3f}</td></tr>"
+        for w in s["windows"]
+    )
+    vias = "".join(
+        f"<p>换层孔　{' / '.join(map(_xy, v['centres_mm']))}　中心距 {_optional(v['spacing_mm'], 'mm')}　"
+        f"{_reason(v['reasons']) or '配对及回流检查通过'}</p>"
+        for v in s["via_pairs"]
+    )
+    issues = []
+    for m in markers:
+        location = _span(m) if "start_mm" in m else _xy(m["at_mm"]) if m.get("at_mm") else "—"
+        if "mate" in m:
+            location += "<br>" + _span(m["mate"])
+        layer = _e(m.get("layer") or "—")
+        if "reference_layer" in m:
+            layer += " → " + _e(m["reference_layer"])
+        issues.append(
+            f"<tr><td>{_e(m.get('net', s['net']))} · {layer}</td><td>{location}</td>"
+            f"<td>{_reason(m.get('reasons') or [m['reason']])}</td></tr>"
+        )
+    return f"""
+<div class="route-grid">{_draw(r, board)}<div><h4>差分对　{_e(s["net"])}</h4>
+<table><tr><th>网络</th><th>走线 mm</th><th>孔筒 mm</th><th>总长 mm</th><th>估算飞行时间</th></tr>{legs}</table>
+<p>对内失配　<b>{_optional(s["skew_mm"], "mm")}　{_optional(s["skew_ps"], "ps")}</b>　{checks}</p>
+<p>耦合长度 {s["coupled_length_mm"]:.3f} mm　·　两线平面总长覆盖率 {s["coverage_fraction"]:.2%}</p>
+<p class="muted">耦合区段按奇模估算，其他走线用理想连续参考下的单线截面，孔筒仅计接入层之间的介质传播。未计入弯角、残桩和缺口的附加时延。路径不唯一时仅汇总铜长。</p></div></div>
+<div class="overflow"><table><tr><th>区段 · 层</th><th>两线端点 mm</th><th>长度 mm</th><th>净距 mm</th><th>差分阻抗 Ω</th><th>奇模时延 ps</th></tr>{rows}</table></div>
+{vias}{_via_rows(r)}
+<details><summary>未耦合、受阻区段和检查标记（{len(issues)}）</summary>
+<div class="overflow"><table><tr><th>网络 · 层</th><th>位置 mm</th><th>原因</th></tr>{"".join(issues)}</table></div></details>"""
+
+
+def _crosstalk(s):
+    study = s.get("crosstalk")
+    if not study:
+        return ""
+    rows = "".join(
+        f"<tr><td>{_e(p['aggressor']['net'])} · {_e(p['layer'])}</td>"
+        f"<td>{_span(p['aggressor'])}<br>{_span(p)}</td><td>{p['length_mm']:.3f}</td>"
+        f"<td>{p['gap_mm']:.3f}</td><td>{p['next']['peak_abs']:.3%}</td>"
+        f"<td>{p['fext']['peak_abs']:.3%}</td></tr>"
+        for p in study["segments"]
+    )
+    labels = {"next": "NEXT", "fext": "FEXT", "worst": "逐段取较大端"}
+    sums = "".join(
+        f"<p>{labels[k]}　同相相加 {v['sum_abs']:.3%}　·　RSS {v['rss_abs']:.3%}</p>"
+        for k, v in (study["aggregate"] or {}).items()
+    )
+    excluded = "".join(
+        f"<p>{_e(p['aggressor']['net'])} · {_e(p['layer'])}　{_span(p['aggressor'])}　"
+        f"{_reason(p['reasons'])}</p>"
+        for p in study["excluded"]
+    )
+    return f"""<h4>多邻线局部串扰初筛</h4>
+<div class="overflow"><table><tr><th>干扰网 · 层</th><th>干扰线 / 受害线端点 mm</th><th>长度 mm</th><th>净距 mm</th><th>NEXT</th><th>FEXT</th></tr>{rows}</table></div>
+{sums or "<p>没有可汇总的区段。</p>"}
+<p class="muted">按两端较大峰值降序。各段独立、无损、四端口匹配，按起点入射，数值为扫频采样峰值与入射波的幅度比。仅汇总已求解段，RSS 先叠加同网各段，再假设各网互不相关。忽略其他平行导体、段间传播和负载反射，无法据此确定引脚电压。</p>
+<details><summary>未纳入汇总的区段（{len(study["excluded"])}）</summary>{excluded}</details>"""
+
+
 def card(index, name, item, board, badge, plot):
     title = f'<article class="route" id="route{index}"><h3>{_e(name)}　{badge(item["status"])}</h3>'
     r = item["result"]
     if not r:
-        return title + f"<p>{_reason(item['reasons'])}　{_e(item['detail'] or '')}</p></article>"
+        where = " ".join(_xy(m["at_mm"]) for m in item["markers"] if m.get("at_mm"))
+        return title + f"<p>{_reason(item['reasons'])}　{_e(item['detail'] or '')} {where}</p></article>"
+    if r["scope"] == "differential_route_review":
+        return title + _pair_card(r, board, item["markers"]) + "</article>"
     s, g, req = r["summary"], r["topology"], r["specification"]
     pads = "、".join(_e(p["id"]) for p in g["pads"]) or "未找到端点焊盘"
     ws = "".join(
@@ -384,5 +498,5 @@ def card(index, name, item, board, badge, plot):
 {body}<p class="muted">参考网 {_e(req["reference_net"])}，净空 {req["clearance_mm"]:.4g} mm，最短区段 {req["min_window_mm"] or req["clearance_mm"]:.4g} mm。{req["sweep"]["start_hz"] / 1e6:g}–{req["sweep"]["stop_hz"] / 1e6:g} MHz，{req["reference_ohm"]:g} Ω 端口。</p>
 {_circuit(r, plot)}</div></div>
 {f'<p class="muted">中心线模型需要复核的连接　{topo}。请结合铜宽和焊盘检查。</p>' if topo else ""}
-{_via_rows(r)}{_intervals(r)}{_distant(r)}</article>"""
+{_crosstalk(s)}{_via_rows(r)}{_intervals(r)}{_distant(r)}</article>"""
     )

@@ -28,7 +28,7 @@ JOBS = ROOT / "examples/planes"
 
 def circuit(job, frequency, pitch_mm):
     """Direct KCL on a staircased polygon. Port injection uses exact cell overlaps."""
-    polygon = shp.Polygon(job.plane.outline_mm)
+    polygon = shp.Polygon(job.plane.outline_mm, job.plane.holes_mm)
     x0, y0, x1, y1 = polygon.bounds
     nx, ny = ceil((x1 - x0) / pitch_mm), ceil((y1 - y0) / pitch_mm)
     if nx * ny > 80000:
