@@ -64,6 +64,7 @@ report = board.solve(task)
 
 - `review.checklist` 列出人工复核项。`supplies_needing_current` 列出待补电流的电源网。草稿只生成 `route`，不会自动施加电流或接入器件。
 - `review.deferred_routes` 记录缺走线、回流网不明确或超出 32 项任务上限的候选及原因。`unresolved_components` 列出无法确认的器件。
+- `review.pdn_pairs` 按电源网、相邻地网、层对和重叠区连通分量列出面积、包围框、孔数和候选电容位号。用位号关联 `review.decoupling`。这些几何候选仍需指定端口、扫频范围和目标阻抗。
 - `discovery.components` 记录位号、原值、封装、焊盘网名及坐标。识别英制 0402、0603、0805、1206。阻值大于零且不超过 0.1 Ω 时提示采样候选。1–220 Ω 电阻至少一端有时钟、数字或差分证据且两端均无供电或回流标记时提示串联端接候选。值、封装、端子或网络不明确的器件标为 `unresolved` 并给出原因。
 - 跨供电与回流网的电容进入 `review.decoupling`。其中 `at_mm` 是两焊盘中心的中点，`shunt` 与报告的 `discovery.shunts` 使用相同的 `pdn` / `planes` 格式。`port` 暂用位号，使用前需核对端口位置、面积、偏压容量和安装寄生。`estimated_package_default` 仅估计器件端 ESR/ESL，见 `uncertainty`。嘉立创坐标已换算为 mm，Y 轴向上，KiCad 的 Y 轴向下。
 
@@ -99,7 +100,39 @@ report = board.solve(task)
 | [`route`](route.md) | 一条单端网、参考网、净空、端口阻抗、线损模型和频带。按实际层序恢复连接，逐段检查参考铺铜、有效区间和镀孔 | 保留局部结果及缺口坐标。等效电路另需明确端口、所有其他焊盘负载及过孔模型，只接受通过完整几何和数值检查的无环网络 |
 | `eye` | 同一通道几何，指定比特率、入射边沿及可选眼高、眼宽和阻抗预算 | 匹配端口、周期 NRZ PRBS7。没有有源器件、随机抖动、时钟恢复、均衡或误码率认证 |
 | `dc` | 按真实焊盘标识选择端点和探针，显式给出端口、每种工况的电流、材料与温度。可指定分立电阻、差分观测和接触模型 | 等温欧姆导电。端口正负端之间必须存在真实导电通路。单条供电线的压降不含未建模的返回线或电源内阻 |
-| `pdn` | 嘉立创相邻矩形电源 / 返回平面、带 ESR / ESL 的元件与观测端口 | 仅支持重合且无孔的矩形平面对。表贴焊盘给出虚拟投影端口的位置和面积，未推断焊盘到内层的直流连接 |
+| `pdn` | KiCad 或嘉立创相邻层的保存铺铜、有限面积投影端口、显式支路和可选板载去耦 | 只求解端口共同所在的一个投影重叠区。未推断焊盘到内层的直流连接 |
+
+### 带孔平面对和自动去耦
+
+把下面的分析放入 `analyses`，并按板文件修改层名、网名和端口。示例对应[四层测试板](../tests/test_board_perforated_pdn.py)。嘉立创使用整数层号。端口可选目标电源网上轴对齐的矩形表贴焊盘，或给出板坐标系中的矩形中心和尺寸，单位均为 mm。
+
+```json
+{
+  "kind": "pdn",
+  "power_net": "VDD_3V3", "power_layer": "In2.Cu",
+  "return_net": "GND", "return_layer": "In1.Cu",
+  "rho_ohm_m": 1.724e-8,
+  "ports": [
+    {"id": "load", "pad_id": "U1.1"},
+    {"id": "reg", "at_mm": [22, 5], "size_mm": [1, 1]}
+  ],
+  "shunts": [
+    {"id": "supply", "kind": "source", "port": "reg", "r_mohm": 12, "l_nh": 8, "source": "Illustrative source-off RL"}
+  ],
+  "auto_decoupling": true,
+  "probes": [{"id": "Z", "drive": "load", "observe": "load", "target_mohm": 100}],
+  "sweep": {"start_hz": 1e6, "stop_hz": 10e6, "points_per_decade": 32},
+  "settings": {"max_edge_mm": 0.6, "mesh_rtol": 0.02}
+}
+```
+
+每层先合并指定网络的 KiCad `filled_polygon` 或嘉立创实心 `FILL`，再取两层投影交集。保留任一面开窗、KiCad 非镀机械孔、内部 `Edge.Cuts` 和嘉立创板级闭合直边 `BOARD_CUTOUT`。异网过孔需有保存的反焊盘净空。各端口矩形必须完整落在同一分量，碰孔、跨岛或薄腔检查不通过时返回 `abstain`。分量从 1 编号，见 `mapping.component`。投影模型忽略交集以外的回流扩展、单面开窗边缘场及过孔筒。
+
+多边形路径使用[带孔 FEM](planes.md#带孔平面对)，默认网格变化容差为 2%。层叠需给出相邻铜厚、间距和一致的介电常数。可显式设置 `tan_delta`，省略时读取层叠值。若该间隙完全缺少损耗角正切，按无介质损耗计算并在 `mapping.assumptions` 中标明。原嘉立创共轮廓无孔矩形任务继续使用矩形求解器，`settings.modes` 仅适用于矩形路径。
+
+`auto_decoupling` 默认关闭。开启后只选指定两网间已解析的电容，要求两焊盘中心连线和中点投影方形均在所选分量内。方形面积取较小焊盘面积。若已指定电容的电源焊盘端口或位于中点的坐标端口，则共用该端口。同位号手工支路优先。总端口上限为 16，超限拒算。标称容量与封装默认 ESR/ESL 仅供筛查，未计直流偏压和安装寄生。
+
+报告顶层 `provenance.auto_decoupling` 按分析名汇总使用封装估算值及未解析的位号。查看该分析的 `mapping.provenance.attached` 和 `excluded` 核对接入参数与排除原因。多边形外环、内孔和实际支路在 `result.task.pdn` 中，频点和阻抗幅值分别见 `result.frequency_hz` 和 `result.probes[i].curve.abs_mohm`。
 
 ### 信号通道
 

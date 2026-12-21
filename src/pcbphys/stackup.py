@@ -70,7 +70,10 @@ def _plies(row, kind):
         if er is not None and not 1 <= er <= 1000:
             raise ValueError("Invalid KiCad dielectric constant")
         material = str(k._one(part, "material")) if k._children(part, "material") else None
-        yield {"height_mm": _thickness(part), "er": er, "material": material, "type": kind}
+        ply = {"height_mm": _thickness(part), "er": er, "material": material, "type": kind}
+        if k._children(part, "loss_tangent"):
+            ply["tan_delta"] = k._number(k._one(part, "loss_tangent"))
+        yield ply
 
 
 def parse_stackup(root: list) -> dict:

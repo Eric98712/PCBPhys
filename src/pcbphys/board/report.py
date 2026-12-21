@@ -294,11 +294,31 @@ def _mesh_attempts(mapping):
     return "".join(out) + "</details>"
 
 
+def _pdn_notes(mapping):
+    source = mapping.get("provenance", {})
+    if "component_count" not in mapping:
+        return ""
+    notes = [
+        f"重叠区 {mapping['component']} / {mapping['component_count']}，"
+        f"面积 {mapping['area_mm2']:.5g} mm²，内孔 {mapping['holes']} 个。"
+    ]
+    if source.get("tan_delta_source") == "missing_assumed_lossless":
+        notes.append("层叠未给出损耗角正切，本次按无介质损耗计算。")
+    if source.get("auto_decoupling"):
+        refs = "、".join(f"{p['reference']} ({p['package']})" for p in source["attached"])
+        notes.append(f"自动接入 {refs or '0 颗'}。采用标称容量与封装默认 ESR/ESL，未计安装寄生。")
+        for part in source["excluded"]:
+            notes.append(f"未接入 {part['reference']}（{', '.join(part['reasons'])}）。")
+    return "".join(f'<p class="note">{_e(note)}</p>' for note in notes)
+
+
 def _card(name, item):
     raw = item["result"] or {}
     parts = [
         f"<h3>{_e(name)} · {_KIND[item['kind']]} {_badge(item['status'])} {_badge(item['verdict'])}</h3>"
     ]
+    if item["kind"] == "pdn":
+        parts.append(_pdn_notes(item["mapping"]))
     if item["mapping"].get("scope") == "local_straight_window":
         method = "自动选取" if item["mapping"].get("selection") == "longest_clear" else "指定"
         parts.append(

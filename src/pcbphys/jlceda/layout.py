@@ -212,8 +212,10 @@ def _planar(kind, uid, row):
     raise Exclusion("unresolved_copper", "A POUR boundary is not saved copper", layer=lid, uid=uid)
 
 
-def extract(board: Board) -> Layout:
-    outline = screen_board(board, placed=True)
+def extract(board: Board, *, plane_projection=False) -> Layout:
+    outline = screen_board(board, placed=True, plane_projection=plane_projection)
+    # Only the plane extractor intersects saved fills with the full drilled profile.
+    fill_extent = sh.Polygon(outline.exterior) if plane_projection else outline
     physical = [row["id"] for row in board.stack() if row["copper"]]
     layers = {lid: [] for lid in physical}
     pads, holes = {}, {}
@@ -246,7 +248,7 @@ def extract(board: Board) -> Layout:
         for lid in physical if hole else (row["layerId"],):
             if (
                 lid not in layers
-                or not outline.covers(shape)
+                or not (fill_extent if kind == "FILL" else outline).covers(shape)
                 or (radius and support.distance(outline.boundary) + 1e-9 < radius)
             ):
                 raise Exclusion(

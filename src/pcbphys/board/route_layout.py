@@ -32,7 +32,13 @@ def _easy_stack(board, unit):
                     "above": layers[-1]["id"],
                     "below": row["id"],
                     "height_mm": gap["thickness_mm"],
-                    "plies": [{"height_mm": gap["thickness_mm"], "er": gap["er"]}],
+                    "plies": [
+                        {
+                            "height_mm": gap["thickness_mm"],
+                            "er": gap["er"],
+                            "tan_delta": gap["tan_delta"],
+                        }
+                    ],
                 }
             )
             z += layers[-1]["thickness_um"] / 2000 + gap["thickness_mm"] + thick / 2

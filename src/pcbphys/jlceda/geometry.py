@@ -151,7 +151,7 @@ def solid_fill(uid, item):
     return shape
 
 
-def screen_board(board: Board, *, placed=False):
+def screen_board(board: Board, *, placed=False, plane_projection=False):
     """Fail closed on modifiers whose physical effect cannot be recovered here."""
     # Only records examined here or by the selected extractor can alter the
     # geometry. A newer format's copper cuts must not silently become solid.
@@ -205,11 +205,21 @@ def screen_board(board: Board, *, placed=False):
             )
     if any(row.get("on") for _, row in board.rows("PANELIZE")):
         raise Exclusion("panelization", "Select an individual unpanelized board")
-    outlines = []
+    outlines, cuts = [], []
     for uid, item in board.rows("POLY"):
         lid = layer_no(item.get("layerId"))
         if lid == 11 and item.get("polyType") == "BOARD_OUTLINE":
             outlines.append(polygon(item.get("path")))
+        elif plane_projection and lid == 11 and item.get("polyType") == "BOARD_CUTOUT":
+            path = item.get("path")
+            if (
+                item.get("partitionId")
+                or not isinstance(path, list)
+                or not path
+                or (path[0] != "R" and path[:2] != path[-2:])
+            ):
+                raise Exclusion("invalid_cutout", "Need a closed board-level cutout", uid=uid)
+            cuts.append(polygon(path))
         elif lid not in DRAWING_LAYERS or item.get("polyType") in ("BOARD_OUTLINE", "BOARD_CUTOUT"):
             raise Exclusion(
                 "unsupported_object", "Review copper polygons or board cutouts", layer=lid, uid=uid
@@ -228,6 +238,11 @@ def screen_board(board: Board, *, placed=False):
             )
     if len(outlines) != 1:
         raise Exclusion("missing_outline", "Require one closed POLY board outline")
+    if cuts:
+        profile = Polygon(outlines[0].exterior, [p.exterior for p in cuts])
+        if not profile.is_valid or not profile.boundary.is_simple:
+            raise Exclusion("invalid_cutout", "Require separate cutouts strictly inside the board")
+        return profile
     return outlines[0]
 
 

@@ -166,7 +166,7 @@ def _solve(job, base_dir, session=None):
                     )
                 row = route(routing, req, code_hash(), session)
             else:
-                row = analyze(job, req, board, base_dir, name)
+                row = analyze(job, req, board, base_dir, name, inventory)
         except (ValueError, ArithmeticError, GEOSException) as exc:
             row = _unavailable(exc, req)
         _verify_source(row["result"], fingerprint)
@@ -215,6 +215,17 @@ def _solve(job, base_dir, session=None):
             "Observation ports are not inferred physical causes. All marker coordinates are in mm.",
         ],
     }
+    for name, row in analyses.items():
+        if row["kind"] != "pdn":
+            continue
+        evidence = row["mapping"].get("provenance", {})
+        if evidence.get("auto_decoupling"):
+            body["provenance"].setdefault("auto_decoupling", {})[name] = {
+                "estimated_package_default": [p["reference"] for p in evidence["attached"]],
+                "excluded_unresolved": [
+                    p["reference"] for p in evidence["excluded"] if p["status"] == "unresolved"
+                ],
+            }
     body["result_sha256"] = digest(body)
     BoardResult.model_validate(body)
     return body

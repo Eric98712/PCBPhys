@@ -22,9 +22,9 @@
 
 ## Phase 2：真实商业工程闭环深化（4 个合并子任务）
 
-- [/] **M7：真板带孔 PDN + 去耦电容自动接通 + 多电源岛重叠区抽取（`board/` + `planes/` + `draft.py`）**
-  - 合并：真板带孔平面自动提取、非共轮廓多电源岛按有效重叠区建网、自动挂载 M5 识别的跨接去耦电容跑 PDN 阻抗曲线。
-- [ ] **M8：跨串联端接电阻整通道拼接 + 真实板防误拒判打磨（`board/route_*`）**
+- [x] **M7：真板带孔 PDN + 去耦电容自动接通 + 多电源岛重叠区抽取（`board/plane_pair.py` + `planes/overlap.py`）**
+  - 已完成验收：支持异形电源岛与相邻地平面按有效投影重叠区建网、保留过孔反焊盘/NPTH/槽孔内孔、支持嘉立创 `BOARD_CUTOUT` 投影与 `auto_decoupling: true` 自动挂 M5 跨接电容；`tests/test_board_perforated_pdn.py` 覆盖 8 孔 L 形电源岛与去耦前后判定翻转，零触碰 `artifacts/`。
+- [/] **M8：跨串联端接电阻整通道拼接 + 真实板防误拒判打磨（并行中，独立 worktree `E:\LLM4PCB\PCBPhys-M8`）**
   - 合并：串联源端匹配电阻（如 `22R`/`33R`）透传拼通多网通道 + 放宽真实板低边数/微偏心反焊盘及短距正交跨线扫入 `5h` 窗口的过度拒判。
 - [ ] **M9：DC-DC 开关电源热回路专项体检 + 结构化“可改线”修复建议（`board/` + `magnetic` + `report`）**
   - 合并：Buck/Boost 电源热回路电感与 SW→FB/ADC 耦合专项入口 + 将所有超限/缺失 marker 翻译成可直接给工程师和 AI 消费的结构化 `recommendations`。

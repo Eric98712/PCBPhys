@@ -5,6 +5,7 @@ from pathlib import Path
 from ..contract import decode
 from .analysis import Impedance, code_hash, impedance, solve
 from .contract import schema_for, verify
+from .overlap import overlap_regions, polygon_rings, port_region
 from .schema import PlanesTask, PolygonTask
 
 
@@ -19,6 +20,9 @@ __all__ = [
     "code_hash",
     "impedance",
     "load_task",
+    "overlap_regions",
+    "polygon_rings",
+    "port_region",
     "schema_for",
     "solve",
     "verify",

@@ -10,8 +10,11 @@ from pydantic import Field, model_serializer, model_validator
 from ..contract import decode
 from ..eye.schema import Limits
 from ..jlceda.reader import COPPER
-from ..jlceda.schema import Anchor, LayerId, PlaneRequest
-from ..pdn.schema import Shunt
+from ..jlceda.schema import Anchor, LayerId
+from ..pdn.schema import Port, Probe, Shunt
+from ..pdn.schema import Settings as PdnSettings
+from ..pdn.schema import Sweep as PdnSweep
+from ..planes.schema import MeshSettings
 from ..schema import LoadCase, Material, Name, Observation, Pair, Positive, Resistor, Settings, Spec
 from ..si.schema import Broadband, Edge, Er, Lossless, Resistance, Sweep, Victim, Width
 from ..si.schema import Settings as SiSettings
@@ -273,6 +276,43 @@ class MagneticRequest(SheetRequest):
         )
 
 
+class PlaneRequest(Spec):
+    """Adjacent saved fills. Ports are pad projections or explicit uniform rectangles in board mm."""
+
+    kind: Literal["pdn"]
+    power_layer: LayerId | Name
+    return_layer: LayerId | Name
+    power_net: Name
+    return_net: Name
+    rho_ohm_m: float = Field(ge=1e-10, le=1e-5)
+    tan_delta: float | None = Field(default=None, ge=0, le=0.2)
+    ports: list[Anchor | Port] = Field(min_length=1, max_length=16)
+    shunts: list[Shunt] = Field(default_factory=list, max_length=128)
+    auto_decoupling: bool = False
+    probes: list[Probe] = Field(min_length=1, max_length=32)
+    sweep: PdnSweep
+    settings: PdnSettings | MeshSettings | None = None
+
+    @model_validator(mode="after")
+    def topology(self) -> Self:
+        if self.power_net == self.return_net or self.power_layer == self.return_layer:
+            raise ValueError("Select distinct power and return layers and nets")
+        if any(isinstance(v, int) and v not in COPPER for v in (self.power_layer, self.return_layer)):
+            raise ValueError("Select copper layers for the plane pair")
+        ids = [p.pad_id for p in self.ports if isinstance(p, Anchor)]
+        if len(set(ids)) != len(ids):
+            raise ValueError("Duplicate pad anchors")
+        return self
+
+    @model_serializer(mode="wrap")
+    def _explicit_settings(self, handler):
+        data = handler(self)
+        if self.settings is not None:
+            # Keep implicit rectangular modes and FEM edge sizes out of revalidated tasks.
+            data["settings"] = self.settings.model_dump(exclude_unset=True)
+        return data
+
+
 AnalysisRequest = Annotated[
     SignalRequest | EyeRequest | DcRequest | PlaneRequest | RouteRequest | MagneticRequest,
     Field(discriminator="kind"),
@@ -301,6 +341,19 @@ class ComponentReview(Spec):
     reasons: list[str]
 
 
+class PlaneReview(Spec):
+    power_net: str
+    return_net: str
+    power_layer: int | str
+    return_layer: int | str
+    dielectric_mm: Positive
+    component: int = Field(ge=1)
+    area_mm2: Positive
+    bounds_mm: list[float] = Field(min_length=4, max_length=4)
+    holes: int = Field(ge=0)
+    decoupling: list[str]
+
+
 class DraftReview(Spec):
     """Advisory inventory at generation time. Never applies loads, shunts or currents."""
 
@@ -308,6 +361,7 @@ class DraftReview(Spec):
     layer_order: list[int | str]
     y_axis: Literal["up", "down"]
     decoupling: list[DecapReview]
+    pdn_pairs: list[PlaneReview] = Field(default_factory=list)
     supplies_needing_current: list[str]
     unresolved_components: list[ComponentReview]
     deferred_routes: list[DeferredRoute]
@@ -360,8 +414,10 @@ class BoardTask(Spec):
                     raise ValueError("EasyEDA inset requires line_ids. side_er requires KiCad")
                 if self.kicad and req.kind == "si" and req.reverse:
                     raise ValueError("The KiCad sweep follows its canonical near-to-far axis")
-            if self.kicad and req.kind == "pdn":
-                raise ValueError("Projected plane-pair ports require an EasyEDA Pro board")
+            if req.kind == "pdn" and any(
+                self.kicad != isinstance(layer, str) for layer in (req.power_layer, req.return_layer)
+            ):
+                raise ValueError("Select PDN layers by KiCad copper names or EasyEDA integer IDs")
             if self.kicad and req.kind in ("dc", "magnetic") and req.plating_um is None:
                 raise ValueError("KiCad DC requires plating_um")
             if self.kicad and req.kind in ("dc", "magnetic") and req.hole_diameter is not None:

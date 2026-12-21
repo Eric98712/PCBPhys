@@ -5,6 +5,9 @@ from __future__ import annotations
 from math import ceil
 from pathlib import Path
 
+from shapely.errors import GEOSException
+
+from .plane_pair import decoupling_ports, pair_regions, plane_layout
 from .route_layout import _easy_stack
 from .schema import BoardTask
 
@@ -53,6 +56,7 @@ def _review(source, candidates, inventory):
         "layer_order": source["layer_order"],
         "y_axis": source["y_axis"],
         "decoupling": [],
+        "pdn_pairs": [],
         "supplies_needing_current": sorted(c["net"] for c in candidates if "supply" in c["roles"]),
         "unresolved_components": [],
         "deferred_routes": [],
@@ -76,6 +80,46 @@ def _review(source, candidates, inventory):
                 }
             )
     return review
+
+
+def _adjacent_fills(gaps, candidates, returns):
+    supplies = [c for c in candidates if "supply" in c["roles"] and "return" not in c["roles"]]
+    for gap in gaps:
+        a, b = gap["above"], gap["below"]
+        for layer, ref in ((a, b), (b, a)):
+            for power in (c["net"] for c in supplies if layer in c["fill_layers"]):
+                for gnd in (c["net"] for c in returns if ref in c["fill_layers"]):
+                    yield layer, power, ref, gnd, gap["height_mm"]
+
+
+def _pdn_review(board, kicad, pairs, inventory, review):
+    """List each actual common island separately. A draft never selects a drive port."""
+    layout = None
+    for layer, power, ref, gnd, height in pairs:
+        try:
+            if layout is None:
+                layout = plane_layout(board, kicad)
+            regions, _ = pair_regions(layout, layer, power, ref, gnd)
+            for i, area in enumerate(regions, 1):
+                caps = decoupling_ports(layout, inventory, power, gnd, area)
+                review["pdn_pairs"].append(
+                    {
+                        "power_net": power,
+                        "return_net": gnd,
+                        "power_layer": layer,
+                        "return_layer": ref,
+                        "dielectric_mm": height,
+                        "component": i,
+                        "area_mm2": area.area,
+                        "bounds_mm": list(area.bounds),
+                        "holes": len(area.interiors),
+                        "decoupling": [p["reference"] for p, _, reason in caps if not reason],
+                    }
+                )
+        except (ValueError, ArithmeticError, GEOSException) as exc:
+            review["checklist"].append(f"请复核 {power} ({layer}) / {gnd} ({ref}) 的铺铜。{exc}")
+            if layout is None:
+                break
 
 
 def draft_task(
@@ -106,6 +150,7 @@ def draft_task(
 
     nets = {c["net"]: c for c in candidates}
     returns = [c for c in candidates if "return" in c["roles"] and "supply" not in c["roles"]]
+    _pdn_review(board, job.kicad, _adjacent_fills(gaps, candidates, returns), inventory, review)
     analyses = task["analyses"]
     for names in _signals(nets):
         layers = {lid for n in names for lid in nets[n]["trace_layers"]}

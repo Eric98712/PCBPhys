@@ -4,11 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from .. import eye, pdn, si
+from .. import eye, si
 from ..contract import digest
 from ..eye.schema import Route
-from ..jlceda import JlcTask
-from ..jlceda.extract import channel_geometry, plane_pair
+from ..jlceda.extract import channel_geometry
 from ..jlceda.geometry import Exclusion
 from ..si.schema import SiTask
 from .dc import dc
@@ -256,7 +255,7 @@ def verdict(values):
     return next((x for x in ("fail", "inconclusive", "pass") if x in outcomes), "not_evaluated")
 
 
-def analyze(job, req, board, base_dir, name):
+def analyze(job, req, board, base_dir, name, inventory):
     if req.kind in ("si", "eye"):
         report, mapping = _channel(job, req, board, base_dir, name)
     elif req.kind == "dc":
@@ -266,17 +265,9 @@ def analyze(job, req, board, base_dir, name):
 
         report, mapping = magnetic(job, req, board, base_dir, name)
     else:
-        task = JlcTask(
-            format="pcbphys.jlceda/1",
-            name=name,
-            project=job.project,
-            pcb=job.pcb,
-            thickness_unit=job.thickness_unit,
-            source=job.source,
-            analysis=req,
-        )
-        plane, mapping = plane_pair(board, task)
-        report = pdn.solve(plane)
+        from .plane_pair import solve_pair
+
+        report, mapping = solve_pair(job, req, board, name, inventory)
     quality = report.get("quality", {})
     reasons = quality.get("reasons", [])
     if report.get("reason"):
